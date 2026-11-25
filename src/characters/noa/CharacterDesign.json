@@ -1,0 +1,90 @@
+
+{
+  "name": "Noa",
+  "version": "1.7",
+  "style": "2.5D-cartoon",
+  "reference": "characters/noa/reference.png",
+  "head": {
+    "shape": "round",
+    "color": "#FFF5E8",
+    "outlineColor": "#1C1818",
+    "outlineWidth": 8
+  },
+  "hair": {
+    "enabled": true,
+    "style": "three-spikes",
+    "count": 3,
+    "color": "#392D28",
+    "outlineColor": "#1C1818"
+  },
+  "eyes": {
+    "style": "confident",
+    "color": "#1C1818",
+    "halfLidded": true,
+    "blinking": true,
+    "eyeTracking": true
+  },
+  "eyebrows": {
+    "style": "curved",
+    "color": "#1C1818",
+    "animated": true
+  },
+  "mouth": {
+    "style": "cartoon",
+    "outlineColor": "#1C1818",
+    "innerColor": "#702626",
+    "tongueColor": "#B84242",
+    "lipSync": true
+  },
+  "body": {
+    "style": "rounded-cartoon",
+    "outlineColor": "#1C1818"
+  },
+  "arms": {
+    "style": "flexible-stick",
+    "color": "#1C1818",
+    "thickness": 8
+  },
+  "hands": {
+    "shape": "circle",
+    "color": "#1C1818",
+    "radius": 13
+  },
+  "legs": {
+    "style": "long-stick",
+    "color": "#1C1818",
+    "thickness": 9
+  },
+  "feet": {
+    "style": "rounded",
+    "color": "#1C1818"
+  },
+  "wardrobe": {
+    "default": "tshirt",
+    "shirtColor": "#4B6587",
+    "trimColor": "#8CB4D0",
+    "starColor": "#FFE5AA",
+    "stitching": true,
+    "available": [
+      "tshirt",
+      "business",
+      "student",
+      "hoodie",
+      "sports",
+      "cardigan"
+    ]
+  },
+  "animation": {
+    "fps": 30,
+    "lipSync": true,
+    "blinking": true,
+    "eyeTracking": true,
+    "hairMotion": true,
+    "bodyMotion": true,
+    "handGestures": true,
+    "walking": true,
+    "running": true,
+    "breathing": true,
+    "squashAndStretch": true
+  }
+}

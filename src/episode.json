@@ -1,0 +1,101 @@
+
+{
+  "fps": 30,
+  "scenes": [
+    {
+      "startFrame": 0,
+      "endFrame": 105,
+      "environment": "gift",
+      "emotion": "happy",
+      "cameraAngle": "medium",
+      "bodyMotion": "gesture",
+      "lighting": "warm",
+      "caption": "Why does buying something for yourself feel so wrong?",
+      "cameraTransition": "cut"
+    },
+    {
+      "startFrame": 105,
+      "endFrame": 225,
+      "environment": "shop",
+      "emotion": "excited",
+      "cameraAngle": "wide",
+      "bodyMotion": "gesture",
+      "lighting": "warm",
+      "caption": "Noa finally bought the shoes he'd been saving for.",
+      "cameraTransition": "cut"
+    },
+    {
+      "startFrame": 225,
+      "endFrame": 315,
+      "environment": "bedroom",
+      "emotion": "sad",
+      "cameraAngle": "close",
+      "bodyMotion": "slump",
+      "lighting": "cool",
+      "caption": "But instead of happiness, he felt guilty.",
+      "cameraTransition": "spring"
+    },
+    {
+      "startFrame": 315,
+      "endFrame": 465,
+      "environment": "home",
+      "emotion": "worried",
+      "cameraAngle": "wide",
+      "bodyMotion": "slump",
+      "lighting": "memory",
+      "caption": "Growing up around financial stress can teach your brain that spending means danger.",
+      "cameraTransition": "cut"
+    },
+    {
+      "startFrame": 465,
+      "endFrame": 525,
+      "environment": "mind",
+      "emotion": "worried",
+      "cameraAngle": "close",
+      "bodyMotion": "bob",
+      "lighting": "cool",
+      "caption": "Even when you can afford it.",
+      "cameraTransition": "spring"
+    },
+    {
+      "startFrame": 525,
+      "endFrame": 660,
+      "environment": "desk",
+      "emotion": "thinking",
+      "cameraAngle": "medium",
+      "bodyMotion": "gesture",
+      "lighting": "neutral",
+      "caption": "But guilt doesn't always mean you made a mistake.",
+      "cameraTransition": "cut"
+    },
+    {
+      "startFrame": 660,
+      "endFrame": 840,
+      "environment": "park",
+      "emotion": "happy",
+      "cameraAngle": "wide",
+      "bodyMotion": "walk",
+      "lighting": "warm",
+      "caption": "You can be responsible and still enjoy what you've earned.",
+      "cameraTransition": "cut",
+      "supportingCharacters": [
+        {
+          "id": "sam",
+          "emotion": "happy",
+          "motion": "idle"
+        },
+        {
+          "id": "mia",
+          "emotion": "happy",
+          "motion": "idle"
+        },
+        {
+          "id": "alex",
+          "emotion": "happy",
+          "motion": "walk"
+        }
+      ]
+    }
+  ],
+  "durationInFrames": 840
+}

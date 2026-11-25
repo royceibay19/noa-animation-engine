@@ -1,0 +1,321 @@
+{
+  "ready": true,
+  "words": [
+    {
+      "text": "Why",
+      "start": 0.102625,
+      "end": 0.313166
+    },
+    {
+      "text": "does",
+      "start": 0.313166,
+      "end": 0.523666
+    },
+    {
+      "text": "buying",
+      "start": 0.523666,
+      "end": 0.878958
+    },
+    {
+      "text": "something",
+      "start": 0.878958,
+      "end": 1.273666
+    },
+    {
+      "text": "for",
+      "start": 1.273666,
+      "end": 1.457875
+    },
+    {
+      "text": "yourself",
+      "start": 1.457875,
+      "end": 1.90525
+    },
+    {
+      "text": "feel",
+      "start": 1.90525,
+      "end": 2.181583
+    },
+    {
+      "text": "so",
+      "start": 2.181583,
+      "end": 2.418416
+    },
+    {
+      "text": "wrong",
+      "start": 2.418416,
+      "end": 2.9799990000000003
+    },
+    {
+      "text": "Noa",
+      "start": 3.736833,
+      "end": 4.131583
+    },
+    {
+      "text": "finally",
+      "start": 4.131583,
+      "end": 4.565791
+    },
+    {
+      "text": "bought",
+      "start": 4.565791,
+      "end": 4.789458
+    },
+    {
+      "text": "the",
+      "start": 4.789458,
+      "end": 4.89475
+    },
+    {
+      "text": "shoes",
+      "start": 4.89475,
+      "end": 5.289458
+    },
+    {
+      "text": "he'd",
+      "start": 5.289458,
+      "end": 5.460541
+    },
+    {
+      "text": "been",
+      "start": 5.460541,
+      "end": 5.64475
+    },
+    {
+      "text": "saving",
+      "start": 5.64475,
+      "end": 6.065791
+    },
+    {
+      "text": "for",
+      "start": 6.065791,
+      "end": 6.666831999999999
+    },
+    {
+      "text": "But",
+      "start": 7.421041,
+      "end": 7.631583
+    },
+    {
+      "text": "instead",
+      "start": 7.631583,
+      "end": 8.026333
+    },
+    {
+      "text": "of",
+      "start": 8.026333,
+      "end": 8.131583
+    },
+    {
+      "text": "happiness",
+      "start": 8.131583,
+      "end": 8.877374
+    },
+    {
+      "text": "he",
+      "start": 8.881583,
+      "end": 9.026333
+    },
+    {
+      "text": "felt",
+      "start": 9.026333,
+      "end": 9.328958
+    },
+    {
+      "text": "guilty",
+      "start": 9.328958,
+      "end": 9.982624
+    },
+    {
+      "text": "Growing",
+      "start": 10.736833,
+      "end": 11.14475
+    },
+    {
+      "text": "up",
+      "start": 11.14475,
+      "end": 11.263166
+    },
+    {
+      "text": "around",
+      "start": 11.263166,
+      "end": 11.618416
+    },
+    {
+      "text": "financial",
+      "start": 11.618416,
+      "end": 12.184208
+    },
+    {
+      "text": "stress",
+      "start": 12.184208,
+      "end": 12.60525
+    },
+    {
+      "text": "can",
+      "start": 12.60525,
+      "end": 12.802625
+    },
+    {
+      "text": "teach",
+      "start": 12.802625,
+      "end": 13.065791
+    },
+    {
+      "text": "your",
+      "start": 13.065791,
+      "end": 13.236833
+    },
+    {
+      "text": "brain",
+      "start": 13.236833,
+      "end": 13.565791
+    },
+    {
+      "text": "that",
+      "start": 13.565791,
+      "end": 13.736833
+    },
+    {
+      "text": "spending",
+      "start": 13.736833,
+      "end": 14.184208
+    },
+    {
+      "text": "means",
+      "start": 14.184208,
+      "end": 14.473666
+    },
+    {
+      "text": "danger",
+      "start": 14.473666,
+      "end": 15.179998999999999
+    },
+    {
+      "text": "Even",
+      "start": 15.921041,
+      "end": 16.289458
+    },
+    {
+      "text": "when",
+      "start": 16.289458,
+      "end": 16.473666
+    },
+    {
+      "text": "you",
+      "start": 16.473666,
+      "end": 16.631583
+    },
+    {
+      "text": "can",
+      "start": 16.631583,
+      "end": 16.802625
+    },
+    {
+      "text": "afford",
+      "start": 16.802625,
+      "end": 17.210541
+    },
+    {
+      "text": "it",
+      "start": 17.210541,
+      "end": 17.587916
+    },
+    {
+      "text": "But",
+      "start": 18.328958,
+      "end": 18.526333
+    },
+    {
+      "text": "guilt",
+      "start": 18.526333,
+      "end": 18.802625
+    },
+    {
+      "text": "doesn't",
+      "start": 18.802625,
+      "end": 19.171041
+    },
+    {
+      "text": "always",
+      "start": 19.171041,
+      "end": 19.60525
+    },
+    {
+      "text": "mean",
+      "start": 19.60525,
+      "end": 19.868416
+    },
+    {
+      "text": "you",
+      "start": 19.868416,
+      "end": 20.0
+    },
+    {
+      "text": "made",
+      "start": 20.0,
+      "end": 20.210541
+    },
+    {
+      "text": "a",
+      "start": 20.210541,
+      "end": 20.263166
+    },
+    {
+      "text": "mistake",
+      "start": 20.263166,
+      "end": 21.048416
+    },
+    {
+      "text": "You",
+      "start": 21.789458,
+      "end": 22.013166
+    },
+    {
+      "text": "can",
+      "start": 22.013166,
+      "end": 22.197375
+    },
+    {
+      "text": "be",
+      "start": 22.197375,
+      "end": 22.342125
+    },
+    {
+      "text": "responsible",
+      "start": 22.342125,
+      "end": 23.14475
+    },
+    {
+      "text": "and",
+      "start": 23.14475,
+      "end": 23.276333
+    },
+    {
+      "text": "still",
+      "start": 23.276333,
+      "end": 23.578958
+    },
+    {
+      "text": "enjoy",
+      "start": 23.578958,
+      "end": 23.960541
+    },
+    {
+      "text": "what",
+      "start": 23.960541,
+      "end": 24.157875
+    },
+    {
+      "text": "you've",
+      "start": 24.157875,
+      "end": 24.368416
+    },
+    {
+      "text": "earned",
+      "start": 24.368416,
+      "end": 24.815791
+    }
+  ],
+  "duration": 25.728
+}

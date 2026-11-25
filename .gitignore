@@ -1,0 +1,51 @@
+# ---- Dependencies (reinstall with: npm install) ----
+node_modules/
+
+# ---- Rendered output / videos ----
+out/
+*.mp4
+*.mov
+*.webm
+*.avi
+*.mkv
+
+# ---- Local backup folders and backup files (kept on your PC, not uploaded) ----
+backup-*/
+*.bak
+*.bak-*
+*.bak.*
+*.orig
+*.old
+
+# ---- Secrets, keys and credentials (NEVER upload) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*credentials*
+*secret*
+id_rsa*
+.npmrc
+
+# ---- Temporary / cache / logs ----
+*.tmp
+*.temp
+*.log
+npm-debug.log*
+.cache/
+.remotion/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# ---- Editor / OS junk ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

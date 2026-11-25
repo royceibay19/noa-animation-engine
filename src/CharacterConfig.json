@@ -1,0 +1,50 @@
+
+{
+  "version": "1.6",
+  "character": {
+    "name": "Noa",
+    "style": "minimalist-3d",
+    "appearance": {
+      "skinColor": "#f5f3ee",
+      "shirtColor": "#52799b",
+      "pantsColor": "#303746",
+      "shoeColor": "#eeeeee",
+      "eyeColor": "#20232b",
+      "eyebrowColor": "#20232b",
+      "mouthColor": "#20232b"
+    },
+    "body": {
+      "heightScale": 1,
+      "widthScale": 1,
+      "headScale": 1,
+      "armScale": 1,
+      "legScale": 1
+    },
+    "wardrobe": {
+      "outfit": "casual",
+      "shirtType": "tshirt",
+      "pantsType": "regular",
+      "shoeType": "sneakers",
+      "sleeveType": "short",
+      "pattern": "solid",
+      "secondaryColor": "#ffffff",
+      "accentColor": "#e5b74b"
+    },
+    "accessories": {
+      "glasses": false,
+      "hat": "none",
+      "watch": false,
+      "necklace": false,
+      "headphones": false,
+      "backpack": false,
+      "necktie": false
+    },
+    "animation": {
+      "lipSync": true,
+      "blinking": true,
+      "eyeTracking": true,
+      "breathing": true,
+      "bodyMotion": true
+    }
+  }
+}
