@@ -18,6 +18,9 @@ import type {
 // V2.1 - MULTIPLE CHARACTER SYSTEM
 
 type CharacterProps = {
+  actorFrom?: [number,number,number];
+  actorTo?: [number,number,number];
+  sceneDuration?: number;
   frame: number;
   globalFrame: number;
   fps: number;
@@ -71,10 +74,10 @@ export function CharacterSystem({
   prop = 'none',
   companion = false,
   companionId = 'mia',
-  supportingCharacters,
+  supportingCharacters, actorFrom, actorTo, sceneDuration,
 }: CharacterProps) {
 
-  const walking = motion === 'walk';
+  const walking = motion === 'walk' || motion === 'wade';
   const running = motion === 'run';
   const moving = walking || running;
 
@@ -83,7 +86,7 @@ export function CharacterSystem({
   const movement = getMovement(
     frame,
     fps,
-    Math.round(fps * 6),
+    actorFrom || actorTo ? (sceneDuration ?? Math.round(fps * 6)) : Math.round(fps * 6),
     {
       type: running
         ? 'run'
@@ -91,13 +94,9 @@ export function CharacterSystem({
           ? 'walk'
           : 'idle',
 
-      from: moving
-        ? [-0.45, 0, 0]
-        : [0, 0, 0],
+      from: actorFrom ?? (moving ? [-0.45, 0, 0] : [0, 0, 0]),
 
-      to: moving
-        ? [0.45, 0, 0.65]
-        : [0, 0, 0],
+      to: actorTo ?? (moving ? [0.45, 0, 0.65] : [0, 0, 0]),
 
       startRotation: 0,
       endRotation: moving ? 0.55 : 0,

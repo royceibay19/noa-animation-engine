@@ -1,0 +1,30 @@
+const fs=require('fs'),cp=require('child_process'),path=require('path');
+const read=p=>fs.readFileSync(p,'utf8').replace(/\r\n/g,'\n');
+const planner=`const fs=require('fs');
+function plan(data){
+ if(!data.ready||!Array.isArray(data.words)||!data.words.length||!Number.isFinite(data.duration)||data.duration<=0)throw Error('Invalid speech metadata');
+ const fps=30, durationInFrames=Math.ceil(data.duration*fps), groups=[];let g=[];
+ for(const w of data.words){if(!Number.isFinite(w.start)||!Number.isFinite(w.end)||typeof w.text!=='string')throw Error('Invalid word');g.push(w);if((/[.!?]$/.test(w.text)&&w.end-g[0].start>=1.3)||w.end-g[0].start>=5){groups.push(g);g=[];}}
+ if(g.length){if(groups.length&&g.at(-1).end-g[0].start<1.3)groups.at(-1).push(...g);else groups.push(g);}
+ const rules=[[/giving up keeps|change begins|can change|hopeful|try again|keep going|you can|never too late/i,'park','hopeful','standUp','hopeful'],[/flood|rainy|storm/i,'flood','worried','wade','storm'],[/projects|never built/i,'riverbank','worried','point','cool'],[/money|rewards|debt|bills|wallet|corruption/i,'desk','thinking','inspect','cool'],[/lose hope|broken promises|sad|lonely|alone|heartbreak/i,'bedroom','sad','slump','cool'],[/overthink|thoughts|brain|worry|anxiety|mistake/i,'mind','thinking','idle','cool'],[/fear|afraid|scared|panic/i,'mind','afraid','shock','dramatic'],[/happy|joy|friend|relief/i,'park','happy','idle','warm']];
+ const scenes=groups.map((words,i)=>{const caption=words.map(w=>w.text).join(' ');const r=rules.find(r=>r[0].test(caption))||[null,'home','neutral','idle','neutral'];return {startFrame:i?Math.round(words[0].start*fps):0,endFrame:i+1<groups.length?Math.round(groups[i+1][0].start*fps):durationInFrames,caption,environment:r[1],emotion:r[2],motion:r[3],lighting:r[4],cameraAngle:i===0?'wide':r[2]==='sad'?'close':'medium'};});
+ if(scenes.some(s=>s.endFrame<=s.startFrame))throw Error('Invalid scene boundaries');return {fps,durationInFrames,scenes};
+}
+if(require.main===module){const data=JSON.parse(fs.readFileSync(process.argv[2]||'src/speech-v3968.json','utf8'));const p=plan(data);fs.writeFileSync('src/automatic-direction.json',JSON.stringify(p,null,2));console.table(p.scenes);}
+module.exports={plan};`;
+const preview=`import React from 'react';
+import {AbsoluteFill,Audio,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';
+import {ThreeCanvas} from '@remotion/three';
+import {useThree} from '@react-three/fiber';
+import {Environment} from './Environment';
+import {LightingSystem} from './LightingSystem';
+import {NoaHybrid} from './characters/noa/NoaHybrid';
+import {getCinematicCamera} from './CinematicCamera';
+import {SubtitleEngine} from './SubtitleEngine';
+import {WaterInteraction,waterPath} from './WaterInteraction';
+import speech from './speech-v3968.json';
+import plan from './automatic-direction.json';
+export const automaticFrames=plan.durationInFrames;
+function Camera({settings}:{settings:ReturnType<typeof getCinematicCamera>}){const {camera}=useThree();camera.position.set(settings.x,settings.y,settings.z);camera.lookAt(settings.lookX,settings.lookY,settings.lookZ);camera.updateMatrixWorld();return null;}
+export function AutomaticDirectorPreview(){const frame=useCurrentFrame();const {fps,width,height}=useVideoConfig();const s=plan.scenes.find(s=>frame>=s.startFrame&&frame<s.endFrame)??plan.scenes[plan.scenes.length-1];const local=frame-s.startFrame;const flood=s.environment==='flood';const p=waterPath(local,fps);const camera=getCinematicCamera(local,fps,s.endFrame-s.startFrame,s.cameraAngle,s.emotion,'cut');return <AbsoluteFill><Audio src={staticFile('noa-permanent-preview/narration.wav')}/><Audio src={staticFile('rain.mp3')} loop volume={f=>plan.scenes.some(s=>f>=s.startFrame&&f<s.endFrame&&s.environment==='flood')?.15:0}/><ThreeCanvas width={width} height={height} shadows camera={{fov:43,near:.1,far:100}}><Camera settings={camera}/><LightingSystem lighting={s.lighting} emotion={s.emotion} environment={s.environment} frame={local} fps={fps} rainIntensity={flood?1:0}/><Environment name={s.environment} frame={local} fps={fps} rain={flood} rainIntensity={flood?1:0}/>{flood&&<WaterInteraction frame={local} fps={fps}/>}<group position={flood?[p[0],0,p[2]]:[0,0,0]}><NoaHybrid frame={local} globalFrame={frame} fps={fps} emotion={s.emotion} motion={s.motion} syncWords={speech.words} speakingEnabled={true}/></group></ThreeCanvas><SubtitleEngine frame={frame} fps={fps} words={speech.words} ready={speech.ready}/></AbsoluteFill>;}`;
+try{const root='src/Root.tsx';let r=read(root);const anchor=/<Composition id="SynchronizedProductionPreview"[^>]*\/>/;if(!anchor.test(r))throw Error('V3968 composition missing');const data=JSON.parse(read('src/speech-v3968.json'));if(!fs.existsSync('public/noa-permanent-preview/narration.wav'))throw Error('Narration missing');const files={'noa-plan-scenes.cjs':planner,'src/AutomaticDirectorPreview.tsx':preview,'src/automatic-direction.json':''};for(const p of Object.keys(files))if(fs.existsSync(p))throw Error('Already installed or file exists: '+p);const mod={exports:{}};new Function('require','module',planner)(require,mod);files['src/automatic-direction.json']=JSON.stringify(mod.exports.plan(data),null,2);files[root]="import {AutomaticDirectorPreview,automaticFrames} from './AutomaticDirectorPreview';\n"+r.replace(anchor,m=>m+'\n      <Composition id="AutomaticDirectorPreview" component={AutomaticDirectorPreview} durationInFrames={automaticFrames} fps={30} width={1080} height={1920}/>');const backup='backup-v397-'+Date.now();fs.mkdirSync(path.join(backup,'src'),{recursive:true});fs.copyFileSync(root,path.join(backup,root));try{for(const [p,v] of Object.entries(files))fs.writeFileSync(p,v);cp.execSync('npx tsc --noEmit',{stdio:'inherit'});console.log('V3.9.7 installed. Backup: '+backup);}catch(e){fs.copyFileSync(path.join(backup,root),root);for(const p of Object.keys(files))if(p!==root&&fs.existsSync(p))fs.unlinkSync(p);throw Error('Rolled back: '+e.message);}}catch(e){console.error(e.message);process.exitCode=1;}

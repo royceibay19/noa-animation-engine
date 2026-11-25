@@ -1,0 +1,58 @@
+[
+  {
+    "text": "Billions for flood control… so why are we still flooding?",
+    "emotion": "curiosity",
+    "exaggeration": 0.85,
+    "cfg_weight": 0.4,
+    "start": 0.0,
+    "end": 2.68
+  },
+  {
+    "text": "Some projects were allegedly paid for, but never built.",
+    "emotion": "anger",
+    "exaggeration": 1.2,
+    "cfg_weight": 0.3,
+    "start": 2.86,
+    "end": 6.5
+  },
+  {
+    "text": "Corruption survives when rewards are huge and consequences feel small.",
+    "emotion": "neutral",
+    "exaggeration": 0.5,
+    "cfg_weight": 0.5,
+    "start": 6.68,
+    "end": 10.92
+  },
+  {
+    "text": "Over time, broken promises can make people lose hope.",
+    "emotion": "sadness",
+    "exaggeration": 0.65,
+    "cfg_weight": 0.35,
+    "start": 11.1,
+    "end": 14.18
+  },
+  {
+    "text": "But giving up keeps the cycle alive.",
+    "emotion": "anger",
+    "exaggeration": 1.2,
+    "cfg_weight": 0.3,
+    "start": 14.36,
+    "end": 17.0
+  },
+  {
+    "text": "Share this with someone who's tired of flooding.",
+    "emotion": "hope",
+    "exaggeration": 0.8,
+    "cfg_weight": 0.45,
+    "start": 17.18,
+    "end": 19.7
+  },
+  {
+    "text": "Because next rainy season, we'll ask again…",
+    "emotion": "suspense",
+    "exaggeration": 1.0,
+    "cfg_weight": 0.3,
+    "start": 19.88,
+    "end": 22.72
+  }
+]

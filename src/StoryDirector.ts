@@ -6,7 +6,14 @@ import type { TransitionType } from './SceneTransition';
 import type { SoundEffect } from './AudioEngine';
 import type { SceneCastMember } from './characters/core/SceneCast';
 
+import type {SceneEffect} from './SceneEffects';
 type StoryScene = {
+  effects?: SceneEffect[];
+  actorFrom?: [number,number,number];
+  actorTo?: [number,number,number];
+  cameraOverride?: {x:number;y:number;z:number;lookX:number;lookY:number;lookZ:number};
+  rain?: boolean;
+  rainIntensity?: number;
   startFrame: number;
   endFrame: number;
   environment: string;
@@ -27,6 +34,7 @@ type StoryScene = {
 };
 
 const propsByEnvironment: Record<string, PropType> = {
+  flood: 'none',
   gift: 'wallet',
   shop: 'bag',
   bedroom: 'wallet',
@@ -37,6 +45,7 @@ const propsByEnvironment: Record<string, PropType> = {
 };
 
 const transitionsByEnvironment: Record<string, TransitionType> = {
+  flood: 'cut',
   gift: 'fade',
   shop: 'cut',
   bedroom: 'fade',
@@ -54,7 +63,7 @@ const charactersByEnvironment: Record<string, string> = {
 export const storyAudio = {
   narration: 'narration.mp3',
   narrationVolume: 1,
-  music: '',
+  music: "",
   musicVolume: 0.18,
   duckingVolume: 0.08,
   fadeInSeconds: 1,
@@ -140,11 +149,14 @@ export function getStoryDirection(
     duration,
     fps,
     environment: scene.environment,
+    rain: scene.rain ?? (scene.environment === 'flood' && scene.lighting !== 'hopeful'),
+    rainIntensity: scene.rainIntensity ?? 1,
     emotion: scene.emotion,
     motion: scene.bodyMotion,
     lighting: scene.lighting,
     caption: scene.caption,
-    camera,
+    camera: scene.cameraOverride ?? camera,
+    effects: scene.effects ?? [],
     prop,
     companion,
     companionId,

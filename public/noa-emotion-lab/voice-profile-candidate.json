@@ -1,0 +1,52 @@
+{
+  "engine": "chatterbox",
+  "device": "cpu",
+  "reference": "public/emotion-dramatic.wav",
+  "accent_target": "California American English",
+  "default_exaggeration": 1.2,
+  "default_cfg_weight": 0.3,
+  "backup_voice": "am_michael",
+  "backup_speed": 1.05,
+  "presets": {
+    "neutral": {
+      "exaggeration": 0.5,
+      "cfg_weight": 0.5
+    },
+    "curiosity": {
+      "exaggeration": 0.85,
+      "cfg_weight": 0.4
+    },
+    "sadness": {
+      "exaggeration": 0.65,
+      "cfg_weight": 0.35
+    },
+    "anger": {
+      "exaggeration": 1.2,
+      "cfg_weight": 0.3
+    },
+    "fear": {
+      "exaggeration": 1.1,
+      "cfg_weight": 0.3
+    },
+    "shock": {
+      "exaggeration": 1.3,
+      "cfg_weight": 0.25
+    },
+    "happiness": {
+      "exaggeration": 0.95,
+      "cfg_weight": 0.4
+    },
+    "hope": {
+      "exaggeration": 0.8,
+      "cfg_weight": 0.45
+    },
+    "suspense": {
+      "exaggeration": 1.0,
+      "cfg_weight": 0.3
+    },
+    "empathy": {
+      "exaggeration": 0.55,
+      "cfg_weight": 0.45
+    }
+  }
+}

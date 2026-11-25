@@ -1,3 +1,7 @@
+import {SceneEffects} from './SceneEffects';
+import { Audio, Sequence, staticFile } from 'remotion';
+import {weatherAt,thunderFrames,flashAt} from './WeatherDirector';
+// FLOOD_ENV_AUDIO
 
 import React from 'react';
 import {
@@ -24,6 +28,7 @@ import { SceneDressing } from './environments/procedural/SceneDressing';
 import { MindDetails } from './environments/procedural/MindDetails';
 
 import speech from './speech.json';
+import { SubtitleEngine } from './SubtitleEngine';
 
 type CameraSettings = {
   x: number;
@@ -66,7 +71,7 @@ export function Episode() {
   const {
     fps,
     width,
-    height
+    height, durationInFrames
   } = useVideoConfig();
 
   const direction = getStoryDirection(
@@ -74,32 +79,8 @@ export function Episode() {
     fps
   );
 
-  const time = frame / fps;
 
-  const speechWords = speech.words as {
-    text: string;
-    start: number;
-    end: number;
-  }[];
-
-  const activeWord = speechWords.findIndex(
-    word =>
-      time >= word.start &&
-      time < word.end
-  );
-
-  const groupStart =
-    Math.floor(activeWord / 3) * 3;
-
-  const caption =
-    activeWord >= 0
-      ? speechWords
-          .slice(groupStart, groupStart + 3)
-          .map(word => word.text)
-          .join(' ')
-          .toUpperCase()
-      : '';
-
+  const events = React.useMemo(()=>thunderFrames(fps,durationInFrames),[fps,durationInFrames]);
   return (
 
     <AbsoluteFill
@@ -108,7 +89,10 @@ export function Episode() {
       }}
     >
 
-      <AudioEngine {...storyAudio} />
+      <AudioEngine {...storyAudio} music={direction.environment === 'flood' ? '' : storyAudio.music} soundEffects={storyAudio.soundEffects.filter(effect => effect.file !== 'rain.mp3' && effect.file !== 'thunder.mp3')} />
+      <Audio src={staticFile('rain.mp3')} loop volume={f=>.55*weatherAt(f,fps).wet}/>
+      {events.map(e=><Sequence key={e} from={e} durationInFrames={Math.min(Math.round(4*fps),durationInFrames-e)}><Audio src={staticFile('thunder.mp3')} volume={.4}/></Sequence>)}
+
 
       <ThreeCanvas
         width={width}
@@ -127,6 +111,9 @@ export function Episode() {
 
         <LightingSystem
           lighting={direction.lighting}
+          flash={flashAt(frame,fps,events)}
+          environment={direction.environment}
+          rainIntensity={direction.rain ? (direction.rainIntensity ?? 1) : 0}
           emotion={direction.emotion}
           frame={direction.localFrame}
           fps={fps}
@@ -136,14 +123,15 @@ export function Episode() {
 
         <Environment
           name={direction.environment}
+          frame={frame}
+          fps={fps}
+          rain={direction.rain}
+          rainIntensity={direction.rainIntensity}
         />
 
         {/* DETAILED ENVIRONMENT DECORATION */}
 
-        <SceneDressing
-          environment={direction.environment}
-          seed={12345 + direction.sceneIndex}
-        />
+        {direction.environment !== 'flood' && (<SceneDressing environment={direction.environment} seed={12345 + direction.sceneIndex} />)}
 
         {/* CONTEXT-AWARE MIND ENVIRONMENT */}
 
@@ -155,11 +143,15 @@ export function Episode() {
           />
         )}
 
+        <SceneEffects effects={direction.effects} frame={direction.localFrame} fps={fps}/>
         {/* ORIGINAL 2D CHARACTER SYSTEM */}
 
         <CharacterSystem
           frame={direction.localFrame}
           globalFrame={frame}
+          actorFrom={direction.scene.actorFrom}
+          actorTo={direction.scene.actorTo}
+          sceneDuration={direction.duration}
           fps={fps}
           emotion={direction.emotion}
           motion={direction.motion}
@@ -175,25 +167,7 @@ export function Episode() {
       </ThreeCanvas>
 
       {/* SYNCHRONIZED SUBTITLES */}
-
-      <div
-        style={{
-          position: 'absolute',
-          top: '65%',
-          left: 70,
-          right: 70,
-          textAlign: 'center',
-          fontFamily: 'Arial, sans-serif',
-          fontWeight: 900,
-          fontSize: 76,
-          color: '#ffe45b',
-          WebkitTextStroke: '2px #111',
-          textShadow: '0 4px 8px #000',
-          zIndex: 10
-        }}
-      >
-        {caption}
-      </div>
+      <SubtitleEngine frame={frame} fps={fps} words={speech.words} ready={speech.ready} fallback={direction.caption} />
 
       {/* CINEMATIC SCENE TRANSITIONS */}
 

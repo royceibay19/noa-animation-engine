@@ -1,9 +1,12 @@
+import {Color} from 'three';
 
 import React from 'react';
 
 // NOA CINEMATIC LIGHTING SYSTEM V1.4
 
 const presets = {
+  storm: {background:'#263449',ambient:0.32,key:'#8caee0',keyIntensity:1.25,fill:'#627da5',fillIntensity:0.25,rim:'#a5c4ef',rimIntensity:0.55},
+
   warm: {
     background: '#d8b58b',
     ambient: 0.85,
@@ -116,11 +119,17 @@ export function LightingSystem({
   emotion = 'neutral',
   frame = 0,
   fps = 30,
+  environment = '',
+  rainIntensity = 0,
+  flash = 0,
 }: {
   lighting: string;
   emotion?: string;
   frame?: number;
   fps?: number;
+  environment?: string;
+  rainIntensity?: number;
+  flash?: number;
 }) {
 
   const preset = getLightingPreset(
@@ -128,6 +137,9 @@ export function LightingSystem({
     emotion
   );
 
+  const outdoor = ['park','riverbank','flood'].includes(environment);
+  const wet = outdoor ? Math.max(0,Math.min(1,rainIntensity)) : 0;
+  const sky = new Color(preset.background).lerp(new Color('#40546d'),wet*.35);
   const t = frame / fps;
 
   const variation =
@@ -140,20 +152,20 @@ export function LightingSystem({
 
       <color
         attach="background"
-        args={[preset.background]}
+        args={[sky]}
       />
 
       {/* ATMOSPHERIC DEPTH */}
 
       <fog
         attach="fog"
-        args={[preset.background, 9, 25]}
+        args={[sky, 9-wet*2, 25-wet*6]}
       />
 
       {/* AMBIENT LIGHT */}
 
       <ambientLight
-        intensity={preset.ambient}
+        intensity={preset.ambient + wet*.18}
       />
 
       {/* MAIN KEY LIGHT */}
@@ -162,7 +174,7 @@ export function LightingSystem({
         position={[-3, 5, 4]}
         color={preset.key}
         intensity={
-          preset.keyIntensity * variation
+          preset.keyIntensity * variation * (1-wet*.15) + flash
         }
         castShadow
         shadow-mapSize-width={2048}
@@ -175,7 +187,7 @@ export function LightingSystem({
         shadow-camera-far={20}
         shadow-bias={-0.0001}
         shadow-normalBias={0.02}
-        shadow-radius={3}
+        shadow-radius={3+wet*2}
       />
 
       {/* SOFT FILL LIGHT */}
@@ -183,7 +195,7 @@ export function LightingSystem({
       <directionalLight
         position={[4, 2.5, 3]}
         color={preset.fill}
-        intensity={preset.fillIntensity}
+        intensity={preset.fillIntensity + wet*.25}
       />
 
       {/* CINEMATIC RIM LIGHT */}

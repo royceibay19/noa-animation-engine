@@ -29,11 +29,14 @@ import speech from '../../speech.json';
 
 // NOA V1.7.2 - HYBRID CHARACTER BRIDGE
 
+export const CharacterViewContext = React.createContext(0);
+
 type NoaHybridProps = {
   handPose?: {x: number; y: number};
   prop?: PropType;
   frame: number;
   globalFrame?: number;
+  syncWords?: typeof speech.words;
   fps?: number;
   emotion?: string;
   motion?: string;
@@ -47,20 +50,23 @@ export function NoaHybrid({
   prop = 'none',
   frame,
   globalFrame = frame,
+  syncWords,
   fps = 30,
   emotion = 'neutral',
   motion = 'idle',
   speakingEnabled = true,
-  characterId = 'mia',
+  characterId,
   color,
 }: NoaHybridProps) {
+
+  const viewYaw = React.useContext(CharacterViewContext);
 
   // REAL NARRATION LIP-SYNC
 
   const lip = getLipSync(
     globalFrame,
     fps,
-    speech.ready ? speech.words : []
+    syncWords ?? (speech.ready ? speech.words : [])
   );
 
   // HIGH RESOLUTION CHARACTER CANVAS
@@ -100,14 +106,15 @@ export function NoaHybrid({
 
     let markup = renderToStaticMarkup(
 
-   <Noa2D handPose={handPose}
-  character={speakingEnabled ? undefined : getCharacter(characterId)}
+   <Noa2D viewYaw={viewYaw} handPose={handPose}
+  character={characterId ? getCharacter(characterId) : undefined}
   frame={frame}
   fps={fps}
   emotion={emotion}
   motion={motion}
   speaking={speakingEnabled && lip.speaking}
   mouthOpen={lip.height}
+  mouthWidth={syncWords ? lip.width : undefined}
   prop={prop}
 />
 
@@ -144,8 +151,9 @@ export function NoaHybrid({
     speakingEnabled,
     lip.speaking,
     lip.height,
+    lip.width, syncWords,
     color,
-    characterId, prop, handPose]);
+    characterId, prop, handPose, viewYaw]);
 
   // CONVERT SVG INTO THREE.JS TEXTURE
 
@@ -269,12 +277,17 @@ export function NoaHybrid({
       {/* ANIMATED 2D CHARACTER IN 3D WORLD */}
 
       <mesh
-        position={[0, 0.98, 0]}
+        position={[0, 0.98, 0]} castShadow
       >
 
         <planeGeometry args={[1.6, 2.4]} />
 
-        <meshBasicMaterial
+        <meshStandardMaterial
+          roughness={0.8}
+          metalness={0}
+          emissive="#ffffff"
+          emissiveMap={texture}
+          emissiveIntensity={0.48}
           map={texture}
           transparent
           alphaTest={0.02}

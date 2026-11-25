@@ -1,0 +1,143 @@
+const fs=require('fs');
+function plan(data){
+ if(!data.ready||!Array.isArray(data.words)||!data.words.length||!Number.isFinite(data.duration)||data.duration<=0)throw Error('Invalid speech metadata');
+ const fps=30, durationInFrames=Math.ceil(data.duration*fps), groups=[];let g=[];
+ for(const w of data.words){if(!Number.isFinite(w.start)||!Number.isFinite(w.end)||typeof w.text!=='string')throw Error('Invalid word');g.push(w);if((/[.!?]$/.test(w.text)&&w.end-g[0].start>=1.3)||w.end-g[0].start>=5){groups.push(g);g=[];}}
+ if(g.length){if(groups.length&&g.at(-1).end-g[0].start<1.3)groups.at(-1).push(...g);else groups.push(g);}
+ const rules=[[/giving up keeps|change begins|can change|hopeful|try again|keep going|you can|never too late/i,'park','hopeful','standUp','hopeful'],[/flood|rainy|storm/i,'flood','worried','wade','storm'],[/projects|never built/i,'riverbank','worried','point','cool'],[/money|rewards|debt|bills|wallet|corruption/i,'desk','thinking','inspect','cool'],[/lose hope|broken promises|sad|lonely|alone|heartbreak/i,'bedroom','sad','slump','cool'],[/overthink|thoughts|brain|worry|anxiety|mistake/i,'mind','thinking','idle','cool'],[/fear|afraid|scared|panic/i,'mind','afraid','shock','dramatic'],[/happy|joy|friend|relief/i,'park','happy','idle','warm']];
+ const scenes=groups.map((words,i)=>{const caption=words.map(w=>w.text).join(' ');const r=rules.find(r=>r[0].test(caption))||[null,'home','neutral','idle','neutral'];return {startFrame:i?Math.round(words[0].start*fps):0,endFrame:i+1<groups.length?Math.round(groups[i+1][0].start*fps):durationInFrames,caption,environment:r[1],emotion:r[2],motion:r[3],lighting:r[4],cameraAngle:i===0?'wide':r[2]==='sad'?'close':'medium'};});
+ if(scenes.some(s=>s.endFrame<=s.startFrame))throw Error('Invalid scene boundaries');return {fps,durationInFrames,scenes};
+}
+if(require.main===module){const data=JSON.parse(fs.readFileSync(process.argv[2]||'src/speech-v3968.json','utf8'));const p=plan(data);fs.writeFileSync('src/automatic-direction.json',JSON.stringify(p,null,2));console.table(p.scenes);}
+module.exports={plan};from pathlib import Path
+import json, sys, subprocess, tempfile
+import imageio_ffmpeg
+ROOT = Path(__file__).resolve().parent
+profile = json.loads((ROOT / 'noa-permanent-profile.json').read_text(encoding='utf-8'))
+if sys.argv[1:] == ['--approved']:
+    source = ROOT / 'public/noa-110-cfg040.wav'
+    if not source.is_file(): raise FileNotFoundError(source)
+else:
+    import torch, torchaudio
+    from chatterbox.tts import ChatterboxTTS
+    script = Path(sys.argv[1]) if len(sys.argv)>1 else ROOT / 'narration-final.txt'
+    text = script.read_text(encoding='utf-8-sig').strip()
+    if not text: raise ValueError('Empty narration')
+    model = ChatterboxTTS.from_pretrained(device='cpu')
+    with torch.inference_mode():
+        wav = model.generate(text, exaggeration=profile['exaggeration'], cfg_weight=profile['cfg_weight'])
+    source = None
+out = ROOT / 'public/noa-permanent-preview'
+out.mkdir(parents=True, exist_ok=True)
+with tempfile.TemporaryDirectory(dir=out) as temp:
+    if source is None:
+        source = Path(temp) / 'raw.wav'
+        torchaudio.save(str(source), wav.cpu(), model.sr)
+    target = Path(temp) / 'narration.wav'
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-i', str(source), '-af', 'atempo='+str(profile['speed']), str(target)], check=True)
+    target.replace(out / 'narration.wav')
+print('Saved:', out / 'narration.wav')
+@echo off
+setlocal
+cd /d "%~dp0"
+".venv-chatterbox\Scripts\python.exe" "%~dp0noa-permanent-voice.py" %*
+exit /b %errorlevel%
+{
+  "exaggeration": 1.1,
+  "cfg_weight": 0.4,
+  "speed": 0.8
+}
+const fs=require('fs'),cp=require('child_process'),path=require('path');
+const read=p=>fs.readFileSync(p,'utf8').replace(/\r\n/g,'\n');
+function replace(s,a,b){if(!s.includes(a))throw Error('Missing expected source: '+a);return s.replace(a,b);}
+try{
+const data=JSON.parse(read('noa-sync-preview.json')); if(!data.ready||!data.words.length||Math.abs(data.duration-18.69483333333333)>.01)throw Error('Unexpected narration metadata');
+if(!fs.existsSync('public/noa-permanent-preview/narration.wav'))throw Error('Narration missing');
+for(const w of data.words)if(w.end<=w.start)w.start=Math.max(0,w.end-.08);
+const files={};const root='src/Root.tsx',hy='src/characters/noa/NoaHybrid.tsx',face='src/characters/noa/Noa2D.tsx',preview='src/SynchronizedProductionPreview.tsx',json='src/speech-v3968.json';
+if(fs.existsSync(preview)||fs.existsSync(json))throw Error('Upgrade already exists; no changes made');
+let s=read('src/FinalProductionPreview.tsx');
+s=replace(s,'const starts=[0,150,270,420,570,750];',"import sync from './speech-v3968.json';\nimport {SubtitleEngine} from './SubtitleEngine';\nconst starts=[0,78,165,274,355,477];\nexport const synchronizedFrames=Math.ceil(sync.duration*30);");
+s=replace(s,'function FinalProductionPreview()','function SynchronizedProductionPreview()');
+s=replace(s,'<Audio src={staticFile(\'rain.mp3\')} loop volume={f=>f<150||f>=750?.45:f<270?.13:0}/>','<Audio src={staticFile(\'noa-permanent-preview/narration.wav\')}/><Audio src={staticFile(\'rain.mp3\')} loop volume={f=>f<78||f>=477?.20:f<165?.08:0}/>');
+s=replace(s,'from={60} durationInFrames={90}','from={30} durationInFrames={48}');s=replace(s,'from={270} durationInFrames={150}','from={165} durationInFrames={109}');
+s=s.replace(/t>=3/g,'t>=1.8').replace(/t<3/g,'t<1.8').replace('local-90','local-54').replace('breakFrame={90}','breakFrame={54}').replace('Math.abs(t-3)','Math.abs(t-1.8)');
+s=replace(s,'speakingEnabled={false}','globalFrame={frame} syncWords={sync.words} speakingEnabled={true}');
+s=replace(s,'{lines[scene]}</div>','{null}</div><SubtitleEngine frame={frame} fps={fps} words={sync.words} ready={true}/>');
+s=s.replace(/^const lines=.*\n/m,'');files[preview]=s;files[json]=JSON.stringify(data,null,2);
+s=read(hy);s=replace(s,'globalFrame?: number;','globalFrame?: number;\n  syncWords?: typeof speech.words;');s=replace(s,'globalFrame = frame,','globalFrame = frame,\n  syncWords,');s=replace(s,'speech.ready ? speech.words : []','syncWords ?? (speech.ready ? speech.words : [])');s=replace(s,'mouthOpen={lip.height}','mouthOpen={lip.height}\n  mouthWidth={syncWords ? lip.width : undefined}');s=replace(s,'    lip.height,','    lip.height,\n    lip.width, syncWords,');files[hy]=s;
+s=read(face);s=replace(s,'mouthOpen?: number;','mouthOpen?: number;\n  mouthWidth?: number;');s=replace(s,'mouthOpen = 0.5,','mouthOpen = 0.5,\n   mouthWidth,');s=replace(s,'rx={face.width}','rx={speaking && mouthWidth !== undefined ? Math.max(5,Math.min(28,face.width*mouthWidth)) : face.width}');files[face]=s;
+s=read(root);const anchor=/<Composition id="FinalProductionPreview"[^>]*\/>/;if(!anchor.test(s))throw Error('Original composition not found');files[root]="import {SynchronizedProductionPreview,synchronizedFrames} from './SynchronizedProductionPreview';\n"+s.replace(anchor,m=>m+'\n      <Composition id="SynchronizedProductionPreview" component={SynchronizedProductionPreview} durationInFrames={synchronizedFrames} fps={30} width={1080} height={1920}/>');
+const backup='backup-v3968-'+Date.now();fs.mkdirSync(backup);const originals={};for(const p of Object.keys(files)){originals[p]=fs.existsSync(p)?fs.readFileSync(p):null;if(originals[p]){const b=path.join(backup,p);fs.mkdirSync(path.dirname(b),{recursive:true});fs.writeFileSync(b,originals[p]);}}
+try{for(const [p,v] of Object.entries(files))fs.writeFileSync(p,v);cp.execSync('npx tsc --noEmit',{stdio:'inherit'});console.log('V3.9.6.8 installed. Backup: '+backup);}catch(e){for(const [p,v] of Object.entries(originals)){if(v)fs.writeFileSync(p,v);else if(fs.existsSync(p))fs.unlinkSync(p);}throw Error('Rolled back: '+e.message);}
+}catch(e){console.error(e.message);process.exitCode=1;}
+import React from 'react';
+import {AbsoluteFill,Audio,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';
+import {ThreeCanvas} from '@remotion/three';
+import {useThree} from '@react-three/fiber';
+import {Environment} from './Environment';
+import {LightingSystem} from './LightingSystem';
+import {NoaHybrid} from './characters/noa/NoaHybrid';
+import {getCinematicCamera} from './CinematicCamera';
+import {SubtitleEngine} from './SubtitleEngine';
+import {WaterInteraction,waterPath} from './WaterInteraction';
+import speech from './speech-v3968.json';
+import plan from './automatic-direction.json';
+export const automaticFrames=plan.durationInFrames;
+function Camera({settings}:{settings:ReturnType<typeof getCinematicCamera>}){const {camera}=useThree();camera.position.set(settings.x,settings.y,settings.z);camera.lookAt(settings.lookX,settings.lookY,settings.lookZ);camera.updateMatrixWorld();return null;}
+export function AutomaticDirectorPreview(){const frame=useCurrentFrame();const {fps,width,height}=useVideoConfig();const s=plan.scenes.find(s=>frame>=s.startFrame&&frame<s.endFrame)??plan.scenes[plan.scenes.length-1];const local=frame-s.startFrame;const flood=s.environment==='flood';const p=waterPath(local,fps);const camera=getCinematicCamera(local,fps,s.endFrame-s.startFrame,s.cameraAngle,s.emotion,'cut');return <AbsoluteFill><Audio src={staticFile('noa-permanent-preview/narration.wav')}/><Audio src={staticFile('rain.mp3')} loop volume={f=>plan.scenes.some(s=>f>=s.startFrame&&f<s.endFrame&&s.environment==='flood')?.15:0}/><ThreeCanvas width={width} height={height} shadows camera={{fov:43,near:.1,far:100}}><Camera settings={camera}/><LightingSystem lighting={s.lighting} emotion={s.emotion} environment={s.environment} frame={local} fps={fps} rainIntensity={flood?1:0}/><Environment name={s.environment} frame={local} fps={fps} rain={flood} rainIntensity={flood?1:0}/>{flood&&<WaterInteraction frame={local} fps={fps}/>}<group position={flood?[p[0],0,p[2]]:[0,0,0]}><NoaHybrid frame={local} globalFrame={frame} fps={fps} emotion={s.emotion} motion={s.motion} syncWords={speech.words} speakingEnabled={true}/></group></ThreeCanvas><SubtitleEngine frame={frame} fps={fps} words={speech.words} ready={speech.ready}/></AbsoluteFill>;}{
+  "fps": 30,
+  "durationInFrames": 561,
+  "scenes": [
+    {
+      "startFrame": 0,
+      "endFrame": 78,
+      "caption": "Billions for flood control. So why are we still flooding?",
+      "environment": "flood",
+      "emotion": "worried",
+      "motion": "wade",
+      "lighting": "storm",
+      "cameraAngle": "wide"
+    },
+    {
+      "startFrame": 78,
+      "endFrame": 165,
+      "caption": "Some projects were allegedly paid for, but never built.",
+      "environment": "riverbank",
+      "emotion": "worried",
+      "motion": "point",
+      "lighting": "cool",
+      "cameraAngle": "medium"
+    },
+    {
+      "startFrame": 165,
+      "endFrame": 274,
+      "caption": "Corruption survives when rewards are huge and consequences feel small.",
+      "environment": "desk",
+      "emotion": "thinking",
+      "motion": "inspect",
+      "lighting": "cool",
+      "cameraAngle": "medium"
+    },
+    {
+      "startFrame": 274,
+      "endFrame": 424,
+      "caption": "Over time, broken promises can make people lose hope, but giving up keeps the cycle alive.",
+      "environment": "park",
+      "emotion": "hopeful",
+      "motion": "standUp",
+      "lighting": "hopeful",
+      "cameraAngle": "medium"
+    },
+    {
+      "startFrame": 424,
+      "endFrame": 561,
+      "caption": "Share this with someone who's tired of flooding because next rainy season, we'll ask again.",
+      "environment": "flood",
+      "emotion": "worried",
+      "motion": "wade",
+      "lighting": "storm",
+      "cameraAngle": "medium"
+    }
+  ]
+}{"name":"noa-animation-engine","version":"1.0.0","private":true,"scripts":{"start":"remotion studio src/index.ts","render":"remotion render src/index.ts NoaEpisode out/episode.mp4","preview":"remotion render src/index.ts NoaEpisode out/test.mp4 --frames=0-239 --scale=0.5"},"dependencies":{"@react-three/fiber":"8.17.10","@remotion/cli":"4.0.300","@remotion/three":"4.0.300","react":"18.3.1","react-dom":"18.3.1","remotion":"4.0.300","three":"0.170.0"},"devDependencies":{"@types/react":"18.3.18","@types/react-dom":"^18.3.7","@types/three":"0.170.0","typescript":"5.7.3"}}

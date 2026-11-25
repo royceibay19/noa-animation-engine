@@ -1,0 +1,79 @@
+[
+  {
+    "text": "Billions for flood control… so why are we still flooding?",
+    "spoken_text": "Billions for flood control... so why are we still flooding?",
+    "emotion": "curiosity",
+    "pause": 0.25,
+    "gain": 1.0,
+    "exaggeration": 0.85,
+    "cfg_weight": 0.4,
+    "start": 0.0,
+    "end": 2.68
+  },
+  {
+    "text": "Some projects were allegedly paid for, but never built.",
+    "spoken_text": "Some projects were allegedly paid for... but never built.",
+    "emotion": "anger",
+    "pause": 0.2,
+    "gain": 1.08,
+    "exaggeration": 1.2,
+    "cfg_weight": 0.3,
+    "start": 2.93,
+    "end": 5.89
+  },
+  {
+    "text": "Corruption survives when rewards are huge and consequences feel small.",
+    "spoken_text": "Corruption survives when rewards are huge , and consequences feel small.",
+    "emotion": "neutral",
+    "pause": 0.15,
+    "gain": 1.0,
+    "exaggeration": 0.5,
+    "cfg_weight": 0.5,
+    "start": 6.09,
+    "end": 10.65
+  },
+  {
+    "text": "Over time, broken promises can make people lose hope.",
+    "spoken_text": "Over time, broken promises can make people lose hope.",
+    "emotion": "sadness",
+    "pause": 0.32,
+    "gain": 0.88,
+    "exaggeration": 0.65,
+    "cfg_weight": 0.35,
+    "start": 10.8,
+    "end": 13.88
+  },
+  {
+    "text": "But giving up keeps the cycle alive.",
+    "spoken_text": "But giving up keeps the cycle alive.",
+    "emotion": "anger",
+    "pause": 0.2,
+    "gain": 1.08,
+    "exaggeration": 1.2,
+    "cfg_weight": 0.3,
+    "start": 14.2,
+    "end": 16.84
+  },
+  {
+    "text": "Share this with someone who's tired of flooding.",
+    "spoken_text": "Share this with someone who's tired of flooding.",
+    "emotion": "hope",
+    "pause": 0.22,
+    "gain": 1.0,
+    "exaggeration": 0.8,
+    "cfg_weight": 0.45,
+    "start": 17.04,
+    "end": 19.56
+  },
+  {
+    "text": "Because next rainy season, we'll ask again…",
+    "spoken_text": "Because next rainy season... we'll ask again…",
+    "emotion": "suspense",
+    "pause": 0.38,
+    "gain": 0.92,
+    "exaggeration": 1.0,
+    "cfg_weight": 0.3,
+    "start": 19.78,
+    "end": 22.06
+  }
+]

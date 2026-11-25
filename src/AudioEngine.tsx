@@ -14,6 +14,8 @@ import speech from './speech.json';
 // NOA AUDIO ENGINE V1.4
 
 export type SoundEffect = {
+  loop?: boolean;
+  fadeOutFrames?: number;
   file: string;
   startFrame: number;
   durationInFrames?: number;
@@ -174,9 +176,8 @@ export function AudioEngine({
         >
           <Audio
             src={staticFile(effect.file)}
-            volume={clampVolume(
-              effect.volume ?? 0.4
-            )}
+            loop={effect.loop ?? false}
+            volume={f => clampVolume((effect.volume ?? 0.4) * (effect.fadeOutFrames && effect.durationInFrames ? Math.max(0, Math.min(1, (effect.durationInFrames - f) / effect.fadeOutFrames)) : 1))}
           />
         </Sequence>
       ))}

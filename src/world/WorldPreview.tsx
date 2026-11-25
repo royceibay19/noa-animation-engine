@@ -1,3 +1,4 @@
+import { SupportingCast } from './story/SupportingCast';
 import {getPhysicalInteraction} from './interactions/PhysicalInteraction';
 import {SceneObject} from '../environments/procedural/ObjectLibrary';
 
@@ -55,7 +56,7 @@ import {
 
 import speech from '../speech.json';
 
-// NOA ENGINE V2.7.7
+// NOA ENGINE V2.7.8
 // NARRATIVE-DRIVEN CINEMATIC WORLD
 
 const DEBUG_CAMERA = true;
@@ -83,6 +84,16 @@ export function WorldPreview() {
     frame,
     durationInFrames
   );
+  const beforePath = getCharacterPath(Math.max(0, frame-3), durationInFrames);
+  const afterPath = getCharacterPath(Math.min(durationInFrames-1, frame+3), durationInFrames);
+  const travelX = afterPath.x-beforePath.x;
+  const travelZ = afterPath.z-beforePath.z;
+  const travelLength = Math.hypot(travelX,travelZ);
+  const cameraForTravel = getContinuousCamera(frame, durationInFrames);
+  const cameraAngle = Math.atan2(cameraForTravel.x-path.x,cameraForTravel.z-path.z);
+  const screenTravel = travelX*Math.cos(cameraAngle)-travelZ*Math.sin(cameraAngle);
+  const travelYaw = path.motion === 'walk' || path.motion === 'run' ? (travelLength > .0001 ? Math.max(-1,Math.min(1,screenTravel/travelLength))*Math.min(1,travelLength/.08) : 0) : undefined;
+
 const interaction = getPhysicalInteraction(frame,durationInFrames,path);
 
 
@@ -170,7 +181,7 @@ const interaction = getPhysicalInteraction(frame,durationInFrames,path);
 
         {/* SCENARIO-DRIVEN CHARACTER */}
 
-        <CharacterOrientation
+        <CharacterOrientation travelYaw={travelYaw}
           position={{
             x: path.x,
             y: path.y,
@@ -196,7 +207,20 @@ const interaction = getPhysicalInteraction(frame,durationInFrames,path);
 
         </CharacterOrientation>
 
-      </ThreeCanvas>
+      
+    <SupportingCast
+      frame={frame}
+      fps={fps}
+      duration={durationInFrames}
+      cameraPosition={{
+        x: settings.x,
+        y: settings.y,
+        z: settings.z
+      }}
+    />
+
+    </ThreeCanvas>
+    
 
       {/* SYNCHRONIZED SUBTITLES */}
 

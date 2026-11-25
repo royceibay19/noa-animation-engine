@@ -1,0 +1,56 @@
+{
+  "fps": 30,
+  "durationInFrames": 561,
+  "scenes": [
+    {
+      "startFrame": 0,
+      "endFrame": 78,
+      "caption": "Billions for flood control. So why are we still flooding?",
+      "environment": "flood",
+      "emotion": "worried",
+      "motion": "wade",
+      "lighting": "storm",
+      "cameraAngle": "wide"
+    },
+    {
+      "startFrame": 78,
+      "endFrame": 165,
+      "caption": "Some projects were allegedly paid for, but never built.",
+      "environment": "riverbank",
+      "emotion": "worried",
+      "motion": "point",
+      "lighting": "cool",
+      "cameraAngle": "medium"
+    },
+    {
+      "startFrame": 165,
+      "endFrame": 274,
+      "caption": "Corruption survives when rewards are huge and consequences feel small.",
+      "environment": "desk",
+      "emotion": "thinking",
+      "motion": "inspect",
+      "lighting": "cool",
+      "cameraAngle": "medium"
+    },
+    {
+      "startFrame": 274,
+      "endFrame": 424,
+      "caption": "Over time, broken promises can make people lose hope, but giving up keeps the cycle alive.",
+      "environment": "park",
+      "emotion": "hopeful",
+      "motion": "standUp",
+      "lighting": "hopeful",
+      "cameraAngle": "medium"
+    },
+    {
+      "startFrame": 424,
+      "endFrame": 561,
+      "caption": "Share this with someone who's tired of flooding because next rainy season, we'll ask again.",
+      "environment": "flood",
+      "emotion": "worried",
+      "motion": "wade",
+      "lighting": "storm",
+      "cameraAngle": "medium"
+    }
+  ]
+}

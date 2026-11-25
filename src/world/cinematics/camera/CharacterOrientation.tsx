@@ -1,3 +1,4 @@
+import { CharacterViewContext } from '../../../characters/noa/NoaHybrid';
 
 import React, { useRef } from 'react';
 
@@ -17,6 +18,7 @@ type Position = {
 };
 
 type OrientationProps = {
+  travelYaw?: number;
   position: Position;
   cameraPosition?: Position;
   children: React.ReactNode;
@@ -27,6 +29,7 @@ export function CharacterOrientation({
   position,
   cameraPosition,
   children,
+  travelYaw,
   strength = 1,
 }: OrientationProps) {
 
@@ -84,6 +87,8 @@ export function CharacterOrientation({
       ) * strength
     : 0;
 
+  const viewYaw = strength === 0 ? 0 : (travelYaw ?? Math.max(-1, Math.min(1, -initialAngle / (Math.PI / 3))));
+
   return (
 
     <group
@@ -96,7 +101,7 @@ export function CharacterOrientation({
       rotation={[0, initialAngle, 0]}
     >
 
-      {children}
+      <CharacterViewContext.Provider value={viewYaw}>{children}</CharacterViewContext.Provider>
 
     </group>
 

@@ -1,0 +1,1055 @@
+
+export type SpeechWord = {
+  text: string;
+  start: number;
+  end: number;
+};
+
+export type Viseme =
+  | 'REST'
+  | 'A'
+  | 'E'
+  | 'O'
+  | 'U'
+  | 'MBP'
+  | 'FV';
+
+export const MOUTH_SHAPES: Record<
+  Viseme,
+  {width: number; height: number}
+> = {
+  REST: {width: 0.75, height: 0.10},
+  A:    {width: 0.90, height: 1.00},
+  E:    {width: 1.30, height: 0.40},
+  O:    {width: 0.65, height: 0.95},
+  U:    {width: 0.45, height: 0.65},
+  MBP:  {width: 0.90, height: 0.05},
+  FV:   {width: 1.00, height: 0.30},
+};
+
+function getVisemes(text: string): Viseme[] {
+  const letters = text.toLowerCase()
+    .replace(/[^a-z]/g, '');
+
+  const result: Viseme[] = [];
+
+  for (const letter of letters) {
+    if ('mbp'.includes(letter)) {
+      result.push('MBP');
+    } else if ('fv'.includes(letter)) {
+      result.push('FV');
+    } else if ('a'.includes(letter)) {
+      result.push('A');
+    } else if ('eiy'.includes(letter)) {
+      result.push('E');
+    } else if ('o'.includes(letter)) {
+      result.push('O');
+    } else if ('uw'.includes(letter)) {
+      result.push('U');
+    }
+  }
+
+  return result.length ? result : ['E'];
+}
+
+function sampleViseme(
+  time: number,
+  words: SpeechWord[]
+): Viseme {
+  const word = words.find(
+    w => time >= w.start && time < w.end
+  );
+
+  if (!word) return 'REST';
+
+  const duration = Math.max(
+    0.01,
+    word.end - word.start
+  );
+
+  const progress = Math.max(
+    0,
+    Math.min(0.9999, (time - word.start) / duration)
+  );
+
+  const shapes = getVisemes(word.text);
+
+  return shapes[
+    Math.floor(progress * shapes.length)
+  ];
+}
+
+export function getLipSync(
+  frame: number,
+  fps: number,
+  words: SpeechWord[]
+) {
+  const time = frame / fps;
+  const viseme = sampleViseme(time, words);
+
+  let width = 0;
+  let height = 0;
+  let total = 0;
+
+  // Smooth transitions over nearby frames.
+  for (let i = -2; i <= 2; i++) {
+    const weight = 3 - Math.abs(i);
+    const shape = MOUTH_SHAPES[
+      sampleViseme((frame + i) / fps, words)
+    ];
+
+    width += shape.width * weight;
+    height += shape.height * weight;
+    total += weight;
+  }
+
+  return {
+    viseme,
+    speaking: viseme !== 'REST',
+    width: width / total,
+    height: height / total,
+  };
+}
+
+export function getBlink(
+  frame: number,
+  fps: number
+): number {
+  const time = frame / fps;
+
+  const blinkTimes = [
+    1.8, 4.9, 8.4, 12.1,
+    15.6, 19.2, 23.0, 26.4,
+  ];
+
+  let openness = 1;
+
+  for (const blinkTime of blinkTimes) {
+    const distance = Math.abs(time - blinkTime);
+
+    if (distance < 0.10) {
+      openness = Math.min(
+        openness,
+        Math.max(0.06, distance / 0.10)
+      );
+    }
+  }
+
+  return openness;
+}
+
+export function getHeadMotion(
+  frame: number,
+  fps: number,
+  speaking: boolean
+) {
+  const time = frame / fps;
+
+  return {
+    x: Math.sin(time * 3.2) *
+      (speaking ? 0.035 : 0.012),
+
+    y: Math.sin(time * 1.4) * 0.025,
+
+    z: Math.sin(time * 1.8) * 0.035,
+
+    bob: Math.sin(time * 7) *
+      (speaking ? 0.018 : 0.004),
+  };
+}
+import React from 'react';
+export type SpeechWord={text:string;start:number;end:number};
+export function buildCaptions(words:SpeechWord[]){
+ const groups:{start:number;end:number;text:string}[]=[];
+ const valid=words.filter(w=>Number.isFinite(w.start)&&Number.isFinite(w.end)&&w.text.trim());
+ let i=0;
+ while(i<valid.length){
+  let j=i+1;
+  while(j<valid.length&&j-i<7){
+   const previous=valid[j-1], next=valid[j];
+   const elapsed=next.start-valid[i].start;
+   const length=valid.slice(i,j+1).map(w=>w.text).join(' ').length;
+   if(next.start-previous.end>.65||/[.!?]$/.test(previous.text)||length>48||elapsed>2.7) break;
+   j++;
+  }
+  const chunk=valid.slice(i,j);
+  groups.push({start:chunk[0].start,end:Math.max(chunk[0].start+1.5,chunk[chunk.length-1].end+.45),text:chunk.map(w=>w.text).join(' ')});
+  i=j;
+ }
+ return groups.map((g,i)=>({...g,end:i+1<groups.length?Math.min(groups[i+1].start,Math.max(g.end,Math.min(groups[i+1].start,g.end+.65))):g.end+.65}));
+}
+export function SubtitleEngine({frame,fps,words,ready,fallback=''}:{frame:number;fps:number;words:SpeechWord[];ready:boolean;fallback?:string}){
+ const groups=React.useMemo(()=>buildCaptions(words),[words]);
+ const time=frame/fps;
+ const caption=ready&&groups.length?groups.find(g=>time>=g.start&&time<g.end)?.text??'':fallback;
+ return <div style={{position:'absolute',top:'65%',left:85,right:85,textAlign:'center',fontFamily:'Arial, sans-serif',fontWeight:900,fontSize:72,lineHeight:1.15,color:'#ffe45b',WebkitTextStroke:'4px #111',paintOrder:'stroke fill',textShadow:'0 4px 8px #000',zIndex:20,pointerEvents:'none',overflowWrap:'break-word'}}>{caption.toUpperCase()}</div>;
+}
+
+import React from 'react';
+
+import {
+  Audio,
+  Sequence,
+  staticFile,
+  useVideoConfig,
+  interpolate,
+} from 'remotion';
+
+import speech from './speech.json';
+
+// NOA AUDIO ENGINE V1.4
+
+export type SoundEffect = {
+  loop?: boolean;
+  fadeOutFrames?: number;
+  file: string;
+  startFrame: number;
+  durationInFrames?: number;
+  volume?: number;
+};
+
+type AudioEngineProps = {
+  narration?: string;
+  narrationVolume?: number;
+  music?: string;
+  musicVolume?: number;
+  duckingVolume?: number;
+  fadeInSeconds?: number;
+  fadeOutSeconds?: number;
+  soundEffects?: SoundEffect[];
+};
+
+// SAFE VOLUME CONTROL
+
+function clampVolume(value: number) {
+  return Math.max(0, Math.min(1, value));
+}
+
+// MAIN AUDIO ENGINE
+
+export function AudioEngine({
+  narration = 'narration.mp3',
+  narrationVolume = 1,
+  music = '',
+  musicVolume = 0.18,
+  duckingVolume = 0.08,
+  fadeInSeconds = 1,
+  fadeOutSeconds = 2,
+  soundEffects = [],
+}: AudioEngineProps) {
+
+  const {fps, durationInFrames} =
+    useVideoConfig();
+
+  const speechWords = speech.words as {
+    text: string;
+    start: number;
+    end: number;
+  }[];
+
+  const fadeInFrames = Math.max(
+    1,
+    Math.round(fadeInSeconds * fps)
+  );
+
+  const fadeOutFrames = Math.max(
+    1,
+    Math.round(fadeOutSeconds * fps)
+  );
+
+  // AUTOMATIC MUSIC DUCKING
+
+  function getMusicVolume(frame: number) {
+
+    const time = frame / fps;
+
+    const fadeIn = interpolate(
+      frame,
+      [0, fadeInFrames],
+      [0, 1],
+      {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      }
+    );
+
+    const fadeOut = interpolate(
+      frame,
+      [
+        durationInFrames - fadeOutFrames,
+        durationInFrames
+      ],
+      [1, 0],
+      {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      }
+    );
+
+    // Smoothly lower music around spoken words.
+
+    const ramp = 0.18;
+
+    let speechActivity = 0;
+
+    if (speech.ready) {
+      for (const word of speechWords) {
+
+        const attack = Math.max(
+          0,
+          Math.min(
+            1,
+            (time - word.start + ramp) / ramp
+          )
+        );
+
+        const release = Math.max(
+          0,
+          Math.min(
+            1,
+            (word.end + ramp - time) / ramp
+          )
+        );
+
+        speechActivity = Math.max(
+          speechActivity,
+          Math.min(attack, release)
+        );
+      }
+    }
+
+    const baseVolume =
+      musicVolume +
+      (duckingVolume - musicVolume)
+      * speechActivity;
+
+    return clampVolume(
+      baseVolume * fadeIn * fadeOut
+    );
+  }
+
+  return (
+    <>
+
+      {/* ORIGINAL AI VOICE NARRATION */}
+
+      {speech.ready && (
+        <Audio
+          src={staticFile(narration)}
+          volume={clampVolume(narrationVolume)}
+        />
+      )}
+
+      {/* OPTIONAL BACKGROUND MUSIC */}
+
+      {music !== '' && (
+        <Audio
+          src={staticFile(music)}
+          volume={getMusicVolume}
+          loop
+        />
+      )}
+
+      {/* OPTIONAL CINEMATIC SOUND EFFECTS */}
+
+      {soundEffects.map((effect, index) => (
+        <Sequence
+          key={index}
+          from={effect.startFrame}
+          durationInFrames={
+            effect.durationInFrames
+          }
+        >
+          <Audio
+            src={staticFile(effect.file)}
+            loop={effect.loop ?? false}
+            volume={f => clampVolume((effect.volume ?? 0.4) * (effect.fadeOutFrames && effect.durationInFrames ? Math.max(0, Math.min(1, (effect.durationInFrames - f) / effect.fadeOutFrames)) : 1))}
+          />
+        </Sequence>
+      ))}
+
+    </>
+  );
+}
+
+import React, {
+  useEffect,
+  useMemo,
+} from 'react';
+
+import { renderToStaticMarkup } from 'react-dom/server';
+
+import {
+  CanvasTexture,
+  SRGBColorSpace,
+  LinearFilter,
+  DoubleSide,
+} from 'three';
+
+import {
+  delayRender,
+  continueRender,
+  cancelRender,
+} from 'remotion';
+
+import { Noa2D } from './Noa2D';
+import type { PropType } from '../../Props';
+import { getCharacter } from '../core/CharacterRegistry';
+
+import { getLipSync } from '../../LipSync';
+
+import speech from '../../speech.json';
+
+// NOA V1.7.2 - HYBRID CHARACTER BRIDGE
+
+export const CharacterViewContext = React.createContext(0);
+
+type NoaHybridProps = {
+  handPose?: {x: number; y: number};
+  prop?: PropType;
+  frame: number;
+  globalFrame?: number;
+  fps?: number;
+  emotion?: string;
+  motion?: string;
+  speakingEnabled?: boolean;
+  color?: string;
+  characterId?: string;
+};
+
+export function NoaHybrid({
+  handPose,
+  prop = 'none',
+  frame,
+  globalFrame = frame,
+  fps = 30,
+  emotion = 'neutral',
+  motion = 'idle',
+  speakingEnabled = true,
+  characterId,
+  color,
+}: NoaHybridProps) {
+
+  const viewYaw = React.useContext(CharacterViewContext);
+
+  // REAL NARRATION LIP-SYNC
+
+  const lip = getLipSync(
+    globalFrame,
+    fps,
+    speech.ready ? speech.words : []
+  );
+
+  // HIGH RESOLUTION CHARACTER CANVAS
+
+  const canvas = useMemo(() => {
+
+    const element =
+      document.createElement('canvas');
+
+    element.width = 800;
+    element.height = 1200;
+
+    return element;
+
+  }, []);
+
+  // THREE.JS CHARACTER TEXTURE
+
+  const texture = useMemo(() => {
+
+    const result = new CanvasTexture(canvas);
+
+    result.colorSpace = SRGBColorSpace;
+
+    result.minFilter = LinearFilter;
+    result.magFilter = LinearFilter;
+
+    result.generateMipmaps = false;
+
+    return result;
+
+  }, [canvas]);
+
+  // GENERATE THE ANIMATED SVG
+
+  const svg = useMemo(() => {
+
+    let markup = renderToStaticMarkup(
+
+   <Noa2D viewYaw={viewYaw} handPose={handPose}
+  character={characterId ? getCharacter(characterId) : undefined}
+  frame={frame}
+  fps={fps}
+  emotion={emotion}
+  motion={motion}
+  speaking={speakingEnabled && lip.speaking}
+  mouthOpen={lip.height}
+  prop={prop}
+/>
+
+    );
+
+    markup = markup.replace(
+      'width="100%"',
+      'width="800"'
+    );
+
+    markup = markup.replace(
+      'height="100%"',
+      'height="1200"'
+    );
+
+    // OPTIONAL SUPPORTING CHARACTER COLOR
+
+    if (color) {
+
+      markup = markup.replace(
+        /#4B6587/gi,
+        color
+      );
+
+    }
+
+    return markup;
+
+       }, [
+    frame,
+    fps,
+    emotion,
+    motion,
+    speakingEnabled,
+    lip.speaking,
+    lip.height,
+    color,
+    characterId, prop, handPose, viewYaw]);
+
+  // CONVERT SVG INTO THREE.JS TEXTURE
+
+  useEffect(() => {
+
+    const handle = delayRender(
+      'Drawing Noa hybrid character'
+    );
+
+    let finished = false;
+
+    const finish = () => {
+
+      if (!finished) {
+
+        finished = true;
+        continueRender(handle);
+
+      }
+
+    };
+
+    const context = canvas.getContext('2d');
+
+    if (!context) {
+
+      finish();
+      return;
+
+    }
+
+    const image = new Image();
+
+    image.onload = () => {
+
+      if (finished) return;
+
+      context.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      context.drawImage(
+        image,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      texture.needsUpdate = true;
+
+      finish();
+
+    };
+
+    image.onerror = () => {
+
+      if (finished) return;
+
+      finish();
+
+      cancelRender(
+        new Error('Unable to draw Noa SVG')
+      );
+
+    };
+
+    image.src =
+      'data:image/svg+xml;charset=utf-8,'
+      + encodeURIComponent(svg);
+
+    return () => {
+
+      image.onload = null;
+      image.onerror = null;
+
+      finish();
+
+    };
+
+  }, [svg, canvas, texture]);
+
+  // CLEAN UP TEXTURE
+
+  useEffect(() => {
+
+    return () => {
+
+      texture.dispose();
+
+    };
+
+  }, [texture]);
+
+  return (
+
+    <group>
+
+      {/* SOFT GROUND CONTACT SHADOW */}
+
+      <mesh
+        position={[0, 0.015, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}
+        scale={[1, 0.5, 1]}
+      >
+
+        <circleGeometry args={[0.38, 48]} />
+
+        <meshBasicMaterial
+          color="#151515"
+          transparent
+          opacity={0.18}
+          depthWrite={false}
+        />
+
+      </mesh>
+
+      {/* ANIMATED 2D CHARACTER IN 3D WORLD */}
+
+      <mesh
+        position={[0, 0.98, 0]} castShadow
+      >
+
+        <planeGeometry args={[1.6, 2.4]} />
+
+        <meshStandardMaterial
+          roughness={0.8}
+          metalness={0}
+          emissive="#ffffff"
+          emissiveMap={texture}
+          emissiveIntensity={0.48}
+          map={texture}
+          transparent
+          alphaTest={0.02}
+          side={DoubleSide}
+          toneMapped={false}
+        />
+
+      </mesh>
+
+    </group>
+
+  );
+
+}
+{
+  "ready": true,
+  "words": [
+    {
+      "text": "Another",
+      "start": 0.102625,
+      "end": 0.576291
+    },
+    {
+      "text": "storm",
+      "start": 0.602625,
+      "end": 1.128958
+    },
+    {
+      "text": "Another",
+      "start": 2.052625,
+      "end": 2.565791
+    },
+    {
+      "text": "flooded",
+      "start": 2.578958,
+      "end": 2.999999
+    },
+    {
+      "text": "street",
+      "start": 3.013166,
+      "end": 3.513166
+    },
+    {
+      "text": "But",
+      "start": 4.421041,
+      "end": 4.592082
+    },
+    {
+      "text": "the",
+      "start": 4.618416,
+      "end": 4.736832
+    },
+    {
+      "text": "sign",
+      "start": 4.763166,
+      "end": 5.065791
+    },
+    {
+      "text": "says",
+      "start": 5.092125,
+      "end": 5.355291
+    },
+    {
+      "text": "the",
+      "start": 5.381583,
+      "end": 5.499999
+    },
+    {
+      "text": "flood-control",
+      "start": 5.513166,
+      "end": 6.249999
+    },
+    {
+      "text": "project",
+      "start": 6.263166,
+      "end": 6.763166
+    },
+    {
+      "text": "is",
+      "start": 6.776333,
+      "end": 6.907916
+    },
+    {
+      "text": "complete",
+      "start": 6.921041,
+      "end": 7.526291
+    },
+    {
+      "text": "When",
+      "start": 8.447375,
+      "end": 8.64475
+    },
+    {
+      "text": "broken",
+      "start": 8.657875,
+      "end": 9.052625
+    },
+    {
+      "text": "promises",
+      "start": 9.078958,
+      "end": 9.605291
+    },
+    {
+      "text": "become",
+      "start": 9.631583,
+      "end": 9.973708
+    },
+    {
+      "text": "normal",
+      "start": 10.0,
+      "end": 10.381583
+    },
+    {
+      "text": "people",
+      "start": 10.64475,
+      "end": 11.0
+    },
+    {
+      "text": "can",
+      "start": 11.026333,
+      "end": 11.171083
+    },
+    {
+      "text": "begin",
+      "start": 11.184208,
+      "end": 11.486833
+    },
+    {
+      "text": "to",
+      "start": 11.5,
+      "end": 11.592125
+    },
+    {
+      "text": "believe",
+      "start": 11.60525,
+      "end": 11.986833
+    },
+    {
+      "text": "that",
+      "start": 12.013166,
+      "end": 12.184207
+    },
+    {
+      "text": "nothing",
+      "start": 12.197375,
+      "end": 12.578958
+    },
+    {
+      "text": "will",
+      "start": 12.592125,
+      "end": 12.763166
+    },
+    {
+      "text": "ever",
+      "start": 12.789458,
+      "end": 12.999999
+    },
+    {
+      "text": "change",
+      "start": 13.013166,
+      "end": 13.526332
+    },
+    {
+      "text": "Psychologists",
+      "start": 14.447375,
+      "end": 15.35525
+    },
+    {
+      "text": "call",
+      "start": 15.381583,
+      "end": 15.644749
+    },
+    {
+      "text": "a",
+      "start": 15.671041,
+      "end": 15.710499
+    },
+    {
+      "text": "related",
+      "start": 15.723666,
+      "end": 16.210499
+    },
+    {
+      "text": "pattern",
+      "start": 16.236833,
+      "end": 16.631583
+    },
+    {
+      "text": "learned",
+      "start": 16.657875,
+      "end": 16.921041
+    },
+    {
+      "text": "helplessness",
+      "start": 16.947375,
+      "end": 17.736833
+    },
+    {
+      "text": "But",
+      "start": 18.671041,
+      "end": 18.842082
+    },
+    {
+      "text": "accepting",
+      "start": 18.868416,
+      "end": 19.407874
+    },
+    {
+      "text": "reality",
+      "start": 19.421041,
+      "end": 19.960499
+    },
+    {
+      "text": "doesn't",
+      "start": 19.986833,
+      "end": 20.342083
+    },
+    {
+      "text": "mean",
+      "start": 20.35525,
+      "end": 20.552625
+    },
+    {
+      "text": "accepting",
+      "start": 20.578958,
+      "end": 21.118416
+    },
+    {
+      "text": "injustice",
+      "start": 21.131583,
+      "end": 21.855249
+    },
+    {
+      "text": "Change",
+      "start": 22.789458,
+      "end": 23.144708
+    },
+    {
+      "text": "begins",
+      "start": 23.157875,
+      "end": 23.592083
+    },
+    {
+      "text": "when",
+      "start": 23.60525,
+      "end": 23.75
+    },
+    {
+      "text": "we",
+      "start": 23.776333,
+      "end": 23.907916
+    },
+    {
+      "text": "stop",
+      "start": 23.934208,
+      "end": 24.236833
+    },
+    {
+      "text": "treating",
+      "start": 24.25,
+      "end": 24.631583
+    },
+    {
+      "text": "broken",
+      "start": 24.657875,
+      "end": 25.06575
+    },
+    {
+      "text": "promises",
+      "start": 25.092125,
+      "end": 25.657916
+    },
+    {
+      "text": "as",
+      "start": 25.684208,
+      "end": 25.802624
+    },
+    {
+      "text": "normal",
+      "start": 25.828958,
+      "end": 26.302624
+    }
+  ],
+  "duration": 25.728
+}import {FinalProductionPreview} from './FinalProductionPreview';
+import {DirectorPreview} from './DirectorPreview';
+import {DestructionPreview} from './DestructionPreview';
+import {CrowdPreview} from './CrowdPreview';
+import {WeatherDetailPreview} from './WeatherDetailPreview';
+import {GraphicsPreview} from './GraphicsPreview';
+import {BalancePreview} from './BalancePreview';
+import {RiverbankPreview} from './RiverbankPreview';
+import {WaterPreview} from './WaterPreview';
+import { ActionPreview } from './ActionPreview';
+
+import React from 'react';
+
+import { Composition } from 'remotion';
+
+import { Episode } from './Episode';
+
+import {
+  NoaPreview,
+} from './characters/noa/NoaPreview';
+
+import {
+  CharacterDesigner,
+} from './characters/designer/CharacterDesigner';
+
+import {
+  EnvironmentPreview,
+} from './environments/EnvironmentPreview';
+
+import {
+  WorldPreview,
+} from './world/WorldPreview';
+
+// NOA ANIMATION ENGINE V2.7.1
+// PREMIUM CINEMATIC 2.5D ENGINE
+
+export const Root = () => {
+
+  return (
+
+    <>
+
+      <Composition id="DirectorPreview" component={DirectorPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="FinalProductionPreview" component={FinalProductionPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="DestructionPreview" component={DestructionPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="WeatherDetailPreview" component={WeatherDetailPreview} durationInFrames={600} fps={30} width={1080} height={1920}/>
+      <Composition id="CrowdPreview" component={CrowdPreview} durationInFrames={150} fps={30} width={1080} height={1920}/>
+      <Composition id="GraphicsPreview" component={GraphicsPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="RiverbankPreview" component={RiverbankPreview} durationInFrames={120} fps={30} width={1080} height={1920}/>
+      <Composition id="BalancePreview" component={BalancePreview} durationInFrames={150} fps={30} width={1080} height={1920}/>
+      <Composition id="ActionPreview" component={ActionPreview} durationInFrames={840} fps={30} width={1080} height={1920} />
+      {/* MAIN EPISODE */}
+
+      <Composition id="WaterPreview" component={WaterPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition
+        id="NoaEpisode"
+        component={Episode}
+        durationInFrames={840}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* CHARACTER PREVIEW */}
+
+      <Composition
+        id="NoaCharacterPreview"
+        component={NoaPreview}
+        durationInFrames={630}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* CHARACTER DESIGNER */}
+
+      <Composition
+        id="CharacterDesigner"
+        component={CharacterDesigner}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* 3D ENVIRONMENT GALLERY */}
+
+      <Composition
+        id="EnvironmentPreview"
+        component={EnvironmentPreview}
+        durationInFrames={540}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* PERSISTENT 2.5D CINEMATIC WORLD */}
+
+      <Composition
+        id="WorldPreview"
+        component={WorldPreview}
+        durationInFrames={840}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+    </>
+
+  );
+
+};

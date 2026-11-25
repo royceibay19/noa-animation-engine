@@ -49,3 +49,23 @@ venv/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# ---- Python virtual environments (rebuild with setup-noa-voice.cmd) ----
+.noa-voice/
+.venv-*/
+
+# ---- Downloaded AI model files ----
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# ---- Local timestamped backups made by install scripts ----
+backups/
+
+# ---- Accidental empty files created by mistyped commands ----
+/0
+/{
+/{const
+/thunderFrames(fps

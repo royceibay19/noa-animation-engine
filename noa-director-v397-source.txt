@@ -1,0 +1,850 @@
+import {SynchronizedProductionPreview,synchronizedFrames} from './SynchronizedProductionPreview';
+import {FinalProductionPreview} from './FinalProductionPreview';
+import {DirectorPreview} from './DirectorPreview';
+import {DestructionPreview} from './DestructionPreview';
+import {CrowdPreview} from './CrowdPreview';
+import {WeatherDetailPreview} from './WeatherDetailPreview';
+import {GraphicsPreview} from './GraphicsPreview';
+import {BalancePreview} from './BalancePreview';
+import {RiverbankPreview} from './RiverbankPreview';
+import {WaterPreview} from './WaterPreview';
+import { ActionPreview } from './ActionPreview';
+
+import React from 'react';
+
+import { Composition } from 'remotion';
+
+import { Episode } from './Episode';
+
+import {
+  NoaPreview,
+} from './characters/noa/NoaPreview';
+
+import {
+  CharacterDesigner,
+} from './characters/designer/CharacterDesigner';
+
+import {
+  EnvironmentPreview,
+} from './environments/EnvironmentPreview';
+
+import {
+  WorldPreview,
+} from './world/WorldPreview';
+
+// NOA ANIMATION ENGINE V2.7.1
+// PREMIUM CINEMATIC 2.5D ENGINE
+
+export const Root = () => {
+
+  return (
+
+    <>
+
+      <Composition id="DirectorPreview" component={DirectorPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="FinalProductionPreview" component={FinalProductionPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="SynchronizedProductionPreview" component={SynchronizedProductionPreview} durationInFrames={synchronizedFrames} fps={30} width={1080} height={1920}/>
+      <Composition id="DestructionPreview" component={DestructionPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="WeatherDetailPreview" component={WeatherDetailPreview} durationInFrames={600} fps={30} width={1080} height={1920}/>
+      <Composition id="CrowdPreview" component={CrowdPreview} durationInFrames={150} fps={30} width={1080} height={1920}/>
+      <Composition id="GraphicsPreview" component={GraphicsPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="RiverbankPreview" component={RiverbankPreview} durationInFrames={120} fps={30} width={1080} height={1920}/>
+      <Composition id="BalancePreview" component={BalancePreview} durationInFrames={150} fps={30} width={1080} height={1920}/>
+      <Composition id="ActionPreview" component={ActionPreview} durationInFrames={840} fps={30} width={1080} height={1920} />
+      {/* MAIN EPISODE */}
+
+      <Composition id="WaterPreview" component={WaterPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition
+        id="NoaEpisode"
+        component={Episode}
+        durationInFrames={840}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* CHARACTER PREVIEW */}
+
+      <Composition
+        id="NoaCharacterPreview"
+        component={NoaPreview}
+        durationInFrames={630}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* CHARACTER DESIGNER */}
+
+      <Composition
+        id="CharacterDesigner"
+        component={CharacterDesigner}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* 3D ENVIRONMENT GALLERY */}
+
+      <Composition
+        id="EnvironmentPreview"
+        component={EnvironmentPreview}
+        durationInFrames={540}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* PERSISTENT 2.5D CINEMATIC WORLD */}
+
+      <Composition
+        id="WorldPreview"
+        component={WorldPreview}
+        durationInFrames={840}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+    </>
+
+  );
+
+};
+
+import timeline from './episode.json';
+import { getCinematicCamera } from './CinematicCamera';
+import type { PropType } from './Props';
+import type { TransitionType } from './SceneTransition';
+import type { SoundEffect } from './AudioEngine';
+import type { SceneCastMember } from './characters/core/SceneCast';
+
+import type {SceneEffect} from './SceneEffects';
+type StoryScene = {
+  effects?: SceneEffect[];
+  actorFrom?: [number,number,number];
+  actorTo?: [number,number,number];
+  cameraOverride?: {x:number;y:number;z:number;lookX:number;lookY:number;lookZ:number};
+  rain?: boolean;
+  rainIntensity?: number;
+  startFrame: number;
+  endFrame: number;
+  environment: string;
+  emotion: string;
+  cameraAngle: string;
+  bodyMotion: string;
+  lighting: string;
+  caption: string;
+  cameraTransition: string;
+  prop?: PropType;
+  companion?: boolean;
+  companionColor?: string;
+  companionId?: string;
+  supportingCharacters?: SceneCastMember[];
+  transition?: TransitionType;
+  music?: string;
+  soundEffects?: SoundEffect[];
+};
+
+const propsByEnvironment: Record<string, PropType> = {
+  flood: 'none',
+  gift: 'wallet',
+  shop: 'bag',
+  bedroom: 'wallet',
+  home: 'none',
+  mind: 'none',
+  desk: 'phone',
+  park: 'none',
+};
+
+const transitionsByEnvironment: Record<string, TransitionType> = {
+  flood: 'cut',
+  gift: 'fade',
+  shop: 'cut',
+  bedroom: 'fade',
+  home: 'flashback',
+  mind: 'cut',
+  desk: 'fade',
+  park: 'cut',
+};
+
+const charactersByEnvironment: Record<string, string> = {
+  shop: 'mia',
+  park: 'alex',
+};
+
+export const storyAudio = {
+  narration: 'narration.mp3',
+  narrationVolume: 1,
+  music: "",
+  musicVolume: 0.18,
+  duckingVolume: 0.08,
+  fadeInSeconds: 1,
+  fadeOutSeconds: 2,
+  soundEffects: [] as SoundEffect[],
+};
+
+export function getStoryDirection(
+  frame: number,
+  fps: number
+) {
+  const scenes: StoryScene[] = timeline.scenes;
+
+  const sceneIndex = scenes.findIndex(
+    scene =>
+      frame >= scene.startFrame &&
+      frame < scene.endFrame
+  );
+
+  const index = sceneIndex >= 0
+    ? sceneIndex
+    : frame < scenes[0].startFrame
+      ? 0
+      : scenes.length - 1;
+
+  const scene = scenes[index];
+
+  const duration =
+    scene.endFrame - scene.startFrame;
+
+  const localFrame = Math.max(
+    0,
+    Math.min(
+      duration - 1,
+      frame - scene.startFrame
+    )
+  );
+
+  const camera = getCinematicCamera(
+    localFrame,
+    fps,
+    duration,
+    scene.cameraAngle,
+    scene.emotion,
+    scene.cameraTransition
+  );
+
+  const prop =
+    scene.prop ??
+    propsByEnvironment[scene.environment] ??
+    'none';
+
+  const selectedCharacter =
+    scene.companionId ??
+    charactersByEnvironment[scene.environment];
+
+  const companion =
+    scene.companion ??
+    Boolean(selectedCharacter);
+
+  const companionId =
+    selectedCharacter ?? 'mia';
+
+  const companionColor =
+    scene.companionColor ?? '#7896a8';
+
+  const supportingCharacters =
+    scene.supportingCharacters;
+
+  const transition =
+    scene.transition ??
+    transitionsByEnvironment[scene.environment] ??
+    'cut';
+
+  const ending =
+    index === scenes.length - 1;
+
+  return {
+    scene,
+    sceneIndex: index,
+    localFrame,
+    globalFrame: frame,
+    duration,
+    fps,
+    environment: scene.environment,
+    rain: scene.rain ?? (scene.environment === 'flood' && scene.lighting !== 'hopeful'),
+    rainIntensity: scene.rainIntensity ?? 1,
+    emotion: scene.emotion,
+    motion: scene.bodyMotion,
+    lighting: scene.lighting,
+    caption: scene.caption,
+    camera: scene.cameraOverride ?? camera,
+    effects: scene.effects ?? [],
+    prop,
+    companion,
+    companionId,
+    companionColor,
+    supportingCharacters,
+    transition,
+    ending,
+  };
+}
+{
+  "fps": 30,
+  "durationInFrames": 840,
+  "scenes": [
+    {
+      "startFrame": 0,
+      "endFrame": 150,
+      "environment": "flood",
+      "emotion": "worried",
+      "cameraAngle": "wide",
+      "bodyMotion": "slump",
+      "lighting": "storm",
+      "rain": true,
+      "rainIntensity": 1,
+      "caption": "Another storm. Another flooded street.",
+      "cameraTransition": "cut"
+    },
+    {
+      "startFrame": 150,
+      "endFrame": 330,
+      "environment": "flood",
+      "emotion": "worried",
+      "cameraAngle": "wide",
+      "bodyMotion": "gesture",
+      "lighting": "storm",
+      "rain": true,
+      "rainIntensity": 1,
+      "caption": "But the sign says the flood-control project is complete.",
+      "cameraTransition": "cut"
+    },
+    {
+      "startFrame": 330,
+      "endFrame": 510,
+      "environment": "flood",
+      "emotion": "sad",
+      "cameraAngle": "medium",
+      "bodyMotion": "slump",
+      "lighting": "storm",
+      "rain": true,
+      "rainIntensity": 0.7,
+      "caption": "When broken promises become normal, people can begin to believe that nothing will ever change.",
+      "cameraTransition": "cut"
+    },
+    {
+      "startFrame": 510,
+      "endFrame": 660,
+      "environment": "flood",
+      "emotion": "thinking",
+      "cameraAngle": "medium",
+      "bodyMotion": "gesture",
+      "lighting": "cool",
+      "rain": true,
+      "rainIntensity": 0.3,
+      "caption": "Psychologists call a related pattern learned helplessness.",
+      "cameraTransition": "cut"
+    },
+    {
+      "startFrame": 660,
+      "endFrame": 840,
+      "environment": "flood",
+      "emotion": "hopeful",
+      "cameraAngle": "medium",
+      "bodyMotion": "gesture",
+      "lighting": "hopeful",
+      "rain": false,
+      "rainIntensity": 0,
+      "caption": "But accepting reality doesn't mean accepting injustice. Change begins when we stop treating broken promises as normal.",
+      "cameraTransition": "cut"
+    }
+  ]
+}
+import {LandscapeDetails} from './environments/GlobalGraphics';
+import {RiverbankSet} from './environments/sets/RiverbankSet';
+import { FloodedStreetSet } from './environments/sets/FloodedStreetSet';
+import { ClassroomSet } from './environments/sets/ClassroomSet';
+import { LivingRoomSet } from './environments/sets/LivingRoomSet';
+import { BedroomSet } from './environments/sets/BedroomSet';
+import React from 'react';
+import {Toon} from './Noa';
+export function Block({p,s,c}:{p:[number,number,number];s:[number,number,number];c:string}){return <mesh position={p} castShadow receiveShadow><boxGeometry args={s}/><Toon color={c}/></mesh>}
+export function Environment({name,frame,fps,rain=false,rainIntensity=1}:{name:string;frame?:number;fps?:number;rain?:boolean;rainIntensity?:number}){
+if(name==='riverbank') return <><RiverbankSet/><LandscapeDetails kind="riverbank" frame={frame} fps={fps} wind={rain ? rainIntensity : .25} wet={rain ? Math.max(0,Math.min(1,rainIntensity)) : 0}/></>;
+if(name==='flood') return <><FloodedStreetSet frame={frame} fps={fps} rain={rain} rainIntensity={rainIntensity}/><LandscapeDetails kind="flood" frame={frame} fps={fps} wind={rain ? rainIntensity : .25} wet={rain ? Math.max(0,Math.min(1,rainIntensity)) : 0}/></>;
+if(name==='classroom') return <ClassroomSet/>;
+if(name==='bedroom') return <BedroomSet/>;
+
+if(name==='home' || name==='livingroom')
+  return <LivingRoomSet/>;const park=name==='park';return <>
+ <mesh rotation={[-Math.PI/2,0,0]} receiveShadow><planeGeometry args={[40,40]}/><Toon color={park?'#6d8969':'#626c80'}/></mesh>
+ {!park&&<Block p={[0,2,-3]} s={[12,4,.2]} c={name==='mind'?'#26324b':'#8793a4'}/>}
+ {['gift','shop'].includes(name)&&[-1,1].map(i=><group key={i} position={[i*1.65,0,-1]}><Block p={[0,.65,0]} s={[1.1,1.3,.65]} c="#a17b60"/>{[0,1,2].map(j=><Block key={j} p={[(j-1)*.3,1.43,0]} s={[.23,.22,.36]} c={name==='gift'?'#d99b55':'#eeeeee'}/>)}</group>)}
+ {name==='bedroom'&&<><Block p={[-1.4,.35,-1]} s={[1.5,.65,2]} c="#394d72"/><Block p={[-1.4,.75,-1.6]} s={[1.2,.2,.5]} c="#eeeeee"/></>}
+ {['home','desk'].includes(name)&&<group position={[1.3,0,-.8]}><Block p={[0,.8,0]} s={[1.5,.15,.8]} c="#9c7858"/>{[-.6,.6].map(x=><Block key={x} p={[x,.4,0]} s={[.12,.8,.6]} c="#795b45"/>)}{[0,1,2].map(j=><Block key={j} p={[(j-1)*.4,1.05,0]} s={[.25,.35,.25]} c={['#d3b15d','#709a91','#b47878'][j]}/>)}</group>}
+ {name==='mind'&&[-1,1].map(i=><mesh key={i} position={[i*1.1,1.8,-.4]} rotation={[0,0,i*.3]}><torusGeometry args={[.23,.045,12,32]}/><Toon color="#df7065"/></mesh>)}
+ {park&&<LandscapeDetails frame={frame} fps={fps} wind={rain ? rainIntensity : .25} wet={rain ? Math.max(0,Math.min(1,rainIntensity)) : 0}/>}
+ </>}
+export function getActionPose(motion:string,frame:number,fps:number){
+ const t=frame/Math.max(1,fps); const a=Math.min(1,Math.max(0,t*3)); const p=a*a*(3-2*a);
+ const pose:{leftX?:number;leftY?:number;rightX?:number;rightY?:number;drop:number;lean:number;head:number}={drop:0,lean:0,head:0};
+ const arms=(lx:number,ly:number,rx:number,ry:number)=>{pose.leftX=99+(lx-99)*p;pose.leftY=365+(ly-365)*p;pose.rightX=301+(rx-301)*p;pose.rightY=365+(ry-365)*p;};
+ switch(motion){case 'inspect':arms(105,350,260,195);pose.head=12*p;pose.lean=5*p;break;case 'point':arms(99,365,365,245);break;case 'push':arms(280,280,370,265);pose.lean=8*p;break;case 'shock':arms(55,240,345,240);pose.head=-8*p;break;case 'slump':pose.drop=22*p;pose.lean=-6*p;pose.head=16*p;break;case 'standUp':pose.drop=22*(1-p);pose.lean=-6*(1-p);break;case 'lookUp':pose.head=-16*p;break;case 'wade':arms(75,315,325,315);break;}
+ return pose;
+}
+
+export function getCinematicCamera(
+  frame: number,
+  fps: number,
+  duration: number,
+  angle: string,
+  emotion: string,
+  transition: string
+) {
+  const progress = Math.max(
+    0,
+    Math.min(1, frame / Math.max(1, duration - 1))
+  );
+
+  const smooth =
+    progress * progress * (3 - 2 * progress);
+
+  const baseZ =
+    angle === 'close'
+      ? 3.4
+      : angle === 'wide'
+      ? 6.5
+      : 4.8;
+
+  const emotional = [
+    'sad',
+    'worried',
+    'thinking',
+    'guilty',
+  ].includes(emotion);
+
+  // Slow cinematic push-in.
+  const pushIn = emotional ? 0.22 : 0.10;
+
+  // Smooth entrance.
+  const entrance = Math.min(
+    1,
+    Math.max(0, frame / (fps * 0.7))
+  );
+
+  const entranceEase =
+    entrance * entrance * (3 - 2 * entrance);
+
+  const transitionOffset =
+    transition === 'spring'
+      ? (1 - entranceEase) * 0.65
+      : 0;
+
+  return {
+    x: Math.sin(progress * Math.PI) * 0.10,
+
+    y: 1.65 + Math.sin(
+      progress * Math.PI
+    ) * 0.025,
+
+    z: baseZ
+      - smooth * pushIn
+      + transitionOffset,
+
+    lookX: 0,
+
+    lookY: 1.15,
+
+    lookZ: 0,
+  };
+}
+import {Color} from 'three';
+
+import React from 'react';
+
+// NOA CINEMATIC LIGHTING SYSTEM V1.4
+
+const presets = {
+  storm: {background:'#263449',ambient:0.32,key:'#8caee0',keyIntensity:1.25,fill:'#627da5',fillIntensity:0.25,rim:'#a5c4ef',rimIntensity:0.55},
+
+  warm: {
+    background: '#d8b58b',
+    ambient: 0.85,
+    key: '#ffe1b1',
+    keyIntensity: 2.4,
+    fill: '#c4d7ef',
+    fillIntensity: 0.45,
+    rim: '#ffd18c',
+    rimIntensity: 0.8,
+  },
+
+  cool: {
+    background: '#26344b',
+    ambient: 0.45,
+    key: '#a8c8ff',
+    keyIntensity: 1.9,
+    fill: '#8299c4',
+    fillIntensity: 0.30,
+    rim: '#c0d9ff',
+    rimIntensity: 0.65,
+  },
+
+  memory: {
+    background: '#998775',
+    ambient: 0.65,
+    key: '#eac69c',
+    keyIntensity: 1.8,
+    fill: '#c2ad99',
+    fillIntensity: 0.40,
+    rim: '#ffe3bc',
+    rimIntensity: 0.65,
+  },
+
+  neutral: {
+    background: '#a2a9ad',
+    ambient: 0.80,
+    key: '#ffffff',
+    keyIntensity: 2.1,
+    fill: '#d5e1ef',
+    fillIntensity: 0.45,
+    rim: '#ffffff',
+    rimIntensity: 0.55,
+  },
+
+  dramatic: {
+    background: '#202332',
+    ambient: 0.25,
+    key: '#efab85',
+    keyIntensity: 2.8,
+    fill: '#687fa6',
+    fillIntensity: 0.20,
+    rim: '#ffb67d',
+    rimIntensity: 1.1,
+  },
+
+  hopeful: {
+    background: '#b6a58b',
+    ambient: 0.90,
+    key: '#ffda94',
+    keyIntensity: 2.5,
+    fill: '#d4e4ff',
+    fillIntensity: 0.50,
+    rim: '#ffe6b5',
+    rimIntensity: 1.2,
+  },
+};
+
+export type LightingPreset = keyof typeof presets;
+
+// AUTOMATIC LIGHTING SELECTION
+
+export function getLightingPreset(
+  lighting: string,
+  emotion = 'neutral'
+) {
+  if (
+    Object.prototype.hasOwnProperty.call(
+      presets,
+      lighting
+    )
+  ) {
+    return presets[lighting as LightingPreset];
+  }
+
+  if (
+    ['sad', 'worried', 'guilty'].includes(emotion)
+  ) {
+    return presets.cool;
+  }
+
+  if (
+    ['happy', 'hopeful', 'relieved'].includes(emotion)
+  ) {
+    return presets.hopeful;
+  }
+
+  if (
+    ['angry', 'shocked', 'afraid'].includes(emotion)
+  ) {
+    return presets.dramatic;
+  }
+
+  return presets.neutral;
+}
+
+// THREE-POINT CINEMATIC LIGHTING
+
+export function LightingSystem({
+  lighting,
+  emotion = 'neutral',
+  frame = 0,
+  fps = 30,
+  environment = '',
+  rainIntensity = 0,
+  flash = 0,
+}: {
+  lighting: string;
+  emotion?: string;
+  frame?: number;
+  fps?: number;
+  environment?: string;
+  rainIntensity?: number;
+  flash?: number;
+}) {
+
+  const preset = getLightingPreset(
+    lighting,
+    emotion
+  );
+
+  const outdoor = ['park','riverbank','flood'].includes(environment);
+  const wet = outdoor ? Math.max(0,Math.min(1,rainIntensity)) : 0;
+  const sky = new Color(preset.background).lerp(new Color('#40546d'),wet*.35);
+  const t = frame / fps;
+
+  const variation =
+    1 + Math.sin(t * 0.7) * 0.015;
+
+  return (
+    <>
+
+      {/* SCENE BACKGROUND */}
+
+      <color
+        attach="background"
+        args={[sky]}
+      />
+
+      {/* ATMOSPHERIC DEPTH */}
+
+      <fog
+        attach="fog"
+        args={[sky, 9-wet*2, 25-wet*6]}
+      />
+
+      {/* AMBIENT LIGHT */}
+
+      <ambientLight
+        intensity={preset.ambient + wet*.18}
+      />
+
+      {/* MAIN KEY LIGHT */}
+
+      <directionalLight
+        position={[-3, 5, 4]}
+        color={preset.key}
+        intensity={
+          preset.keyIntensity * variation * (1-wet*.15) + flash
+        }
+        castShadow
+        shadow-mapSize-width={2048}
+        shadow-mapSize-height={2048}
+        shadow-camera-left={-6}
+        shadow-camera-right={6}
+        shadow-camera-top={6}
+        shadow-camera-bottom={-6}
+        shadow-camera-near={0.5}
+        shadow-camera-far={20}
+        shadow-bias={-0.0001}
+        shadow-normalBias={0.02}
+        shadow-radius={3+wet*2}
+      />
+
+      {/* SOFT FILL LIGHT */}
+
+      <directionalLight
+        position={[4, 2.5, 3]}
+        color={preset.fill}
+        intensity={preset.fillIntensity + wet*.25}
+      />
+
+      {/* CINEMATIC RIM LIGHT */}
+
+      <directionalLight
+        position={[0, 4, -4]}
+        color={preset.rim}
+        intensity={preset.rimIntensity}
+      />
+
+    </>
+  );
+}
+
+import React from 'react';
+
+import { NoaHybrid } from './characters/noa/NoaHybrid';
+
+import { getMovement } from './MovementSystem';
+
+import type { PropType } from './Props';
+
+import {
+  getCastPosition,
+} from './characters/core/SceneCast';
+
+import type {
+  SceneCastMember,
+} from './characters/core/SceneCast';
+
+// V2.1 - MULTIPLE CHARACTER SYSTEM
+
+type CharacterProps = {
+  actorFrom?: [number,number,number];
+  actorTo?: [number,number,number];
+  sceneDuration?: number;
+  frame: number;
+  globalFrame: number;
+  fps: number;
+  emotion: string;
+  motion: string;
+  prop?: PropType;
+  companion?: boolean;
+  companionColor?: string;
+  companionId?: string;
+  supportingCharacters?: SceneCastMember[];
+};
+
+// INDEPENDENT SUPPORTING CHARACTER
+
+export function SupportingCharacter({
+  frame,
+  fps,
+  characterId = 'mia',
+  emotion = 'happy',
+  motion = 'idle',
+}: {
+  frame: number;
+  fps: number;
+  color?: string;
+  characterId?: string;
+  emotion?: string;
+  motion?: string;
+}) {
+
+  return (
+    <NoaHybrid
+      frame={frame}
+      fps={fps}
+      emotion={emotion}
+      motion={motion}
+      speakingEnabled={false}
+      characterId={characterId}
+    />
+  );
+
+}
+
+// MAIN MULTIPLE CHARACTER SYSTEM
+
+export function CharacterSystem({
+  frame,
+  globalFrame,
+  fps,
+  emotion,
+  motion,
+  prop = 'none',
+  companion = false,
+  companionId = 'mia',
+  supportingCharacters, actorFrom, actorTo, sceneDuration,
+}: CharacterProps) {
+
+  const walking = motion === 'walk' || motion === 'wade';
+  const running = motion === 'run';
+  const moving = walking || running;
+
+  // PRESERVE ORIGINAL MOVEMENT
+
+  const movement = getMovement(
+    frame,
+    fps,
+    actorFrom || actorTo ? (sceneDuration ?? Math.round(fps * 6)) : Math.round(fps * 6),
+    {
+      type: running
+        ? 'run'
+        : walking
+          ? 'walk'
+          : 'idle',
+
+      from: actorFrom ?? (moving ? [-0.45, 0, 0] : [0, 0, 0]),
+
+      to: actorTo ?? (moving ? [0.45, 0, 0.65] : [0, 0, 0]),
+
+      startRotation: 0,
+      endRotation: moving ? 0.55 : 0,
+      ease: true,
+    }
+  );
+
+  const [x, y, z] = movement.position;
+
+  const activeMotion =
+    moving && !movement.active
+      ? 'idle'
+      : motion;
+
+  // SUPPORT OLD AND NEW SCENE FORMATS
+
+  const cast: SceneCastMember[] =
+    supportingCharacters ??
+    (companion
+      ? [{
+          id: companionId,
+          emotion: 'happy',
+          motion:
+            moving && movement.active
+              ? 'walk'
+              : 'idle',
+        }]
+      : []);
+
+  const mainOffset =
+    cast.length === 1 ? -0.65 : 0;
+
+  return (
+    <>
+
+      {/* ORIGINAL MAIN CHARACTER */}
+
+      <group
+        position={[
+          x + mainOffset,
+          y,
+          z
+        ]}
+      >
+        <NoaHybrid
+          frame={frame}
+          globalFrame={globalFrame}
+          fps={fps}
+          emotion={emotion}
+          motion={activeMotion}
+          speakingEnabled={true}
+          prop={prop}
+        />
+      </group>
+
+      {/* AUTOMATIC SUPPORTING CAST */}
+
+      {cast.map((member, index) => {
+
+        const position =
+          member.position ??
+          getCastPosition(index, cast.length);
+
+        return (
+          <group
+            key={`${member.id}-${index}`}
+            position={[
+              x + position[0],
+              y + position[1],
+              z + position[2],
+            ]}
+            scale={member.scale ?? 1}
+          >
+            <SupportingCharacter
+              frame={frame}
+              fps={fps}
+              characterId={member.id}
+              emotion={member.emotion ?? 'happy'}
+              motion={member.motion ?? 'idle'}
+            />
+          </group>
+        );
+
+      })}
+
+    </>
+  );
+
+}
