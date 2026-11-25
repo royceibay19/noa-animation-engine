@@ -1,0 +1,2 @@
+chatterbox-tts==0.1.7
+imageio-ffmpeg==0.8.1
