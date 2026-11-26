@@ -1,3 +1,10 @@
+import {WorldTransformationsPreview} from './WorldTransformationsPreview';
+import {PhysicalInteractionsPreview} from './PhysicalInteractionsPreview';
+import {EnvironmentalActivitiesPreview} from './EnvironmentalActivitiesPreview';
+import {TrafficWorldPreview} from './TrafficWorldPreview';
+import {SupportingActivitiesPreview} from './SupportingActivitiesPreview';
+import {InteractiveBuildingsPreview} from './InteractiveBuildingsPreview';
+import {LivingWorldPreview} from './LivingWorldPreview';
 import {AutomaticDirectorPreview,automaticFrames} from './AutomaticDirectorPreview';
 import {SynchronizedProductionPreview,synchronizedFrames} from './SynchronizedProductionPreview';
 import {FinalProductionPreview} from './FinalProductionPreview';
@@ -42,6 +49,13 @@ export const Root = () => {
 
     <>
 
+      <Composition id="WorldTransformationsPreview" component={WorldTransformationsPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="PhysicalInteractionsPreview" component={PhysicalInteractionsPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="EnvironmentalActivitiesPreview" component={EnvironmentalActivitiesPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="TrafficWorldPreview" component={TrafficWorldPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="SupportingActivitiesPreview" component={SupportingActivitiesPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="InteractiveBuildingsPreview" component={InteractiveBuildingsPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="LivingWorldPreview" component={LivingWorldPreview} durationInFrames={600} fps={30} width={1080} height={1920}/>
       <Composition id="DirectorPreview" component={DirectorPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
       <Composition id="FinalProductionPreview" component={FinalProductionPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
       <Composition id="SynchronizedProductionPreview" component={SynchronizedProductionPreview} durationInFrames={synchronizedFrames} fps={30} width={1080} height={1920}/>

@@ -1,0 +1,137 @@
+import {LivingWorldPreview} from './LivingWorldPreview';
+import {AutomaticDirectorPreview,automaticFrames} from './AutomaticDirectorPreview';
+import {SynchronizedProductionPreview,synchronizedFrames} from './SynchronizedProductionPreview';
+import {FinalProductionPreview} from './FinalProductionPreview';
+import {DirectorPreview} from './DirectorPreview';
+import {DestructionPreview} from './DestructionPreview';
+import {CrowdPreview} from './CrowdPreview';
+import {WeatherDetailPreview} from './WeatherDetailPreview';
+import {GraphicsPreview} from './GraphicsPreview';
+import {BalancePreview} from './BalancePreview';
+import {RiverbankPreview} from './RiverbankPreview';
+import {WaterPreview} from './WaterPreview';
+import { ActionPreview } from './ActionPreview';
+
+import React from 'react';
+
+import { Composition } from 'remotion';
+
+import { Episode } from './Episode';
+
+import {
+  NoaPreview,
+} from './characters/noa/NoaPreview';
+
+import {
+  CharacterDesigner,
+} from './characters/designer/CharacterDesigner';
+
+import {
+  EnvironmentPreview,
+} from './environments/EnvironmentPreview';
+
+import {
+  WorldPreview,
+} from './world/WorldPreview';
+
+// NOA ANIMATION ENGINE V2.7.1
+// PREMIUM CINEMATIC 2.5D ENGINE
+
+export const Root = () => {
+
+  return (
+
+    <>
+
+      <Composition id="LivingWorldPreview" component={LivingWorldPreview} durationInFrames={600} fps={30} width={1080} height={1920}/>
+      <Composition id="DirectorPreview" component={DirectorPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="FinalProductionPreview" component={FinalProductionPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="SynchronizedProductionPreview" component={SynchronizedProductionPreview} durationInFrames={synchronizedFrames} fps={30} width={1080} height={1920}/>
+      <Composition id="AutomaticDirectorPreview" component={AutomaticDirectorPreview} durationInFrames={automaticFrames} fps={30} width={1080} height={1920}/>
+      <Composition id="DestructionPreview" component={DestructionPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="WeatherDetailPreview" component={WeatherDetailPreview} durationInFrames={600} fps={30} width={1080} height={1920}/>
+      <Composition id="CrowdPreview" component={CrowdPreview} durationInFrames={150} fps={30} width={1080} height={1920}/>
+      <Composition id="GraphicsPreview" component={GraphicsPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="RiverbankPreview" component={RiverbankPreview} durationInFrames={120} fps={30} width={1080} height={1920}/>
+      <Composition id="BalancePreview" component={BalancePreview} durationInFrames={150} fps={30} width={1080} height={1920}/>
+      <Composition id="ActionPreview" component={ActionPreview} durationInFrames={840} fps={30} width={1080} height={1920} />
+      {/* MAIN EPISODE */}
+
+      <Composition id="WaterPreview" component={WaterPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition
+        id="NoaEpisode"
+        component={Episode}
+        durationInFrames={840}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* CHARACTER PREVIEW */}
+
+      <Composition
+        id="NoaCharacterPreview"
+        component={NoaPreview}
+        durationInFrames={630}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* CHARACTER DESIGNER */}
+
+      <Composition
+        id="CharacterDesigner"
+        component={CharacterDesigner}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* 3D ENVIRONMENT GALLERY */}
+
+      <Composition
+        id="EnvironmentPreview"
+        component={EnvironmentPreview}
+        durationInFrames={540}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* PERSISTENT 2.5D CINEMATIC WORLD */}
+
+      <Composition
+        id="WorldPreview"
+        component={WorldPreview}
+        durationInFrames={840}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+    </>
+
+  );
+
+};
+const fs=require('fs'),path=require('path'),cp=require('child_process');
+const root=path.join(process.cwd(),'src','Root.tsx'), target=path.join(process.cwd(),'src','LivingWorldPreview.tsx');
+if(!fs.existsSync(root)||!fs.existsSync('src/characters/noa/NoaHybrid.tsx'))throw Error('Run inside noa-engine');
+const old=fs.readFileSync(root,'utf8');if(old.includes('LivingWorldPreview')||fs.existsSync(target))throw Error('Preview already exists; no changes made');
+const marker='<Composition id="DirectorPreview"';if(!old.includes(marker))throw Error('Root layout changed; no changes made');
+const source=`import React from 'react';
+import {AbsoluteFill,useCurrentFrame,useVideoConfig} from 'remotion';
+import {ThreeCanvas} from '@remotion/three';
+import {useThree} from '@react-three/fiber';
+import {NoaHybrid} from './characters/noa/NoaHybrid';
+type V=[number,number,number];
+function Box({p,s,c}:{p:V;s:V;c:string}){return <mesh position={p} castShadow receiveShadow><boxGeometry args={s}/><meshStandardMaterial color={c}/></mesh>}
+function Person({x,z,t,c}:{x:number;z:number;t:number;c:string}){return <group position={[x,0,z]}><mesh position={[0,1.05,0]}><sphereGeometry args={[.19,12,8]}/><meshStandardMaterial color="#f4dfc7"/></mesh><Box p={[0,.68,0]} s={[.32,.43,.23]} c={c}/>{[-1,1].map(i=><group key={i} position={[i*.09,.48,0]} rotation={[Math.sin(t*7)*i*.5,0,0]}><Box p={[0,-.23,0]} s={[.12,.46,.13]} c="#34445b"/></group>)}</group>}
+function Building({x,c,kind}:{x:number;c:string;kind:number}){return <group position={[x,0,-4]}><Box p={[0,1.65,0]} s={[5,3.3,3]} c={c}/><Box p={[0,3.4,0]} s={[5.3,.25,3.3]} c="#43566a"/><Box p={[0,.85,1.52]} s={[.85,1.7,.06]} c="#32495c"/>{[-1.7,-.85,.85,1.7].map(a=><Box key={a} p={[a,2.1,1.53]} s={[.62,.85,.08]} c="#a7dce8"/>)}{kind===0&&<><Box p={[0,2.7,1.57]} s={[.85,.22,.08]} c="#d84b55"/><Box p={[0,2.7,1.58]} s={[.22,.85,.08]} c="#d84b55"/></>}{kind===1&&<Box p={[0,2.8,1.57]} s={[1.5,.35,.08]} c="#e4b74e"/>}</group>}
+function Truck({x,z,c}:{x:number;z:number;c:string}){return <group position={[x,.0,z]}><Box p={[0,.55,0]} s={[1.65,.65,.85]} c={c}/><Box p={[.62,.95,0]} s={[.58,.55,.8]} c="#e6edf0"/>{[-.55,.55].flatMap(a=>[-.43,.43].map(b=><mesh key={a+','+b} position={[a,.24,b]} rotation={[Math.PI/2,0,0]}><cylinderGeometry args={[.23,.23,.14,12]}/><meshStandardMaterial color="#28313c"/></mesh>))}</group>}
+function Camera({x,t}:{x:number;t:number}){const {camera}=useThree();camera.position.set(x+2.8,3.4+Math.max(0,t-15)*.35,8.5+Math.max(0,t-15)*.45);camera.lookAt(x+.1,1.25,-1.1);camera.updateMatrixWorld();return null;}
+export function LivingWorldPreview(){const frame=useCurrentFrame();const {fps,width,height}=useVideoConfig();const t=frame/fps;const x=-9+18*Math.min(1,t/17);return <AbsoluteFill><ThreeCanvas width={width} height={height} shadows camera={{fov:48,near:.1,far:100}}><Camera x={x} t={t}/><color attach="background" args={['#b9d9e7']}/><fog attach="fog" args={['#b9d9e7',18,48]}/><ambientLight intensity={1.2}/><directionalLight position={[x-3,9,6]} intensity={2} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024}/><Box p={[0,-.2,0]} s={[44,.4,24]} c="#86aa77"/><Box p={[0,.02,3]} s={[42,.08,3.2]} c="#536170"/><Box p={[0,.06,.3]} s={[42,.12,2]} c="#d4c9b7"/>{Array.from({length:20},(_,i)=><Box key={i} p={[-20+i*2,.075,3]} s={[.8,.02,.07]} c="#f4e7bb"/>)}<Building x={-8} c="#e7e8dc" kind={0}/><Building x={0} c="#e6c08d" kind={1}/><Building x={-15} c="#a5b9ce" kind={2}/><Building x={15} c="#d4a995" kind={2}/><Box p={[8,.03,-5]} s={[8,.12,5]} c="#589cbd"/>{Array.from({length:8},(_,i)=><Box key={i} p={[4.5+i,.35,-2.4]} s={[.96,.7*Math.min(1,Math.max(.1,(t-8-i*.55)/2)),.55]} c="#a7afb5"/>)}<group position={[8,0,-1.5]}><Box p={[0,.28,0]} s={[1.4,.5,.9]} c="#39434a"/><Box p={[0,.8,0]} s={[.9,.65,.7]} c="#e5aa37"/><group position={[.35,1,0]} rotation={[0,0,.45+Math.sin(t*2)*.3]}><Box p={[.65,0,0]} s={[1.3,.18,.2]} c="#e5aa37"/><Box p={[1.25,-.35,0]} s={[.25,.7,.3]} c="#b77b26"/></group></group><Truck x={-16+Math.min(8,t*2)} z={1.8} c="#f4f5ed"/><Truck x={18-(t*2.1)%36} z={4} c="#5789b4"/>{[0,1,2].map(i=><Person key={i} x={-1.6+i*.8} z={1.1-Math.min(3,Math.max(0,t-4-i*.6)*.6)} t={t+i} c="#557ca6"/>)}<Person x={-8.8} z={-1.4+Math.sin(t*1.4)*.5} t={t} c="#e7e9e4"/><Person x={7+Math.sin(t)*.7} z={-.8} t={t} c="#e7a742"/>{[-17,-12,-4,4,12,18].map(a=><group key={a} position={[a,0,-.9]}><Box p={[0,.65,0]} s={[.16,1.3,.16]} c="#826348"/><mesh position={[0,1.65,0]}><sphereGeometry args={[.65,10,8]}/><meshStandardMaterial color="#548b59"/></mesh></group>)}<group position={[x,0,.25]}><NoaHybrid frame={frame} fps={fps} motion="walk" emotion="hopeful" speakingEnabled={false}/></group></ThreeCanvas><div style={{position:'absolute',top:65,left:40,right:40,textAlign:'center',fontFamily:'Arial',fontSize:42,fontWeight:800,color:'#fff',textShadow:'0 2px 8px #243344'}}>{t<6?'HEALTHCARE':t<12?'EDUCATION':'INFRASTRUCTURE'}</div></AbsoluteFill>}
+`;
+const backup=root+'.v411-'+Date.now()+'.bak';fs.copyFileSync(root,backup);try{fs.writeFileSync(target,source);fs.writeFileSync(root,"import {LivingWorldPreview} from './LivingWorldPreview';\n"+old.replace(marker,'<Composition id="LivingWorldPreview" component={LivingWorldPreview} durationInFrames={600} fps={30} width={1080} height={1920}/>\n      '+marker));cp.execSync('npx tsc --noEmit',{stdio:'inherit'});console.log('V4.1.1 preview installed. Backup: '+backup);}catch(e){fs.copyFileSync(backup,root);if(fs.existsSync(target))fs.unlinkSync(target);console.error('Installation rolled back:',e.message);process.exitCode=1;}

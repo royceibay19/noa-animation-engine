@@ -1,0 +1,707 @@
+{"name":"noa-animation-engine","version":"1.0.0","private":true,"scripts":{"start":"remotion studio src/index.ts","render":"remotion render src/index.ts NoaEpisode out/episode.mp4","preview":"remotion render src/index.ts NoaEpisode out/test.mp4 --frames=0-239 --scale=0.5"},"dependencies":{"@react-three/fiber":"8.17.10","@remotion/cli":"4.0.300","@remotion/three":"4.0.300","react":"18.3.1","react-dom":"18.3.1","remotion":"4.0.300","three":"0.170.0"},"devDependencies":{"@types/react":"18.3.18","@types/react-dom":"^18.3.7","@types/three":"0.170.0","typescript":"5.7.3"}}import {WorldTransformationsPreview} from './WorldTransformationsPreview';
+import {PhysicalInteractionsPreview} from './PhysicalInteractionsPreview';
+import {EnvironmentalActivitiesPreview} from './EnvironmentalActivitiesPreview';
+import {TrafficWorldPreview} from './TrafficWorldPreview';
+import {SupportingActivitiesPreview} from './SupportingActivitiesPreview';
+import {InteractiveBuildingsPreview} from './InteractiveBuildingsPreview';
+import {LivingWorldPreview} from './LivingWorldPreview';
+import {AutomaticDirectorPreview,automaticFrames} from './AutomaticDirectorPreview';
+import {SynchronizedProductionPreview,synchronizedFrames} from './SynchronizedProductionPreview';
+import {FinalProductionPreview} from './FinalProductionPreview';
+import {DirectorPreview} from './DirectorPreview';
+import {DestructionPreview} from './DestructionPreview';
+import {CrowdPreview} from './CrowdPreview';
+import {WeatherDetailPreview} from './WeatherDetailPreview';
+import {GraphicsPreview} from './GraphicsPreview';
+import {BalancePreview} from './BalancePreview';
+import {RiverbankPreview} from './RiverbankPreview';
+import {WaterPreview} from './WaterPreview';
+import { ActionPreview } from './ActionPreview';
+
+import React from 'react';
+
+import { Composition } from 'remotion';
+
+import { Episode } from './Episode';
+
+import {
+  NoaPreview,
+} from './characters/noa/NoaPreview';
+
+import {
+  CharacterDesigner,
+} from './characters/designer/CharacterDesigner';
+
+import {
+  EnvironmentPreview,
+} from './environments/EnvironmentPreview';
+
+import {
+  WorldPreview,
+} from './world/WorldPreview';
+
+// NOA ANIMATION ENGINE V2.7.1
+// PREMIUM CINEMATIC 2.5D ENGINE
+
+export const Root = () => {
+
+  return (
+
+    <>
+
+      <Composition id="WorldTransformationsPreview" component={WorldTransformationsPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="PhysicalInteractionsPreview" component={PhysicalInteractionsPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="EnvironmentalActivitiesPreview" component={EnvironmentalActivitiesPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="TrafficWorldPreview" component={TrafficWorldPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="SupportingActivitiesPreview" component={SupportingActivitiesPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="InteractiveBuildingsPreview" component={InteractiveBuildingsPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="LivingWorldPreview" component={LivingWorldPreview} durationInFrames={600} fps={30} width={1080} height={1920}/>
+      <Composition id="DirectorPreview" component={DirectorPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="FinalProductionPreview" component={FinalProductionPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="SynchronizedProductionPreview" component={SynchronizedProductionPreview} durationInFrames={synchronizedFrames} fps={30} width={1080} height={1920}/>
+      <Composition id="AutomaticDirectorPreview" component={AutomaticDirectorPreview} durationInFrames={automaticFrames} fps={30} width={1080} height={1920}/>
+      <Composition id="DestructionPreview" component={DestructionPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="WeatherDetailPreview" component={WeatherDetailPreview} durationInFrames={600} fps={30} width={1080} height={1920}/>
+      <Composition id="CrowdPreview" component={CrowdPreview} durationInFrames={150} fps={30} width={1080} height={1920}/>
+      <Composition id="GraphicsPreview" component={GraphicsPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="RiverbankPreview" component={RiverbankPreview} durationInFrames={120} fps={30} width={1080} height={1920}/>
+      <Composition id="BalancePreview" component={BalancePreview} durationInFrames={150} fps={30} width={1080} height={1920}/>
+      <Composition id="ActionPreview" component={ActionPreview} durationInFrames={840} fps={30} width={1080} height={1920} />
+      {/* MAIN EPISODE */}
+
+      <Composition id="WaterPreview" component={WaterPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition
+        id="NoaEpisode"
+        component={Episode}
+        durationInFrames={840}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* CHARACTER PREVIEW */}
+
+      <Composition
+        id="NoaCharacterPreview"
+        component={NoaPreview}
+        durationInFrames={630}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* CHARACTER DESIGNER */}
+
+      <Composition
+        id="CharacterDesigner"
+        component={CharacterDesigner}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* 3D ENVIRONMENT GALLERY */}
+
+      <Composition
+        id="EnvironmentPreview"
+        component={EnvironmentPreview}
+        durationInFrames={540}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* PERSISTENT 2.5D CINEMATIC WORLD */}
+
+      <Composition
+        id="WorldPreview"
+        component={WorldPreview}
+        durationInFrames={840}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+    </>
+
+  );
+
+};
+const fs=require('fs'),cp=require('child_process');
+const target='src/AutomaticDirectorPreview.tsx';
+const files={"src/NarrationStations.tsx": "import React from 'react';\nimport {Vehicle} from './TrafficWorldPreview';\ntype V=[number,number,number];\nconst ease=(v:number)=>{const u=Math.max(0,Math.min(1,v));return u*u*(3-2*u)};\nconst mix=(a:V,b:V,u:number):V=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u];\nfunction B({p,s,c}:{p:V;s:V;c:string}){return <mesh position={p}><boxGeometry args={s}/><meshStandardMaterial color={c}/></mesh>}\nfunction Arm({a,b,c}:{a:V;b:V;c:string}){const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2];return <group position={mix(a,b,.5)} rotation={[0,0,-Math.atan2(dx,dy)]}><B p={[0,0,0]} s={[.12,Math.sqrt(dx*dx+dy*dy+dz*dz),.12]} c={c}/></group>}\nfunction Actor({x,hand,t,c,walk=false}:{x:number;hand:V;t:number;c:string;walk?:boolean}){return <group position={[x,0,0]}><mesh position={[0,1.28,0]}><sphereGeometry args={[.2,12,8]}/><meshStandardMaterial color=\"#e6bd98\"/></mesh><B p={[0,.88,0]} s={[.36,.48,.26]} c={c}/>{[-1,1].map(i=><group key={i} position={[i*.1,.62,0]} rotation={[walk?Math.sin(t*10)*i*.5:0,0,0]}><B p={[0,-.28,0]} s={[.14,.56,.15]} c=\"#384653\"/></group>)}<Arm a={[.2,1,.2]} b={[hand[0]-x,hand[1],.2]} c={c}/><B p={[-.24,.78,0]} s={[.12,.44,.12]} c={c}/><B p={[hand[0]-x,hand[1],.2]} s={[.14,.14,.14]} c=\"#e6bd98\"/></group>}\nexport function Station({x,k,t}:{x:number;k:number;t:number}){const transfer=k===1||k===2;const start:V=[-1.5,.65,.2],lift:V=[-1.5,1,.2],end:V=[1.5,transfer?1:.65,.2];const raised:V=[1.5,1,.2];const obj=t<1?start:t<2?mix(start,lift,ease(t-1)):t<4?mix(lift,raised,ease((t-2)/2)):t<5?mix(raised,end,ease(t-4)):end;const actorX=-2+3*ease((t-2)/2);const rest:V=[actorX+.25,.75,.2];const hand=t<1?mix(rest,start,ease(t)):t<5?obj:mix(end,rest,ease(t-5));const receiver:V=t<3.5?[2.1,.75,.2]:mix([2.1,.75,.2],end,ease((t-3.5)/.5));return <group position={[x,0,-1]}><B p={[0,.02,0]} s={[7,.12,4]} c=\"#d9d3c5\"/><B p={[0,1.5,-2]} s={[7,3,.15]} c={['#dcebe8','#e9d2a0','#d4dfed','#c6b18c'][k]}/><B p={[-1.5,.28,.2]} s={[.9,.56,.75]} c=\"#92785c\"/>{!transfer&&<B p={[1.5,.28,.2]} s={[.9,.56,.75]} c=\"#92785c\"/>}{k===0&&<Vehicle x={-2} z={-1.1} d={0} kind=\"delivery\" t={t}/>} {k===1&&<B p={[0,1.9,-1.9]} s={[3,1,.08]} c=\"#345d50\"/>}{k===2&&<B p={[0,2,-1.9]} s={[2.5,.5,.08]} c=\"#526b89\"/>}{k===3&&[-2,-1,0,1,2].map(i=><B key={i} p={[i,.3,-1.4]} s={[.94,.6,.5]} c=\"#aeb9bd\"/>)}<Actor x={actorX} hand={hand} t={t} c={['#72a9b0','#b86d50','#526b89','#e5a33c'][k]} walk={t>=2&&t<4}/>{transfer&&<Actor x={2.1} hand={receiver} t={t} c=\"#557ca6\"/>}<B p={obj} s={k===1?[.34,.12,.26]:k===2?[.38,.12,.3]:[.4,.18,.32]} c={['#c59b67','#557fa9','#f3e4b9','#aeb9bd'][k]}/></group>}", "src/NarrationActivities.tsx": "import React from 'react';\nimport {Vehicle} from './TrafficWorldPreview';\ntype V=[number,number,number];\nconst clamp=(x:number)=>Math.max(0,Math.min(1,x));\nconst ease=(x:number)=>{const u=clamp(x);return u*u*(3-2*u)};\nfunction B({p,s,c}:{p:V;s:V;c:string}){return <mesh position={p} castShadow receiveShadow><boxGeometry args={s}/><meshStandardMaterial color={c}/></mesh>}\nfunction Worker({p,t,c,walking=false,carry=false,yaw=0}:{p:V;t:number;c:string;walking?:boolean;carry?:boolean;yaw?:number}){return <group position={p} rotation={[0,yaw,0]}><mesh position={[0,1.28,0]}><sphereGeometry args={[.19,12,8]}/><meshStandardMaterial color=\"#e6bd98\"/></mesh><B p={[0,.88,0]} s={[.36,.48,.26]} c={c}/>{[-1,1].map(i=><React.Fragment key={i}><group position={[i*.1,.62,0]} rotation={[walking?Math.sin(t*10)*i*.55:0,0,0]}><B p={[0,-.28,0]} s={[.14,.56,.15]} c=\"#384653\"/></group><group position={[i*.23,1,0]} rotation={[carry?-1.2:walking?Math.sin(t*10)*i*.4:-.4+Math.sin(t*4)*.3,0,i*.1]}><B p={[0,-.22,0]} s={[.12,.44,.12]} c={c}/></group></React.Fragment>)}{carry&&<B p={[0,.85,.36]} s={[.45,.28,.32]} c=\"#c59b67\"/>}</group>}\nexport function Delivery({x,t,school=false}:{x:number;t:number;school?:boolean}){const arrival=ease(t/2);const u=ease((t-2)/3);return <group position={[x,0,0]}><Vehicle x={-5+5*arrival} z={2.8} d={5*arrival} kind={school?'bus':'delivery'} t={t}/><B p={[0,.08,-2]} s={[6,.16,4]} c=\"#d5d8d1\"/><B p={[0,1.6,-4]} s={[6,3.2,.2]} c={school?'#e6c78e':'#e4eeeb'}/><B p={[-3,1.6,-2]} s={[.2,3.2,4]} c=\"#b4c7c9\"/><B p={[0,.65,-2.8]} s={[2,.15,.8]} c=\"#a58a70\"/>{school?<B p={[0,2,-3.85]} s={[2.8,1.1,.08]} c=\"#385f52\"/>:<><B p={[2,.5,-2.5]} s={[1,.35,1.8]} c=\"#8faab0\"/><B p={[2,.75,-2.5]} s={[1,.2,1.8]} c=\"#f5f5ef\"/><B p={[0,2,-3.85]} s={[.8,.2,.08]} c=\"#d14e56\"/><B p={[0,2,-3.8]} s={[.2,.8,.08]} c=\"#d14e56\"/></>}{t>=2&&<Worker p={[0,0,1.8-4*u]} t={t} c={school?'#537ca6':'#73a9ae'} walking={t<5} carry={t<5} yaw={Math.PI}/>}<Worker p={[1,0,-2]} t={t} c=\"#f1eee4\"/>{t>=5&&<B p={[0,.88,-2.8]} s={[.45,.28,.32]} c=\"#c59b67\"/>}{school&&t>=5&&[0,1,2].map(i=><B key={i} p={[-.7+i*.3,.78,-2.8]} s={[.24,.09,.32]} c=\"#557fa9\"/>)}</group>}\nexport function Build({x,t,river=false}:{x:number;t:number;river?:boolean}){const swing=Math.sin(t*2);return <group position={[x,0,-2]}><B p={[0,.02,-1]} s={[7,.1,5]} c={river?'#559bb7':'#c5ab83'}/><group position={[-2,0,1]}><B p={[0,.28,0]} s={[1.5,.45,.9]} c=\"#38434a\"/><group rotation={[0,swing*.35,0]}><B p={[0,.75,0]} s={[1.1,.6,.8]} c=\"#e4ab36\"/><B p={[0,1.12,0]} s={[.65,.4,.65]} c=\"#496d80\"/><group position={[.45,.8,0]} rotation={[0,0,.55+swing*.25]}><B p={[.65,0,0]} s={[1.3,.2,.22]} c=\"#e4ab36\"/><group position={[1.25,0,0]} rotation={[0,0,-1.1]}><B p={[.45,0,0]} s={[.9,.17,.2]} c=\"#e4ab36\"/><B p={[.9,-.15,0]} s={[.4,.4,.5]} c=\"#997039\"/></group></group></group></group>{Array.from({length:6},(_,i)=>{const h=ease((t-i*.65)/1.5);return h>0?<B key={i} p={[-2.5+i,.55*h,river?-.5:-2]} s={[.94,1.1*h,.6]} c=\"#aeb9bd\"/>:null})}<Worker p={[2.5-1.5*ease(t/3),0,1.5]} t={t} c=\"#e5a33c\" walking={t<3} carry={t<3} yaw={-Math.PI/2}/><Worker p={[2.8,0,.2]} t={t} c=\"#e5a33c\"/></group>}", "src/NarrationWorld.tsx": "import React from 'react';\nimport {Station} from './NarrationStations';\nimport {Build,Delivery} from './NarrationActivities';\nexport function worldKind(text:string){\n if (/never built|not built|unfinished|still flooding|rainy season|flooding/i.test(text)) return '';\n if (/hospital|medical|healthcare|clinic/i.test(text)) return 'hospital';\n if (/classroom|school|education|books|students/i.test(text)) return 'school';\n if (/flood control|flood protection|river barrier|infrastructure|construction/i.test(text) && /built|build|complete|repair|protect|construct/i.test(text)) return 'river';\n if (/families receive|public assistance|receive the help|distribute aid/i.test(text)) return 'aid';\n return '';\n}\nexport function NarrationWorld({kind,t}:{kind:string;t:number}){return <><mesh position={[0,-.15,0]}><boxGeometry args={[20,.3,16]}/><meshStandardMaterial color=\"#91ac79\"/></mesh>{kind==='hospital'?<Delivery x={0} t={t}/>:kind==='school'?<Delivery x={0} t={t} school/>:kind==='river'?<Build x={0} t={t} river/>:<Station x={0} k={2} t={t}/>}</>}\n", "src/AutomaticDirectorPreview.tsx": "import React from 'react';\nimport {worldKind,NarrationWorld} from './NarrationWorld';\nimport {AbsoluteFill,Audio,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';\nimport {ThreeCanvas} from '@remotion/three';\nimport {useThree} from '@react-three/fiber';\nimport {Environment} from './Environment';\nimport {LightingSystem} from './LightingSystem';\nimport {NoaHybrid} from './characters/noa/NoaHybrid';\nimport {getCinematicCamera} from './CinematicCamera';\nimport {SubtitleEngine} from './SubtitleEngine';\nimport {WaterInteraction,waterPath} from './WaterInteraction';\nimport speech from './speech-v3968.json';\nimport plan from './automatic-direction.json';\nexport const automaticFrames=plan.durationInFrames;\nfunction Camera({settings}:{settings:ReturnType<typeof getCinematicCamera>}){const {camera}=useThree();camera.position.set(settings.x,settings.y,settings.z);camera.lookAt(settings.lookX,settings.lookY,settings.lookZ);camera.updateMatrixWorld();return null;}\nexport function AutomaticDirectorPreview(){const frame=useCurrentFrame();const {fps,width,height}=useVideoConfig();const s=plan.scenes.find(s=>frame>=s.startFrame&&frame<s.endFrame)??plan.scenes[plan.scenes.length-1];const local=frame-s.startFrame;const kind=worldKind(s.caption);const flood=!kind&&s.environment==='flood';const activityTime=7*local/Math.max(1,s.endFrame-s.startFrame-1);const p=waterPath(local,fps);const camera=getCinematicCamera(local,fps,s.endFrame-s.startFrame,s.cameraAngle,s.emotion,'cut');return <AbsoluteFill><Audio src={staticFile('noa-permanent-preview/narration.wav')}/><Audio src={staticFile('rain.mp3')} loop volume={f=>plan.scenes.some(s=>f>=s.startFrame&&f<s.endFrame&&s.environment==='flood'&&!worldKind(s.caption))?.15:0}/><ThreeCanvas width={width} height={height} shadows camera={{fov:43,near:.1,far:100}}><Camera settings={kind?{...camera,x:0.8,y:3.4,z:9,lookX:0,lookY:1,lookZ:-0.5}:camera}/><LightingSystem lighting={kind?'hopeful':s.lighting} emotion={s.emotion} environment={kind?'city':s.environment} frame={local} fps={fps} rainIntensity={flood?1:0}/>{kind?<NarrationWorld kind={kind} t={activityTime}/>:<Environment name={s.environment} frame={local} fps={fps} rain={flood} rainIntensity={flood?1:0}/>}{flood&&<WaterInteraction frame={local} fps={fps}/>}<group position={kind?[-1.7,0,1.5]:flood?[p[0],0,p[2]]:[0,0,0]}><NoaHybrid frame={local} globalFrame={frame} fps={fps} emotion={s.emotion} motion={kind?'idle':s.motion} syncWords={speech.words} speakingEnabled={true}/></group></ThreeCanvas><SubtitleEngine frame={frame} fps={fps} words={speech.words} ready={speech.ready}/></AbsoluteFill>;}\n"};
+const old=fs.readFileSync(target,'utf8');
+if(old.trim().replace(/\r\n/g,'\n')!=="import React from 'react';\nimport {AbsoluteFill,Audio,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';\nimport {ThreeCanvas} from '@remotion/three';\nimport {useThree} from '@react-three/fiber';\nimport {Environment} from './Environment';\nimport {LightingSystem} from './LightingSystem';\nimport {NoaHybrid} from './characters/noa/NoaHybrid';\nimport {getCinematicCamera} from './CinematicCamera';\nimport {SubtitleEngine} from './SubtitleEngine';\nimport {WaterInteraction,waterPath} from './WaterInteraction';\nimport speech from './speech-v3968.json';\nimport plan from './automatic-direction.json';\nexport const automaticFrames=plan.durationInFrames;\nfunction Camera({settings}:{settings:ReturnType<typeof getCinematicCamera>}){const {camera}=useThree();camera.position.set(settings.x,settings.y,settings.z);camera.lookAt(settings.lookX,settings.lookY,settings.lookZ);camera.updateMatrixWorld();return null;}\nexport function AutomaticDirectorPreview(){const frame=useCurrentFrame();const {fps,width,height}=useVideoConfig();const s=plan.scenes.find(s=>frame>=s.startFrame&&frame<s.endFrame)??plan.scenes[plan.scenes.length-1];const local=frame-s.startFrame;const flood=s.environment==='flood';const p=waterPath(local,fps);const camera=getCinematicCamera(local,fps,s.endFrame-s.startFrame,s.cameraAngle,s.emotion,'cut');return <AbsoluteFill><Audio src={staticFile('noa-permanent-preview/narration.wav')}/><Audio src={staticFile('rain.mp3')} loop volume={f=>plan.scenes.some(s=>f>=s.startFrame&&f<s.endFrame&&s.environment==='flood')?.15:0}/><ThreeCanvas width={width} height={height} shadows camera={{fov:43,near:.1,far:100}}><Camera settings={camera}/><LightingSystem lighting={s.lighting} emotion={s.emotion} environment={s.environment} frame={local} fps={fps} rainIntensity={flood?1:0}/><Environment name={s.environment} frame={local} fps={fps} rain={flood} rainIntensity={flood?1:0}/>{flood&&<WaterInteraction frame={local} fps={fps}/>}<group position={flood?[p[0],0,p[2]]:[0,0,0]}><NoaHybrid frame={local} globalFrame={frame} fps={fps} emotion={s.emotion} motion={s.motion} syncWords={speech.words} speakingEnabled={true}/></group></ThreeCanvas><SubtitleEngine frame={frame} fps={fps} words={speech.words} ready={speech.ready}/></AbsoluteFill>;}".trim().replace(/\r\n/g,'\n'))throw Error('Automatic renderer differs from uploaded source; no changes made');
+if(fs.existsSync('.noa-production-lock'))throw Error('Production lock exists; stop production first');
+for(const p of Object.keys(files))if(p!==target&&fs.existsSync(p))throw Error('Already exists: '+p);
+const backup=target+'.v418-'+Date.now()+'.bak';fs.copyFileSync(target,backup);const created=[];
+try{for(const [p,v] of Object.entries(files)){if(p===target)fs.writeFileSync(p,v);else{fs.writeFileSync(p,v,{flag:'wx'});created.push(p);}}cp.execSync('npx tsc --noEmit',{stdio:'inherit'});console.log('V4.1.8 installed. Backup: '+backup);}catch(e){fs.copyFileSync(backup,target);for(const p of created)fs.unlinkSync(p);console.error('Rolled back:',e.message);process.exitCode=1;}
+import React from 'react';
+import {worldKind,NarrationWorld} from './NarrationWorld';
+import {AbsoluteFill,Audio,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';
+import {ThreeCanvas} from '@remotion/three';
+import {useThree} from '@react-three/fiber';
+import {Environment} from './Environment';
+import {LightingSystem} from './LightingSystem';
+import {NoaHybrid} from './characters/noa/NoaHybrid';
+import {getCinematicCamera} from './CinematicCamera';
+import {SubtitleEngine} from './SubtitleEngine';
+import {WaterInteraction,waterPath} from './WaterInteraction';
+import speech from './speech-v3968.json';
+import plan from './automatic-direction.json';
+export const automaticFrames=plan.durationInFrames;
+function Camera({settings}:{settings:ReturnType<typeof getCinematicCamera>}){const {camera}=useThree();camera.position.set(settings.x,settings.y,settings.z);camera.lookAt(settings.lookX,settings.lookY,settings.lookZ);camera.updateMatrixWorld();return null;}
+export function AutomaticDirectorPreview(){const frame=useCurrentFrame();const {fps,width,height}=useVideoConfig();const s=plan.scenes.find(s=>frame>=s.startFrame&&frame<s.endFrame)??plan.scenes[plan.scenes.length-1];const local=frame-s.startFrame;const kind=worldKind(s.caption);const flood=!kind&&s.environment==='flood';const activityTime=7*local/Math.max(1,s.endFrame-s.startFrame-1);const p=waterPath(local,fps);const camera=getCinematicCamera(local,fps,s.endFrame-s.startFrame,s.cameraAngle,s.emotion,'cut');return <AbsoluteFill><Audio src={staticFile('noa-permanent-preview/narration.wav')}/><Audio src={staticFile('rain.mp3')} loop volume={f=>plan.scenes.some(s=>f>=s.startFrame&&f<s.endFrame&&s.environment==='flood'&&!worldKind(s.caption))?.15:0}/><ThreeCanvas width={width} height={height} shadows camera={{fov:43,near:.1,far:100}}><Camera settings={kind?{...camera,x:0.8,y:3.4,z:9,lookX:0,lookY:1,lookZ:-0.5}:camera}/><LightingSystem lighting={kind?'hopeful':s.lighting} emotion={s.emotion} environment={kind?'city':s.environment} frame={local} fps={fps} rainIntensity={flood?1:0}/>{kind?<NarrationWorld kind={kind} t={activityTime}/>:<Environment name={s.environment} frame={local} fps={fps} rain={flood} rainIntensity={flood?1:0}/>}{flood&&<WaterInteraction frame={local} fps={fps}/>}<group position={kind?[-1.7,0,1.5]:flood?[p[0],0,p[2]]:[0,0,0]}><NoaHybrid frame={local} globalFrame={frame} fps={fps} emotion={s.emotion} motion={kind?'idle':s.motion} syncWords={speech.words} speakingEnabled={true}/></group></ThreeCanvas><SubtitleEngine frame={frame} fps={fps} words={speech.words} ready={speech.ready}/></AbsoluteFill>;}
+
+import React, {
+  useEffect,
+  useMemo,
+} from 'react';
+
+import { renderToStaticMarkup } from 'react-dom/server';
+
+import {
+  CanvasTexture,
+  SRGBColorSpace,
+  LinearFilter,
+  DoubleSide,
+} from 'three';
+
+import {
+  delayRender,
+  continueRender,
+  cancelRender,
+} from 'remotion';
+
+import { Noa2D } from './Noa2D';
+import type { PropType } from '../../Props';
+import { getCharacter } from '../core/CharacterRegistry';
+
+import { getLipSync } from '../../LipSync';
+
+import speech from '../../speech.json';
+
+// NOA V1.7.2 - HYBRID CHARACTER BRIDGE
+
+export const CharacterViewContext = React.createContext(0);
+
+type NoaHybridProps = {
+  handPose?: {x: number; y: number};
+  prop?: PropType;
+  frame: number;
+  globalFrame?: number;
+  syncWords?: typeof speech.words;
+  fps?: number;
+  emotion?: string;
+  motion?: string;
+  speakingEnabled?: boolean;
+  color?: string;
+  characterId?: string;
+};
+
+export function NoaHybrid({
+  handPose,
+  prop = 'none',
+  frame,
+  globalFrame = frame,
+  syncWords,
+  fps = 30,
+  emotion = 'neutral',
+  motion = 'idle',
+  speakingEnabled = true,
+  characterId,
+  color,
+}: NoaHybridProps) {
+
+  const viewYaw = React.useContext(CharacterViewContext);
+
+  // REAL NARRATION LIP-SYNC
+
+  const lip = getLipSync(
+    globalFrame,
+    fps,
+    syncWords ?? (speech.ready ? speech.words : [])
+  );
+
+  // HIGH RESOLUTION CHARACTER CANVAS
+
+  const canvas = useMemo(() => {
+
+    const element =
+      document.createElement('canvas');
+
+    element.width = 800;
+    element.height = 1200;
+
+    return element;
+
+  }, []);
+
+  // THREE.JS CHARACTER TEXTURE
+
+  const texture = useMemo(() => {
+
+    const result = new CanvasTexture(canvas);
+
+    result.colorSpace = SRGBColorSpace;
+
+    result.minFilter = LinearFilter;
+    result.magFilter = LinearFilter;
+
+    result.generateMipmaps = false;
+
+    return result;
+
+  }, [canvas]);
+
+  // GENERATE THE ANIMATED SVG
+
+  const svg = useMemo(() => {
+
+    let markup = renderToStaticMarkup(
+
+   <Noa2D viewYaw={viewYaw} handPose={handPose}
+  character={characterId ? getCharacter(characterId) : undefined}
+  frame={frame}
+  fps={fps}
+  emotion={emotion}
+  motion={motion}
+  speaking={speakingEnabled && lip.speaking}
+  mouthOpen={lip.height}
+  mouthWidth={syncWords ? lip.width : undefined}
+  prop={prop}
+/>
+
+    );
+
+    markup = markup.replace(
+      'width="100%"',
+      'width="800"'
+    );
+
+    markup = markup.replace(
+      'height="100%"',
+      'height="1200"'
+    );
+
+    // OPTIONAL SUPPORTING CHARACTER COLOR
+
+    if (color) {
+
+      markup = markup.replace(
+        /#4B6587/gi,
+        color
+      );
+
+    }
+
+    return markup;
+
+       }, [
+    frame,
+    fps,
+    emotion,
+    motion,
+    speakingEnabled,
+    lip.speaking,
+    lip.height,
+    lip.width, syncWords,
+    color,
+    characterId, prop, handPose, viewYaw]);
+
+  // CONVERT SVG INTO THREE.JS TEXTURE
+
+  useEffect(() => {
+
+    const handle = delayRender(
+      'Drawing Noa hybrid character'
+    );
+
+    let finished = false;
+
+    const finish = () => {
+
+      if (!finished) {
+
+        finished = true;
+        continueRender(handle);
+
+      }
+
+    };
+
+    const context = canvas.getContext('2d');
+
+    if (!context) {
+
+      finish();
+      return;
+
+    }
+
+    const image = new Image();
+
+    image.onload = () => {
+
+      if (finished) return;
+
+      context.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      context.drawImage(
+        image,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      texture.needsUpdate = true;
+
+      finish();
+
+    };
+
+    image.onerror = () => {
+
+      if (finished) return;
+
+      finish();
+
+      cancelRender(
+        new Error('Unable to draw Noa SVG')
+      );
+
+    };
+
+    image.src =
+      'data:image/svg+xml;charset=utf-8,'
+      + encodeURIComponent(svg);
+
+    return () => {
+
+      image.onload = null;
+      image.onerror = null;
+
+      finish();
+
+    };
+
+  }, [svg, canvas, texture]);
+
+  // CLEAN UP TEXTURE
+
+  useEffect(() => {
+
+    return () => {
+
+      texture.dispose();
+
+    };
+
+  }, [texture]);
+
+  return (
+
+    <group>
+
+      {/* SOFT GROUND CONTACT SHADOW */}
+
+      <mesh
+        position={[0, 0.015, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}
+        scale={[1, 0.5, 1]}
+      >
+
+        <circleGeometry args={[0.38, 48]} />
+
+        <meshBasicMaterial
+          color="#151515"
+          transparent
+          opacity={0.18}
+          depthWrite={false}
+        />
+
+      </mesh>
+
+      {/* ANIMATED 2D CHARACTER IN 3D WORLD */}
+
+      <mesh
+        position={[0, 0.98, 0]} castShadow
+      >
+
+        <planeGeometry args={[1.6, 2.4]} />
+
+        <meshStandardMaterial
+          roughness={0.8}
+          metalness={0}
+          emissive="#ffffff"
+          emissiveMap={texture}
+          emissiveIntensity={0.48}
+          map={texture}
+          transparent
+          alphaTest={0.02}
+          side={DoubleSide}
+          toneMapped={false}
+        />
+
+      </mesh>
+
+    </group>
+
+  );
+
+}
+import {Color} from 'three';
+
+import React from 'react';
+
+// NOA CINEMATIC LIGHTING SYSTEM V1.4
+
+const presets = {
+  storm: {background:'#263449',ambient:0.32,key:'#8caee0',keyIntensity:1.25,fill:'#627da5',fillIntensity:0.25,rim:'#a5c4ef',rimIntensity:0.55},
+
+  warm: {
+    background: '#d8b58b',
+    ambient: 0.85,
+    key: '#ffe1b1',
+    keyIntensity: 2.4,
+    fill: '#c4d7ef',
+    fillIntensity: 0.45,
+    rim: '#ffd18c',
+    rimIntensity: 0.8,
+  },
+
+  cool: {
+    background: '#26344b',
+    ambient: 0.45,
+    key: '#a8c8ff',
+    keyIntensity: 1.9,
+    fill: '#8299c4',
+    fillIntensity: 0.30,
+    rim: '#c0d9ff',
+    rimIntensity: 0.65,
+  },
+
+  memory: {
+    background: '#998775',
+    ambient: 0.65,
+    key: '#eac69c',
+    keyIntensity: 1.8,
+    fill: '#c2ad99',
+    fillIntensity: 0.40,
+    rim: '#ffe3bc',
+    rimIntensity: 0.65,
+  },
+
+  neutral: {
+    background: '#a2a9ad',
+    ambient: 0.80,
+    key: '#ffffff',
+    keyIntensity: 2.1,
+    fill: '#d5e1ef',
+    fillIntensity: 0.45,
+    rim: '#ffffff',
+    rimIntensity: 0.55,
+  },
+
+  dramatic: {
+    background: '#202332',
+    ambient: 0.25,
+    key: '#efab85',
+    keyIntensity: 2.8,
+    fill: '#687fa6',
+    fillIntensity: 0.20,
+    rim: '#ffb67d',
+    rimIntensity: 1.1,
+  },
+
+  hopeful: {
+    background: '#b6a58b',
+    ambient: 0.90,
+    key: '#ffda94',
+    keyIntensity: 2.5,
+    fill: '#d4e4ff',
+    fillIntensity: 0.50,
+    rim: '#ffe6b5',
+    rimIntensity: 1.2,
+  },
+};
+
+export type LightingPreset = keyof typeof presets;
+
+// AUTOMATIC LIGHTING SELECTION
+
+export function getLightingPreset(
+  lighting: string,
+  emotion = 'neutral'
+) {
+  if (
+    Object.prototype.hasOwnProperty.call(
+      presets,
+      lighting
+    )
+  ) {
+    return presets[lighting as LightingPreset];
+  }
+
+  if (
+    ['sad', 'worried', 'guilty'].includes(emotion)
+  ) {
+    return presets.cool;
+  }
+
+  if (
+    ['happy', 'hopeful', 'relieved'].includes(emotion)
+  ) {
+    return presets.hopeful;
+  }
+
+  if (
+    ['angry', 'shocked', 'afraid'].includes(emotion)
+  ) {
+    return presets.dramatic;
+  }
+
+  return presets.neutral;
+}
+
+// THREE-POINT CINEMATIC LIGHTING
+
+export function LightingSystem({
+  lighting,
+  emotion = 'neutral',
+  frame = 0,
+  fps = 30,
+  environment = '',
+  rainIntensity = 0,
+  flash = 0,
+}: {
+  lighting: string;
+  emotion?: string;
+  frame?: number;
+  fps?: number;
+  environment?: string;
+  rainIntensity?: number;
+  flash?: number;
+}) {
+
+  const preset = getLightingPreset(
+    lighting,
+    emotion
+  );
+
+  const outdoor = ['park','riverbank','flood'].includes(environment);
+  const wet = outdoor ? Math.max(0,Math.min(1,rainIntensity)) : 0;
+  const sky = new Color(preset.background).lerp(new Color('#40546d'),wet*.35);
+  const t = frame / fps;
+
+  const variation =
+    1 + Math.sin(t * 0.7) * 0.015;
+
+  return (
+    <>
+
+      {/* SCENE BACKGROUND */}
+
+      <color
+        attach="background"
+        args={[sky]}
+      />
+
+      {/* ATMOSPHERIC DEPTH */}
+
+      <fog
+        attach="fog"
+        args={[sky, 9-wet*2, 25-wet*6]}
+      />
+
+      {/* AMBIENT LIGHT */}
+
+      <ambientLight
+        intensity={preset.ambient + wet*.18}
+      />
+
+      {/* MAIN KEY LIGHT */}
+
+      <directionalLight
+        position={[-3, 5, 4]}
+        color={preset.key}
+        intensity={
+          preset.keyIntensity * variation * (1-wet*.15) + flash
+        }
+        castShadow
+        shadow-mapSize-width={2048}
+        shadow-mapSize-height={2048}
+        shadow-camera-left={-6}
+        shadow-camera-right={6}
+        shadow-camera-top={6}
+        shadow-camera-bottom={-6}
+        shadow-camera-near={0.5}
+        shadow-camera-far={20}
+        shadow-bias={-0.0001}
+        shadow-normalBias={0.02}
+        shadow-radius={3+wet*2}
+      />
+
+      {/* SOFT FILL LIGHT */}
+
+      <directionalLight
+        position={[4, 2.5, 3]}
+        color={preset.fill}
+        intensity={preset.fillIntensity + wet*.25}
+      />
+
+      {/* CINEMATIC RIM LIGHT */}
+
+      <directionalLight
+        position={[0, 4, -4]}
+        color={preset.rim}
+        intensity={preset.rimIntensity}
+      />
+
+    </>
+  );
+}
+const fs=require('fs'),path=require('path'),cp=require('child_process');
+const root=__dirname;process.chdir(root);
+const script=process.argv[2];if(!script||!fs.existsSync(script)||!fs.readFileSync(script,'utf8').trim())throw Error('Usage: make-video.cmd narration.txt (nonempty existing file)');
+const input=path.resolve(script), chrome='C:/Program Files/Google/Chrome/Application/chrome.exe';
+const audio='public/noa-permanent-preview/narration.wav',speech='src/speech-v3968.json',plan='src/automatic-direction.json';
+const tracked=[audio,speech,plan];
+for(const p of [...tracked,chrome,'public/rain.mp3','.venv-sync/Scripts/python.exe','.venv-chatterbox/Scripts/python.exe','node_modules/.bin/remotion.cmd','node_modules/.bin/tsc.cmd'])if(!fs.existsSync(p))throw Error('Missing '+p);
+const name=path.basename(input,path.extname(input)).replace(/[^a-zA-Z0-9_-]/g,'_')||'story';
+const out=path.join(root,'out',name+'-'+Date.now());fs.mkdirSync(out,{recursive:true});
+const backup=path.join(out,'original-data');fs.mkdirSync(backup);
+const lock=path.join(root,'.noa-production-lock');const fd=fs.openSync(lock,'wx');fs.closeSync(fd);
+const started=Date.now();let backed=false;const report={status:'failed',input,started:new Date().toISOString()};
+function run(exe,args){const r=cp.spawnSync(exe,args,{stdio:'inherit'});if(r.error||r.status!==0)throw Error('Command failed: '+exe+' '+(r.error||r.status));}
+function cli(name,args){const pkg=JSON.parse(fs.readFileSync('node_modules/'+name+'/package.json','utf8'));const bin=typeof pkg.bin==='string'?pkg.bin:Object.values(pkg.bin)[0];run(process.execPath,[path.resolve('node_modules',name,bin),...args]);}
+try{for(const p of tracked)fs.copyFileSync(p,path.join(backup,path.basename(p)));backed=true;fs.copyFileSync(input,path.join(out,'script.txt'));
+console.log('01 Voice generation');run('.venv-chatterbox/Scripts/python.exe',['noa-permanent-voice.py',input]);
+console.log('02 Speech recognition');run('.venv-sync/Scripts/python.exe',['noa-transcribe-v400.py',audio,speech]);
+console.log('03 Scene planning');run(process.execPath,['noa-plan-scenes.cjs',speech]);
+const data=JSON.parse(fs.readFileSync(speech)),p=JSON.parse(fs.readFileSync(plan));if(p.durationInFrames!==Math.ceil(data.duration*30)||p.scenes[0].startFrame!==0||p.scenes.some((s,i)=>s.endFrame<=s.startFrame||s.endFrame!==(p.scenes[i+1]?.startFrame??p.durationInFrames)))throw Error('Invalid timeline');
+report.duration=data.duration;report.scenes=p.scenes.length;report.words=data.words.length;
+for(const f of tracked)fs.copyFileSync(f,path.join(out,path.basename(f)));
+console.log('04 TypeScript check');cli('typescript',['--noEmit']);
+console.log('05 Rendering');const video=path.join(out,'video.mp4');cli('@remotion/cli',['render','src/index.ts','AutomaticDirectorPreview',video,'--codec=h264','--concurrency=2','--browser-executable='+chrome]);
+if(!fs.existsSync(video)||!fs.statSync(video).size)throw Error('Missing output video');report.status='rendered';report.video=video;report.bytes=fs.statSync(video).size;console.log('Saved '+video);
+}catch(e){report.error=String(e);console.error(e);process.exitCode=1;}finally{try{if(backed)for(const p of tracked)fs.copyFileSync(path.join(backup,path.basename(p)),p);report.originalRestored=backed;}catch(e){report.restoreError=String(e);process.exitCode=1;}report.elapsedSeconds=(Date.now()-started)/1000;fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2));if(!report.restoreError)fs.unlinkSync(lock);console.log('Report: '+path.join(out,'report.json'));}
+const fs=require('fs');
+function plan(data){
+ if(!data.ready||!Array.isArray(data.words)||!data.words.length||!Number.isFinite(data.duration)||data.duration<=0)throw Error('Invalid speech metadata');
+ const fps=30, durationInFrames=Math.ceil(data.duration*fps), groups=[];let g=[];
+ for(const w of data.words){if(!Number.isFinite(w.start)||!Number.isFinite(w.end)||typeof w.text!=='string')throw Error('Invalid word');g.push(w);if((/[.!?]$/.test(w.text)&&w.end-g[0].start>=1.3)||w.end-g[0].start>=5){groups.push(g);g=[];}}
+ if(g.length){if(groups.length&&g.at(-1).end-g[0].start<1.3)groups.at(-1).push(...g);else groups.push(g);}
+ const rules=[[/giving up keeps|change begins|can change|hopeful|try again|keep going|you can|never too late/i,'park','hopeful','standUp','hopeful'],[/flood|rainy|storm/i,'flood','worried','wade','storm'],[/projects|never built/i,'riverbank','worried','point','cool'],[/money|rewards|debt|bills|wallet|corruption/i,'desk','thinking','inspect','cool'],[/lose hope|broken promises|sad|lonely|alone|heartbreak/i,'bedroom','sad','slump','cool'],[/overthink|thoughts|brain|worry|anxiety|mistake/i,'mind','thinking','idle','cool'],[/fear|afraid|scared|panic/i,'mind','afraid','shock','dramatic'],[/happy|joy|friend|relief/i,'park','happy','idle','warm']];
+ const scenes=groups.map((words,i)=>{const caption=words.map(w=>w.text).join(' ');const r=rules.find(r=>r[0].test(caption))||[null,'home','neutral','idle','neutral'];return {startFrame:i?Math.round(words[0].start*fps):0,endFrame:i+1<groups.length?Math.round(groups[i+1][0].start*fps):durationInFrames,caption,environment:r[1],emotion:r[2],motion:r[3],lighting:r[4],cameraAngle:i===0?'wide':r[2]==='sad'?'close':'medium'};});
+ if(scenes.some(s=>s.endFrame<=s.startFrame))throw Error('Invalid scene boundaries');return {fps,durationInFrames,scenes};
+}
+if(require.main===module){const data=JSON.parse(fs.readFileSync(process.argv[2]||'src/speech-v3968.json','utf8'));const p=plan(data);fs.writeFileSync('src/automatic-direction.json',JSON.stringify(p,null,2));console.table(p.scenes);}
+module.exports={plan};

@@ -1,0 +1,12 @@
+const fs=require('fs'),cp=require('child_process'),path=require('path');
+if(fs.existsSync('.noa-production-lock'))throw Error('Stop production first');
+const originals={},updates={};
+function edit(p,fn){const s=fs.readFileSync(p,'utf8'); originals[p]=s;updates[p]=fn(s);}
+function rep(s,a,b){if(s.split(a).length!==2)throw Error('Unexpected source: '+a);return s.replace(a,b);}
+edit('src/AutomaticDirectorPreview.tsx',s=>{s=rep(s,'x:position.x+0.8,y:3.4,z:9,lookX:position.x','x:position.x+0.3,y:2.9,z:9.8,lookX:position.x-0.35');return rep(s,'kind?[position.x-1.7,0,1.5]','kind?[position.x-0.65,0,1.5]');});
+edit('src/NarrationActivities.tsx',s=>{s=rep(s,"import React from 'react';","import React from 'react';\nimport {NoaHybrid} from './characters/noa/NoaHybrid';");const a=s.indexOf('function Worker('),b=s.indexOf('export function Delivery',a);if(a<0||b<0)throw Error('Worker not found');return s.slice(0,a)+`function Worker({p,t,c,walking=false,carry=false,yaw=0}:{p:V;t:number;c:string;walking?:boolean;carry?:boolean;yaw?:number}){return <group position={p}><group scale={.72}><NoaHybrid characterId={c==='#f1eee4'?'mia':c==='#e5a33c'?'alex':'sam'} frame={Math.round(t*30)} fps={30} motion={walking?'walk':'idle'} emotion="neutral" speakingEnabled={false}/></group>{carry&&<B p={[0,.7,.36]} s={[.45,.28,.32]} c="#c59b67"/>}</group>}
+`+s.slice(b);});
+edit('src/NarrationStations.tsx',s=>{s=rep(s,"import React from 'react';","import React from 'react';\nimport {NoaHybrid} from './characters/noa/NoaHybrid';");const a=s.indexOf('function Actor('),b=s.indexOf('export function Station',a);if(a<0||b<0)throw Error('Actor not found');return s.slice(0,a)+`function Actor({x,hand,t,c,walk=false}:{x:number;hand:V;t:number;c:string;walk?:boolean}){return <group position={[x,0,0]}><group scale={.72}><NoaHybrid characterId={c==='#557ca6'?'mia':'sam'} frame={Math.round(t*30)} fps={30} motion={walk?'walk':'idle'} emotion="neutral" speakingEnabled={false}/></group></group>}
+`+s.slice(b);});
+const backup='backup-v421-'+Date.now();for(const [p,s] of Object.entries(originals)){const dest=path.join(backup,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,s);}
+try{for(const [p,s] of Object.entries(updates))fs.writeFileSync(p,s);cp.execFileSync(process.execPath,['node_modules/typescript/bin/tsc','--noEmit'],{stdio:'inherit'});console.log('V4.2.1 installed. Backup: '+backup);}catch(e){for(const [p,s] of Object.entries(originals))fs.writeFileSync(p,s);console.error('Rolled back:',e.message);process.exitCode=1;}

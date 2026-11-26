@@ -1,0 +1,164 @@
+Folder PATH listing
+Volume serial number is 000000A3 B4E2:258C
+D:\NOA-ANIMATION-ENGINE-28SEC\NOA-ENGINE\SRC
+|   ActionEngine.ts
+|   ActionPreview.tsx
+|   ActionPreview.tsx.v311-1795614281593.bak
+|   AdvancedBodyMotion.ts
+|   AudioEngine.tsx
+|   automatic-direction.json
+|   AutomaticDirectorPreview.tsx
+|   BalancePreview.tsx
+|   BodyMotion.ts
+|   CharacterConfig.json
+|   CharacterDesign.json
+|   CharacterPresets.ts
+|   CharacterRig.tsx
+|   CharacterSystem.tsx
+|   CharacterSystem.tsx.pre-hybrid.bak
+|   CharacterSystem.tsx.pre-v15.bak
+|   CharacterSystem.tsx.pre-v17.bak
+|   CinematicCamera.ts
+|   CrowdPreview.tsx
+|   DestructionEngine.tsx
+|   DestructionPreview.tsx
+|   DirectorPreview.tsx
+|   Environment.tsx
+|   Environment.tsx.bak-v253
+|   Environment.tsx.bak-v254
+|   Environment.tsx.bak-v255
+|   episode.json
+|   episode.json.v12.bak
+|   Episode.tsx
+|   Episode.tsx.bak
+|   Episode.tsx.bak-v263
+|   Episode.tsx.pre-v14.bak
+|   Episode.tsx.v11.bak
+|   Episode.tsx.v12.bak
+|   EyeSystem.tsx
+|   EyeTracking.ts
+|   FinalProductionPreview.tsx
+|   GraphicsPreview.tsx
+|   index.ts
+|   LightingSystem.tsx
+|   LipSync.ts
+|   MovementSystem.ts
+|   Noa.tsx
+|   Noa.tsx.before-eye-integration.bak
+|   Noa.tsx.before-repair.bak
+|   Noa.tsx.pre-confident-eyes.bak
+|   Noa.tsx.pre-eye.bak
+|   Noa.tsx.pre-v15.bak
+|   Noa.tsx.v11.bak
+|   Noa.tsx.v12.bak
+|   Props.tsx
+|   RiverbankPreview.tsx
+|   Root.tsx
+|   Root.tsx.bak-v255
+|   Root.tsx.pre-v17.bak
+|   Root.tsx.v34.bak
+|   SceneEffects.tsx
+|   SceneTransition.tsx
+|   speech-v3968.json
+|   speech.json
+|   StoryDirector.ts
+|   StoryDirector.ts.bak
+|   SubtitleEngine.tsx
+|   SynchronizedProductionPreview.tsx
+|   WaterInteraction.tsx
+|   WaterPreview.tsx
+|   WeatherAssets.tsx
+|   WeatherDetailPreview.tsx
+|   WeatherDetailPreview.tsx.v3451.bak
+|   WeatherDirector.ts
+|   
++---characters
+|   +---core
+|   |       CharacterGenerator.ts
+|   |       CharacterRegistry.ts
+|   |       CharacterTypes.ts
+|   |       SceneCast.ts
+|   |       
+|   +---designer
+|   |       CharacterDesigner.tsx
+|   |       
+|   +---interactions
+|   |       InteractionProps.tsx
+|   |       
+|   +---library
+|   +---noa
+|   |       BodyExpression.ts
+|   |       CharacterDesign.json
+|   |       FacialExpression.ts
+|   |       Noa2D.tsx
+|   |       Noa2D.tsx.pre-limb-fix.bak
+|   |       Noa2D.tsx.v17.bak
+|   |       Noa2D.tsx.v3966.bak
+|   |       Noa2D.tsx.v3967.bak
+|   |       NoaHybrid.tsx
+|   |       NoaPreview.tsx
+|   |       
+|   +---parts
+|   \---wardrobe
+|           WardrobeSystem.tsx
+|           
++---environments
+|   |   EnvironmentPreview.tsx
+|   |   GlobalGraphics.tsx
+|   |   
+|   +---core
+|   |       Geometry.tsx
+|   |       ToonMaterial.tsx
+|   |       
+|   +---effects
+|   +---furniture
+|   |       Furniture.tsx
+|   |       
+|   +---procedural
+|   |       DetailedAssets.tsx
+|   |       EnvironmentDirector.ts
+|   |       MindDetails.tsx
+|   |       ObjectLibrary.tsx
+|   |       SceneDressing.tsx
+|   |       SeededRandom.ts
+|   |       
+|   \---sets
+|           BedroomSet.tsx
+|           ClassroomSet.tsx
+|           FloodedStreetSet.tsx
+|           LivingRoomSet.tsx
+|           RiverbankSet.tsx
+|           
++---environmentsmkdir
+\---world
+    |   WorldPreview.tsx
+    |   WorldPreview.tsx.v277.bak
+    |   
+    +---cinematics
+    |   |   ContinuousCamera.ts
+    |   |   
+    |   \---camera
+    |           CameraCollision.ts
+    |           CharacterOrientation.tsx
+    |           DynamicCameraRig.ts
+    |           FocusSystem.ts
+    |           NarrativeCameraDirector.ts
+    |           ProtectedCamera.tsx
+    |           ShotLibrary.ts
+    |           
+    +---core
+    +---decoration
+    +---interactions
+    |       PhysicalInteraction.ts
+    |       
+    +---locations
+    |       ApartmentWorld.tsx
+    |       
+    +---navigation
+    |       CharacterPath.ts
+    |       
+    \---story
+            ScenarioDirector.ts
+            SupportingCast.tsx
+            SupportingCharacterDirector.ts
+            

@@ -263,7 +263,7 @@ export function NoaHybrid({
         scale={[1, 0.5, 1]}
       >
 
-        <circleGeometry args={[0.38, 48]} />
+        <circleGeometry args={[0.38, 32]} />
 
         <meshBasicMaterial
           color="#151515"

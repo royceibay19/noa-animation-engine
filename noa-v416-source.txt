@@ -1,0 +1,605 @@
+import {EnvironmentalActivitiesPreview} from './EnvironmentalActivitiesPreview';
+import {TrafficWorldPreview} from './TrafficWorldPreview';
+import {SupportingActivitiesPreview} from './SupportingActivitiesPreview';
+import {InteractiveBuildingsPreview} from './InteractiveBuildingsPreview';
+import {LivingWorldPreview} from './LivingWorldPreview';
+import {AutomaticDirectorPreview,automaticFrames} from './AutomaticDirectorPreview';
+import {SynchronizedProductionPreview,synchronizedFrames} from './SynchronizedProductionPreview';
+import {FinalProductionPreview} from './FinalProductionPreview';
+import {DirectorPreview} from './DirectorPreview';
+import {DestructionPreview} from './DestructionPreview';
+import {CrowdPreview} from './CrowdPreview';
+import {WeatherDetailPreview} from './WeatherDetailPreview';
+import {GraphicsPreview} from './GraphicsPreview';
+import {BalancePreview} from './BalancePreview';
+import {RiverbankPreview} from './RiverbankPreview';
+import {WaterPreview} from './WaterPreview';
+import { ActionPreview } from './ActionPreview';
+
+import React from 'react';
+
+import { Composition } from 'remotion';
+
+import { Episode } from './Episode';
+
+import {
+  NoaPreview,
+} from './characters/noa/NoaPreview';
+
+import {
+  CharacterDesigner,
+} from './characters/designer/CharacterDesigner';
+
+import {
+  EnvironmentPreview,
+} from './environments/EnvironmentPreview';
+
+import {
+  WorldPreview,
+} from './world/WorldPreview';
+
+// NOA ANIMATION ENGINE V2.7.1
+// PREMIUM CINEMATIC 2.5D ENGINE
+
+export const Root = () => {
+
+  return (
+
+    <>
+
+      <Composition id="EnvironmentalActivitiesPreview" component={EnvironmentalActivitiesPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="TrafficWorldPreview" component={TrafficWorldPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="SupportingActivitiesPreview" component={SupportingActivitiesPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="InteractiveBuildingsPreview" component={InteractiveBuildingsPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="LivingWorldPreview" component={LivingWorldPreview} durationInFrames={600} fps={30} width={1080} height={1920}/>
+      <Composition id="DirectorPreview" component={DirectorPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="FinalProductionPreview" component={FinalProductionPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>
+      <Composition id="SynchronizedProductionPreview" component={SynchronizedProductionPreview} durationInFrames={synchronizedFrames} fps={30} width={1080} height={1920}/>
+      <Composition id="AutomaticDirectorPreview" component={AutomaticDirectorPreview} durationInFrames={automaticFrames} fps={30} width={1080} height={1920}/>
+      <Composition id="DestructionPreview" component={DestructionPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="WeatherDetailPreview" component={WeatherDetailPreview} durationInFrames={600} fps={30} width={1080} height={1920}/>
+      <Composition id="CrowdPreview" component={CrowdPreview} durationInFrames={150} fps={30} width={1080} height={1920}/>
+      <Composition id="GraphicsPreview" component={GraphicsPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition id="RiverbankPreview" component={RiverbankPreview} durationInFrames={120} fps={30} width={1080} height={1920}/>
+      <Composition id="BalancePreview" component={BalancePreview} durationInFrames={150} fps={30} width={1080} height={1920}/>
+      <Composition id="ActionPreview" component={ActionPreview} durationInFrames={840} fps={30} width={1080} height={1920} />
+      {/* MAIN EPISODE */}
+
+      <Composition id="WaterPreview" component={WaterPreview} durationInFrames={300} fps={30} width={1080} height={1920}/>
+      <Composition
+        id="NoaEpisode"
+        component={Episode}
+        durationInFrames={840}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* CHARACTER PREVIEW */}
+
+      <Composition
+        id="NoaCharacterPreview"
+        component={NoaPreview}
+        durationInFrames={630}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* CHARACTER DESIGNER */}
+
+      <Composition
+        id="CharacterDesigner"
+        component={CharacterDesigner}
+        durationInFrames={900}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* 3D ENVIRONMENT GALLERY */}
+
+      <Composition
+        id="EnvironmentPreview"
+        component={EnvironmentPreview}
+        durationInFrames={540}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* PERSISTENT 2.5D CINEMATIC WORLD */}
+
+      <Composition
+        id="WorldPreview"
+        component={WorldPreview}
+        durationInFrames={840}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+    </>
+
+  );
+
+};
+const fs=require('fs'),cp=require('child_process');
+const root='src/Root.tsx',target='src/EnvironmentalActivitiesPreview.tsx';
+const old=fs.readFileSync(root,'utf8'),marker='<Composition id="TrafficWorldPreview"';
+if(!old.includes(marker)||old.includes('EnvironmentalActivitiesPreview')||fs.existsSync(target)||!fs.existsSync('src/TrafficWorldPreview.tsx'))throw Error('Unexpected project state; no changes made');
+const source="import React from 'react';\nimport {AbsoluteFill,useCurrentFrame,useVideoConfig} from 'remotion';\nimport {ThreeCanvas} from '@remotion/three';\nimport {useThree} from '@react-three/fiber';\nimport {NoaHybrid} from './characters/noa/NoaHybrid';\nimport {Vehicle} from './TrafficWorldPreview';\ntype V=[number,number,number];\nconst clamp=(x:number)=>Math.max(0,Math.min(1,x));\nconst ease=(x:number)=>{const u=clamp(x);return u*u*(3-2*u)};\nfunction B({p,s,c}:{p:V;s:V;c:string}){return <mesh position={p} castShadow receiveShadow><boxGeometry args={s}/><meshStandardMaterial color={c}/></mesh>}\nfunction Worker({p,t,c,walking=false,carry=false,yaw=0}:{p:V;t:number;c:string;walking?:boolean;carry?:boolean;yaw?:number}){return <group position={p} rotation={[0,yaw,0]}><mesh position={[0,1.28,0]}><sphereGeometry args={[.19,12,8]}/><meshStandardMaterial color=\"#e6bd98\"/></mesh><B p={[0,.88,0]} s={[.36,.48,.26]} c={c}/>{[-1,1].map(i=><React.Fragment key={i}><group position={[i*.1,.62,0]} rotation={[walking?Math.sin(t*10)*i*.55:0,0,0]}><B p={[0,-.28,0]} s={[.14,.56,.15]} c=\"#384653\"/></group><group position={[i*.23,1,0]} rotation={[carry?-1.2:walking?Math.sin(t*10)*i*.4:-.4+Math.sin(t*4)*.3,0,i*.1]}><B p={[0,-.22,0]} s={[.12,.44,.12]} c={c}/></group></React.Fragment>)}{carry&&<B p={[0,.85,.36]} s={[.45,.28,.32]} c=\"#c59b67\"/>}</group>}\nfunction Delivery({x,t,school=false}:{x:number;t:number;school?:boolean}){const arrival=ease(t/2);const u=ease((t-2)/3);return <group position={[x,0,0]}><Vehicle x={-5+5*arrival} z={2.8} d={5*arrival} kind={school?'bus':'delivery'} t={t}/><B p={[0,.08,-2]} s={[6,.16,4]} c=\"#d5d8d1\"/><B p={[0,1.6,-4]} s={[6,3.2,.2]} c={school?'#e6c78e':'#e4eeeb'}/><B p={[-3,1.6,-2]} s={[.2,3.2,4]} c=\"#b4c7c9\"/><B p={[0,.65,-2.8]} s={[2,.15,.8]} c=\"#a58a70\"/>{school?<B p={[0,2,-3.85]} s={[2.8,1.1,.08]} c=\"#385f52\"/>:<><B p={[2,.5,-2.5]} s={[1,.35,1.8]} c=\"#8faab0\"/><B p={[2,.75,-2.5]} s={[1,.2,1.8]} c=\"#f5f5ef\"/><B p={[0,2,-3.85]} s={[.8,.2,.08]} c=\"#d14e56\"/><B p={[0,2,-3.8]} s={[.2,.8,.08]} c=\"#d14e56\"/></>}{t>=2&&<Worker p={[0,0,1.8-4*u]} t={t} c={school?'#537ca6':'#73a9ae'} walking={t<5} carry={t<5} yaw={Math.PI}/>}<Worker p={[1,0,-2]} t={t} c=\"#f1eee4\"/>{t>=5&&<B p={[0,.88,-2.8]} s={[.45,.28,.32]} c=\"#c59b67\"/>}{school&&t>=5&&[0,1,2].map(i=><B key={i} p={[-.7+i*.3,.78,-2.8]} s={[.24,.09,.32]} c=\"#557fa9\"/>)}</group>}\nfunction Build({x,t,river=false}:{x:number;t:number;river?:boolean}){const swing=Math.sin(t*2);return <group position={[x,0,-2]}><B p={[0,.02,-1]} s={[7,.1,5]} c={river?'#559bb7':'#c5ab83'}/><group position={[-2,0,1]}><B p={[0,.28,0]} s={[1.5,.45,.9]} c=\"#38434a\"/><group rotation={[0,swing*.35,0]}><B p={[0,.75,0]} s={[1.1,.6,.8]} c=\"#e4ab36\"/><B p={[0,1.12,0]} s={[.65,.4,.65]} c=\"#496d80\"/><group position={[.45,.8,0]} rotation={[0,0,.55+swing*.25]}><B p={[.65,0,0]} s={[1.3,.2,.22]} c=\"#e4ab36\"/><group position={[1.25,0,0]} rotation={[0,0,-1.1]}><B p={[.45,0,0]} s={[.9,.17,.2]} c=\"#e4ab36\"/><B p={[.9,-.15,0]} s={[.4,.4,.5]} c=\"#997039\"/></group></group></group></group>{Array.from({length:6},(_,i)=>{const h=ease((t-i*.65)/1.5);return h>0?<B key={i} p={[-2.5+i,.55*h,river?-.5:-2]} s={[.94,1.1*h,.6]} c=\"#aeb9bd\"/>:null})}<Worker p={[2.5-1.5*ease(t/3),0,1.5]} t={t} c=\"#e5a33c\" walking={t<3} carry={t<3} yaw={-Math.PI/2}/><Worker p={[2.8,0,.2]} t={t} c=\"#e5a33c\"/></group>}\nfunction Camera({x}:{x:number}){const {camera}=useThree();camera.position.set(x+1.2,4.3,9.5);camera.lookAt(x,1,-.6);camera.updateMatrixWorld();return null;}\nexport function EnvironmentalActivitiesPreview(){const frame=useCurrentFrame();const {fps,width,height}=useVideoConfig();const t=frame/fps;const k=Math.min(3,Math.floor(t/7));const local=t-k*7;const x=-12+8*(k+(k<3?ease((local-5.5)/1.5):0));return <AbsoluteFill><ThreeCanvas width={width} height={height} shadows camera={{fov:48,near:.1,far:100}}><Camera x={x}/><color attach=\"background\" args={['#bedce7']}/><ambientLight intensity={1.3}/><directionalLight position={[0,12,8]} intensity={2}/><B p={[0,-.2,0]} s={[42,.4,18]} c=\"#91ac79\"/><B p={[0,.02,2.8]} s={[40,.08,2]} c=\"#566574\"/><B p={[0,.04,1]} s={[40,.08,1.2]} c=\"#d5c8b6\"/><Delivery x={-12} t={clamp(t/7)*7}/><Delivery x={-4} t={clamp((t-7)/7)*7} school/><Build x={4} t={clamp((t-14)/7)*7}/><Build x={12} t={clamp((t-21)/7)*7} river/><group position={[x-1.4,0,1]}><NoaHybrid frame={frame} fps={fps} motion={local>5.5&&k<3?'walk':'idle'} emotion=\"hopeful\" speakingEnabled={false}/></group></ThreeCanvas><div style={{position:'absolute',top:65,left:35,right:35,textAlign:'center',fontFamily:'Arial',fontSize:44,fontWeight:900,color:'white',textShadow:'0 2px 8px #263449'}}>{['MEDICAL SUPPLIES','SCHOOL RESOURCES','CONSTRUCTION','FLOOD PROTECTION'][k]}</div></AbsoluteFill>}\n";
+const backup=root+'.v415-'+Date.now()+'.bak';fs.copyFileSync(root,backup);let created=false;
+try{fs.writeFileSync(target,source,{flag:'wx'});created=true;fs.writeFileSync(root,"import {EnvironmentalActivitiesPreview} from './EnvironmentalActivitiesPreview';\n"+old.replace(marker,'<Composition id="EnvironmentalActivitiesPreview" component={EnvironmentalActivitiesPreview} durationInFrames={840} fps={30} width={1080} height={1920}/>\n      '+marker));cp.execSync('npx tsc --noEmit',{stdio:'inherit'});console.log('V4.1.5 installed. Backup: '+backup);}catch(e){fs.copyFileSync(backup,root);if(created)fs.unlinkSync(target);console.error('Rolled back:',e.message);process.exitCode=1;}
+
+export type Vec3 = [number, number, number];
+
+export type HandPose = {
+  x: number;
+  y: number;
+};
+
+export type InteractionState =
+  | 'resting'
+  | 'reaching'
+  | 'lifting'
+  | 'holding'
+  | 'lowering'
+  | 'released';
+
+export const BAG_POSITION: Vec3 = [
+  -2.0,
+  .27,
+  1.5
+];
+
+const HANDLE_HEIGHT = .445;
+const PLANE_CENTER_Y = .98;
+const SVG_SCALE = .004;
+
+function smooth(
+  frame: number,
+  start: number,
+  end: number
+) {
+  const t = Math.max(
+    0,
+    Math.min(
+      1,
+      (frame - start) / (end - start)
+    )
+  );
+
+  return t * t * (3 - 2 * t);
+}
+
+function mix(
+  a: number,
+  b: number,
+  t: number
+) {
+  return a + (b - a) * t;
+}
+
+export function getPhysicalInteraction(
+  frame: number,
+  duration: number,
+  character = {
+    x: -2.5,
+    y: 0,
+    z: 1.5
+  }
+) {
+
+  const f =
+    frame / Math.max(1, duration) * 840;
+
+  const active = f >= 165 && f < 225;
+
+  let state: InteractionState =
+    f >= 225 ? 'released' : 'resting';
+
+  let lift = 0;
+  let grip = 0;
+
+  if (active) {
+
+    if (f < 177) {
+
+      state = 'reaching';
+      grip = smooth(f, 165, 177);
+
+    } else if (f < 189) {
+
+      state = 'lifting';
+      grip = 1;
+      lift = smooth(f, 177, 189);
+
+    } else if (f < 207) {
+
+      state = 'holding';
+      grip = 1;
+      lift = 1;
+
+    } else if (f < 219) {
+
+      state = 'lowering';
+      grip = 1;
+      lift = 1 - smooth(f, 207, 219);
+
+    } else {
+
+      state = 'released';
+      grip = 1 - smooth(f, 219, 225);
+
+    }
+
+  }
+
+  const bagPosition: Vec3 = [
+    BAG_POSITION[0],
+    BAG_POSITION[1] + lift * .48,
+    BAG_POSITION[2]
+  ];
+
+  const handleX = bagPosition[0];
+
+  const handleY =
+    bagPosition[1] + HANDLE_HEIGHT;
+
+  // Convert the 3D handle position
+  // into Noa's 400 x 600 SVG coordinates.
+
+  const targetX =
+    200 +
+    (handleX - character.x) / SVG_SCALE;
+
+  const targetY =
+    300 -
+    (
+      handleY -
+      character.y -
+      PLANE_CENTER_Y
+    ) / SVG_SCALE;
+
+  const handPose: HandPose | undefined =
+    active
+      ? {
+          x: mix(301, targetX, grip),
+          y: mix(365, targetY, grip)
+        }
+      : undefined;
+
+  return {
+    active,
+    state,
+    handPose,
+    bagPosition,
+    bagRotation: [0, 0, 0] as Vec3,
+    handlePosition: [
+      handleX,
+      handleY,
+      bagPosition[2]
+    ] as Vec3
+  };
+
+}
+import React from 'react';
+import {AbsoluteFill,useCurrentFrame,useVideoConfig} from 'remotion';
+import {ThreeCanvas} from '@remotion/three';
+import {useThree} from '@react-three/fiber';
+import {NoaHybrid} from './characters/noa/NoaHybrid';
+import {Vehicle} from './TrafficWorldPreview';
+type V=[number,number,number];
+const clamp=(x:number)=>Math.max(0,Math.min(1,x));
+const ease=(x:number)=>{const u=clamp(x);return u*u*(3-2*u)};
+function B({p,s,c}:{p:V;s:V;c:string}){return <mesh position={p} castShadow receiveShadow><boxGeometry args={s}/><meshStandardMaterial color={c}/></mesh>}
+function Worker({p,t,c,walking=false,carry=false,yaw=0}:{p:V;t:number;c:string;walking?:boolean;carry?:boolean;yaw?:number}){return <group position={p} rotation={[0,yaw,0]}><mesh position={[0,1.28,0]}><sphereGeometry args={[.19,12,8]}/><meshStandardMaterial color="#e6bd98"/></mesh><B p={[0,.88,0]} s={[.36,.48,.26]} c={c}/>{[-1,1].map(i=><React.Fragment key={i}><group position={[i*.1,.62,0]} rotation={[walking?Math.sin(t*10)*i*.55:0,0,0]}><B p={[0,-.28,0]} s={[.14,.56,.15]} c="#384653"/></group><group position={[i*.23,1,0]} rotation={[carry?-1.2:walking?Math.sin(t*10)*i*.4:-.4+Math.sin(t*4)*.3,0,i*.1]}><B p={[0,-.22,0]} s={[.12,.44,.12]} c={c}/></group></React.Fragment>)}{carry&&<B p={[0,.85,.36]} s={[.45,.28,.32]} c="#c59b67"/>}</group>}
+function Delivery({x,t,school=false}:{x:number;t:number;school?:boolean}){const arrival=ease(t/2);const u=ease((t-2)/3);return <group position={[x,0,0]}><Vehicle x={-5+5*arrival} z={2.8} d={5*arrival} kind={school?'bus':'delivery'} t={t}/><B p={[0,.08,-2]} s={[6,.16,4]} c="#d5d8d1"/><B p={[0,1.6,-4]} s={[6,3.2,.2]} c={school?'#e6c78e':'#e4eeeb'}/><B p={[-3,1.6,-2]} s={[.2,3.2,4]} c="#b4c7c9"/><B p={[0,.65,-2.8]} s={[2,.15,.8]} c="#a58a70"/>{school?<B p={[0,2,-3.85]} s={[2.8,1.1,.08]} c="#385f52"/>:<><B p={[2,.5,-2.5]} s={[1,.35,1.8]} c="#8faab0"/><B p={[2,.75,-2.5]} s={[1,.2,1.8]} c="#f5f5ef"/><B p={[0,2,-3.85]} s={[.8,.2,.08]} c="#d14e56"/><B p={[0,2,-3.8]} s={[.2,.8,.08]} c="#d14e56"/></>}{t>=2&&<Worker p={[0,0,1.8-4*u]} t={t} c={school?'#537ca6':'#73a9ae'} walking={t<5} carry={t<5} yaw={Math.PI}/>}<Worker p={[1,0,-2]} t={t} c="#f1eee4"/>{t>=5&&<B p={[0,.88,-2.8]} s={[.45,.28,.32]} c="#c59b67"/>}{school&&t>=5&&[0,1,2].map(i=><B key={i} p={[-.7+i*.3,.78,-2.8]} s={[.24,.09,.32]} c="#557fa9"/>)}</group>}
+function Build({x,t,river=false}:{x:number;t:number;river?:boolean}){const swing=Math.sin(t*2);return <group position={[x,0,-2]}><B p={[0,.02,-1]} s={[7,.1,5]} c={river?'#559bb7':'#c5ab83'}/><group position={[-2,0,1]}><B p={[0,.28,0]} s={[1.5,.45,.9]} c="#38434a"/><group rotation={[0,swing*.35,0]}><B p={[0,.75,0]} s={[1.1,.6,.8]} c="#e4ab36"/><B p={[0,1.12,0]} s={[.65,.4,.65]} c="#496d80"/><group position={[.45,.8,0]} rotation={[0,0,.55+swing*.25]}><B p={[.65,0,0]} s={[1.3,.2,.22]} c="#e4ab36"/><group position={[1.25,0,0]} rotation={[0,0,-1.1]}><B p={[.45,0,0]} s={[.9,.17,.2]} c="#e4ab36"/><B p={[.9,-.15,0]} s={[.4,.4,.5]} c="#997039"/></group></group></group></group>{Array.from({length:6},(_,i)=>{const h=ease((t-i*.65)/1.5);return h>0?<B key={i} p={[-2.5+i,.55*h,river?-.5:-2]} s={[.94,1.1*h,.6]} c="#aeb9bd"/>:null})}<Worker p={[2.5-1.5*ease(t/3),0,1.5]} t={t} c="#e5a33c" walking={t<3} carry={t<3} yaw={-Math.PI/2}/><Worker p={[2.8,0,.2]} t={t} c="#e5a33c"/></group>}
+function Camera({x}:{x:number}){const {camera}=useThree();camera.position.set(x+1.2,4.3,9.5);camera.lookAt(x,1,-.6);camera.updateMatrixWorld();return null;}
+export function EnvironmentalActivitiesPreview(){const frame=useCurrentFrame();const {fps,width,height}=useVideoConfig();const t=frame/fps;const k=Math.min(3,Math.floor(t/7));const local=t-k*7;const x=-12+8*(k+(k<3?ease((local-5.5)/1.5):0));return <AbsoluteFill><ThreeCanvas width={width} height={height} shadows camera={{fov:48,near:.1,far:100}}><Camera x={x}/><color attach="background" args={['#bedce7']}/><ambientLight intensity={1.3}/><directionalLight position={[0,12,8]} intensity={2}/><B p={[0,-.2,0]} s={[42,.4,18]} c="#91ac79"/><B p={[0,.02,2.8]} s={[40,.08,2]} c="#566574"/><B p={[0,.04,1]} s={[40,.08,1.2]} c="#d5c8b6"/><Delivery x={-12} t={clamp(t/7)*7}/><Delivery x={-4} t={clamp((t-7)/7)*7} school/><Build x={4} t={clamp((t-14)/7)*7}/><Build x={12} t={clamp((t-21)/7)*7} river/><group position={[x-1.4,0,1]}><NoaHybrid frame={frame} fps={fps} motion={local>5.5&&k<3?'walk':'idle'} emotion="hopeful" speakingEnabled={false}/></group></ThreeCanvas><div style={{position:'absolute',top:65,left:35,right:35,textAlign:'center',fontFamily:'Arial',fontSize:44,fontWeight:900,color:'white',textShadow:'0 2px 8px #263449'}}>{['MEDICAL SUPPLIES','SCHOOL RESOURCES','CONSTRUCTION','FLOOD PROTECTION'][k]}</div></AbsoluteFill>}
+
+import React, {
+  useEffect,
+  useMemo,
+} from 'react';
+
+import { renderToStaticMarkup } from 'react-dom/server';
+
+import {
+  CanvasTexture,
+  SRGBColorSpace,
+  LinearFilter,
+  DoubleSide,
+} from 'three';
+
+import {
+  delayRender,
+  continueRender,
+  cancelRender,
+} from 'remotion';
+
+import { Noa2D } from './Noa2D';
+import type { PropType } from '../../Props';
+import { getCharacter } from '../core/CharacterRegistry';
+
+import { getLipSync } from '../../LipSync';
+
+import speech from '../../speech.json';
+
+// NOA V1.7.2 - HYBRID CHARACTER BRIDGE
+
+export const CharacterViewContext = React.createContext(0);
+
+type NoaHybridProps = {
+  handPose?: {x: number; y: number};
+  prop?: PropType;
+  frame: number;
+  globalFrame?: number;
+  syncWords?: typeof speech.words;
+  fps?: number;
+  emotion?: string;
+  motion?: string;
+  speakingEnabled?: boolean;
+  color?: string;
+  characterId?: string;
+};
+
+export function NoaHybrid({
+  handPose,
+  prop = 'none',
+  frame,
+  globalFrame = frame,
+  syncWords,
+  fps = 30,
+  emotion = 'neutral',
+  motion = 'idle',
+  speakingEnabled = true,
+  characterId,
+  color,
+}: NoaHybridProps) {
+
+  const viewYaw = React.useContext(CharacterViewContext);
+
+  // REAL NARRATION LIP-SYNC
+
+  const lip = getLipSync(
+    globalFrame,
+    fps,
+    syncWords ?? (speech.ready ? speech.words : [])
+  );
+
+  // HIGH RESOLUTION CHARACTER CANVAS
+
+  const canvas = useMemo(() => {
+
+    const element =
+      document.createElement('canvas');
+
+    element.width = 800;
+    element.height = 1200;
+
+    return element;
+
+  }, []);
+
+  // THREE.JS CHARACTER TEXTURE
+
+  const texture = useMemo(() => {
+
+    const result = new CanvasTexture(canvas);
+
+    result.colorSpace = SRGBColorSpace;
+
+    result.minFilter = LinearFilter;
+    result.magFilter = LinearFilter;
+
+    result.generateMipmaps = false;
+
+    return result;
+
+  }, [canvas]);
+
+  // GENERATE THE ANIMATED SVG
+
+  const svg = useMemo(() => {
+
+    let markup = renderToStaticMarkup(
+
+   <Noa2D viewYaw={viewYaw} handPose={handPose}
+  character={characterId ? getCharacter(characterId) : undefined}
+  frame={frame}
+  fps={fps}
+  emotion={emotion}
+  motion={motion}
+  speaking={speakingEnabled && lip.speaking}
+  mouthOpen={lip.height}
+  mouthWidth={syncWords ? lip.width : undefined}
+  prop={prop}
+/>
+
+    );
+
+    markup = markup.replace(
+      'width="100%"',
+      'width="800"'
+    );
+
+    markup = markup.replace(
+      'height="100%"',
+      'height="1200"'
+    );
+
+    // OPTIONAL SUPPORTING CHARACTER COLOR
+
+    if (color) {
+
+      markup = markup.replace(
+        /#4B6587/gi,
+        color
+      );
+
+    }
+
+    return markup;
+
+       }, [
+    frame,
+    fps,
+    emotion,
+    motion,
+    speakingEnabled,
+    lip.speaking,
+    lip.height,
+    lip.width, syncWords,
+    color,
+    characterId, prop, handPose, viewYaw]);
+
+  // CONVERT SVG INTO THREE.JS TEXTURE
+
+  useEffect(() => {
+
+    const handle = delayRender(
+      'Drawing Noa hybrid character'
+    );
+
+    let finished = false;
+
+    const finish = () => {
+
+      if (!finished) {
+
+        finished = true;
+        continueRender(handle);
+
+      }
+
+    };
+
+    const context = canvas.getContext('2d');
+
+    if (!context) {
+
+      finish();
+      return;
+
+    }
+
+    const image = new Image();
+
+    image.onload = () => {
+
+      if (finished) return;
+
+      context.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      context.drawImage(
+        image,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      texture.needsUpdate = true;
+
+      finish();
+
+    };
+
+    image.onerror = () => {
+
+      if (finished) return;
+
+      finish();
+
+      cancelRender(
+        new Error('Unable to draw Noa SVG')
+      );
+
+    };
+
+    image.src =
+      'data:image/svg+xml;charset=utf-8,'
+      + encodeURIComponent(svg);
+
+    return () => {
+
+      image.onload = null;
+      image.onerror = null;
+
+      finish();
+
+    };
+
+  }, [svg, canvas, texture]);
+
+  // CLEAN UP TEXTURE
+
+  useEffect(() => {
+
+    return () => {
+
+      texture.dispose();
+
+    };
+
+  }, [texture]);
+
+  return (
+
+    <group>
+
+      {/* SOFT GROUND CONTACT SHADOW */}
+
+      <mesh
+        position={[0, 0.015, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}
+        scale={[1, 0.5, 1]}
+      >
+
+        <circleGeometry args={[0.38, 48]} />
+
+        <meshBasicMaterial
+          color="#151515"
+          transparent
+          opacity={0.18}
+          depthWrite={false}
+        />
+
+      </mesh>
+
+      {/* ANIMATED 2D CHARACTER IN 3D WORLD */}
+
+      <mesh
+        position={[0, 0.98, 0]} castShadow
+      >
+
+        <planeGeometry args={[1.6, 2.4]} />
+
+        <meshStandardMaterial
+          roughness={0.8}
+          metalness={0}
+          emissive="#ffffff"
+          emissiveMap={texture}
+          emissiveIntensity={0.48}
+          map={texture}
+          transparent
+          alphaTest={0.02}
+          side={DoubleSide}
+          toneMapped={false}
+        />
+
+      </mesh>
+
+    </group>
+
+  );
+
+}
