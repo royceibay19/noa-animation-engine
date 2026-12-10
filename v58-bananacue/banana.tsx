@@ -73,7 +73,8 @@ export function Saba({at = [0, 0, 0], turn = [0, 0, 0], scale = 1, seed = 1, coa
   const g = shape(seed % 6), s = skin(seed % 6);
   return <group position={at} rotation={turn} scale={scale}>
     <mesh scale={[1.04, .86, .86]} geometry={g} castShadow receiveShadow>
-      <meshPhysicalMaterial map={coat > .05 ? s.map : null} color={coat > .05 ? '#ffffff' : '#F6DC8C'} bumpMap={s.bump} bumpScale={3.2}
+      {/* the key makes a new material when the skin appears: adding a texture to a drawn material leaves it plain white */}
+      <meshPhysicalMaterial key={coat > .05 ? 'glazed' : 'plain'} map={coat > .05 ? s.map : null}color={coat > .05 ? '#ffffff' : '#F6DC8C'} bumpMap={s.bump} bumpScale={3.2}
         roughness={.62 - .2 * coat} clearcoat={.85 * coat} clearcoatRoughness={.24} envMapIntensity={.42} specularIntensity={.5} />
     </mesh>
   </group>;
