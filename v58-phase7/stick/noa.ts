@@ -10,6 +10,8 @@ export const VIEWS = ['front', 'side', 'back'] as const;
 export type DesignId = typeof DESIGNS[number];
 export type Face = typeof FACES[number];
 export type View = typeof VIEWS[number];
+/** The design the user picked from the three options. */
+export const NOA_DESIGN: DesignId = 'b';
 export type NoaOpts = {design: DesignId; view: View; face: Face; pose?: Pose; mouthOpen?: number; facing?: 1 | -1};
 
 const INK = '#1C1818', HAIR = '#2E2420', HAIR_LIGHT = '#5A463C', SHIRT = '#4B6587', TRIM = '#8CB4D0', STAR = '#FFE5AA';
