@@ -14,12 +14,12 @@ import {Captions} from './Overlays';
 
 register4e();
 
-/** Each place: the set to draw, where Noa stands in it, and whether the sky is visible. */
-export const PLACES: Record<string, {key: string; spot: [number, number]; outdoor: boolean}> = {
+/** Each place: the set to draw, where Noa stands in it, the height of the floor there (measured from the set), and whether the sky is visible. */
+export const PLACES: Record<string, {key: string; spot: [number, number]; floor?: number; outdoor: boolean}> = {
   work: {key: 'flood_control_site/default@4e', spot: [0, .5], outdoor: true},
   home: {key: 'family_kitchen/table@4e', spot: [0, .9], outdoor: false},
-  store: {key: 'sari_sari_store/default@4e', spot: [0, .8], outdoor: true},
-  street: {key: 'barangay_street/doorstep@4e', spot: [0, .8], outdoor: true},
+  store: {key: 'sari_sari_store/default@4e', spot: [0, .8], floor: .125, outdoor: true},
+  street: {key: 'barangay_street/doorstep@4e', spot: [0, .8], floor: .125, outdoor: true},
   office: {key: 'gov_office/office_floor', spot: [0, .9], outdoor: false},
   mind: {key: 'mind_space/stage@4e', spot: [0, .4], outdoor: false},
 };
@@ -76,7 +76,7 @@ function NoaPanel({svg}: {svg: string}) {
   useEffect(() => () => texture.dispose(), [texture]);
   return <group>
     <mesh position={[0, .015, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, .5, 1]}><circleGeometry args={[.4, 32]} /><meshBasicMaterial color="#151515" transparent opacity={.28} depthWrite={false} /></mesh>
-    <mesh position={[0, .98, 0]} castShadow>
+    <mesh position={[0, 1.05, 0]} castShadow>
       <planeGeometry args={[1.6, 2.4]} />
       <meshBasicMaterial map={texture} transparent alphaTest={.1} side={DoubleSide} toneMapped={false} />
     </mesh>
@@ -99,17 +99,17 @@ function Stool({x, z}: {x: number; z: number}) {
 }
 
 function World({s}: {s: FrameState}) {
-  const place = PLACES[s.scene.place], [sx, sz] = place.spot, root = s.pose.root, c = s.camera;
+  const place = PLACES[s.scene.place], [sx, sz] = place.spot, floor = place.floor ?? 0, root = s.pose.root, c = s.camera;
   const svg = noaSvg({design: NOA_DESIGN, view: s.view, face: s.face, pose: s.pose, mouthOpen: s.mouthOpen, facing: s.facing, prop: s.prop});
   return <>
     <Camera pos={[sx + c.pos[0], c.pos[1], sz + c.pos[2]]} look={[sx + c.look[0], c.look[1], sz + c.look[2]]} fov={c.fov} />
     <Sky color={place.outdoor ? SKY[s.scene.time] : '#241d1a'} />
     <Light time={s.scene.time} x={sx} z={sz} />
     <EnvSet locKey={place.key} seed={11} ctx={{timeOfDay: s.scene.time, weather: 'clear'}} t={s.local / 30} quality={{rain: 0, anims: true}} target={[sx, .95, sz]} />
-    {place.outdoor && s.scene.time !== 'night' && <LeafShade x={sx} z={sz} t={s.local / 30} />}
+    {place.outdoor && s.scene.time !== 'night' && <group position={[0, floor, 0]}><LeafShade x={sx} z={sz} t={s.local / 30} /></group>}
     {s.scene.place === 'mind' && <Glow x={sx} z={sz} />}
-    {s.scene.action === 'sit' && <Stool x={sx} z={sz - .28} />}
-    <group position={[sx + root[0], root[1], sz + root[2]]} scale={NOA_SCALE}><NoaPanel svg={svg} /></group>
+    {s.scene.action === 'sit' && <group position={[0, floor, 0]}><Stool x={sx} z={sz - .28} /></group>}
+    <group position={[sx + root[0], floor + root[1], sz + root[2]]} scale={NOA_SCALE}><NoaPanel svg={svg} /></group>
   </>;
 }
 

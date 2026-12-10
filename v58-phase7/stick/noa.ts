@@ -1,6 +1,6 @@
 // Noa as a big-head stickman: one pure function that returns an SVG string (400 x 600 drawing, 800 x 1200 texture).
 // Same skeleton as the approved rig (m3/rig/skeleton.ts), so the V5.5 performer's Pose drives it. No React: testable in Node.
-// Brand kept from the approved Noa: white head, swept hair tuft, star on the shirt, blue wardrobe colours.
+// Brand kept from the approved Noa (skin changed to moreno at the user's request): swept hair tuft, star on the shirt, blue wardrobe colours.
 import {REST, mirror} from '../../m3/rig/skeleton.ts';
 import type {Pose} from '../../v55/rig/performer55.ts';
 
@@ -14,6 +14,7 @@ export type View = typeof VIEWS[number];
 export const NOA_DESIGN: DesignId = 'b';
 export type NoaOpts = {design: DesignId; view: View; face: Face; pose?: Pose; mouthOpen?: number; facing?: 1 | -1; prop?: string | null};
 
+const SKIN = '#BA7A4E', SKIN_LIGHT = '#D39A6C', SKIN_DARK = '#975D38';   // Filipino moreno
 const INK = '#1C1818', HAIR = '#2E2420', HAIR_LIGHT = '#5A463C', SHIRT = '#4B6587', TRIM = '#8CB4D0', STAR = '#FFE5AA';
 const f = (n: number) => +n.toFixed(2);
 type Pt = {x: number; y: number};
@@ -27,12 +28,24 @@ const curve = (l: Bone) => `M${f(l.root.x)} ${f(l.root.y)} Q${f(l.ctrl.x)} ${f(l
 const SIDES = ['L', 'R'] as const;
 
 // ---------------------------------------------------------------- limbs
+/** The rig draws legs as bowed curves and keeps the knees slightly slack when standing. Here each leg is thigh + shin:
+ *  a small bend (under SLACK) is drawn straight, a real bend (walking, sitting) fades in fully by twice that. */
+const SLACK = 15;
+function kneeOf(l: Bone): Pt {
+  const mid = {x: (l.root.x + l.end.x) / 2, y: (l.root.y + l.end.y) / 2}, dx = l.joint.x - mid.x, dy = l.joint.y - mid.y;
+  const k = Math.max(0, Math.min(1, (Math.hypot(dx, dy) - SLACK) / SLACK));
+  return {x: mid.x + dx * k, y: mid.y + dy * k};
+}
 function legs(pose?: Pose) {
   const ls = pose?.legs ?? REST_LEGS;
-  return SIDES.map(s => `<path d="${curve(ls[s])}" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/>`
-    + `<ellipse cx="${f(ls[s].end.x + (s === 'L' ? -8 : 8))}" cy="${f(ls[s].end.y + 3)}" rx="18" ry="8" fill="${INK}"/>`).join('');
+  return SIDES.map(s => {
+    const l = ls[s], knee = kneeOf(l);
+    return `<path data-leg="${s}" d="M${f(l.root.x)} ${f(l.root.y)} L${f(knee.x)} ${f(knee.y)} L${f(l.end.x)} ${f(l.end.y)}" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`
+      + `<circle data-knee="${s}" cx="${f(knee.x)}" cy="${f(knee.y)}" r="7.5" fill="${INK}"/>`
+      + `<ellipse cx="${f(l.end.x + (s === 'L' ? -8 : 8))}" cy="${f(l.end.y + 3)}" rx="18" ry="8" fill="${INK}"/>`;
+  }).join('');
 }
-const hand = (p: Pt) => `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="14" fill="#FFF5E8" stroke="${INK}" stroke-width="6"/>`;
+const hand = (p: Pt) => `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="14" fill="${SKIN}" stroke="${INK}" stroke-width="6"/>`;
 function arms(pose: Pose | undefined, sleeve: string, long: boolean) {
   const as = pose?.arms ?? REST_ARMS;
   return SIDES.map(s => {
@@ -115,11 +128,11 @@ function head(o: NoaOpts) {
     : x.mouth;
   return `<g transform="rotate(${f(pose?.headTilt ?? 0)},200,215)">`
     + `${HEAD} fill="url(#face-${d})" stroke="${INK}" stroke-width="9"/>`
-    + `<path d="M116 168 Q136 220 214 220 Q140 232 116 168 Z" fill="#B49A86" opacity=".22"/>`
+    + `<path d="M116 168 Q136 220 214 220 Q140 232 116 168 Z" fill="#5E341C" opacity=".22"/>`
     + `<path d="M278 104 Q294 140 280 182" fill="none" stroke="#FFC978" stroke-width="7" stroke-linecap="round" opacity=".85"/>`
     + HAIRDO[d]
     + `<g transform="translate(${f((pose?.yaw ?? 0) * 24)},0)">${x.brows}${x.eyes}${mouth}`
-    + `<ellipse cx="143" cy="174" rx="13" ry="7" fill="#F29C8A" opacity=".45"/><ellipse cx="257" cy="174" rx="13" ry="7" fill="#F29C8A" opacity=".45"/></g></g>`;
+    + `<ellipse cx="143" cy="174" rx="13" ry="7" fill="#C9503F" opacity=".32"/><ellipse cx="257" cy="174" rx="13" ry="7" fill="#C9503F" opacity=".32"/></g></g>`;
 }
 
 // ---------------------------------------------------------------- back of the head (no face)
@@ -153,8 +166,8 @@ function headSide(o: NoaOpts) {
   return `<g transform="rotate(${f(o.pose?.headTilt ?? 0)},200,215)"><g transform="${flip}">`
     + `<path d="${SIDE_SKULL}" fill="url(#face-${d})" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>`
     + `<path d="${SIDE_HAIR}" fill="url(#hair-${d})" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`
-    + `<path d="M178 150 Q160 142 162 164 Q166 178 182 172" fill="#FFF5E8" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`
-    + line(x.brow) + eye + mouth + `<ellipse cx="232" cy="176" rx="12" ry="7" fill="#F29C8A" opacity=".45"/></g></g>`;
+    + `<path d="M178 150 Q160 142 162 164 Q166 178 182 172" fill="${SKIN}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`
+    + line(x.brow) + eye + mouth + `<ellipse cx="232" cy="176" rx="12" ry="7" fill="#C9503F" opacity=".32"/></g></g>`;
 }
 
 // ---------------------------------------------------------------- things held in the screen-right hand
@@ -171,7 +184,7 @@ function held(o: NoaOpts) {
   return `<g transform="translate(${f(a.x)},${f(a.y - 6)})">${HELD[o.prop]}</g>` + hand({x: a.x - 12, y: a.y + 6});
 }
 
-const defs = (d: DesignId) => `<defs><radialGradient id="face-${d}" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#FFF5E8"/><stop offset="1" stop-color="#E2D0BC"/></radialGradient>`
+const defs = (d: DesignId) => `<defs><radialGradient id="face-${d}" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="${SKIN_LIGHT}"/><stop offset=".62" stop-color="${SKIN}"/><stop offset="1" stop-color="${SKIN_DARK}"/></radialGradient>`
   + `<linearGradient id="hair-${d}" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${HAIR_LIGHT}"/><stop offset=".5" stop-color="${HAIR}"/><stop offset="1" stop-color="#171110"/></linearGradient></defs>`;
 
 export function noaSvg(o: NoaOpts): string {

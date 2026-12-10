@@ -1,3 +1,4 @@
+import {stateAt} from '../state.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {noaSvg, DESIGNS, FACES, VIEWS} from '../noa.ts';
@@ -43,4 +44,35 @@ test('each held thing is drawn in the hand', () => {
   const plain = noaSvg({design: 'b', view: 'front', face: 'neutral'});
   const held = ['envelope', 'wallet', 'bill', 'paper', 'coin'].map(prop => noaSvg({design: 'b', view: 'front', face: 'neutral', prop}));
   assert.equal(new Set([plain, ...held]).size, 6);
+});
+
+/** The two legs as drawn: hip, knee, foot. */
+const legsOf = svg => [...svg.matchAll(/data-leg="[LR]" d="M(\S+) (\S+) L(\S+) (\S+) L(\S+) (\S+)"/g)].map(m => m.slice(1).map(Number));
+/** How far the knee sits from the straight line between hip and foot. */
+const bend = ([hx, hy, kx, ky, fx, fy]) => Math.abs((fx - hx) * (ky - hy) - (fy - hy) * (kx - hx)) / Math.hypot(fx - hx, fy - hy);
+const posed = (action, view = 'front') => {
+  const video = {frames: 75, scenes: [{say: '', place: 'home', time: 'day', action, view, face: 'neutral', prop: null, camera: 'push-in', transition: 'cut', effects: [], card: null, split: null, from: 0, to: 75, words: []}]};
+  return Array.from({length: 75}, (_, f) => noaSvg({design: 'b', view, face: 'neutral', pose: stateAt(video, f).pose}));
+};
+
+test('legs are two straight bones with a knee when standing', () => {
+  for (const svg of [noaSvg({design: 'b', view: 'front', face: 'neutral'}), ...posed('idle')]) {
+    const legs = legsOf(svg);
+    assert.equal(legs.length, 2);
+    for (const l of legs) assert.ok(bend(l) < 4, `knee is ${bend(l).toFixed(1)} off straight`);
+  }
+  assert.equal((noaSvg({design: 'b', view: 'front', face: 'neutral'}).match(/data-knee/g) ?? []).length, 2);
+});
+
+test('the knees still bend when walking', () => {
+  assert.ok(Math.max(...posed('walk-across', 'side').flatMap(svg => legsOf(svg).map(bend))) > 8);
+});
+
+test('head and hands are moreno in every view', () => {
+  for (const view of VIEWS) {
+    const svg = noaSvg({design: 'b', view, face: 'neutral'});
+    assert.doesNotMatch(svg, /#FFF5E8|#E2D0BC/i, view);
+    assert.match(svg, /<circle[^>]*r="14" fill="#BA7A4E"/, view);
+    assert.match(svg, /id="face-b"[\s\S]*#BA7A4E/, view);
+  }
 });
