@@ -80,12 +80,26 @@ export const LOGOS = {
     {d: 'M40 74 V28 H54 Q68 28 68 40 Q68 52 54 52 H40', stroke: INK, width: 7},
     {d: 'M30 36 H74 M30 45 H74', stroke: INK, width: 4},
   ],
+  fish: [
+    {d: 'M14 50 Q38 20 66 50 Q38 80 14 50 Z', fill: '#5DADE2', stroke: INK, width: 5},
+    {d: 'M66 50 L88 32 V68 Z', fill: '#5DADE2', stroke: INK, width: 5},
+    {d: circle(30, 45, 4), fill: INK},
+  ],
+  ring: [
+    {d: circle(50, 60, 24), stroke: '#E0A20F', width: 11},
+    {d: 'M36 26 H64 L72 36 L50 52 L28 36 Z', fill: '#7FD4F0', stroke: INK, width: 4},
+  ],
+  ball: [   // basketball
+    {d: circle(50, 50, 36), fill: '#E67E22', stroke: INK, width: 5},
+    {d: 'M50 14 V86 M14 50 H86 M24 24 Q46 50 24 76 M76 24 Q54 50 76 76', stroke: INK, width: 4},
+  ],
 } satisfies Record<string, Shape[]>;
 export type LogoId = keyof typeof LOGOS;
 
 const RULES: [RegExp, LogoId][] = [
   [/SARI-SARI/, 'store'], [/KARINDERYA/, 'food'], [/VULCANIZ/, 'tire'], [/E-LOAD/, 'phone'], [/CUBAO|QUIAPO/, 'jeep'],
   [/FISHBALL/, 'fishball'], [/PIYESTA/, 'fiesta'], [/VOTE/, 'vote'], [/PUBLIC SERVICE/, 'office'], [/NOW SERVING/, 'ticket'],
+  [/KAINAN/, 'food'], [/PALENGKE/, 'fish'], [/SANGLAAN/, 'ring'], [/SAKAYAN/, 'jeep'], [/LIGA/, 'ball'], [/BARANGAY HALL/, 'office'],
   [/GUSALI/, 'hardhat'], [/BAHAY/, 'house'], [/TINDAHAN/, 'tag'], [/LOAN/, 'coin'],
 ];
 export const logoFor = (text: string): LogoId | null => RULES.find(([re]) => re.test(text.toUpperCase()))?.[1] ?? null;

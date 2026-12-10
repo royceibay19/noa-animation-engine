@@ -16,8 +16,8 @@ export async function openRenderer() {
     async video(inputProps, outputLocation, {scale = 1, concurrency = 2, frameRange, onProgress, id} = {}) {
       await api.renderMedia({composition: await compose(inputProps, id), serveUrl, inputProps, codec: 'h264', scale, concurrency, outputLocation, frameRange, onProgress, browserExecutable: CHROME, timeoutInMilliseconds: 120000});
     },
-    async still(inputProps, frame, output, {scale = 1} = {}) {
-      await api.renderStill({composition: await compose(inputProps), serveUrl, inputProps, frame, scale, output, browserExecutable: CHROME, timeoutInMilliseconds: 120000});
+    async still(inputProps, frame, output, {scale = 1, id} = {}) {
+      await api.renderStill({composition: await compose(inputProps, id), serveUrl, inputProps, frame, scale, output, browserExecutable: CHROME, timeoutInMilliseconds: 120000});
     },
   };
 }

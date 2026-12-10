@@ -13,7 +13,7 @@ export type View = typeof VIEWS[number];
 /** The design the user picked from the three options. */
 export const NOA_DESIGN: DesignId = 'b';
 /** The people of a story. All are the same stick figure; they differ in size, hair and clothes. */
-export const WHO = ['noa', 'baby', 'child', 'teen', 'woman', 'man', 'lola'] as const;
+export const WHO = ['noa', 'baby', 'child', 'teen', 'woman', 'man', 'lola', 'jun', 'liza', 'bea', 'nena', 'rico'] as const;
 export type Who = typeof WHO[number];
 export type NoaOpts = {design: DesignId; view: View; face: Face; pose?: Pose; mouthOpen?: number; facing?: 1 | -1; prop?: string | null; who?: Who; shirt?: string};
 
@@ -189,7 +189,7 @@ function held(o: NoaOpts) {
 }
 
 // ---------------------------------------------------------------- the other people
-type Other = {size: number; head: number; shirt: string; hair: 'tuft' | 'short' | 'pony' | 'long' | 'cap' | 'bun'; hairColor: string; glasses?: boolean; apron?: boolean; towel?: boolean};
+type Other = {size: number; head: number; shirt: string; hair: 'tuft' | 'short' | 'pony' | 'long' | 'cap' | 'bun'; hairColor: string; glasses?: boolean; apron?: boolean; towel?: boolean; tie?: boolean};
 export const PEOPLE: Record<Exclude<Who, 'noa'>, Other> = {
   baby: {size: .48, head: 1.18, shirt: '#8FD0E0', hair: 'tuft', hairColor: '#2A1B12'},
   child: {size: .68, head: 1.08, shirt: '#F2B134', hair: 'short', hairColor: '#1F140E'},
@@ -197,6 +197,12 @@ export const PEOPLE: Record<Exclude<Who, 'noa'>, Other> = {
   woman: {size: .97, head: .95, shirt: '#D9534F', hair: 'long', hairColor: '#1F140E', apron: true},
   man: {size: 1.02, head: .95, shirt: '#4E9A6B', hair: 'cap', hairColor: '#1F140E', towel: true},
   lola: {size: .86, head: .97, shirt: '#9B6FB0', hair: 'bun', hairColor: '#CFCBC3', glasses: true},
+  // the story cast
+  jun: {size: 1.03, head: .96, shirt: '#2F6DB0', hair: 'short', hairColor: '#171009', towel: true},
+  liza: {size: .96, head: .95, shirt: '#E76F7A', hair: 'long', hairColor: '#241308'},
+  bea: {size: .66, head: 1.1, shirt: '#F58FB8', hair: 'pony', hairColor: '#171009'},
+  nena: {size: .93, head: .98, shirt: '#2E9E8F', hair: 'bun', hairColor: '#2B1A12', apron: true},
+  rico: {size: 1.0, head: .94, shirt: '#F7F7F2', hair: 'short', hairColor: '#171009', glasses: true, tie: true},
 };
 const shape = (d: string, fill: string) => `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
 const blob = (x: number, y: number, rx: number, ry: number, fill: string) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="7"/>`;
@@ -234,6 +240,7 @@ function headOther(o: NoaOpts, p: Other) {
 function bodyOther(view: View, p: Other) {
   let b = `<path d="${BELL}" fill="${p.shirt}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="${SHADE}" fill="#000" opacity=".15"/>`;
   if (p.apron && view !== 'back') b += shape('M166 282 H234 L250 386 H150 Z', '#F3E2B3');
+  if (p.tie && view !== 'back') b += shape('M190 222 H210 L216 316 L200 336 L184 316 Z', '#B8262F');
   if (p.towel) b += shape('M158 224 L182 220 L176 312 L154 308 Z', '#F4F1EA');
   return view === 'side' ? `<g transform="translate(200,0) scale(.76,1) translate(-200,0)">${b}</g>` : b;
 }

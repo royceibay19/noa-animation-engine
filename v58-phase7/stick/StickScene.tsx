@@ -63,8 +63,8 @@ function LeafShade({x, z, t}: {x: number; z: number; t: number}) {
 }
 
 /** The drawing is painted on a canvas and shown on a flat panel (same method as the approved V5.3 characters). */
-function NoaPanel({svg}: {svg: string}) {
-  const canvas = useMemo(() => {const c = document.createElement('canvas'); c.width = 800; c.height = 1200; return c;}, []);
+export function NoaPanel({svg}: {svg: string}) {
+  const canvas = useMemo(() => {const c = document.createElement('canvas'); c.width = 1200; c.height = 1800; return c;}, []);
   const texture = useMemo(() => {const t = new CanvasTexture(canvas); t.colorSpace = SRGBColorSpace; t.minFilter = LinearFilter; t.magFilter = LinearFilter; t.generateMipmaps = false; return t;}, [canvas]);
   useEffect(() => {
     const handle = delayRender('Drawing Noa');
@@ -73,7 +73,7 @@ function NoaPanel({svg}: {svg: string}) {
     const ctx = canvas.getContext('2d');
     if (!ctx) {finish(); return;}
     const img = new Image();
-    img.onload = () => {if (done) return; ctx.clearRect(0, 0, 800, 1200); ctx.drawImage(img, 0, 0, 800, 1200); texture.needsUpdate = true; finish();};
+    img.onload = () => {if (done) return; ctx.clearRect(0, 0, 1200, 1800); ctx.drawImage(img, 0, 0, 1200, 1800); texture.needsUpdate = true; finish();};
     img.onerror = () => {if (done) return; finish(); cancelRender(new Error('Unable to draw Noa'));};
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     return () => {img.onload = null; img.onerror = null; finish();};
