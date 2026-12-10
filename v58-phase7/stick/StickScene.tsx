@@ -28,14 +28,14 @@ export const PLACES: Record<string, {key: string; spot: [number, number]; floor?
   kalsada: {key: 'ph-street', spot: [0, 0], outdoor: true, wide: 1.55},   // wider view so the busy street shows
   mind: {key: 'mind_space/stage@4e', spot: [0, .4], outdoor: false},
 };
-const SKY: Record<string, string> = {day: '#bcd6e4', evening: '#e8a46a', night: '#17203a'};
+export const SKY: Record<string, string> = {day: '#bcd6e4', evening: '#e8a46a', night: '#17203a'};
 
-function Camera({pos, look, fov}: {pos: [number, number, number]; look: [number, number, number]; fov: number}) {
+export function Camera({pos, look, fov}: {pos: [number, number, number]; look: [number, number, number]; fov: number}) {
   const {camera} = useThree(); const c = camera as PerspectiveCamera;
   c.position.set(...pos); if (c.fov !== fov) {c.fov = fov; c.updateProjectionMatrix();}
   c.lookAt(...look); c.updateMatrixWorld(); return null;
 }
-function Sky({color}: {color: string}) {
+export function Sky({color}: {color: string}) {
   const {scene} = useThree();
   useLayoutEffect(() => {scene.background = new Color(color);}, [scene, color]);
   return null;
@@ -46,7 +46,7 @@ const LIGHT: Record<string, {sky: string; ground: string; fill: number; sun: str
   evening: {sky: '#ffd9b0', ground: '#6a4a3a', fill: .6, sun: '#ff9a4a', power: 2.9, height: 1.8},
   night: {sky: '#7f93c8', ground: '#1c2030', fill: .55, sun: '#8fa8ff', power: .7, height: 2.8},
 };
-function Light({time, x, z}: {time: string; x: number; z: number}) {
+export function Light({time, x, z}: {time: string; x: number; z: number}) {
   const l = LIGHT[time] ?? LIGHT.day;
   return <>
     <hemisphereLight args={[l.sky, l.ground, l.fill]} />
@@ -104,7 +104,7 @@ function Stool({x, z}: {x: number; z: number}) {
 }
 
 /** One of the other people, on the same kind of flat panel as Noa, sized for their age. */
-function Other({p}: {p: Passerby}) {
+export function Other({p}: {p: Passerby}) {
   const size = PEOPLE[p.who].size;
   const svg = noaSvg({design: NOA_DESIGN, who: p.who, shirt: p.shirt, view: p.view, face: p.face, facing: p.facing, pose: p.pose});
   return <group position={[p.x, 0, p.z]} scale={NOA_SCALE * size}><NoaPanel svg={svg} /></group>;
@@ -137,19 +137,24 @@ const GRADE: Record<string, {tint: string; amount: number; lift: string; vignett
   evening: {tint: '#ff7a1e', amount: .34, lift: '#160a06', vignette: .48},
   night: {tint: '#3550c8', amount: .3, lift: '#080a18', vignette: .58},
 };
-function Panel({s, width, height}: {s: FrameState; width: number; height: number}) {
-  const g = GRADE[s.scene.time] ?? GRADE.day, blur = s.blur * 22;
+/** The 3D canvas with the colour grade on top. */
+export function Stage({time, blur = 0, width, height, children}: {time: string; blur?: number; width: number; height: number; children: React.ReactNode}) {
+  const g = GRADE[time] ?? GRADE.day;
   return <div style={{position: 'relative', width, height, overflow: 'hidden', background: '#000'}}>
     <svg width="0" height="0" style={{position: 'absolute'}}><filter id="whip-blur" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur stdDeviation={`${blur.toFixed(1)} 0`} edgeMode="duplicate" /></filter></svg>
     <div style={{width, height, filter: `${blur > .5 ? 'url(#whip-blur) ' : ''}saturate(1.12) contrast(1.04)`}}>
       <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: .1, far: 80, position: [0, 1.35, 4.5]}}>
-        <World s={s} />
+        {children}
       </ThreeCanvas>
     </div>
     <AbsoluteFill style={{background: g.tint, opacity: g.amount, mixBlendMode: 'soft-light'}} />
     <AbsoluteFill style={{background: g.lift, mixBlendMode: 'screen'}} />
     <AbsoluteFill style={{background: `radial-gradient(ellipse 85% 70% at 50% 46%, transparent 55%, rgba(18,8,2,${g.vignette}) 100%)`}} />
   </div>;
+}
+
+function Panel({s, width, height}: {s: FrameState; width: number; height: number}) {
+  return <Stage time={s.scene.time} blur={s.blur * 22} width={width} height={height}><World s={s} /></Stage>;
 }
 
 function Shot({s}: {s: FrameState}) {

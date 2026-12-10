@@ -5,9 +5,9 @@ import {CatmullRomCurve3, DoubleSide, Shape, Vector3} from 'three';
 import {LogoSign} from './LogoSign';
 
 type V = [number, number, number];
-const Box = ({p, s, c, rot}: {p: V; s: V; c: string; rot?: V}) => <mesh position={p} rotation={rot} castShadow receiveShadow><boxGeometry args={s} /><meshStandardMaterial color={c} roughness={.85} /></mesh>;
-const Ball = ({p, r, c}: {p: V; r: number; c: string}) => <mesh position={p} castShadow><sphereGeometry args={[r, 16, 12]} /><meshStandardMaterial color={c} /></mesh>;
-const Wheel = ({p, r}: {p: V; r: number}) => <group position={p} rotation={[Math.PI / 2, 0, 0]}>
+export const Box = ({p, s, c, rot}: {p: V; s: V; c: string; rot?: V}) => <mesh position={p} rotation={rot} castShadow receiveShadow><boxGeometry args={s} /><meshStandardMaterial color={c} roughness={.85} /></mesh>;
+export const Ball = ({p, r, c}: {p: V; r: number; c: string}) => <mesh position={p} castShadow><sphereGeometry args={[r, 16, 12]} /><meshStandardMaterial color={c} /></mesh>;
+export const Wheel = ({p, r}: {p: V; r: number}) => <group position={p} rotation={[Math.PI / 2, 0, 0]}>
   <mesh castShadow><cylinderGeometry args={[r, r, .12, 24]} /><meshStandardMaterial color="#1d1d1d" /></mesh>
   <mesh position={[0, .065, 0]}><cylinderGeometry args={[r * .45, r * .45, .01, 20]} /><meshStandardMaterial color="#b9c0c4" /></mesh>
 </group>;
@@ -27,8 +27,8 @@ function Banderitas({y, z, t}: {y: number; z: number; t: number}) {
   </group>;
 }
 
-function Jeepney({x}: {x: number}) {
-  return <group position={[x, 0, -3.35]}>
+function Jeepney({x, z = -3.35}: {x: number; z?: number}) {
+  return <group position={[x, 0, z]}>
     <Box p={[0, .62, 0]} s={[1.75, .62, .8]} c="#d9dfe2" />
     <Box p={[-.08, 1.08, 0]} s={[1.5, .32, .78]} c="#d9dfe2" />
     <Box p={[-.08, 1.28, 0]} s={[1.62, .09, .86]} c="#f1c40f" />
@@ -99,17 +99,21 @@ function Clutter() {
   </group>;
 }
 
-export function PhStreet({t}: {t: number}) {
+/** `inBarangay`: the barangay already has the ground, and its houses are too close for the tricycle to pass. */
+export function PhStreet({t, inBarangay = false, driveTime = t}: {t: number; inBarangay?: boolean; driveTime?: number}) {
   return <group>
-    {/* Noa's sidewalk, the road, the far sidewalk */}
-    <Box p={[0, -.06, .9]} s={[12, .12, 5]} c="#c7baa0" />
-    <Box p={[0, -.09, -2.85]} s={[12, .12, 2.5]} c="#6d6864" />
-    <Box p={[0, -.06, -4.75]} s={[12, .12, 1.3]} c="#c7baa0" />
-    {[-2.4, -.8, .8, 2.4].map(x => <Box key={x} p={[x, -.025, -2.85]} s={[.7, .01, .08]} c="#e8e0c8" />)}
+    {!inBarangay && <group>
+      {/* Noa's sidewalk, the road, the far sidewalk */}
+      <Box p={[0, -.06, .9]} s={[12, .12, 5]} c="#c7baa0" />
+      <Box p={[0, -.09, -2.85]} s={[12, .12, 2.5]} c="#6d6864" />
+      <Box p={[0, -.06, -4.75]} s={[12, .12, 1.3]} c="#c7baa0" />
+      {[-2.4, -.8, .8, 2.4].map(x => <Box key={x} p={[x, -.025, -2.85]} s={[.7, .01, .08]} c="#e8e0c8" />)}
+    </group>}
     <Shops />
     {/* each vehicle drives through once */}
-    <Jeepney x={-1.1 + .75 * t} />
-    <Tricycle x={2.2 - .5 * t} />
+    {/* in the barangay it takes the far lane, behind the walls of the house and store */}
+    <Jeepney x={-1.1 + .75 * driveTime} z={inBarangay ? -3.75 : -3.35} />
+    {!inBarangay && <Tricycle x={2.2 - .5 * driveTime} />}
     <FishballCart />
     <Clutter />
     <Banderitas y={2.95} z={-3.9} t={t} />

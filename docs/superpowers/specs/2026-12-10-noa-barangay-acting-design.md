@@ -1,6 +1,6 @@
 # NOA: the characters act out the story
 
-Status: waiting for your approval. Nothing here is built yet.
+Status: approved by you on 2026-12-10. Building in the order below.
 
 ## What you want
 

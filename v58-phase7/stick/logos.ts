@@ -60,11 +60,32 @@ export const LOGOS = {
     {d: 'M14 30 H86 V42 Q76 50 86 58 V70 H14 V58 Q24 50 14 42 Z', fill: '#F6C453', stroke: INK, width: 5},
     {d: 'M34 44 H66 M34 56 H56', stroke: INK, width: 6},
   ],
+  hardhat: [
+    {d: 'M20 64 Q20 28 50 28 Q80 28 80 64 Z', fill: '#F1C40F', stroke: INK, width: 5},
+    {d: 'M42 30 V52 M58 30 V52', stroke: INK, width: 5},
+    {d: 'M10 64 H90 V76 H10 Z', fill: '#F1C40F', stroke: INK, width: 5},
+  ],
+  house: [
+    {d: 'M12 48 L50 16 L88 48 Z', fill: '#C0392B', stroke: INK, width: 5},
+    {d: 'M22 48 H78 V86 H22 Z', fill: '#F4D06F', stroke: INK, width: 5},
+    {d: 'M42 86 V62 H58 V86 Z', fill: '#7A4A2A', stroke: INK, width: 4},
+  ],
+  tag: [   // price tag
+    {d: 'M16 18 H52 L86 52 L52 86 L16 50 Z', fill: '#2ECC71', stroke: INK, width: 5},
+    {d: circle(32, 34, 7), fill: '#FFFFFF', stroke: INK, width: 4},
+    {d: 'M46 50 L62 66 M56 42 L68 54', stroke: INK, width: 5},
+  ],
+  coin: [   // peso coin
+    {d: circle(50, 50, 38), fill: '#F6C453', stroke: INK, width: 5},
+    {d: 'M40 74 V28 H54 Q68 28 68 40 Q68 52 54 52 H40', stroke: INK, width: 7},
+    {d: 'M30 36 H74 M30 45 H74', stroke: INK, width: 4},
+  ],
 } satisfies Record<string, Shape[]>;
 export type LogoId = keyof typeof LOGOS;
 
 const RULES: [RegExp, LogoId][] = [
-  [/SARI-SARI/, 'store'], [/KARINDERYA/, 'food'], [/VULCANIZ/, 'tire'], [/LOAD/, 'phone'], [/CUBAO|QUIAPO/, 'jeep'],
+  [/SARI-SARI/, 'store'], [/KARINDERYA/, 'food'], [/VULCANIZ/, 'tire'], [/E-LOAD/, 'phone'], [/CUBAO|QUIAPO/, 'jeep'],
   [/FISHBALL/, 'fishball'], [/PIYESTA/, 'fiesta'], [/VOTE/, 'vote'], [/PUBLIC SERVICE/, 'office'], [/NOW SERVING/, 'ticket'],
+  [/GUSALI/, 'hardhat'], [/BAHAY/, 'house'], [/TINDAHAN/, 'tag'], [/LOAN/, 'coin'],
 ];
 export const logoFor = (text: string): LogoId | null => RULES.find(([re]) => re.test(text.toUpperCase()))?.[1] ?? null;

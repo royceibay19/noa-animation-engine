@@ -1,6 +1,8 @@
 import React from 'react';
 import {registerRoot, Composition, AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {StickScene} from './StickScene';
+import {BarangayTour} from './BarangayTour';
+import {TOUR_SECONDS} from './barangay.ts';
 import type {Video} from './state.ts';
 
 type Props = {video: Video; audio: string | null};
@@ -9,5 +11,7 @@ function Story({video, audio}: Props) {
   return <AbsoluteFill><StickScene video={video} frame={frame} />{audio && <Audio src={staticFile(audio)} />}</AbsoluteFill>;
 }
 const EMPTY: Props = {audio: null, video: {frames: 30, scenes: [{say: '', place: 'home', time: 'day', action: 'idle', view: 'front', face: 'neutral', prop: null, camera: 'push-in', transition: 'cut', effects: [], card: null, split: null, from: 0, to: 30, words: []}]}};
-registerRoot(() => <Composition id="NOA-Stick" component={Story} width={540} height={960} fps={30} durationInFrames={30} defaultProps={EMPTY}
-  calculateMetadata={({props}) => ({durationInFrames: props.video.frames})} />);
+registerRoot(() => <><Composition id="NOA-Stick" component={Story} width={540} height={960} fps={30} durationInFrames={30} defaultProps={EMPTY}
+  calculateMetadata={({props}) => ({durationInFrames: props.video.frames})} />
+  <Composition id="NOA-Barangay" component={BarangayTour} width={540} height={960} fps={30} durationInFrames={Math.round(TOUR_SECONDS * 30)} />
+</>);

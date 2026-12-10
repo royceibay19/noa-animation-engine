@@ -11,10 +11,10 @@ export async function openRenderer() {
   const {bundle} = req('@remotion/bundler'), api = req('@remotion/renderer');
   const serveUrl = await bundle({entryPoint: path.join(here, 'index.tsx'), publicDir: path.join(here, '..', 'public'), enableCaching: false,
     webpackOverride: c => ({...c, resolve: {...c.resolve, modules: [nodeModules, 'node_modules']}})});
-  const compose = inputProps => api.selectComposition({serveUrl, id: 'NOA-Stick', inputProps, browserExecutable: CHROME});
+  const compose = (inputProps, id = 'NOA-Stick') => api.selectComposition({serveUrl, id, inputProps, browserExecutable: CHROME});
   return {
-    async video(inputProps, outputLocation, {scale = 1, concurrency = 2, frameRange, onProgress} = {}) {
-      await api.renderMedia({composition: await compose(inputProps), serveUrl, inputProps, codec: 'h264', scale, concurrency, outputLocation, frameRange, onProgress, browserExecutable: CHROME, timeoutInMilliseconds: 120000});
+    async video(inputProps, outputLocation, {scale = 1, concurrency = 2, frameRange, onProgress, id} = {}) {
+      await api.renderMedia({composition: await compose(inputProps, id), serveUrl, inputProps, codec: 'h264', scale, concurrency, outputLocation, frameRange, onProgress, browserExecutable: CHROME, timeoutInMilliseconds: 120000});
     },
     async still(inputProps, frame, output, {scale = 1} = {}) {
       await api.renderStill({composition: await compose(inputProps), serveUrl, inputProps, frame, scale, output, browserExecutable: CHROME, timeoutInMilliseconds: 120000});
