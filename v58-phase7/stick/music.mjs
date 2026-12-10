@@ -70,6 +70,6 @@ export function addMusic(voice, sections, rate) {
   return Int16Array.from(voice, (v, i) => {
     const now = i / rate, fade = Math.min(1, now / 1.2, (seconds - now) / 2);
     const duck = 1 - .5 * speaking(i);
-    return Math.max(-32768, Math.min(32767, Math.round(v + track[i] * .75 * duck * Math.max(0, fade))));
+    return Math.max(-32768, Math.min(32767, Math.round(v + track[i] * 1.5 * duck * Math.max(0, fade))));
   });
 }
