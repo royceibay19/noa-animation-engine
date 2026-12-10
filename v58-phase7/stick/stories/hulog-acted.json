@@ -1,0 +1,36 @@
+{
+  "title": "Maliit lang ang hulog",
+  "scenes": [
+    {
+      "scene": 4,
+      "place": "store",
+      "actors": [
+        {"who": "nena", "at": [0.7, -1.55], "face": "happy", "toward": "jun"},
+        {"who": "jun", "from": [-2.4, -1.15], "at": [-0.25, -1.15], "face": "happy", "toward": "nena"},
+        {"who": "bea", "from": [-2.9, -0.8], "at": [-0.9, -0.8], "face": "happy", "toward": "nena"},
+        {"who": "noa", "from": [2.5, 0.05], "at": [0.65, 0.05], "face": "neutral", "enter": 6}
+      ],
+      "lines": [
+        {"who": "nena", "to": "jun", "text": "Jun! Bagong cellphone. Isang libo't limandaan lang kada buwan!", "do": "show", "prop": "phone", "face": "happy", "shot": "two"},
+        {"who": "jun", "to": "nena", "text": "Ang liit lang pala. Sige, kukunin ko.", "do": "give", "face": "happy", "shot": "speaker", "then": {"jun": {"prop": "phone"}, "nena": {"prop": null}}},
+        {"who": "bea", "to": "jun", "text": "Papa, ang ganda ng sapatos!", "do": "jump", "face": "happy", "shot": "speaker"},
+        {"who": "nena", "to": "bea", "text": "Anim na raan lang 'yan buwan-buwan.", "do": "show", "prop": "shoe", "face": "happy", "shot": "speaker"},
+        {"who": "jun", "to": "bea", "text": "Para sa anak ko, kaya 'yan.", "do": "shrug", "face": "happy", "shot": "two", "then": {"bea": {"prop": "shoe"}, "nena": {"prop": null}}},
+        {"who": "nena", "to": "jun", "text": "May TV pa. Isang libo't dalawandaan lang!", "do": "show", "prop": "tv", "face": "happy", "shot": "speaker"},
+        {"who": "noa", "to": "camera", "text": "Napansin mo? Laging may salitang \"lang.\"", "do": "talk", "face": "neutral", "shot": "speaker"}
+      ]
+    },
+    {
+      "scene": 5,
+      "place": "booth",
+      "actors": [
+        {"who": "rico", "at": [0.55, -1.5], "face": "happy", "toward": "jun", "prop": "phone"},
+        {"who": "jun", "from": [-2.4, -1.05], "at": [-0.5, -1.05], "face": "neutral", "toward": "rico", "prop": "phone"}
+      ],
+      "lines": [
+        {"who": "rico", "to": "jun", "text": "Boss, kailangan ng pera? Dalawang libo lang ang hulog.", "do": "show", "face": "happy", "shot": "two"},
+        {"who": "jun", "to": "rico", "text": "Isang pindot lang pala. Okay!", "do": "tap", "face": "happy", "shot": "speaker"}
+      ]
+    }
+  ]
+}

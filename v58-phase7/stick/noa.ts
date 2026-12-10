@@ -225,11 +225,14 @@ const HELD: Record<string, string> = {
   bill: `<rect x="-34" y="-19" width="68" height="36" rx="3" fill="#9CCB86" stroke="${INK}" stroke-width="5"/><circle r="9" fill="#E6F2DA" stroke="${INK}" stroke-width="3"/>`,
   paper: `<rect x="-26" y="-36" width="52" height="68" rx="3" fill="#FFFDF4" stroke="${INK}" stroke-width="5"/><path d="M-14 -20 H14 M-14 -6 H14 M-14 8 H8" stroke="${INK}" stroke-width="4"/>`,
   coin: `<circle r="21" fill="#F4C542" stroke="${INK}" stroke-width="5"/><circle r="11" fill="none" stroke="#B8860B" stroke-width="4"/>`,
+  phone: `<rect x="-19" y="-34" width="38" height="66" rx="8" fill="#20242C" stroke="${INK}" stroke-width="5"/><rect x="-13" y="-26" width="26" height="47" rx="3" fill="#7FD3F5"/><circle cy="26" r="3" fill="#9AA5AD"/>`,
+  tv: `<g transform="translate(0,-22)"><path d="M-10 -36 L-26 -58 M10 -36 L26 -58" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><rect x="-52" y="-38" width="104" height="72" rx="10" fill="#20242C" stroke="${INK}" stroke-width="6"/><rect x="-42" y="-29" width="84" height="53" rx="4" fill="#4FB3E8"/><path d="M-42 14 L-14 -6 L4 8 L20 -2 L42 14 V24 H-42 Z" fill="#3E9B4F"/><circle cx="22" cy="-15" r="8" fill="#FFD23F"/></g>`,
+  shoe: `<path d="M-34 12 Q-36 -14 -12 -16 Q-4 -2 14 -2 Q36 0 36 12 Z" fill="#E83E8C" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-34 14 H36" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M-6 -10 l8 7 M2 -12 l8 8" stroke="#fff" stroke-width="3"/>`,
 };
 function held(o: NoaOpts) {
   if (!o.prop || !HELD[o.prop]) return '';
-  const a = (o.pose?.arms ?? REST_ARMS).R.end;
-  return `<g transform="translate(${f(a.x)},${f(a.y - 6)})">${HELD[o.prop]}</g>` + hand({x: a.x - 12, y: a.y + 6});
+  const s = o.view === 'side' && o.facing === -1 ? 'L' : 'R', k = s === 'R' ? 1 : -1, a = (o.pose?.arms ?? REST_ARMS)[s].end;
+  return `<g transform="translate(${f(a.x)},${f(a.y - 6)})">${HELD[o.prop]}</g>` + hand({x: a.x - 12 * k, y: a.y + 6}, k);
 }
 
 // ---------------------------------------------------------------- the other people
@@ -293,7 +296,8 @@ function headOther(o: NoaOpts, p: Other) {
     if (side) {
       const x = SIDE_FACE[o.face];
       face = line(x.brow) + `<ellipse cx="250" cy="146" rx="9" ry="12" fill="#3B1F0E"/><circle cx="247" cy="141" r="3.5" fill="#fff"/>`
-        + `<path data-nose="1" d="M286 156 Q296 164 286 170" fill="none" stroke="#6E3C1F" stroke-width="4" stroke-linecap="round"/>` + x.mouth;
+        + `<path data-nose="1" d="M286 156 Q296 164 286 170" fill="none" stroke="#6E3C1F" stroke-width="4" stroke-linecap="round"/>`
+        + (open > .05 ? `<ellipse cx="264" cy="190" rx="${f(8 + 3 * open)}" ry="${f(3 + 12 * open)}" fill="#702626" stroke="${INK}" stroke-width="5"/>` : x.mouth);
       if (p.mustache) face += line('M254 182 Q270 174 284 182', 7);
       if (p.glasses) face += `<circle cx="250" cy="146" r="24" fill="#BFE6F7" fill-opacity=".25" stroke="#3E352E" stroke-width="5"/>`;
     } else {

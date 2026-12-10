@@ -178,7 +178,7 @@ function Person({r, t, i}: {r: Resident; t: number; i: number}) {
 }
 
 /** `camX`: where the camera is; places far from it are not drawn. */
-export function Barangay({t, camX}: {t: number; camX: number}) {
+export function Barangay({t, camX, hide = []}: {t: number; camX: number; hide?: string[]}) {
   return <group>
     <Ground />
     <FarSide camX={camX} />
@@ -195,7 +195,7 @@ export function Barangay({t, camX}: {t: number; camX: number}) {
               {crowdAt('kalsada', t).map(p => <Other key={p.id} p={p} />)}
             </>
           : <Place t={t} />}
-        {PEOPLE_IN[k].map((r, i) => <Person key={r.who + i} r={r} t={t} i={i} />)}
+        {PEOPLE_IN[k].filter(r => !hide.includes(r.who)).map((r, i) => <Person key={r.who + i} r={r} t={t} i={i} />)}
       </group>;
     })}
   </group>;

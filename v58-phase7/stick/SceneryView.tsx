@@ -159,8 +159,9 @@ function Bicycle({c, riders}: Ride) {
 }
 const SHAPES = {jeepney: Jeep, car: Car, sports: Sports, motorcycle: Motorcycle, bicycle: Bicycle};
 /** The near road is in front of the sidewalk; the far one is behind the places. */
-export function Traffic({t}: {t: number}) {
-  return <group>{trafficAt(t).map(v => {
+/** `farOnly`: leaves the near road empty, so nothing passes in front of people acting. */
+export function Traffic({t, farOnly = false}: {t: number; farOnly?: boolean}) {
+  return <group>{trafficAt(t).filter(v => !farOnly || !v.front).map(v => {
     const k = v.front ? VEHICLE_SIZE.front : VEHICLE_SIZE.back, Shape3d = SHAPES[v.kind];
     return <group key={v.id} position={[v.x, Math.abs(Math.sin(t * 17)) * .008, v.front ? ROAD_Z : -3.75]} scale={[v.dir * k, k, k]}>
       <Mirrored.Provider value={v.dir < 0}><Shape3d c={v.color} riders={v.riders} flip={v.dir < 0} /></Mirrored.Provider>

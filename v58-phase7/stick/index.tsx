@@ -2,6 +2,7 @@ import React from 'react';
 import {registerRoot, Composition, AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {StickScene} from './StickScene';
 import {BarangayTour} from './BarangayTour';
+import {Acted, SHOW} from './ActedView';
 import {TOUR_SECONDS} from './barangay.ts';
 import type {Video} from './state.ts';
 
@@ -14,4 +15,5 @@ const EMPTY: Props = {audio: null, video: {frames: 30, scenes: [{say: '', place:
 registerRoot(() => <><Composition id="NOA-Stick" component={Story} width={540} height={960} fps={30} durationInFrames={30} defaultProps={EMPTY}
   calculateMetadata={({props}) => ({durationInFrames: props.video.frames})} />
   <Composition id="NOA-Barangay" component={BarangayTour} width={540} height={960} fps={30} durationInFrames={Math.round(TOUR_SECONDS * 30)} />
+  <Composition id="NOA-Acted" component={Acted} width={540} height={960} fps={30} durationInFrames={Math.round(SHOW.seconds * 30)} />
 </>);
