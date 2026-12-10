@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {buildStory, storyAt, cues} from '../narrated.ts';
+
+const read = f => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), 'utf8'));
+const speech = read('../stories/noa-kuwento-ni-jun.speech.json');
+const story = buildStory(read('../stories/kuwento-ni-jun.json'), speech);
+const beats = story.scenes.flatMap(s => s.beats.map(b => ({...b, scene: s})));
+const times = Array.from({length: Math.floor(story.seconds * 30)}, (_, f) => f / 30);
+/** When Noa says these words (the n-th time). */
+const said = (phrase, n = 0) => {
+  const plain = s => s.toLowerCase().replace(/[^a-z0-9ñ]+/g, ''), want = phrase.split(' ').map(plain), W = speech.words;
+  const found = W.map((_, i) => i).filter(i => want.every((w, k) => W[i + k] && plain(W[i + k].text) === w));
+  assert.ok(found.length > n, `Noa never says "${phrase}"`);
+  return W[found[n]].start;
+};
+const cardText = t => JSON.stringify(storyAt(story, t).card ?? '');
+
+test('the video lasts as long as the recording and never goes long without something new', () => {
+  assert.ok(story.seconds >= speech.duration && story.seconds < speech.duration + 2);
+  for (let i = 1; i < beats.length; i++) {
+    assert.ok(beats[i].start > beats[i - 1].start, `"${beats[i].at}" is out of order`);
+    assert.ok(beats[i].start - beats[i - 1].start < 7, `nothing new for a long time before "${beats[i].at}"`);
+  }
+});
+
+test('every amount of money appears on screen while Noa says it', () => {
+  for (const [words, shown, n] of [['labinlimang libong', '15,000'], ["Isang libo't limandaan", '1,500'], ['Anim na raan', '600'], ["libo't dalawandaan", '1,200'],
+    ['Dalawang libo', '2,000'], ["Limang libo't tatlong", '5,300'], ['walong daan', '800'], ["Limang libo't tatlong", '5,300', 1], ["animnapu't tatlong", '63,600']])
+    assert.ok(cardText(said(words, n) + 1.1).includes(shown), `₱${shown} is not shown when she says "${words}": ${cardText(said(words, n) + 1.1)}`);
+});
+
+test('whoever she names is on screen', () => {
+  const names = {Jun: 'jun', Liza: 'liza', Bea: 'bea', Nena: 'nena', Rico: 'rico'};
+  for (const w of speech.words) {
+    const who = names[w.text.replace(/[^A-Za-z]/g, '')];
+    if (who) assert.ok(storyAt(story, w.start + .5).actors.some(a => a.who === who), `${who} is missing at ${w.start.toFixed(1)}s`);
+  }
+});
+
+test('the things she talks about are in someone’s hands', () => {
+  const held = t => storyAt(story, t).actors.map(a => a.prop);
+  assert.ok(held(said('bagong cellphone') + .8).includes('phone'));
+  assert.ok(held(said('ang sapatos') + .8).includes('shoe'));
+  assert.ok(held(said('May TV pa') + .8).includes('tv'));
+});
+
+test('Noa moves her mouth when she tells it; a character only when she is quoting them', () => {
+  for (const t of times) {
+    const a = storyAt(story, t), open = a.actors.filter(p => p.mouthOpen > 0).map(p => p.who);
+    assert.ok(open.length <= 1, `${open} at ${t.toFixed(1)}s`);
+  }
+  const mouths = t => times.filter(x => x > t && x < t + 1).flatMap(x => storyAt(story, x).actors.filter(p => p.mouthOpen > 0).map(p => p.who));
+  assert.ok(mouths(said('Boss')).includes('rico'));
+  assert.ok(mouths(said('Napansin mo') + .8).includes('noa'));
+});
+
+test('the camera keeps its subject in the picture and never jumps inside a scene', () => {
+  for (const s of story.scenes) {
+    for (const b of s.beats) if (b.cam?.on) {
+      const a = storyAt(story, b.start + .9), me = a.actors.find(p => p.who === b.cam.on);
+      assert.ok(me, `${b.cam.on} not there at "${b.at}"`);
+      assert.ok(Math.abs(me.x - a.camera.look[0]) < .45, `${b.cam.on} off centre at "${b.at}"`);
+    }
+    let last = storyAt(story, s.from + .5).camera;
+    for (let t = s.from + .5; t < s.to - .01; t += 1 / 300) {
+      const c = storyAt(story, t).camera;
+      for (const i of [0, 1, 2]) assert.ok(Math.abs(c.pos[i] - last.pos[i]) < .4 && Math.abs(c.look[i] - last.look[i]) < .4, `jumps at ${t.toFixed(2)}s`);
+      last = c;
+    }
+  }
+});
+
+test('captions follow her words', () => {
+  const a = storyAt(story, said('Napansin mo') + .2);
+  assert.match(a.caption.text, /Napansin/);
+});
+
+test('there is a sound cue for every new card and every new place', () => {
+  const all = cues(story);
+  assert.equal(all.filter(c => c.kind === 'whoosh').length, story.scenes.length - 1);
+  assert.ok(all.filter(c => c.kind === 'pop').length >= 15);
+  assert.ok(all.every(c => c.at >= 0 && c.at < story.seconds));
+});

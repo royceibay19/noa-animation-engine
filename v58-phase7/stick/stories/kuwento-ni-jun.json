@@ -1,0 +1,1375 @@
+{
+ "title": "Maliit lang ang hulog",
+ "scenes": [
+  {
+   "place": "street",
+   "time": "sunny",
+   "actors": [
+    {
+     "who": "noa",
+     "at": [
+      0.55,
+      -0.1
+     ],
+     "face": "neutral"
+    },
+    {
+     "who": "jun",
+     "at": [
+      -0.55,
+      -0.45
+     ],
+     "face": "happy"
+    }
+   ],
+   "beats": [
+    {
+     "at": "Maliit lang naman",
+     "cam": {
+      "on": "noa"
+     },
+     "card": {
+      "type": "stamp",
+      "words": [
+       "MALIIT LANG?"
+      ]
+     }
+    },
+    {
+     "at": "'Yan ang akala",
+     "cam": {
+      "on": "jun"
+     },
+     "card": null,
+     "set": {
+      "jun": {
+       "do": "think"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "place": "work",
+   "time": "sunny",
+   "actors": [
+    {
+     "who": "jun",
+     "at": [
+      0.1,
+      -1.15
+     ],
+     "face": "happy"
+    }
+   ],
+   "beats": [
+    {
+     "at": "Si Jun ay kumikita",
+     "cam": {
+      "on": "jun"
+     },
+     "card": {
+      "type": "amount",
+      "title": "SAHOD NI JUN",
+      "value": "₱15,000",
+      "note": "kada buwan",
+      "tone": "green"
+     },
+     "set": {
+      "jun": {
+       "do": "show",
+       "prop": "bill"
+      }
+     }
+    },
+    {
+     "at": "Araw ng sahod",
+     "cam": "wide",
+     "set": {
+      "jun": {
+       "do": "jump"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "place": "house",
+   "time": "sunny",
+   "actors": [
+    {
+     "who": "liza",
+     "at": [
+      -0.55,
+      -1.2
+     ],
+     "face": "neutral",
+     "to": "jun"
+    },
+    {
+     "who": "jun",
+     "at": [
+      0.5,
+      -1.15
+     ],
+     "face": "happy",
+     "to": "liza"
+    }
+   ],
+   "beats": [
+    {
+     "at": "Sabi ni Liza",
+     "cam": {
+      "two": [
+       "liza",
+       "jun"
+      ]
+     },
+     "card": null,
+     "set": {
+      "liza": {
+       "do": "talk"
+      }
+     }
+    },
+    {
+     "at": "unahin muna",
+     "cam": {
+      "two": [
+       "liza",
+       "jun"
+      ]
+     },
+     "card": {
+      "type": "amount",
+      "title": "UNAHIN MUNA",
+      "value": "UPA",
+      "note": "",
+      "tone": "blue"
+     },
+     "voice": "liza",
+     "set": {
+      "liza": {
+       "do": "point"
+      }
+     }
+    },
+    {
+     "at": "Sabi ni Jun",
+     "cam": {
+      "on": "jun"
+     },
+     "card": null,
+     "set": {
+      "liza": {
+       "do": "idle"
+      }
+     }
+    },
+    {
+     "at": "oo naman",
+     "cam": {
+      "on": "jun"
+     },
+     "voice": "jun",
+     "set": {
+      "jun": {
+       "do": "shrug"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "place": "store",
+   "time": "sunny",
+   "actors": [
+    {
+     "who": "nena",
+     "at": [
+      0.7,
+      -1.55
+     ],
+     "face": "happy",
+     "to": "jun"
+    },
+    {
+     "who": "jun",
+     "at": [
+      -0.25,
+      -1.15
+     ],
+     "from": [
+      -2.2,
+      -1.15
+     ],
+     "face": "happy",
+     "to": "nena"
+    }
+   ],
+   "beats": [
+    {
+     "at": "Isang araw, napadaan",
+     "cam": "wide",
+     "card": null
+    },
+    {
+     "at": "May bagong cellphone",
+     "cam": {
+      "on": "nena"
+     },
+     "set": {
+      "nena": {
+       "do": "show",
+       "prop": "phone"
+      }
+     }
+    },
+    {
+     "at": "Isang libo't limandaan",
+     "cam": {
+      "two": [
+       "jun",
+       "nena"
+      ]
+     },
+     "card": {
+      "type": "amount",
+      "title": "CELLPHONE",
+      "value": "₱1,500",
+      "note": "kada buwan",
+      "tone": "gold"
+     }
+    },
+    {
+     "at": "Kinuha niya",
+     "cam": {
+      "on": "jun"
+     },
+     "set": {
+      "jun": {
+       "do": "show",
+       "prop": "phone"
+      },
+      "nena": {
+       "do": "idle",
+       "prop": null
+      }
+     }
+    },
+    {
+     "at": "Nagustuhan",
+     "cam": {
+      "on": "bea"
+     },
+     "card": null,
+     "set": {
+      "bea": {
+       "enter": {
+        "from": [
+         -2.0,
+         -0.8
+        ],
+        "at": [
+         -0.9,
+         -0.8
+        ]
+       },
+       "do": "jump",
+       "face": "happy",
+       "to": "nena"
+      },
+      "nena": {
+       "do": "show",
+       "prop": "shoe",
+       "to": "bea"
+      },
+      "jun": {
+       "do": "idle"
+      }
+     }
+    },
+    {
+     "at": "Anim na raan",
+     "cam": {
+      "two": [
+       "bea",
+       "nena"
+      ]
+     },
+     "card": {
+      "type": "amount",
+      "title": "SAPATOS",
+      "value": "₱600",
+      "note": "kada buwan",
+      "tone": "gold"
+     },
+     "set": {
+      "bea": {
+       "do": "point"
+      }
+     }
+    },
+    {
+     "at": "Kinuha rin niya",
+     "cam": {
+      "two": [
+       "bea",
+       "jun"
+      ]
+     },
+     "set": {
+      "bea": {
+       "do": "show",
+       "prop": "shoe",
+       "to": "jun"
+      },
+      "nena": {
+       "do": "idle",
+       "prop": null
+      }
+     }
+    },
+    {
+     "at": "May TV pa",
+     "cam": {
+      "on": "nena"
+     },
+     "card": null,
+     "set": {
+      "nena": {
+       "do": "show",
+       "prop": "tv",
+       "to": "jun"
+      },
+      "bea": {
+       "do": "idle"
+      }
+     }
+    },
+    {
+     "at": "Isang libo't dalawandaan",
+     "cam": {
+      "on": "nena"
+     },
+     "card": {
+      "type": "amount",
+      "title": "TV",
+      "value": "₱1,200",
+      "note": "kada buwan",
+      "tone": "gold"
+     }
+    },
+    {
+     "at": "Kinuha na rin",
+     "cam": {
+      "on": "jun"
+     },
+     "set": {
+      "jun": {
+       "do": "show",
+       "prop": "tv",
+       "face": "happy"
+      },
+      "nena": {
+       "do": "idle",
+       "prop": null
+      }
+     }
+    },
+    {
+     "at": "Napansin mo",
+     "cam": {
+      "on": "noa"
+     },
+     "card": null,
+     "set": {
+      "noa": {
+       "enter": {
+        "from": [
+         1.9,
+         0.05
+        ],
+        "at": [
+         0.65,
+         0.05
+        ]
+       },
+       "face": "neutral"
+      }
+     }
+    },
+    {
+     "at": "Laging may salitang",
+     "cam": {
+      "on": "noa"
+     },
+     "card": {
+      "type": "stamp",
+      "words": [
+       "LANG",
+       "LANG",
+       "LANG"
+      ]
+     },
+     "set": {
+      "noa": {
+       "do": "point"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "place": "booth",
+   "time": "sunny",
+   "actors": [
+    {
+     "who": "rico",
+     "at": [
+      0.55,
+      -1.5
+     ],
+     "face": "happy",
+     "to": "jun",
+     "prop": "phone"
+    },
+    {
+     "who": "jun",
+     "at": [
+      -0.5,
+      -1.05
+     ],
+     "from": [
+      -2.2,
+      -1.05
+     ],
+     "face": "neutral",
+     "to": "rico",
+     "prop": "phone"
+    }
+   ],
+   "beats": [
+    {
+     "at": "Tapos, inalok",
+     "cam": "wide",
+     "card": null,
+     "set": {
+      "rico": {
+       "do": "show"
+      }
+     }
+    },
+    {
+     "at": "Dalawang libo lang",
+     "cam": {
+      "two": [
+       "jun",
+       "rico"
+      ]
+     },
+     "card": {
+      "type": "amount",
+      "title": "ONLINE LOAN",
+      "value": "₱2,000",
+      "note": "kada buwan",
+      "tone": "gold"
+     },
+     "set": {
+      "rico": {
+       "do": "point"
+      }
+     }
+    },
+    {
+     "at": "Isang pindot",
+     "cam": {
+      "on": "jun"
+     },
+     "card": null,
+     "set": {
+      "jun": {
+       "do": "tap",
+       "face": "happy"
+      },
+      "rico": {
+       "do": "show"
+      }
+     }
+    },
+    {
+     "at": "may pera na",
+     "cam": {
+      "on": "jun"
+     },
+     "card": {
+      "type": "stamp",
+      "words": [
+       "PINDOT!"
+      ]
+     },
+     "set": {
+      "jun": {
+       "do": "jump",
+       "prop": "bill"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "place": "house",
+   "time": "evening",
+   "actors": [
+    {
+     "who": "liza",
+     "at": [
+      -0.55,
+      -1.2
+     ],
+     "face": "worried",
+     "to": "jun"
+    },
+    {
+     "who": "jun",
+     "at": [
+      0.5,
+      -1.15
+     ],
+     "face": "neutral",
+     "to": "liza",
+     "prop": "phone"
+    }
+   ],
+   "beats": [
+    {
+     "at": "Isang gabi",
+     "cam": "wide",
+     "card": null
+    },
+    {
+     "at": "tinanong siya",
+     "cam": {
+      "two": [
+       "liza",
+       "jun"
+      ]
+     },
+     "set": {
+      "liza": {
+       "do": "talk"
+      }
+     }
+    },
+    {
+     "at": "Cellphone,",
+     "cam": {
+      "on": "jun"
+     },
+     "card": {
+      "type": "list",
+      "title": "HULOG NI JUN",
+      "rows": [
+       {
+        "label": "Cellphone",
+        "value": "₱1,500",
+        "done": false
+       }
+      ]
+     },
+     "set": {
+      "liza": {
+       "do": "idle"
+      },
+      "jun": {
+       "do": "think",
+       "face": "worried"
+      }
+     }
+    },
+    {
+     "at": "sapatos,",
+     "cam": {
+      "on": "jun"
+     },
+     "card": {
+      "type": "list",
+      "title": "HULOG NI JUN",
+      "rows": [
+       {
+        "label": "Cellphone",
+        "value": "₱1,500",
+        "done": false
+       },
+       {
+        "label": "Sapatos",
+        "value": "₱600",
+        "done": false
+       }
+      ]
+     }
+    },
+    {
+     "at": "TV,",
+     "cam": {
+      "on": "jun"
+     },
+     "card": {
+      "type": "list",
+      "title": "HULOG NI JUN",
+      "rows": [
+       {
+        "label": "Cellphone",
+        "value": "₱1,500",
+        "done": false
+       },
+       {
+        "label": "Sapatos",
+        "value": "₱600",
+        "done": false
+       },
+       {
+        "label": "TV",
+        "value": "₱1,200",
+        "done": false
+       }
+      ]
+     }
+    },
+    {
+     "at": "at loan",
+     "cam": {
+      "on": "jun"
+     },
+     "card": {
+      "type": "list",
+      "title": "HULOG NI JUN",
+      "rows": [
+       {
+        "label": "Cellphone",
+        "value": "₱1,500",
+        "done": false
+       },
+       {
+        "label": "Sapatos",
+        "value": "₱600",
+        "done": false
+       },
+       {
+        "label": "TV",
+        "value": "₱1,200",
+        "done": false
+       },
+       {
+        "label": "Loan",
+        "value": "₱2,000",
+        "done": false
+       }
+      ]
+     }
+    },
+    {
+     "at": "Limang libo't",
+     "cam": {
+      "on": "jun"
+     },
+     "card": {
+      "type": "list",
+      "title": "HULOG NI JUN",
+      "rows": [
+       {
+        "label": "Cellphone",
+        "value": "₱1,500",
+        "done": false
+       },
+       {
+        "label": "Sapatos",
+        "value": "₱600",
+        "done": false
+       },
+       {
+        "label": "TV",
+        "value": "₱1,200",
+        "done": false
+       },
+       {
+        "label": "Loan",
+        "value": "₱2,000",
+        "done": false
+       }
+      ],
+      "total": "₱5,300 / buwan"
+     },
+     "set": {
+      "jun": {
+       "do": "shrug",
+       "face": "shocked"
+      }
+     }
+    },
+    {
+     "at": "May upa pa",
+     "cam": {
+      "on": "liza"
+     },
+     "card": {
+      "type": "list",
+      "title": "MAY IBA PA",
+      "rows": [
+       {
+        "label": "Upa",
+        "value": "",
+        "done": false
+       },
+       {
+        "label": "Pagkain",
+        "value": "",
+        "done": false
+       },
+       {
+        "label": "Kuryente",
+        "value": "",
+        "done": false
+       }
+      ]
+     },
+     "set": {
+      "liza": {
+       "do": "show",
+       "prop": "paper"
+      },
+      "jun": {
+       "do": "idle"
+      }
+     }
+    },
+    {
+     "at": "Kulang sila",
+     "cam": {
+      "two": [
+       "liza",
+       "jun"
+      ]
+     },
+     "card": {
+      "type": "amount",
+      "title": "KULANG",
+      "value": "-₱800",
+      "note": "kada buwan",
+      "tone": "red"
+     },
+     "set": {
+      "liza": {
+       "do": "shrug",
+       "face": "sad"
+      },
+      "jun": {
+       "face": "sad"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "place": "booth",
+   "time": "evening",
+   "actors": [
+    {
+     "who": "rico",
+     "at": [
+      0.55,
+      -1.5
+     ],
+     "face": "happy",
+     "to": "jun",
+     "prop": "phone"
+    },
+    {
+     "who": "jun",
+     "at": [
+      -0.5,
+      -1.05
+     ],
+     "face": "sad",
+     "to": "rico",
+     "prop": "phone"
+    }
+   ],
+   "beats": [
+    {
+     "at": "Kaya umutang ulit",
+     "cam": {
+      "two": [
+       "jun",
+       "rico"
+      ]
+     },
+     "card": null,
+     "set": {
+      "jun": {
+       "do": "tap"
+      },
+      "rico": {
+       "do": "show"
+      }
+     }
+    },
+    {
+     "at": "pambayad sa utang",
+     "cam": {
+      "two": [
+       "jun",
+       "rico"
+      ]
+     },
+     "card": {
+      "type": "cycle",
+      "words": [
+       "UTANG",
+       "BAYAD",
+       "UTANG ULIT"
+      ]
+     },
+     "set": {
+      "jun": {
+       "do": "give",
+       "prop": "bill"
+      }
+     }
+    },
+    {
+     "at": "Diyan nagsisimula",
+     "cam": {
+      "on": "noa"
+     },
+     "card": {
+      "type": "cycle",
+      "words": [
+       "UTANG",
+       "BAYAD",
+       "UTANG ULIT"
+      ]
+     },
+     "set": {
+      "noa": {
+       "enter": {
+        "from": [
+         1.9,
+         0.05
+        ],
+        "at": [
+         0.65,
+         0.05
+        ]
+       },
+       "face": "worried",
+       "do": "talk"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "place": "house",
+   "time": "night",
+   "actors": [
+    {
+     "who": "liza",
+     "at": [
+      -0.55,
+      -1.2
+     ],
+     "face": "neutral",
+     "to": "jun",
+     "prop": "paper"
+    },
+    {
+     "who": "jun",
+     "at": [
+      0.5,
+      -1.15
+     ],
+     "face": "neutral",
+     "to": "liza"
+    }
+   ],
+   "beats": [
+    {
+     "at": "Kaya umupo sila",
+     "cam": "wide",
+     "card": null,
+     "set": {
+      "liza": {
+       "do": "show"
+      }
+     }
+    },
+    {
+     "at": "inilista ang lahat",
+     "cam": {
+      "two": [
+       "liza",
+       "jun"
+      ]
+     },
+     "card": {
+      "type": "list",
+      "title": "PINAKAMALIIT MUNA",
+      "rows": [
+       {
+        "label": "Sapatos",
+        "value": "₱600",
+        "done": false
+       },
+       {
+        "label": "TV",
+        "value": "₱1,200",
+        "done": false
+       },
+       {
+        "label": "Cellphone",
+        "value": "₱1,500",
+        "done": false
+       },
+       {
+        "label": "Loan",
+        "value": "₱2,000",
+        "done": false
+       }
+      ]
+     },
+     "set": {
+      "jun": {
+       "do": "point"
+      }
+     }
+    },
+    {
+     "at": "Wala munang",
+     "cam": {
+      "two": [
+       "liza",
+       "jun"
+      ]
+     },
+     "card": {
+      "type": "stamp",
+      "words": [
+       "WALA MUNANG",
+       "BAGONG HULOG"
+      ]
+     },
+     "set": {
+      "jun": {
+       "do": "shrug"
+      }
+     }
+    },
+    {
+     "at": "Inuna nila",
+     "cam": {
+      "two": [
+       "liza",
+       "jun"
+      ]
+     },
+     "card": {
+      "type": "list",
+      "title": "PINAKAMALIIT MUNA",
+      "rows": [
+       {
+        "label": "Sapatos",
+        "value": "₱600",
+        "done": true
+       },
+       {
+        "label": "TV",
+        "value": "₱1,200",
+        "done": false
+       },
+       {
+        "label": "Cellphone",
+        "value": "₱1,500",
+        "done": false
+       },
+       {
+        "label": "Loan",
+        "value": "₱2,000",
+        "done": false
+       }
+      ]
+     },
+     "set": {
+      "jun": {
+       "do": "point",
+       "face": "happy"
+      },
+      "liza": {
+       "face": "happy"
+      }
+     }
+    },
+    {
+     "at": "Tuwing may natatapos",
+     "cam": {
+      "two": [
+       "liza",
+       "jun"
+      ]
+     },
+     "card": {
+      "type": "list",
+      "title": "PINAKAMALIIT MUNA",
+      "rows": [
+       {
+        "label": "Sapatos",
+        "value": "₱600",
+        "done": true
+       },
+       {
+        "label": "TV",
+        "value": "₱1,200",
+        "done": true
+       },
+       {
+        "label": "Cellphone",
+        "value": "₱1,500",
+        "done": false
+       },
+       {
+        "label": "Loan",
+        "value": "₱2,000",
+        "done": false
+       }
+      ]
+     }
+    },
+    {
+     "at": "idinadagdag",
+     "cam": {
+      "two": [
+       "liza",
+       "jun"
+      ]
+     },
+     "card": {
+      "type": "list",
+      "title": "PINAKAMALIIT MUNA",
+      "rows": [
+       {
+        "label": "Sapatos",
+        "value": "₱600",
+        "done": true
+       },
+       {
+        "label": "TV",
+        "value": "₱1,200",
+        "done": true
+       },
+       {
+        "label": "Cellphone",
+        "value": "₱1,500",
+        "done": true
+       },
+       {
+        "label": "Loan",
+        "value": "₱2,000",
+        "done": false
+       }
+      ]
+     },
+     "set": {
+      "liza": {
+       "do": "give"
+      }
+     }
+    },
+    {
+     "at": "sa susunod",
+     "cam": {
+      "two": [
+       "liza",
+       "jun"
+      ]
+     },
+     "card": {
+      "type": "list",
+      "title": "PINAKAMALIIT MUNA",
+      "rows": [
+       {
+        "label": "Sapatos",
+        "value": "₱600",
+        "done": true
+       },
+       {
+        "label": "TV",
+        "value": "₱1,200",
+        "done": true
+       },
+       {
+        "label": "Cellphone",
+        "value": "₱1,500",
+        "done": true
+       },
+       {
+        "label": "Loan",
+        "value": "₱2,000",
+        "done": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "place": "house",
+   "time": "sunny",
+   "actors": [
+    {
+     "who": "liza",
+     "at": [
+      -0.75,
+      -1.2
+     ],
+     "face": "happy"
+    },
+    {
+     "who": "jun",
+     "at": [
+      0.6,
+      -1.15
+     ],
+     "face": "happy"
+    },
+    {
+     "who": "bea",
+     "at": [
+      -0.05,
+      -0.8
+     ],
+     "face": "happy"
+    }
+   ],
+   "beats": [
+    {
+     "at": "Pagkalipas",
+     "cam": "wide",
+     "card": null,
+     "set": {
+      "bea": {
+       "do": "jump"
+      }
+     }
+    },
+    {
+     "at": "wala na silang utang",
+     "cam": "wide",
+     "card": {
+      "type": "amount",
+      "title": "UTANG",
+      "value": "₱0",
+      "note": "bayad na lahat!",
+      "tone": "green"
+     },
+     "set": {
+      "jun": {
+       "do": "jump"
+      },
+      "liza": {
+       "do": "jump"
+      }
+     }
+    },
+    {
+     "at": "Bumalik sa kanila",
+     "cam": "wide",
+     "card": {
+      "type": "amount",
+      "title": "BUMALIK SA KANILA",
+      "value": "+₱5,300",
+      "note": "kada buwan",
+      "tone": "green"
+     },
+     "set": {
+      "jun": {
+       "do": "show",
+       "prop": "bill"
+      },
+      "liza": {
+       "do": "idle"
+      },
+      "bea": {
+       "do": "idle"
+      }
+     }
+    },
+    {
+     "at": "Sa isang taon",
+     "cam": {
+      "on": "jun"
+     },
+     "card": null
+    },
+    {
+     "at": "mahigit animnapu't",
+     "cam": {
+      "on": "jun"
+     },
+     "card": {
+      "type": "amount",
+      "title": "SA ISANG TAON",
+      "value": "₱63,600",
+      "note": "",
+      "tone": "gold"
+     },
+     "set": {
+      "jun": {
+       "do": "jump"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "place": "booth",
+   "time": "sunny",
+   "actors": [
+    {
+     "who": "rico",
+     "at": [
+      0.55,
+      -1.5
+     ],
+     "face": "happy",
+     "to": "jun",
+     "prop": "phone"
+    },
+    {
+     "who": "jun",
+     "at": [
+      -0.5,
+      -1.05
+     ],
+     "from": [
+      -1.9,
+      -1.05
+     ],
+     "face": "neutral",
+     "to": "rico"
+    }
+   ],
+   "beats": [
+    {
+     "at": "Isang araw, bumalik",
+     "cam": "wide",
+     "card": null
+    },
+    {
+     "at": "Boss,",
+     "cam": {
+      "on": "rico"
+     },
+     "voice": "rico",
+     "set": {
+      "rico": {
+       "do": "show"
+      }
+     }
+    },
+    {
+     "at": "Sabi ni Jun",
+     "cam": {
+      "on": "jun"
+     },
+     "set": {
+      "rico": {
+       "do": "idle"
+      }
+     }
+    },
+    {
+     "at": "Maliit lang din",
+     "cam": {
+      "on": "jun"
+     },
+     "voice": "jun",
+     "set": {
+      "jun": {
+       "do": "talk",
+       "face": "happy"
+      }
+     }
+    },
+    {
+     "at": "Hindi.",
+     "cam": {
+      "on": "jun"
+     },
+     "card": {
+      "type": "stamp",
+      "words": [
+       "HINDI!"
+      ]
+     },
+     "voice": "jun",
+     "set": {
+      "jun": {
+       "do": "point",
+       "face": "angry"
+      },
+      "rico": {
+       "face": "shocked",
+       "do": "shrug"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "place": "street",
+   "time": "sunny",
+   "actors": [
+    {
+     "who": "noa",
+     "at": [
+      0.1,
+      -0.1
+     ],
+     "face": "happy"
+    }
+   ],
+   "beats": [
+    {
+     "at": "Ikaw,",
+     "cam": {
+      "on": "noa"
+     },
+     "card": null,
+     "set": {
+      "noa": {
+       "do": "point"
+      }
+     }
+    },
+    {
+     "at": "ilang",
+     "cam": {
+      "on": "noa"
+     },
+     "card": {
+      "type": "stamp",
+      "words": [
+       "ILANG",
+       "\"MALIIT LANG\"?"
+      ]
+     },
+     "set": {
+      "noa": {
+       "do": "talk"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
