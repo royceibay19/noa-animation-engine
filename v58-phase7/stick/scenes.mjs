@@ -63,7 +63,7 @@ export function loadScenes(file) {
   try {data = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^﻿/, ''));}
   catch (e) {throw new SceneError(e.code === 'ENOENT' ? `scene file not found: ${file}` : `the scene file is not valid JSON: ${e.message}`);}
   if (!Array.isArray(data?.scenes) || !data.scenes.length) throw new SceneError('the scene file has no scenes');
-  return {title: String(data.title ?? 'story'), voice: {...VOICE, ...(data.voice ?? {})}, scenes: data.scenes.map(readScene)};
+  return {title: String(data.title ?? 'story'), voice: {...VOICE, ...(data.voice ?? {})}, spelling: data.spelling ?? {}, scenes: data.scenes.map(readScene)};
 }
 
 export const scriptText = list => list.scenes.map(s => s.say).join('\n');

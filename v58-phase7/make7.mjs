@@ -44,6 +44,10 @@ const HELP = `NOA make-video-v58  (V5.8 Phase 7 production)
   make-video-v58.cmd approve-voice --wav "<narration.wav>" --lang=en|tl --by "<your name>" --yes [--script "<script.txt>"]
   make-video-v58.cmd list-voices
 
+Stickman videos (V5.9)
+  make-video-v58.cmd --scenes "<story.json>" --voice "<recording.wav or voice folder>" [--preview] [--seconds N] [--name x] [--test-voice]
+  make-video-v58.cmd stick-voice --scenes "<story.json>"          rough draft voice from the internet (not Noa)
+
 Inputs
   --story    a prepared story folder (story-final.json + narration.wav + speech.json), e.g. the approved debt story
   --script   the narration text (one file, UTF-8)          --wav     the recorded narration (WAV, never modified)
@@ -76,6 +80,9 @@ const register = () => fs.existsSync(REGISTER) ? readJSON(REGISTER) : {voices: [
 
 if (A0.help || A0._[0] === 'help' || (!process.argv.slice(2).length)) {say(HELP); process.exit(A0.help || A0._[0] === 'help' ? EXIT.ok : EXIT.usage);}
 if (A0.bad) usage(A0.bad);
+
+// ------------------------------------------------------------------------------------------------ V5.9 stickman videos (separate pipeline, v58-phase7/stick)
+if (A0.scenes || A0._[0] === 'stick-voice') {const {runStick} = await import('./stick/run.mjs'); process.exit(await runStick(A0));}
 
 // ------------------------------------------------------------------------------------------------ voice register commands
 if (A0._[0] === 'list-voices') {for (const v of register().voices) say(`${v.sha256.slice(0, 16)}  ${v.lang}  ${v.voice ?? ''}  ${v.file}  approved by ${v.approvedBy} (${v.approvedAt})`); process.exit(EXIT.ok);}

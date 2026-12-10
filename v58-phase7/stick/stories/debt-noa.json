@@ -1,5 +1,6 @@
 {
   "title": "debt-noa",
+  "spelling": {"Pauulit-ulit": "Paulit-ulit", "psikolojia": "sikolohiya", "psikologia": "sikolohiya"},
   "scenes": [
     {"say": "Naranasan mo na bang sumahod,", "place": "work", "action": "hold", "prop": "envelope", "face": "happy", "camera": "push-in"},
     {"say": "pero parang wala agad na tira?", "place": "home", "time": "evening", "action": "hold", "prop": "wallet", "face": "shocked", "effects": ["question"], "camera": "drift-left", "transition": "whip"},

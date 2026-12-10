@@ -6,12 +6,14 @@ import {performerScene} from './motion.ts';
 import type {Timed} from './motion.ts';
 import {cameraAt, transitionAt} from './camera.ts';
 import type {Cam, Transition} from './camera.ts';
+import {captionChunks, captionAt} from './captions.ts';
+import type {Caption, Chunk} from './captions.ts';
 import type {Face, View} from './noa.ts';
 
-export type Video = {scenes: Timed[]; frames: number};
+export type Video = {scenes: Timed[]; frames: number; spelling?: Record<string, string>};
 export type FrameState = {
   index: number; local: number; scene: Timed; pose: Pose; view: View; facing: 1 | -1; face: Face; mouthOpen: number; prop: string | null;
-  camera: Cam; transition: Transition; blur: number;
+  camera: Cam; transition: Transition; blur: number; caption: Caption | null;
   /** during a dissolve: the last frame of the scene being left */
   previous: FrameState | null;
   /** second panel of a split scene */
@@ -32,9 +34,12 @@ function look(scene: Timed, index: number, local: number, t: number): FrameState
   return {
     index, local, scene, pose, view: scene.view, facing: 1, face: scene.face as Face,
     mouthOpen: speaking ? .2 + .65 * Math.abs(Math.sin(t * 17)) : 0, prop: scene.prop,
-    camera: cameraAt(scene, local, pose.root[0]), transition: {kind: 'none', u: 1}, blur: 0, previous: null, split: null,
+    camera: cameraAt(scene, local, pose.root[0]), transition: {kind: 'none', u: 1}, blur: 0, caption: null, previous: null, split: null,
   };
 }
+
+const chunked = new WeakMap<Timed, Chunk[]>();
+const chunksFor = (s: Timed, fix?: Record<string, string>) => {let c = chunked.get(s); if (!c) {c = captionChunks(s.words, fix); chunked.set(s, c);} return c;};
 
 export function stateAt(video: Video, f: number): FrameState {
   let index = video.scenes.findIndex(s => f < s.to);
@@ -42,6 +47,7 @@ export function stateAt(video: Video, f: number): FrameState {
   const scene = video.scenes[index], len = scene.to - scene.from, local = Math.max(0, Math.min(len - 1, f - scene.from));
   const s = look(scene, index, local, f / 30);
   s.transition = transitionAt(scene, local);
+  s.caption = captionAt(chunksFor(scene, video.spelling), f);
   // whip: the camera races sideways, out of one scene and into the next
   let slide = 0;
   if (s.transition.kind === 'whip') {s.blur = 1 - s.transition.u; slide = s.blur * 1.1;}

@@ -10,6 +10,7 @@ import {noaSvg, NOA_DESIGN} from './noa.ts';
 import {NOA_SCALE} from './motion.ts';
 import {stateAt} from './state.ts';
 import type {Video, FrameState} from './state.ts';
+import {Captions} from './Overlays';
 
 register4e();
 
@@ -147,5 +148,6 @@ export function StickScene({video, frame}: {video: Video; frame: number}) {
   return <AbsoluteFill style={{background: '#000'}}>
     <Shot s={s} />
     {s.previous && <AbsoluteFill style={{opacity: 1 - s.transition.u}}><Shot s={s.previous} /></AbsoluteFill>}
+    {s.caption && <Captions caption={s.caption} split={!!s.split} />}
   </AbsoluteFill>;
 }
