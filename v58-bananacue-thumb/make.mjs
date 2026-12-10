@@ -27,7 +27,9 @@ async function picture(id, name, scale = 1) {
 const banana = await picture('Banana', 'banana');
 const storeTall = await picture('StoreTall', 'store-tall', 2), storeWide = await picture('StoreWide', 'store-wide', 2);
 
-const noa = `data:image/svg+xml;base64,${Buffer.from(noaSvg({design: NOA_DESIGN, who: 'noa', view: 'front', face: 'shocked', pose: poseFor('shrug', 'front', 1, .22)})).toString('base64')}`;
+/** Someone from the barangay, with their middle at x, their feet at y, h pixels tall. */
+const stand = (who, gesture, face, x, y, h, facing = 1) => img(`data:image/svg+xml;base64,${Buffer.from(noaSvg({design: NOA_DESIGN, who, view: 'front', face, facing, pose: poseFor(gesture, 'front', facing, .22)})).toString('base64')}`,
+  Math.round(x - h / 3), Math.round(y - h * .93), Math.round(h * 2 / 3), h, glow);
 const img = (src, x, y, w, h, more = '') => `<img src="${src}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;${more}">`;
 const glow = 'filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 5px #fff) drop-shadow(0 18px 24px rgba(60,20,0,.55))';
 const words = (text, x, y, w, size, color) => `<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;text-align:center;font-size:${size}px;line-height:1;color:${color};-webkit-text-stroke:${Math.round(size * .17)}px #1a0c02;paint-order:stroke fill;text-shadow:0 ${Math.round(size * .08)}px 0 rgba(0,0,0,.35);white-space:nowrap">${text}</div>`;
@@ -40,13 +42,24 @@ function shoot(name, w, h, store, body) {
   console.log(png);
 }
 
-const tall = line => img(noa, -75, 1050, 600, 900, glow) + img(banana, 285, 860, 940, 940, glow)
-  + words('BAKIT', 0, 540, 1080, 160, '#fff') + words('BROWN', 0, 700, 1080, 185, '#FFE14D') + words('SUGAR?', 0, 880, 1080, 185, '#FFE14D')
-  + badge(line, 540, 1555, 58);
+const tall = line =>
+  // the neighbours at the back
+  stand('lola', 'talk', 'happy', 110, 1500, 500) + stand('rico', 'point', 'shocked', 355, 1470, 500) + stand('man', 'show', 'happy', 730, 1470, 500, -1) + stand('woman', 'talk', 'happy', 975, 1500, 500, -1)
+  // the cast in front, Noa biggest
+  + stand('liza', 'talk', 'happy', 120, 1730, 620) + stand('jun', 'jump', 'happy', 940, 1700, 630, -1)
+  + stand('noa', 'shrug', 'shocked', 405, 1850, 850)
+  + img(banana, 400, 1000, 790, 790, glow)
+  + stand('nena', 'show', 'happy', 150, 1925, 560) + stand('bea', 'jump', 'happy', 900, 1925, 550, -1)
+  + words('BAKIT', 0, 495, 1080, 160, '#fff') + words('BROWN', 0, 655, 1080, 185, '#FFE14D') + words('SUGAR?', 0, 835, 1080, 185, '#FFE14D')
+  + badge(line, 540, 1745, 54);
 shoot('facebook', 1080, 1920, storeTall, tall('ALAM MO BA? 🤔'));
 shoot('tiktok', 1080, 1920, storeTall, tall('PANOORIN MO! 👀'));
 shoot('instagram', 1080, 1920, storeTall, tall('4 NA HAKBANG! 🍌'));
 shoot('youtube', 1280, 720, storeWide,
-  img(noa, 630, 150, 400, 600, glow) + img(banana, 760, 60, 640, 640, glow)
-  + words('BAKIT', 20, 190, 640, 125, '#fff') + words('BROWN', 20, 325, 640, 135, '#FFE14D') + words('SUGAR?', 20, 465, 640, 135, '#FFE14D')
-  + badge('BANANA CUE 🍌', 340, 605, 38));
+  stand('rico', 'point', 'shocked', 665, 610, 360) + stand('lola', 'talk', 'happy', 975, 590, 350) + stand('man', 'show', 'happy', 1110, 575, 350, -1)
+  + stand('liza', 'talk', 'happy', 80, 760, 330) + stand('jun', 'jump', 'happy', 1205, 690, 430, -1)
+  + stand('noa', 'shrug', 'shocked', 820, 730, 580)
+  + img(banana, 830, 175, 470, 470, glow)
+  + stand('nena', 'show', 'happy', 1015, 760, 400, -1) + stand('bea', 'jump', 'happy', 635, 760, 330)
+  + words('BAKIT', 20, 185, 640, 125, '#fff') + words('BROWN', 20, 320, 640, 135, '#FFE14D') + words('SUGAR?', 20, 460, 640, 135, '#FFE14D')
+  + badge('BANANA CUE 🍌', 340, 610, 38));
