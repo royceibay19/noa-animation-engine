@@ -12,7 +12,7 @@ export type Face = typeof FACES[number];
 export type View = typeof VIEWS[number];
 /** The design the user picked from the three options. */
 export const NOA_DESIGN: DesignId = 'b';
-export type NoaOpts = {design: DesignId; view: View; face: Face; pose?: Pose; mouthOpen?: number; facing?: 1 | -1};
+export type NoaOpts = {design: DesignId; view: View; face: Face; pose?: Pose; mouthOpen?: number; facing?: 1 | -1; prop?: string | null};
 
 const INK = '#1C1818', HAIR = '#2E2420', HAIR_LIGHT = '#5A463C', SHIRT = '#4B6587', TRIM = '#8CB4D0', STAR = '#FFE5AA';
 const f = (n: number) => +n.toFixed(2);
@@ -122,6 +122,55 @@ function head(o: NoaOpts) {
     + `<ellipse cx="143" cy="174" rx="13" ry="7" fill="#F29C8A" opacity=".45"/><ellipse cx="257" cy="174" rx="13" ry="7" fill="#F29C8A" opacity=".45"/></g></g>`;
 }
 
+// ---------------------------------------------------------------- back of the head (no face)
+const BACK_HAIR = 'M104 140 Q96 56 200 52 Q304 56 296 140 Q298 186 270 200 Q240 182 222 204 Q200 186 178 204 Q160 182 130 200 Q102 186 104 140 Z';
+function headBack(o: NoaOpts) {
+  const d = o.design;
+  return `<g transform="rotate(${f(o.pose?.headTilt ?? 0)},200,215)">${HEAD} fill="url(#face-${d})" stroke="${INK}" stroke-width="9"/>`
+    + `<path d="${BACK_HAIR}" fill="url(#hair-${d})" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`
+    + `<path d="M190 56 Q204 24 246 28 Q230 38 228 56" fill="url(#hair-${d})" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`
+    + `<path d="M138 92 Q178 66 236 74" fill="none" stroke="${HAIR_LIGHT}" stroke-width="7" stroke-linecap="round"/></g>`;
+}
+
+// ---------------------------------------------------------------- profile head, drawn facing right (mirrored for left)
+const SIDE_SKULL = 'M118 138 Q116 62 196 60 Q272 60 282 124 L284 146 Q312 160 282 172 Q280 222 204 224 Q120 222 118 138 Z';
+const SIDE_HAIR = 'M118 150 Q92 52 188 48 Q214 14 272 30 Q254 40 254 48 Q292 62 286 108 Q256 82 214 92 Q196 104 190 132 Q176 118 162 128 Q168 168 142 192 Q118 180 118 150 Z';
+const SIDE_FACE: Record<Face, {brow: string; eye: string; mouth: string}> = {
+  neutral: {brow: 'M234 118 Q250 110 266 116', eye: 'dot', mouth: line('M250 190 Q262 195 276 188', 6)},
+  happy: {brow: 'M234 110 Q250 100 266 108', eye: 'arc', mouth: `<path d="M244 180 Q262 188 280 180 Q272 208 254 204 Q246 198 244 180 Z" fill="#702626" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`},
+  sad: {brow: 'M232 124 Q250 118 264 106', eye: 'dot', mouth: line('M250 198 Q262 184 276 194', 6)},
+  worried: {brow: 'M232 114 Q252 112 262 98', eye: 'dot', mouth: line('M246 194 Q254 186 262 193 Q269 199 276 191', 5)},
+  shocked: {brow: 'M234 108 Q250 92 266 104', eye: 'wide', mouth: `<ellipse cx="266" cy="193" rx="9" ry="14" fill="#702626" stroke="${INK}" stroke-width="5"/>`},
+  angry: {brow: 'M232 108 L268 126', eye: 'dot', mouth: line('M248 198 Q262 186 276 196', 7)},
+};
+function headSide(o: NoaOpts) {
+  const d = o.design, x = SIDE_FACE[o.face], blink = o.pose?.blink ?? 1, open = o.mouthOpen ?? 0;
+  const eye = x.eye === 'arc' ? line('M238 150 Q250 134 262 150')
+    : x.eye === 'wide' ? `<circle cx="250" cy="146" r="16" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="254" cy="147" r="5.5" fill="${INK}"/>`
+    : `<ellipse cx="250" cy="146" rx="8" ry="${f(Math.max(1.5, 12 * blink))}" fill="${INK}"/>`;
+  const mouth = open > .05 ? `<ellipse cx="264" cy="190" rx="${f(8 + 3 * open)}" ry="${f(3 + 12 * open)}" fill="#702626" stroke="${INK}" stroke-width="5"/>` : x.mouth;
+  const flip = o.facing === -1 ? 'translate(400,0) scale(-1,1)' : '';
+  return `<g transform="rotate(${f(o.pose?.headTilt ?? 0)},200,215)"><g transform="${flip}">`
+    + `<path d="${SIDE_SKULL}" fill="url(#face-${d})" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>`
+    + `<path d="${SIDE_HAIR}" fill="url(#hair-${d})" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`
+    + `<path d="M178 150 Q160 142 162 164 Q166 178 182 172" fill="#FFF5E8" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`
+    + line(x.brow) + eye + mouth + `<ellipse cx="232" cy="176" rx="12" ry="7" fill="#F29C8A" opacity=".45"/></g></g>`;
+}
+
+// ---------------------------------------------------------------- things held in the screen-right hand
+const HELD: Record<string, string> = {
+  envelope: `<rect x="-34" y="-24" width="68" height="46" rx="4" fill="#E9C98F" stroke="${INK}" stroke-width="5"/><path d="M-34 -22 L0 4 L34 -22" fill="none" stroke="${INK}" stroke-width="4"/>`,
+  wallet: `<rect x="-28" y="-20" width="56" height="42" rx="9" fill="#8A5A3B" stroke="${INK}" stroke-width="5"/><path d="M6 -6 H28 V10 H6 Z" fill="#6E4630" stroke="${INK}" stroke-width="4"/>`,
+  bill: `<rect x="-34" y="-19" width="68" height="36" rx="3" fill="#9CCB86" stroke="${INK}" stroke-width="5"/><circle r="9" fill="#E6F2DA" stroke="${INK}" stroke-width="3"/>`,
+  paper: `<rect x="-26" y="-36" width="52" height="68" rx="3" fill="#FFFDF4" stroke="${INK}" stroke-width="5"/><path d="M-14 -20 H14 M-14 -6 H14 M-14 8 H8" stroke="${INK}" stroke-width="4"/>`,
+  coin: `<circle r="21" fill="#F4C542" stroke="${INK}" stroke-width="5"/><circle r="11" fill="none" stroke="#B8860B" stroke-width="4"/>`,
+};
+function held(o: NoaOpts) {
+  if (!o.prop || !HELD[o.prop]) return '';
+  const a = (o.pose?.arms ?? REST_ARMS).R.end;
+  return `<g transform="translate(${f(a.x)},${f(a.y - 6)})">${HELD[o.prop]}</g>` + hand({x: a.x - 12, y: a.y + 6});
+}
+
 const defs = (d: DesignId) => `<defs><radialGradient id="face-${d}" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".62" stop-color="#FFF5E8"/><stop offset="1" stop-color="#E2D0BC"/></radialGradient>`
   + `<linearGradient id="hair-${d}" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${HAIR_LIGHT}"/><stop offset=".5" stop-color="${HAIR}"/><stop offset="1" stop-color="#171110"/></linearGradient></defs>`;
 
@@ -129,6 +178,13 @@ export function noaSvg(o: NoaOpts): string {
   const outfit = OUTFIT[o.design], p = o.pose;
   const xf = p ? `translate(${f(p.xf.dx)},${f(p.xf.dy)}) rotate(${f(p.xf.lean)},200,550)` : '';
   const squash = p ? `translate(200,0) scale(${f(p.xf.bs)},1) translate(-200,0)` : '';
+  const narrow = (inner: string) => `<g transform="translate(200,0) scale(.76,1) translate(-200,0)">${inner}</g>`;
+  // The shirt: full from the front, narrower from the side, and without front details from behind (the hood hangs down).
+  const plain = `<path d="${BELL}" fill="${outfit.sleeve}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="${SHADE}" fill="#000" opacity=".18"/>`;
+  const hood = o.design === 'b' ? `<path d="M158 222 Q200 214 242 222 Q240 286 200 292 Q160 286 158 222 Z" fill="#283A57" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>` : '';
+  const body = o.view === 'back' ? plain + hood : o.view === 'side' ? narrow(outfit.body) : outfit.body;
+  const behind = o.view === 'back' ? '' : o.view === 'side' ? narrow(outfit.behind) : outfit.behind;
+  const head3 = o.view === 'back' ? headBack(o) : o.view === 'side' ? headSide(o) : head(o);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="800" height="1200">${defs(o.design)}`
-    + `<g transform="${xf}"><g transform="${squash}">${legs(p)}${outfit.behind}${arms(p, outfit.sleeve, outfit.long)}${outfit.body}${frontHands(p)}</g>${head(o)}</g></svg>`;
+    + `<g transform="${xf}"><g transform="${squash}">${legs(p)}${behind}${arms(p, outfit.sleeve, outfit.long)}${body}${frontHands(p)}${held(o)}</g>${head3}</g></svg>`;
 }

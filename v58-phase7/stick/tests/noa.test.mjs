@@ -22,3 +22,25 @@ test('no NaN or undefined in any drawing', () => {
   for (const design of DESIGNS) for (const view of VIEWS) for (const face of FACES)
     assert.doesNotMatch(noaSvg({design, view, face}), /NaN|undefined/, `${design} ${view} ${face}`);
 });
+
+test('side, back and front views differ', () => {
+  assert.equal(new Set(VIEWS.map(view => noaSvg({design: 'b', view, face: 'neutral'}))).size, 3);
+});
+
+test('the side view can face either way', () => {
+  assert.notEqual(noaSvg({design: 'b', view: 'side', face: 'neutral', facing: 1}), noaSvg({design: 'b', view: 'side', face: 'neutral', facing: -1}));
+});
+
+test('the back view has no face', () => {
+  assert.equal(noaSvg({design: 'b', view: 'back', face: 'happy'}), noaSvg({design: 'b', view: 'back', face: 'angry'}));
+});
+
+test('side faces differ too', () => {
+  assert.equal(new Set(FACES.map(face => noaSvg({design: 'b', view: 'side', face}))).size, 6);
+});
+
+test('each held thing is drawn in the hand', () => {
+  const plain = noaSvg({design: 'b', view: 'front', face: 'neutral'});
+  const held = ['envelope', 'wallet', 'bill', 'paper', 'coin'].map(prop => noaSvg({design: 'b', view: 'front', face: 'neutral', prop}));
+  assert.equal(new Set([plain, ...held]).size, 6);
+});

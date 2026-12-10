@@ -1,0 +1,24 @@
+// Test clip for the movement check: Noa walks in, turns to the camera, shows six faces, then walks away.
+// Run: node --no-warnings --experimental-strip-types v58-phase7/stick/tools/motion-clip.mjs [--stills]
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {openRenderer} from '../render.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
+const dir = path.join(root, 'out', `stick-motion-${Date.now()}`); fs.mkdirSync(dir, {recursive: true});
+const base = {say: '', place: 'street', time: 'day', action: 'idle', view: 'front', face: 'neutral', prop: null, camera: 'push-in', transition: 'cut', effects: [], card: null, split: null, words: []};
+const video = parts => {let at = 0; const scenes = parts.map(([len, over]) => {const s = {...base, ...over, from: at, to: at + len}; at += len; return s;}); return {scenes, frames: at};};
+const r = await openRenderer();
+
+if (process.argv.includes('--stills')) {
+  const places = ['work', 'home', 'store', 'street', 'office', 'mind'];
+  const shots = [...places.map(place => [30, {place, face: 'happy'}]), [30, {view: 'side'}], [30, {view: 'back'}], [30, {place: 'home', action: 'sit', prop: 'paper', face: 'sad'}], [30, {place: 'store', action: 'give', prop: 'bill'}]];
+  const v = video(shots);
+  for (let i = 0; i < shots.length; i++) await r.still({video: v, audio: null}, v.scenes[i].from + 20, path.join(dir, `still-${String(i + 1).padStart(2, '0')}.png`));
+} else {
+  const faces = ['neutral', 'happy', 'sad', 'worried', 'shocked', 'angry'];
+  const v = video([[75, {action: 'walk-in', view: 'side'}], ...faces.map(face => [30, {face}]), [45, {action: 'point', face: 'happy'}], [60, {action: 'walk-out', view: 'side'}], [30, {view: 'back'}]]);
+  await r.video({video: v, audio: null}, path.join(dir, 'noa-moves.mp4'), {onProgress: () => {}});
+}
+console.log(dir);
