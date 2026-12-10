@@ -36,26 +36,33 @@ export const PEOPLE_IN: Record<string, Resident[]> = {
   hall: [{who: 'man', shirt: '#EDEAE0', x: -.4, z: -1.5, face: 'neutral'}],
 };
 
-const TRAVEL = 1.0, CLOSE = 1.1, PULL = 1.3, WIDE = 1.1, EACH = TRAVEL + CLOSE + PULL + WIDE;
+// Punchy timing: whip to the next place, hold the close-up briefly, snap out, hold the wide shot.
+export const TRAVEL = .4, CLOSE = .75, PULL = .4, WIDE = .95, EACH = TRAVEL + CLOSE + PULL + WIDE;
 export const TOUR_SECONDS = ORDER.length * EACH - TRAVEL;
 
 type View = {pos: V; look: V};
-const wide = (k: string): View => ({pos: [SPOTS[k].x, 1.2, 5.6], look: [SPOTS[k].x, 1.7, -1.5]});
+// The wide shot stands back and a little high: the road in front, the place, and sky above it.
+const wide = (k: string): View => ({pos: [SPOTS[k].x, 2.2, 7.4], look: [SPOTS[k].x, 1.85, -1.5]});
 function close(k: string, drift = 0): View {
   const x = SPOTS[k].x + SPOTS[k].subject[0], [, y, z] = SPOTS[k].subject;
   return {pos: [x, y + .08, z + 2.45 - drift], look: [x, y, z]};   // drift: creeps in, so the picture is never frozen
 }
-const ease = (u: number) => {const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v);};
+const wideEnd = (k: string): View => {const w = wide(k); return {pos: [w.pos[0], w.pos[1], w.pos[2] - .25], look: w.look};};
+const clamp = (u: number) => Math.max(0, Math.min(1, u));
+const ease = (u: number) => {const v = clamp(u); return v * v * (3 - 2 * v);};
+/** Shoots past the end a little and settles back: the "punch". */
+const snap = (u: number) => {const v = clamp(u) - 1; return 1 + 2.1 * v * v * v + 1.1 * v * v;};
 const mix = (a: View, b: View, u: number): View => ({
   pos: a.pos.map((v, i) => v + (b.pos[i] - v) * u) as V, look: a.look.map((v, i) => v + (b.look[i] - v) * u) as V,
 });
 
-export type Shot = View & {spot: string; phase: 'travel' | 'close' | 'pull' | 'wide'};
+export type Shot = View & {spot: string; phase: 'travel' | 'close' | 'pull' | 'wide'; blur: number};
 export function shotAt(t: number): Shot {
   const s = Math.max(0, Math.min(TOUR_SECONDS, t)) + TRAVEL;   // the first place has nothing to travel from
   const i = Math.min(ORDER.length - 1, Math.floor((s - 1e-9) / EACH)), k = ORDER[i], into = s - i * EACH;
-  if (into < TRAVEL && i > 0) return {...mix(wide(ORDER[i - 1]), close(k), ease(into / TRAVEL)), spot: k, phase: 'travel'};
-  if (into < TRAVEL + CLOSE) return {...close(k, .12 * ease((into - TRAVEL) / CLOSE)), spot: k, phase: 'close'};
-  if (into < TRAVEL + CLOSE + PULL) return {...mix(close(k, .12), wide(k), ease((into - TRAVEL - CLOSE) / PULL)), spot: k, phase: 'pull'};
-  return {...wide(k), spot: k, phase: 'wide'};
+  if (into < TRAVEL && i > 0) return {...mix(wideEnd(ORDER[i - 1]), close(k), ease(into / TRAVEL)), spot: k, phase: 'travel', blur: Math.sin(Math.PI * clamp(into / TRAVEL))};
+  if (into < TRAVEL + CLOSE) return {...close(k, .22 * ease((into - TRAVEL) / CLOSE)), spot: k, phase: 'close', blur: 0};
+  if (into < TRAVEL + CLOSE + PULL) return {...mix(close(k, .22), wide(k), snap((into - TRAVEL - CLOSE) / PULL)), spot: k, phase: 'pull', blur: 0};
+  const settle = (into - TRAVEL - CLOSE - PULL) / WIDE, w = wide(k);
+  return {pos: [w.pos[0], w.pos[1], w.pos[2] - .25 * ease(settle)], look: w.look, spot: k, phase: 'wide', blur: 0};
 }

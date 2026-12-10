@@ -5,6 +5,7 @@ import {Box, Ball, Wheel, PhStreet} from './PhStreet';
 import {LogoSign} from './LogoSign';
 import {Surface, TinRoof, Window, Laundry, Plant, UpperFloor, Wires} from './Filipino';
 import {NEW_PLACES} from './NewPlaces';
+import {Trees} from './SceneryView';
 import {Other, NoaPanel} from './StickScene';
 import {noaSvg, NOA_DESIGN, PEOPLE} from './noa.ts';
 import {NOA_SCALE} from './motion.ts';
@@ -27,9 +28,13 @@ function Ground() {
     <Box p={[MID, -.015, -1.62]} s={[LONG, .05, .09]} c="#e3d9c0" />
     <Surface p={[MID, -.09, -2.85]} s={[LONG, .12, 2.5]} c="#6d6864" kind="plaster" tile={1.6} />
     <Surface p={[MID, -.06, -4.75]} s={[LONG, .12, 1.3]} c="#b8ab90" kind="tile" tile={1.4} />
+    {/* the road nearest the camera */}
+    <Surface p={[MID, -.045, 1.2]} s={[LONG, .1, 1.15]} c="#5f6368" kind="plaster" tile={1.6} />
+    {[.58, 1.82].map(z => <Box key={z} p={[MID, .01, z]} s={[LONG, .02, .07]} c="#f4d03f" />)}
+    {Array.from({length: Math.floor(LONG / .9)}, (_, i) => <Box key={i} p={[-8 + i * .9, .01, 1.2]} s={[.45, .01, .05]} c="#f4f4ee" />)}
     {/* cracks and a drain along Noa's side of the street */}
     {Array.from({length: Math.floor(LONG / 1.7)}, (_, i) => <group key={i} position={[-8 + i * 1.7, 0, 0]}>
-      <Box p={[0, .004, .1 + (i % 3) * .35]} s={[.5, .004, .012]} rot={[0, (i % 5) * .6, 0]} c="#8a7d66" />
+      <Box p={[0, .004, -1.1 + (i % 3) * .35]} s={[.5, .004, .012]} rot={[0, (i % 5) * .6, 0]} c="#8a7d66" />
       {i % 4 === 1 && <group position={[.4, .006, -1.42]}>{[-.12, -.04, .04, .12].map(x => <Box key={x} p={[x, 0, 0]} s={[.035, .006, .22]} c="#4a4338" />)}</group>}
     </group>)}
   </group>;
@@ -47,7 +52,6 @@ function FarSide({camX}: {camX: number}) {
       <TinRoof p={[0, h + .08, .1]} w={1.24} d={.85} c={i % 3 ? '#9aa4a8' : '#a86a4a'} tires={false} />
       <Window p={[-.22, h - .5, .27]} w={.36} h={.34} />
       {i % 2 === 0 && <Window p={[.25, h - 1.15, .27]} w={.3} h={.32} />}
-      {i % 3 === 0 && <Ball p={[.6, h + .38, .2]} r={.36} c="#5f9a4a" />}
     </group>;
   })}</group>;
 }
@@ -163,20 +167,6 @@ function LoanBooth({t}: {t: number}) {
 
 const STORY_PLACES: Record<string, (p: {t: number}) => React.ReactNode> = {work: WorkSite, house: House, store: Store, booth: LoanBooth};
 
-/** Poles in the gaps between places. */
-function Poles({camX}: {camX: number}) {
-  return <group>{ORDER.map((k, i) => {
-    const x = SPOTS[k].x + 2.25;
-    if (Math.abs(x - camX) > 8 || k === 'house' || k === 'street') return null;
-    return <group key={k} position={[x, 0, -1.9]}>
-      <Surface p={[0, 2.3, 0]} s={[.12, 4.6, .12]} c="#7a6652" kind="wood" tile={.5} />
-      {[4.3, 4.0].map(y => <Box key={y} p={[0, y, 0]} s={[.6, .07, .07]} c="#5d4c3c" />)}
-      <Box p={[.08, 2.9, .06]} s={[.22, .3, .12]} c="#8b969b" />
-      {i % 2 === 0 && <Plant p={[.25, 0, .05]} />}
-    </group>;
-  })}</group>;
-}
-
 /** A character standing in a place, breathing a little. */
 function Person({r, t, i}: {r: Resident; t: number; i: number}) {
   const size = r.who === 'noa' ? 1 : PEOPLE[r.who].size;
@@ -190,7 +180,7 @@ export function Barangay({t, camX}: {t: number; camX: number}) {
     <Ground />
     <FarSide camX={camX} />
     <Wires from={-8} to={END + 8} />
-    <Poles camX={camX} />
+    <Trees t={t} camX={camX} />
     {ORDER.map(k => {
       const x = SPOTS[k].x;
       if (Math.abs(x - camX) > 7) return null;

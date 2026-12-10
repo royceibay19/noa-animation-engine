@@ -28,7 +28,7 @@ export const PLACES: Record<string, {key: string; spot: [number, number]; floor?
   kalsada: {key: 'ph-street', spot: [0, 0], outdoor: true, wide: 1.55},   // wider view so the busy street shows
   mind: {key: 'mind_space/stage@4e', spot: [0, .4], outdoor: false},
 };
-export const SKY: Record<string, string> = {day: '#bcd6e4', evening: '#e8a46a', night: '#17203a'};
+export const SKY: Record<string, string> = {sunny: '#52adf2', day: '#bcd6e4', evening: '#e8a46a', night: '#17203a'};
 
 export function Camera({pos, look, fov}: {pos: [number, number, number]; look: [number, number, number]; fov: number}) {
   const {camera} = useThree(); const c = camera as PerspectiveCamera;
@@ -43,6 +43,7 @@ export function Sky({color}: {color: string}) {
 /** One low warm sun from the side gives the long shadows; at night a cool moon and a warm lamp. */
 const LIGHT: Record<string, {sky: string; ground: string; fill: number; sun: string; power: number; height: number}> = {
   day: {sky: '#fff1da', ground: '#8a7458', fill: .85, sun: '#ffd89a', power: 2.6, height: 2.6},
+  sunny: {sky: '#ffffff', ground: '#c9bda6', fill: 1.45, sun: '#fff6e0', power: 2.1, height: 5},
   evening: {sky: '#ffd9b0', ground: '#6a4a3a', fill: .6, sun: '#ff9a4a', power: 2.9, height: 1.8},
   night: {sky: '#7f93c8', ground: '#1c2030', fill: .55, sun: '#8fa8ff', power: .7, height: 2.8},
 };
@@ -134,6 +135,7 @@ function World({s}: {s: FrameState}) {
 /** Colour grade per time of day: warm tint, slightly lifted blacks, dark corners. */
 const GRADE: Record<string, {tint: string; amount: number; lift: string; vignette: number}> = {
   day: {tint: '#ffb54a', amount: .22, lift: '#140d04', vignette: .38},
+  sunny: {tint: '#ffd27a', amount: .06, lift: '#050505', vignette: .16},
   evening: {tint: '#ff7a1e', amount: .34, lift: '#160a06', vignette: .48},
   night: {tint: '#3550c8', amount: .3, lift: '#080a18', vignette: .58},
 };

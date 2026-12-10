@@ -27,16 +27,17 @@ function Banderitas({y, z, t}: {y: number; z: number; t: number}) {
   </group>;
 }
 
-function Jeepney({x, z = -3.35}: {x: number; z?: number}) {
+export function Jeepney({x, z = -3.35, c = '#c0392b', flip = false}: {x: number; z?: number; c?: string; flip?: boolean}) {
   return <group position={[x, 0, z]}>
     <Box p={[0, .62, 0]} s={[1.75, .62, .8]} c="#d9dfe2" />
     <Box p={[-.08, 1.08, 0]} s={[1.5, .32, .78]} c="#d9dfe2" />
     <Box p={[-.08, 1.28, 0]} s={[1.62, .09, .86]} c="#f1c40f" />
-    <Box p={[1.02, .52, 0]} s={[.34, .42, .74]} c="#c0392b" />
-    <Box p={[0, .55, 0]} s={[1.77, .22, .82]} c="#c0392b" />
+    <Box p={[1.02, .52, 0]} s={[.34, .42, .74]} c={c} />
+    <Box p={[0, .55, 0]} s={[1.77, .22, .82]} c={c} />
     <Box p={[0, .39, 0]} s={[1.77, .07, .83]} c="#2f77c4" />
     {[-.62, -.27, .08, .43].map(wx => <group key={wx}><Box p={[wx, 1.05, .39]} s={[.27, .24, .03]} c="#34505e" /><Ball p={[wx, 1.01, .4]} r={.075} c="#ba7a4e" /></group>)}
-    <LogoSign p={[-.05, .55, .42]} w={1.2} h={.17} bg="#c0392b" text="CUBAO – QUIAPO" />
+    {/* flipped back when the jeepney drives left, so the letters are not mirrored */}
+    <group position={[-.05, .55, .42]} scale={[flip ? -1 : 1, 1, 1]}><LogoSign p={[0, 0, 0]} w={1.2} h={.17} bg={c} text="CUBAO – QUIAPO" /></group>
     <Wheel p={[-.55, .24, .42]} r={.24} /><Wheel p={[.7, .24, .42]} r={.24} />
   </group>;
 }
@@ -111,8 +112,7 @@ export function PhStreet({t, inBarangay = false, driveTime = t}: {t: number; inB
     </group>}
     <Shops />
     {/* each vehicle drives through once */}
-    {/* in the barangay it takes the far lane, behind the walls of the house and store */}
-    <Jeepney x={-1.1 + .75 * driveTime} z={inBarangay ? -3.75 : -3.35} />
+    {!inBarangay && <Jeepney x={-1.1 + .75 * driveTime} />}
     {!inBarangay && <Tricycle x={2.2 - .5 * driveTime} />}
     <FishballCart />
     <Clutter />

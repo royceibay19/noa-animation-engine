@@ -52,11 +52,25 @@ test('the close-up on a person is aimed at that person', () => {
   }
 });
 
-test('the camera never jumps', () => {
+test('the camera is fast and punchy but never jumps', () => {
+  assert.ok(TOUR_SECONDS < 30, `tour takes ${TOUR_SECONDS.toFixed(1)}s`);
+  let pull = 0;
+  for (let f = 0; f <= 600; f++) if (shotAt(f / 100).phase === 'pull') pull++;
+  assert.ok(pull / 100 < 1.2, 'zoom-outs are slow');
   let last = shotAt(0);
-  for (let f = 1; f <= TOUR_SECONDS * 30; f++) {
-    const c = shotAt(f / 30);
-    for (const i of [0, 1, 2]) assert.ok(Math.abs(c.pos[i] - last.pos[i]) < .35 && Math.abs(c.look[i] - last.look[i]) < .35, `jumps at frame ${f}`);
+  for (let f = 1; f <= TOUR_SECONDS * 600; f++) {   // looked at very finely: a real jump stays big, a fast move does not
+    const c = shotAt(f / 600);
+    for (const i of [0, 1, 2]) assert.ok(Math.abs(c.pos[i] - last.pos[i]) < .2 && Math.abs(c.look[i] - last.look[i]) < .2, `jumps at ${(f / 600).toFixed(2)}s`);
     last = c;
   }
+});
+
+test('the picture blurs only while whipping to the next place', () => {
+  let most = 0;
+  for (let f = 0; f <= TOUR_SECONDS * 30; f++) {
+    const c = shotAt(f / 30);
+    if (c.phase !== 'travel') assert.equal(c.blur, 0);
+    most = Math.max(most, c.blur);
+  }
+  assert.ok(most > .6, String(most));
 });
