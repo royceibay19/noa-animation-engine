@@ -34,12 +34,26 @@ function Sky({color}: {color: string}) {
   useLayoutEffect(() => {scene.background = new Color(color);}, [scene, color]);
   return null;
 }
-function Light({time}: {time: string}) {
-  const night = time === 'night', evening = time === 'evening';
+/** One low warm sun from the side gives the long shadows; at night a cool moon and a warm lamp. */
+const LIGHT: Record<string, {sky: string; ground: string; fill: number; sun: string; power: number; height: number}> = {
+  day: {sky: '#fff1da', ground: '#8a7458', fill: .85, sun: '#ffd89a', power: 2.6, height: 2.6},
+  evening: {sky: '#ffd9b0', ground: '#6a4a3a', fill: .6, sun: '#ff9a4a', power: 2.9, height: 1.8},
+  night: {sky: '#7f93c8', ground: '#1c2030', fill: .55, sun: '#8fa8ff', power: .7, height: 2.8},
+};
+function Light({time, x, z}: {time: string; x: number; z: number}) {
+  const l = LIGHT[time] ?? LIGHT.day;
   return <>
-    <hemisphereLight args={[night ? '#7f93c8' : '#fff4e0', night ? '#1c2030' : '#8a7458', night ? .75 : evening ? .9 : 1.15]} />
-    <directionalLight position={[-4, 3, 3]} intensity={night ? .5 : evening ? 1.7 : 1.9} color={night ? '#9db4ff' : evening ? '#ffb070' : '#ffe2b0'} />
+    <hemisphereLight args={[l.sky, l.ground, l.fill]} />
+    <directionalLight position={[x - 4.6, l.height, z + 2.2]} intensity={l.power} color={l.sun} castShadow
+      shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-bias={-.0004} />
+    {time === 'night' && <pointLight position={[x + .9, 1.8, z + .7]} color="#ffb25e" intensity={5} distance={5} />}
   </>;
+}
+/** Soft patches of leaf shade on the ground outdoors (fixed positions, never random). */
+const LEAVES = Array.from({length: 26}, (_, i) => ({x: ((i * 73) % 31) / 31 * 4.4 - 2.2, z: ((i * 47) % 29) / 29 * 2.6 - 1.1, r: .08 + ((i * 17) % 11) / 90}));
+function LeafShade({x, z, t}: {x: number; z: number; t: number}) {
+  return <group position={[x, .012, z]}>{LEAVES.map((q, i) => <mesh key={i} position={[q.x + Math.sin(t * 1.3 + i) * .03, i * .0001, q.z]} rotation={[-Math.PI / 2, 0, 0]} scale={[1.6, .8, 1]}>
+    <circleGeometry args={[q.r, 12]} /><meshBasicMaterial color="#2a2418" transparent opacity={.15} depthWrite={false} /></mesh>)}</group>;
 }
 
 /** The drawing is painted on a canvas and shown on a flat panel (same method as the approved V5.3 characters). */
@@ -61,9 +75,9 @@ function NoaPanel({svg}: {svg: string}) {
   useEffect(() => () => texture.dispose(), [texture]);
   return <group>
     <mesh position={[0, .015, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[1, .5, 1]}><circleGeometry args={[.4, 32]} /><meshBasicMaterial color="#151515" transparent opacity={.28} depthWrite={false} /></mesh>
-    <mesh position={[0, .98, 0]}>
+    <mesh position={[0, .98, 0]} castShadow>
       <planeGeometry args={[1.6, 2.4]} />
-      <meshBasicMaterial map={texture} transparent alphaTest={.02} side={DoubleSide} toneMapped={false} />
+      <meshBasicMaterial map={texture} transparent alphaTest={.1} side={DoubleSide} toneMapped={false} />
     </mesh>
   </group>;
 }
@@ -84,24 +98,54 @@ function Stool({x, z}: {x: number; z: number}) {
 }
 
 function World({s}: {s: FrameState}) {
-  const place = PLACES[s.scene.place], [sx, sz] = place.spot, root = s.pose.root;
+  const place = PLACES[s.scene.place], [sx, sz] = place.spot, root = s.pose.root, c = s.camera;
   const svg = noaSvg({design: NOA_DESIGN, view: s.view, face: s.face, pose: s.pose, mouthOpen: s.mouthOpen, facing: s.facing, prop: s.prop});
   return <>
-    <Camera pos={[sx * .5, 1.35, sz + 3.9]} look={[sx, .95, sz]} fov={38} />
+    <Camera pos={[sx + c.pos[0], c.pos[1], sz + c.pos[2]]} look={[sx + c.look[0], c.look[1], sz + c.look[2]]} fov={c.fov} />
     <Sky color={place.outdoor ? SKY[s.scene.time] : '#241d1a'} />
-    <Light time={s.scene.time} />
+    <Light time={s.scene.time} x={sx} z={sz} />
     <EnvSet locKey={place.key} seed={11} ctx={{timeOfDay: s.scene.time, weather: 'clear'}} t={s.local / 30} quality={{rain: 0, anims: true}} target={[sx, .95, sz]} />
+    {place.outdoor && s.scene.time !== 'night' && <LeafShade x={sx} z={sz} t={s.local / 30} />}
     {s.scene.place === 'mind' && <Glow x={sx} z={sz} />}
     {s.scene.action === 'sit' && <Stool x={sx} z={sz - .28} />}
     <group position={[sx + root[0], root[1], sz + root[2]]} scale={NOA_SCALE}><NoaPanel svg={svg} /></group>
   </>;
 }
 
-export function StickScene({video, frame}: {video: Video; frame: number}) {
+/** Colour grade per time of day: warm tint, slightly lifted blacks, dark corners. */
+const GRADE: Record<string, {tint: string; amount: number; lift: string; vignette: number}> = {
+  day: {tint: '#ffb54a', amount: .22, lift: '#140d04', vignette: .38},
+  evening: {tint: '#ff7a1e', amount: .34, lift: '#160a06', vignette: .48},
+  night: {tint: '#3550c8', amount: .3, lift: '#080a18', vignette: .58},
+};
+function Panel({s, width, height}: {s: FrameState; width: number; height: number}) {
+  const g = GRADE[s.scene.time] ?? GRADE.day, blur = s.blur * 22;
+  return <div style={{position: 'relative', width, height, overflow: 'hidden', background: '#000'}}>
+    <svg width="0" height="0" style={{position: 'absolute'}}><filter id="whip-blur" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur stdDeviation={`${blur.toFixed(1)} 0`} edgeMode="duplicate" /></filter></svg>
+    <div style={{width, height, filter: `${blur > .5 ? 'url(#whip-blur) ' : ''}saturate(1.12) contrast(1.04)`}}>
+      <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: .1, far: 80, position: [0, 1.35, 4.5]}}>
+        <World s={s} />
+      </ThreeCanvas>
+    </div>
+    <AbsoluteFill style={{background: g.tint, opacity: g.amount, mixBlendMode: 'soft-light'}} />
+    <AbsoluteFill style={{background: g.lift, mixBlendMode: 'screen'}} />
+    <AbsoluteFill style={{background: `radial-gradient(ellipse 85% 70% at 50% 46%, transparent 55%, rgba(18,8,2,${g.vignette}) 100%)`}} />
+  </div>;
+}
+
+function Shot({s}: {s: FrameState}) {
   const {width, height} = useVideoConfig();
+  if (!s.split) return <Panel s={s} width={width} height={height} />;
+  const half = (height - 6) / 2;
+  return <AbsoluteFill style={{background: '#fff', display: 'flex', flexDirection: 'column', justifyContent: 'space-between'}}>
+    <Panel s={s} width={width} height={half} /><Panel s={s.split} width={width} height={half} />
+  </AbsoluteFill>;
+}
+
+export function StickScene({video, frame}: {video: Video; frame: number}) {
+  const s = stateAt(video, frame);
   return <AbsoluteFill style={{background: '#000'}}>
-    <ThreeCanvas width={width} height={height} camera={{fov: 38, near: .1, far: 80, position: [0, 1.35, 4.5]}}>
-      <World s={stateAt(video, frame)} />
-    </ThreeCanvas>
+    <Shot s={s} />
+    {s.previous && <AbsoluteFill style={{opacity: 1 - s.transition.u}}><Shot s={s.previous} /></AbsoluteFill>}
   </AbsoluteFill>;
 }

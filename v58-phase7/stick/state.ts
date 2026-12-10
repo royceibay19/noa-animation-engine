@@ -4,21 +4,54 @@ import {bake, poseAt} from '../../v55/rig/performer55.ts';
 import type {Baked, Pose} from '../../v55/rig/performer55.ts';
 import {performerScene} from './motion.ts';
 import type {Timed} from './motion.ts';
+import {cameraAt, transitionAt} from './camera.ts';
+import type {Cam, Transition} from './camera.ts';
 import type {Face, View} from './noa.ts';
 
 export type Video = {scenes: Timed[]; frames: number};
-export type FrameState = {index: number; local: number; scene: Timed; pose: Pose; view: View; facing: 1 | -1; face: Face; mouthOpen: number; prop: string | null};
+export type FrameState = {
+  index: number; local: number; scene: Timed; pose: Pose; view: View; facing: 1 | -1; face: Face; mouthOpen: number; prop: string | null;
+  camera: Cam; transition: Transition; blur: number;
+  /** during a dissolve: the last frame of the scene being left */
+  previous: FrameState | null;
+  /** second panel of a split scene */
+  split: FrameState | null;
+};
 
 const baked = new WeakMap<Timed, Baked>();
 const bakedFor = (s: Timed) => {let b = baked.get(s); if (!b) {b = bake(performerScene(s)); baked.set(s, b);} return b;};
+const halves = new WeakMap<Timed, Timed>();
+function secondPanel(s: Timed): Timed {
+  let h = halves.get(s);
+  if (!h) {h = {...s, ...(s.split as {place: string; face: string; action: string}), prop: null, split: null, view: 'front'}; halves.set(s, h);}
+  return h;
+}
+
+function look(scene: Timed, index: number, local: number, t: number): FrameState {
+  const pose = poseAt(bakedFor(scene), 'noa', local), speaking = scene.words.some(w => t >= w.start && t < w.end);
+  return {
+    index, local, scene, pose, view: scene.view, facing: 1, face: scene.face as Face,
+    mouthOpen: speaking ? .2 + .65 * Math.abs(Math.sin(t * 17)) : 0, prop: scene.prop,
+    camera: cameraAt(scene, local, pose.root[0]), transition: {kind: 'none', u: 1}, blur: 0, previous: null, split: null,
+  };
+}
 
 export function stateAt(video: Video, f: number): FrameState {
   let index = video.scenes.findIndex(s => f < s.to);
   if (index < 0) index = video.scenes.length - 1;
-  const scene = video.scenes[index], local = Math.max(0, Math.min(scene.to - scene.from - 1, f - scene.from));
-  const t = f / 30, speaking = scene.words.some(w => t >= w.start && t < w.end);
-  return {
-    index, local, scene, pose: poseAt(bakedFor(scene), 'noa', local), view: scene.view, facing: 1,
-    face: scene.face as Face, mouthOpen: speaking ? .2 + .65 * Math.abs(Math.sin(t * 17)) : 0, prop: scene.prop,
-  };
+  const scene = video.scenes[index], len = scene.to - scene.from, local = Math.max(0, Math.min(len - 1, f - scene.from));
+  const s = look(scene, index, local, f / 30);
+  s.transition = transitionAt(scene, local);
+  // whip: the camera races sideways, out of one scene and into the next
+  let slide = 0;
+  if (s.transition.kind === 'whip') {s.blur = 1 - s.transition.u; slide = s.blur * 1.1;}
+  else if (video.scenes[index + 1]?.transition === 'whip' && len - local <= 3) {s.blur = (4 - (len - local)) / 3; slide = -s.blur * 1.1;}
+  if (slide) s.camera = {...s.camera, pos: [s.camera.pos[0] + slide, s.camera.pos[1], s.camera.pos[2]], look: [s.camera.look[0] + slide, s.camera.look[1], s.camera.look[2]]};
+  if (s.transition.kind === 'dissolve' && index > 0) {
+    const before = video.scenes[index - 1];
+    s.previous = look(before, index - 1, before.to - before.from - 1, (scene.from - 1) / 30);
+  }
+  // the speaking mouth belongs to the main panel only
+  if (scene.split) s.split = {...look(secondPanel(scene), index, local, -1)};
+  return s;
 }

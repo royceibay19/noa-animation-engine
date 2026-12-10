@@ -11,7 +11,12 @@ const base = {say: '', place: 'street', time: 'day', action: 'idle', view: 'fron
 const video = parts => {let at = 0; const scenes = parts.map(([len, over]) => {const s = {...base, ...over, from: at, to: at + len}; at += len; return s;}); return {scenes, frames: at};};
 const r = await openRenderer();
 
-if (process.argv.includes('--stills')) {
+if (process.argv.includes('--look')) {
+  const combos = [['work', 'day'], ['store', 'day'], ['street', 'day'], ['home', 'day'], ['home', 'evening'], ['home', 'night'], ['store', 'evening'], ['work', 'night'], ['mind', 'day']];
+  const v = video([...combos.map(([place, time]) => [30, {place, time}]), [30, {place: 'home', split: {place: 'store', face: 'happy', action: 'point'}, face: 'sad'}], [30, {place: 'work', transition: 'whip'}], [30, {place: 'mind', transition: 'dissolve'}]]);
+  const frames = [...v.scenes.slice(0, 10).map(s => s.from + 20), v.scenes[10].from + 1, v.scenes[11].from + 5];
+  for (let i = 0; i < frames.length; i++) await r.still({video: v, audio: null}, frames[i], path.join(dir, `still-${String(i + 1).padStart(2, '0')}.png`));
+} else if (process.argv.includes('--stills')) {
   const places = ['work', 'home', 'store', 'street', 'office', 'mind'];
   const shots = [...places.map(place => [30, {place, face: 'happy'}]), [30, {view: 'side'}], [30, {view: 'back'}], [30, {place: 'home', action: 'sit', prop: 'paper', face: 'sad'}], [30, {place: 'store', action: 'give', prop: 'bill'}]];
   const v = video(shots);
