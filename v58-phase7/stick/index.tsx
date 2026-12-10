@@ -4,6 +4,7 @@ import {StickScene} from './StickScene';
 import {BarangayTour} from './BarangayTour';
 import {Acted, SHOW} from './ActedView';
 import {Narrated, STORY} from './NarratedView';
+import {Thumbnail} from './Thumbnail';
 import {TOUR_SECONDS} from './barangay.ts';
 import type {Video} from './state.ts';
 
@@ -18,4 +19,5 @@ registerRoot(() => <><Composition id="NOA-Stick" component={Story} width={540} h
   <Composition id="NOA-Barangay" component={BarangayTour} width={540} height={960} fps={30} durationInFrames={Math.round(TOUR_SECONDS * 30)} />
   <Composition id="NOA-Acted" component={Acted} width={540} height={960} fps={30} durationInFrames={Math.round(SHOW.seconds * 30)} />
   <Composition id="NOA-Kuwento" component={Narrated} width={540} height={960} fps={30} durationInFrames={Math.round(STORY.seconds * 30)} />
+  <Composition id="NOA-Thumbnail" component={Thumbnail} width={540} height={960} fps={30} durationInFrames={1} />
 </>);
