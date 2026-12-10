@@ -41,3 +41,13 @@ test('a bust is the head and shoulders only, for people seen through a window', 
 test('no NaN or undefined in anyone', () => {
   for (const who of WHO) for (const view of VIEWS) assert.doesNotMatch(draw(who, view), /NaN|undefined/, `${who} ${view}`);
 });
+
+test('there is an in-between angle: the face looks partly to one side', () => {
+  for (const who of ['noa', 'liza', 'jun', 'rico']) {
+    const draw = turn => noaSvg({design: 'b', who, view: 'front', face: 'neutral', turn});
+    assert.equal(draw(0), noaSvg({design: 'b', who, view: 'front', face: 'neutral'}), `${who}: turn 0 is the plain front`);
+    assert.notEqual(draw(1), draw(0));
+    assert.notEqual(draw(1), draw(-1));
+    assert.match(draw(1), /data-turn="1"/);
+  }
+});

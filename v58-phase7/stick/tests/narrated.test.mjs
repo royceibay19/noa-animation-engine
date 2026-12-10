@@ -111,7 +111,7 @@ test('the slide to a new person is smooth: it is still on the way a quarter seco
 
 test('when two people are talking it stays wider, so the partner is still partly in view', () => {
   const liza = speech.words.find(w => w.start > 11 && /Liza/.test(w.text)), rico = speech.words.find(w => /Rico/.test(w.text));
-  for (const w of [liza, rico]) {const c = storyAt(story, w.start + .6).camera; assert.ok(c.pos[2] - c.look[2] > 3.8, `too close at ${w.start.toFixed(1)}s`);}
+  for (const w of [liza, rico]) {const c = storyAt(story, w.start + .6).camera; assert.ok(Math.hypot(c.pos[0] - c.look[0], c.pos[2] - c.look[2]) > 3.8, `too close at ${w.start.toFixed(1)}s`);}
 });
 
 const viewOf = (t, who) => storyAt(story, t).actors.find(p => p.who === who)?.view;
@@ -131,6 +131,43 @@ test('nobody walks facing the front', () => {
     for (const p of a.actors) {
       const q = b.actors.find(q => q.who === p.who);
       if (q && a.place === b.place && Math.abs(q.x - p.x) > .01) assert.equal(p.view, 'side', `${p.who} slides along facing front at ${t.toFixed(2)}s`);
+    }
+  }
+});
+
+const lizaName = () => speech.words.find(w => w.start > 11 && /Liza/.test(w.text));
+
+test('the camera swings round to her front while she stays where she is', () => {
+  const t0 = lizaName().start - .4, t1 = lizaName().start + .8;
+  const before = storyAt(story, t0), zoomed = storyAt(story, t1);
+  const her = m => m.actors.find(p => p.who === 'liza');
+  assert.deepEqual([her(zoomed).x, her(zoomed).z, her(zoomed).facing], [her(before).x, her(before).z, her(before).facing], 'she moved');
+  assert.ok(Math.abs(before.camera.yaw) < .05, 'starts straight on, seeing her side');
+  assert.ok(zoomed.camera.yaw * her(zoomed).facing > .55, `does not come round to the side she faces: ${zoomed.camera.yaw}`);
+  assert.ok((zoomed.camera.pos[0] - zoomed.camera.look[0]) * her(zoomed).facing > 1.5, 'the camera itself has not travelled');
+});
+
+test('her drawing goes from side, through an in-between angle, to the front as the camera arrives', () => {
+  const start = lizaName().start - .15, seen = Array.from({length: 30}, (_, i) => storyAt(story, start + i / 30).actors.find(p => p.who === 'liza'));
+  assert.equal(seen[0].view, 'side');
+  assert.ok(seen.some(p => p.view === 'front' && Math.abs(p.turn) > .4), 'no in-between angle');
+  assert.ok(seen.at(-1).view === 'front' && Math.abs(seen.at(-1).turn) < .1, 'does not end facing front');
+  const turns = seen.filter(p => p.view === 'front').map(p => Math.abs(p.turn));
+  for (let i = 1; i < turns.length; i++) assert.ok(turns[i - 1] - turns[i] < .3 && turns[i] <= turns[i - 1] + 1e-6, `jumps: ${turns.map(v => v.toFixed(2))}`);
+});
+
+test('after swinging round, nobody else is standing in front of the person it zoomed in on', () => {
+  const halfWidth = Math.tan(19 * Math.PI / 180) * 9 / 16;
+  for (const b of beats) if (b.cam?.on) {
+    const next = beats.find(x => x.start > b.start), t = b.start + .85;
+    if (t >= Math.min(b.scene.to, next?.start ?? story.seconds)) continue;
+    const a = storyAt(story, t), me = a.actors.find(p => p.who === b.cam.on), c = a.camera;
+    const towards = [Math.sin(c.yaw), Math.cos(c.yaw)], right = [Math.cos(c.yaw), -Math.sin(c.yaw)], far = Math.hypot(c.pos[0] - c.look[0], c.pos[2] - c.look[2]);
+    for (const o of a.actors) {
+      const d = [o.x - me.x, o.z - me.z], closer = d[0] * towards[0] + d[1] * towards[1];
+      if (o === me || closer < .2 || o.view !== 'side' && me.view !== 'front') continue;
+      const aside = Math.abs(d[0] * right[0] + d[1] * right[1]) / ((far - closer) * halfWidth);
+      assert.ok(aside > .85, `${o.who} covers ${me.who} at ${t.toFixed(1)}s (${aside.toFixed(2)})`);
     }
   }
 });

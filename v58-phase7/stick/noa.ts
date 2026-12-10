@@ -15,7 +15,9 @@ export const NOA_DESIGN: DesignId = 'b';
 /** The people of a story. All are the same stick figure; they differ in size, hair and clothes. */
 export const WHO = ['noa', 'baby', 'child', 'teen', 'woman', 'man', 'lola', 'jun', 'liza', 'bea', 'nena', 'rico'] as const;
 export type Who = typeof WHO[number];
-export type NoaOpts = {design: DesignId; view: View; face: Face; pose?: Pose; mouthOpen?: number; facing?: 1 | -1; prop?: string | null; who?: Who; shirt?: string};
+export type NoaOpts = {design: DesignId; view: View; face: Face; pose?: Pose; mouthOpen?: number; facing?: 1 | -1; prop?: string | null; who?: Who; shirt?: string;
+  /** Front view seen a little from the side: -1 looking to screen left, 1 to screen right, 0 straight at you. */
+  turn?: number};
 
 const SKIN = '#BA7A4E', SKIN_LIGHT = '#D39A6C', SKIN_DARK = '#975D38';   // Filipino moreno
 const INK = '#1C1818', HAIR = '#2E2420', HAIR_LIGHT = '#5A463C', SHIRT = '#4B6587', TRIM = '#8CB4D0', STAR = '#FFE5AA';
@@ -152,6 +154,12 @@ const eyes = (rx: number, ry: number, blink: number) => [168, 232].map(x => {
 }).join('');
 const NOSE = `<path data-nose="1" d="M193 167 Q199 176 210 169" fill="none" stroke="#6E3C1F" stroke-width="5" stroke-linecap="round"/><ellipse cx="199" cy="162" rx="5" ry="7" fill="${SKIN_LIGHT}" opacity=".8"/>`;
 const ears = [104, 296].map(x => `<ellipse cx="${x}" cy="152" rx="15" ry="21" fill="${SKIN}" stroke="${INK}" stroke-width="7"/><path d="M${x - 3} 144 Q${x + 5} 152 ${x - 2} 162" fill="none" stroke="${SKIN_DARK}" stroke-width="4" stroke-linecap="round"/>`).join('');
+/** Ears when the head is turned: the one on the side being looked towards slips behind the head. */
+const turnedEars = (turn: number) => !turn ? ears : [104, 296].map((x, i) => {
+  const hides = (turn > 0) === (i === 1), move = hides ? -turn * 24 : -turn * 5;
+  return `<g transform="translate(${f(move)},0)"><ellipse cx="${x}" cy="152" rx="15" ry="21" fill="${SKIN}" stroke="${INK}" stroke-width="7"/><path d="M${x - 3} 144 Q${x + 5} 152 ${x - 2} 162" fill="none" stroke="${SKIN_DARK}" stroke-width="4" stroke-linecap="round"/></g>`;
+}).join('');
+const shifted = (by: number, inner: string) => by ? `<g transform="translate(${f(by)},0)">${inner}</g>` : inner;
 /** Light from the upper left, shade lower right: laid over a shape so it looks round. */
 const round = (shapeTag: string) => `${shapeTag} fill="url(#vol)"/>`;
 const FEATURES: Record<Face, (blink: number) => {eyes: string; brows: string; mouth: string}> = {
@@ -172,12 +180,13 @@ function head(o: NoaOpts) {
   const mouth = open > .05
     ? `<ellipse cx="200" cy="190" rx="${f(10 + 5 * open)}" ry="${f(3 + 13 * open)}" fill="#702626" stroke="${INK}" stroke-width="5"/>`
     : x.mouth;
-  return `<g transform="rotate(${f(pose?.headTilt ?? 0)},200,215)">`
-    + ears + `${HEAD} fill="url(#face-${d})" stroke="${INK}" stroke-width="9"/>` + round(HEAD)
+  const turn = o.turn ?? 0;
+  return `<g${turn ? ` data-turn="${f(turn)}"` : ''} transform="rotate(${f(pose?.headTilt ?? 0)},200,215)">`
+    + turnedEars(turn) + `${HEAD} fill="url(#face-${d})" stroke="${INK}" stroke-width="9"/>` + round(HEAD)
     + `<path d="M116 168 Q136 220 214 220 Q140 232 116 168 Z" fill="#5E341C" opacity=".22"/>`
     + `<path d="M278 104 Q294 140 280 182" fill="none" stroke="#FFC978" stroke-width="7" stroke-linecap="round" opacity=".85"/>`
-    + `<g data-hair="swept">${HAIRDO[d]}</g>`
-    + `<g transform="translate(${f((pose?.yaw ?? 0) * 24)},0)">${x.brows}${x.eyes}${NOSE}${mouth}`
+    + `<g data-hair="swept">${shifted(turn * 9, HAIRDO[d])}</g>`
+    + `<g transform="translate(${f((pose?.yaw ?? 0) * 24 + turn * 34)},0)">${x.brows}${x.eyes}${NOSE}${mouth}`
     + `<ellipse cx="143" cy="174" rx="13" ry="7" fill="#C9503F" opacity=".32"/><ellipse cx="257" cy="174" rx="13" ry="7" fill="#C9503F" opacity=".32"/></g></g>`;
 }
 
@@ -278,7 +287,8 @@ function headOther(o: NoaOpts, p: Other) {
   const c = p.hairColor, tilt = `rotate(${f(o.pose?.headTilt ?? 0)},200,215)`, grow = `translate(200,215) scale(${p.head}) translate(-200,-215)`;
   const side = o.view === 'side', back = o.view === 'back';
   const outline = side ? `<path d="${SIDE_SKULL}"` : HEAD;
-  const skull = (side ? '' : ears) + `${outline} fill="url(#face-${o.design})" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>` + round(outline);
+  const turn = o.view === 'front' ? o.turn ?? 0 : 0;
+  const skull = (side ? '' : turnedEars(turn)) + `${outline} fill="url(#face-${o.design})" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>` + round(outline);
   const behind = behindHead(p, side);
   let top = '';
   if (back) top = p.hair === 'tuft' ? '' : shape(BACK_HAIR, c);
@@ -311,9 +321,9 @@ function headOther(o: NoaOpts, p: Other) {
     }
   }
   const flip = side && o.facing === -1 ? 'translate(400,0) scale(-1,1)' : '';
-  return `<g data-hair="${p.hair}" transform="${tilt}"><g transform="${grow}"><g transform="${flip}">${back ? '' : behind}${skull}${face}${top}${back ? behind : ''}</g></g></g>`;
+  return `<g data-hair="${p.hair}"${turn ? ` data-turn="${f(turn)}"` : ''} transform="${tilt}"><g transform="${grow}"><g transform="${flip}">${back ? '' : shifted(-turn * 14, behind)}${skull}${shifted(turn * 34, face)}${shifted(turn * 9, top)}${back ? behind : ''}</g></g></g>`;
 }
-function bodyOther(view: View, p: Other) {
+function bodyOther(view: View, p: Other, turn = 0) {
   const front = view !== 'back';
   let b = `<path d="${BELL}" fill="${p.shirt}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
   if (p.top === 'tee') b += `<path d="M174 221 Q200 246 226 221" fill="none" stroke="${INK}" stroke-width="12"/><path d="M174 221 Q200 246 226 221" fill="none" stroke="#fff" stroke-width="5" opacity=".75"/>`;
@@ -329,7 +339,7 @@ function bodyOther(view: View, p: Other) {
   if (p.bag) b += front ? line('M168 226 L156 320', 10) + line('M232 226 L244 320', 10) : shape('M160 244 H240 Q254 340 236 366 H164 Q146 340 160 244 Z', '#FFB703');
   if (p.towel) b += shape('M154 224 L184 218 L176 318 L150 312 Z', '#F4F1EA') + `<path d="M154 292 L176 296" stroke="#D62828" stroke-width="7"/>`;
   b += `<path d="${BELL}" fill="url(#vol)"/><ellipse cx="200" cy="230" rx="46" ry="13" fill="#000" opacity=".2"/>`;
-  const w = view === 'side' ? .76 * p.build : p.build;
+  const w = view === 'side' ? .76 * p.build : p.build * (1 - .12 * Math.abs(turn));
   return `<g transform="translate(200,0) scale(${f(w)},1) translate(-200,0)">${b}</g>`;
 }
 
@@ -353,8 +363,8 @@ export function noaSvg(o: NoaOpts): string {
   const feet = legs(p, o.view === 'side' ? o.facing ?? 1 : 0, wear);
   const shaded = body + `<g transform="${o.view === 'side' ? 'translate(200,0) scale(.76,1) translate(-200,0)' : ''}"><path d="${BELL}" fill="url(#vol)"/></g>`;
   const torso = other
-    ? feet + arms(p, other.shirt, false, other.top === 'sando') + bodyOther(o.view, other) + hips(p, wear)
-    : feet + behind + arms(p, outfit.sleeve, outfit.long) + shaded;
+    ? feet + arms(p, other.shirt, false, other.top === 'sando') + bodyOther(o.view, other, o.view === 'front' ? o.turn : 0) + hips(p, wear)
+    : feet + behind + arms(p, outfit.sleeve, outfit.long) + (o.view === 'front' && o.turn ? `<g transform="translate(200,0) scale(${f(1 - .12 * Math.abs(o.turn))},1) translate(-200,0)">${shaded}</g>` : shaded);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="800" height="1200">${defs(o.design)}`
     + `<g transform="${xf}"><g transform="${squash}">${torso}${frontHands(p)}${held(o)}</g>${other ? headOther(o, other) : head3}</g></svg>`;
 }

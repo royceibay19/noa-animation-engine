@@ -36,6 +36,8 @@ const LEAD = .15;      // the picture changes a moment before the word
 const TAIL = .9;       // holds after her last word
 const SPEED = 1.5;     // walking, metres per second
 const CUT = .5;        // how long the camera takes to slide to the next shot
+const SWING = .75;     // a little longer when it also travels round someone
+const ORBIT = 40 * Math.PI / 180;   // how far round it goes, from straight on towards the side they are facing
 const NAMES: Record<string, Who> = {jun: 'jun', liza: 'liza', bea: 'bea', nena: 'nena', rico: 'rico'};
 const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9ñ]+/g, '');
 
@@ -103,14 +105,25 @@ function whereAt(p: Standing, t: number): XZ {
 }
 
 // ---------------------------------------------------------------- the camera
-type Cam = {pos: V; look: V};
+/** `yaw`: how far the camera has gone round to the right of straight on. `sweep`: how far counts as "all the way". */
+type Cam = {pos: V; look: V; yaw: number; sweep: number};
 const FOV_TAN = Math.tan(19 * Math.PI / 180) * 9 / 16;   // half the picture's width, per metre of distance
 const cardAt = (s: Scene, i: number) => {for (let k = i; k >= 0; k--) if (s.beats[k].card !== undefined) return {card: s.beats[k].card!, since: s.beats[k].start}; return null;};
+/** The furthest round the camera can go without someone else ending up in front of the person it is looking at. */
+function clearSwing(me: XZ, side: number, far: number, others: XZ[]): number {
+  const blocked = (yaw: number) => others.some(o => {
+    const dx = o[0] - me[0], dz = o[1] - me[1], closer = dx * Math.sin(yaw) + dz * Math.cos(yaw);
+    return closer >= .2 && Math.abs(dx * Math.cos(yaw) - dz * Math.sin(yaw)) / ((far - closer) * FOV_TAN) < .92;
+  });
+  let swing = ORBIT;
+  while (swing > ORBIT * .35 && blocked(side * swing)) swing -= ORBIT / 20;
+  return swing;
+}
 function shotFor(s: Scene, i: number, t: number): Cam {
   let shot: Shot = 'wide';
   for (let k = i; k >= 0; k--) if (s.beats[k].cam) {shot = s.beats[k].cam!; break;}
   const room = !!cardAt(s, i)?.card;   // with a card on top, aim higher so the people sit lower in the picture
-  if (shot === 'wide') return room ? {pos: [0, 2.5, 6.4], look: [0, 1.7, -1.2]} : {pos: [0, 2.35, 6.3], look: [0, 1.25, -1.2]};
+  if (shot === 'wide') return room ? {pos: [0, 2.5, 6.4], look: [0, 1.7, -1.2], yaw: 0, sweep: ORBIT} : {pos: [0, 2.35, 6.3], look: [0, 1.25, -1.2], yaw: 0, sweep: ORBIT};
   const people = peopleAt(s, s.beats[i].start), get = (w: Who) => {
     const p = people.find(p => p.who === w);
     if (!p) throw Error(`the camera looks for ${w}, who is not there at "${s.beats[i].at}"`);
@@ -118,28 +131,33 @@ function shotFor(s: Scene, i: number, t: number): Cam {
   };
   if ('on' in shot) {
     const p = get(shot.on), y = 1.36 * sizeOf(shot.on), d = (room ? 4.1 : 3.3) + (shot.wider ? 1.6 : 0);
-    return {pos: [p.at[0], y + .15, p.at[1] + d], look: [p.at[0], room ? y + .22 : y - .32, p.at[1]]};
+    // Someone standing side-on: go round to the side they face, so we see their front. (Not while they are walking.)
+    const me = people.find(o => o.who === shot.on)!, partner = me.who === 'noa' ? undefined : people.find(o => o.who === me.to);
+    const settled = me.from ? clamp((t - me.arrive) / .6) : 1;
+    const side = partner ? (partner.at[0] < me.at[0] ? -1 : 1) : 0;
+    const sweep = side ? clearSwing(p.at, side, d, people.filter(o => o.who !== me.who).map(o => whereAt(o, t))) : ORBIT;
+    const yaw = side * sweep * settled;
+    return {pos: [p.at[0] + d * Math.sin(yaw), y + .15, p.at[1] + d * Math.cos(yaw)], look: [p.at[0], room ? y + .22 : y - .32, p.at[1]], yaw, sweep};
   }
   const [a, b] = shot.two.map(get), x = (a.at[0] + b.at[0]) / 2, z = Math.max(a.at[1], b.at[1]);
   const d = Math.max(room ? 4.4 : 3.8, (Math.abs(a.at[0] - b.at[0]) / 2 + .5) / FOV_TAN);
-  return {pos: [x, room ? 1.75 : 1.55, z + d], look: [x, room ? 1.5 : .88, z]};
+  return {pos: [x, room ? 1.75 : 1.55, z + d], look: [x, room ? 1.5 : .88, z], yaw: 0, sweep: ORBIT};
 }
 /** Starts gently, speeds up, settles gently. */
 const slide = (u: number) => {const v = clamp(u); return v * v * (3 - 2 * v);};
+/** How far the camera is from what it looks at, along the ground. */
+const reach = (c: Cam) => Math.hypot(c.pos[0] - c.look[0], c.pos[2] - c.look[2]);
+const around = (look: V, yaw: number, sweep: number, r: number, height: number): Cam => ({pos: [look[0] + r * Math.sin(yaw), height, look[2] + r * Math.cos(yaw)], look, yaw, sweep});
 function cameraFor(s: Scene, i: number, t: number): Cam {
   // every shot creeps closer while it is held, so the picture is never frozen
-  const held = (k: number, at: number): Cam => {const c = shotFor(s, k, at); return {pos: [c.pos[0], c.pos[1], c.pos[2] - Math.min(.35, Math.max(0, at - s.beats[k].start) * .06)], look: c.look};};
-  const now = held(i, t), u = (t - s.beats[i].start) / CUT;
-  if (i === 0 || u >= 1) return now;
-  const before = cameraFor(s, i - 1, s.beats[i].start), k = slide(u);   // from wherever the camera had got to
-  const mix = (a: V, b: V) => a.map((v, j) => v + (b[j] - v) * k) as V;
-  return {pos: mix(before.pos, now.pos), look: mix(before.look, now.look)};
-}
-
-/** Who the camera is zoomed in on at time t, if it is on one person. */
-function zoomedOn(s: Scene, t: number): Who | null {
-  const shot = s.beats.filter(b => b.cam && b.start <= Math.max(t, s.from)).pop()?.cam;
-  return typeof shot === 'object' && 'on' in shot ? shot.on : null;
+  const held = (k: number, at: number): Cam => {const c = shotFor(s, k, at); return around(c.look, c.yaw, c.sweep, reach(c) - Math.min(.35, Math.max(0, at - s.beats[k].start) * .06), c.pos[1]);};
+  const now = held(i, t), since = t - s.beats[i].start;
+  if (i === 0 || since >= SWING) return now;
+  const before = cameraFor(s, i - 1, s.beats[i].start);   // from wherever the camera had got to
+  const k = slide(since / (Math.abs(now.yaw - before.yaw) > .1 ? SWING : CUT));
+  const mix = (a: number, b: number) => a + (b - a) * k;
+  // distance and angle are blended separately, so the camera travels in an arc round the person
+  return around(before.look.map((v, j) => mix(v, now.look[j])) as V, mix(before.yaw, now.yaw), mix(before.sweep, now.sweep), mix(reach(before), reach(now)), mix(before.pos[1], now.pos[1]));
 }
 
 // ---------------------------------------------------------------- one moment
@@ -151,7 +169,7 @@ export function storyAt(story: Story, t: number): Moment {
   while (i + 1 < s.beats.length && t >= s.beats[i + 1].start) i++;
   const speaking = story.words.some(w => t >= w.start && t < w.end);
   const people = peopleAt(s, t), voice = s.beats[i].voice ?? (people.some(p => p.who === 'noa') ? 'noa' : null);
-  const zoomed = zoomedOn(s, t - CUT / 2);   // they turn as the camera is half way there, and half way back
+  const camera = cameraFor(s, i, t);
   const actors = people.map((p): Player => {
     const mouthOpen = speaking && voice === p.who ? .2 + .65 * Math.abs(Math.sin(t * 17)) : 0;
     if (p.from && t < p.arrive) {
@@ -160,17 +178,20 @@ export function storyAt(story: Story, t: number): Moment {
       return {who: p.who, x, z, view: 'side', facing, face: p.face, prop: p.prop, mouthOpen, pose: gaitPose(facing * x / (CYCLE * .004 * NOA_SCALE * sizeOf(p.who)), facing, 1)};
     }
     const other = p.who === 'noa' ? undefined : people.find(o => o.who === p.to);
-    const facing: 1 | -1 = other && other.at[0] < p.at[0] ? -1 : 1, view: View = other && p.who !== zoomed ? 'side' : 'front';
+    const facing: 1 | -1 = other && other.at[0] < p.at[0] ? -1 : 1;
+    // nobody moves: how we see them depends on how far round the camera has gone to the side they face
+    const round = other ? clamp(camera.yaw * facing / camera.sweep) : 0;
+    const view: View = other && round < .3 ? 'side' : 'front', turn = other && view === 'front' ? facing * (1 - round) / .7 : 0;
     // Noa's hands move while she talks; others hold up whatever they have
     const gesture: Gesture = p.do !== 'idle' ? p.do : p.prop ? 'show' : p.who === 'noa' && speaking ? 'talk' : 'idle';
-    return {who: p.who, x: p.at[0], z: p.at[1], view, facing, face: p.face, prop: p.prop, mouthOpen, pose: poseFor(gesture, view, facing, t + p.who.length)};
+    return {who: p.who, x: p.at[0], z: p.at[1], view, turn, facing, face: p.face, prop: p.prop, mouthOpen, pose: poseFor(gesture, view, facing, t + p.who.length)};
   });
   const card = cardAt(s, i);
   const into = t - s.from, last = s === story.scenes[story.scenes.length - 1];
   return {
     place: s.place, placeX: SPOTS[s.place].x, time: s.time, actors,
     caption: captionAt(story.chunks, Math.round(t * 30)), card: card?.card ?? null, cardAge: card ? t - card.since : 0,
-    camera: cameraFor(s, i, t), blur: s !== story.scenes[0] && into < .2 ? 1 - into / .2 : !last && s.to - t < .14 ? 1 - (s.to - t) / .14 : 0,
+    camera, blur: s !== story.scenes[0] && into < .2 ? 1 - into / .2 : !last && s.to - t < .14 ? 1 - (s.to - t) / .14 : 0,
   };
 }
 

@@ -140,7 +140,7 @@ function cameraFor(s: Scene, t: number): Cam {
 }
 
 // ---------------------------------------------------------------- one moment
-export type Player = {who: Who; x: number; z: number; view: View; facing: 1 | -1; face: Face; pose: Pose; mouthOpen: number; prop: string | null};
+export type Player = {turn?: number; who: Who; x: number; z: number; view: View; facing: 1 | -1; face: Face; pose: Pose; mouthOpen: number; prop: string | null};
 export type Moment = {place: string; placeX: number; actors: Player[]; speaker: Who | null; name: string | null; caption: Caption | null; camera: Cam; blur: number};
 const NAME: Partial<Record<Who, string>> = {noa: 'NOA', jun: 'JUN', liza: 'LIZA', bea: 'BEA', nena: 'ALING NENA', rico: 'RICO'};
 

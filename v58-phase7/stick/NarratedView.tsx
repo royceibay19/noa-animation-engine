@@ -16,10 +16,11 @@ import speech from './stories/noa-kuwento-ni-jun.speech.json';
 
 export const STORY = buildStory(script as unknown as Script, speech);
 
-function Actor({p}: {p: Player}) {
+/** `yaw`: the flat drawing is kept square to the camera as it goes round. */
+function Actor({p, yaw}: {p: Player; yaw: number}) {
   const size = p.who === 'noa' ? 1 : PEOPLE[p.who].size;
-  const svg = noaSvg({design: NOA_DESIGN, who: p.who, view: p.view, face: p.face, facing: p.facing, pose: p.pose, mouthOpen: p.mouthOpen, prop: p.prop});
-  return <group position={[p.x, 0, p.z]} scale={NOA_SCALE * size}><NoaPanel svg={svg} /></group>;
+  const svg = noaSvg({design: NOA_DESIGN, who: p.who, view: p.view, face: p.face, facing: p.facing, pose: p.pose, mouthOpen: p.mouthOpen, prop: p.prop, turn: p.turn});
+  return <group position={[p.x, 0, p.z]} rotation={[0, yaw, 0]} scale={NOA_SCALE * size}><NoaPanel svg={svg} /></group>;
 }
 
 export function Narrated() {
@@ -33,7 +34,7 @@ export function Narrated() {
       <group position={[-x, 0, 0]}>
         {/* the actors replace whoever usually stands in these places */}
         <group position={[-a.placeX, 0, 0]}><Barangay t={t} camX={a.placeX + x} hide={['noa', 'jun', 'liza', 'bea', 'nena', 'rico']} /></group>
-        {a.actors.map(p => <Actor key={p.who} p={p} />)}
+        {a.actors.map(p => <Actor key={p.who} p={p} yaw={a.camera.yaw} />)}
       </group>
       <Traffic t={t} farOnly />
     </Stage>
