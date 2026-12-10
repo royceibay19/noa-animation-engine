@@ -6,7 +6,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {makeVoice} from '../voice.mjs';
-import {loadScenes} from '../scenes.mjs';
+import {loadScenes, timeScenes} from '../scenes.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'stick-voice-'));
@@ -42,4 +42,12 @@ test('service failure is explained', async () => {
 
 test('the debt story loads with its 17 scenes', () => {
   assert.equal(loadScenes(path.join(here, '..', 'stories', 'debt-noa.json')).scenes.length, 17);
+});
+
+test('the debt story matches the approved Noa recording word for word', () => {
+  const rec = path.resolve(here, '../../../out/v57-escape-debt-tl-tl-20261130-103720');
+  const speech = JSON.parse(fs.readFileSync(path.join(rec, 'speech.json'), 'utf8'));
+  const timed = timeScenes(loadScenes(path.join(here, '..', 'stories', 'debt-noa.json')), speech.words, speech.duration);
+  assert.equal(timed.length, 17);
+  assert.equal(timed.at(-1).to, Math.ceil((speech.duration + .5) * 30));
 });
