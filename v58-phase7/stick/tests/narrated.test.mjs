@@ -83,3 +83,33 @@ test('there is a sound cue for every new card and every new place', () => {
   assert.ok(all.filter(c => c.kind === 'pop').length >= 15);
   assert.ok(all.every(c => c.at >= 0 && c.at < story.seconds));
 });
+
+const offCentre = (t, who) => {const a = storyAt(story, t), p = a.actors.find(p => p.who === who); return p ? Math.abs(p.x - a.camera.look[0]) : Infinity;};
+
+test('when she says a name, the camera slides over to that person', () => {
+  const names = {Jun: 'jun', Liza: 'liza', Bea: 'bea', Nena: 'nena', Rico: 'rico'};
+  for (const w of speech.words) {
+    const who = names[w.text.replace(/[^A-Za-z]/g, '')];
+    if (who) assert.ok(offCentre(w.start + .4, who) < .35, `camera is not on ${who} at ${w.start.toFixed(1)}s (off by ${offCentre(w.start + .4, who).toFixed(2)} m)`);
+  }
+});
+
+test('the camera follows someone while they walk in', () => {
+  for (const b of beats) if (b.cam?.on) for (const after of [.55, .75, .9]) {
+    const t = b.start + after, next = beats.find(x => x.start > b.start);
+    if (t < Math.min(b.scene.to, next?.start ?? story.seconds)) assert.ok(offCentre(t, b.cam.on) < .35, `${b.cam.on} drifts out at ${t.toFixed(1)}s ("${b.at}")`);
+  }
+});
+
+test('the slide to a new person is smooth: it is still on the way a quarter second in', () => {
+  const t = said('Sabi ni Liza') + .3;   // she says "Liza" here
+  const word = speech.words.find(w => w.start >= t - .35 && /Liza/.test(w.text));
+  const from = storyAt(story, word.start - .17).camera.look[0], mid = storyAt(story, word.start + .1).camera.look[0], to = storyAt(story, word.start + .4).camera.look[0];
+  assert.ok(Math.abs(to - from) > .3, 'the camera did not move');
+  assert.ok(Math.abs(mid - from) > .08 && Math.abs(to - mid) > .08, `jumps instead of sliding: ${from.toFixed(2)} ${mid.toFixed(2)} ${to.toFixed(2)}`);
+});
+
+test('when two people are talking it stays wider, so the partner is still partly in view', () => {
+  const liza = speech.words.find(w => w.start > 11 && /Liza/.test(w.text)), rico = speech.words.find(w => /Rico/.test(w.text));
+  for (const w of [liza, rico]) {const c = storyAt(story, w.start + .6).camera; assert.ok(c.pos[2] - c.look[2] > 3.8, `too close at ${w.start.toFixed(1)}s`);}
+});

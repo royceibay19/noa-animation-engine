@@ -13,7 +13,8 @@ import {SPOTS} from './barangay.ts';
 
 type V = [number, number, number];
 type XZ = [number, number];
-export type Shot = 'wide' | {on: Who} | {two: [Who, Who]};
+/** `wider`: keep some room around them, so whoever they are with stays partly in view. */
+export type Shot = 'wide' | {on: Who; wider?: boolean} | {two: [Who, Who]};
 export type Card =
   | {type: 'amount'; title: string; value: string; note: string; tone: 'gold' | 'green' | 'red' | 'blue'}
   | {type: 'stamp'; words: string[]}
@@ -34,7 +35,8 @@ export type Story = {scenes: Scene[]; seconds: number; words: Speech['words']; c
 const LEAD = .15;      // the picture changes a moment before the word
 const TAIL = .9;       // holds after her last word
 const SPEED = 1.5;     // walking, metres per second
-const CUT = .28;       // how long the camera takes to move to the next shot
+const CUT = .5;        // how long the camera takes to slide to the next shot
+const NAMES: Record<string, Who> = {jun: 'jun', liza: 'liza', bea: 'bea', nena: 'nena', rico: 'rico'};
 const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9ñ]+/g, '');
 
 export function buildStory(script: Script, speech: Speech): Story {
@@ -51,7 +53,23 @@ export function buildStory(script: Script, speech: Speech): Story {
   scenes[0].from = scenes[0].beats[0].start = 0;
   const seconds = speech.duration + TAIL;
   scenes.forEach((s, i) => {s.to = scenes[i + 1]?.from ?? seconds;});
+  for (const s of scenes) followNames(s, speech.words);
   return {scenes, seconds, words: speech.words, chunks: captionChunks(speech.words)};
+}
+
+/** Every time she says someone's name, the camera goes to that person. */
+function followNames(s: Scene, words: Speech['words']) {
+  for (const w of words) {
+    const who = NAMES[plain(w.text)], start = w.start - LEAD;
+    if (!who || w.start < s.from || w.start >= s.to) continue;
+    let i = 0;
+    while (i + 1 < s.beats.length && start >= s.beats[i + 1].start) i++;
+    const now = s.beats.slice(0, i + 1).reverse().find(b => b.cam)?.cam ?? 'wide';
+    if (typeof now === 'object' && 'on' in now && now.on === who) continue;
+    const beat: TimedBeat = {at: w.text, start: Math.max(start, s.beats[i].start + .01), voice: s.beats[i].voice,
+      cam: {on: who, wider: now === 'wide' || 'two' in now}};
+    s.beats.splice(i + 1, 0, beat);
+  }
 }
 
 const clamp = (u: number) => Math.max(0, Math.min(1, u));
@@ -77,11 +95,18 @@ function peopleAt(s: Scene, t: number): Standing[] {
   return people;
 }
 
+/** Where someone is at time t: on the way in, or where they stand. */
+function whereAt(p: Standing, t: number): XZ {
+  if (!p.from || t >= p.arrive) return p.at;
+  const u = clamp((t - p.since) / (p.arrive - p.since));
+  return [p.from[0] + (p.at[0] - p.from[0]) * u, p.from[1] + (p.at[1] - p.from[1]) * u];
+}
+
 // ---------------------------------------------------------------- the camera
 type Cam = {pos: V; look: V};
 const FOV_TAN = Math.tan(19 * Math.PI / 180) * 9 / 16;   // half the picture's width, per metre of distance
 const cardAt = (s: Scene, i: number) => {for (let k = i; k >= 0; k--) if (s.beats[k].card !== undefined) return {card: s.beats[k].card!, since: s.beats[k].start}; return null;};
-function shotFor(s: Scene, i: number): Cam {
+function shotFor(s: Scene, i: number, t: number): Cam {
   let shot: Shot = 'wide';
   for (let k = i; k >= 0; k--) if (s.beats[k].cam) {shot = s.beats[k].cam!; break;}
   const room = !!cardAt(s, i)?.card;   // with a card on top, aim higher so the people sit lower in the picture
@@ -89,24 +114,24 @@ function shotFor(s: Scene, i: number): Cam {
   const people = peopleAt(s, s.beats[i].start), get = (w: Who) => {
     const p = people.find(p => p.who === w);
     if (!p) throw Error(`the camera looks for ${w}, who is not there at "${s.beats[i].at}"`);
-    return p;
+    return {...p, at: whereAt(p, t)};   // where they are right now, so the camera follows them as they walk
   };
   if ('on' in shot) {
-    const p = get(shot.on), y = 1.36 * sizeOf(shot.on), d = room ? 4.1 : 3.3;
+    const p = get(shot.on), y = 1.36 * sizeOf(shot.on), d = (room ? 4.1 : 3.3) + (shot.wider ? 1.6 : 0);
     return {pos: [p.at[0], y + .15, p.at[1] + d], look: [p.at[0], room ? y + .22 : y - .32, p.at[1]]};
   }
   const [a, b] = shot.two.map(get), x = (a.at[0] + b.at[0]) / 2, z = Math.max(a.at[1], b.at[1]);
   const d = Math.max(room ? 4.4 : 3.8, (Math.abs(a.at[0] - b.at[0]) / 2 + .5) / FOV_TAN);
   return {pos: [x, room ? 1.75 : 1.55, z + d], look: [x, room ? 1.5 : .88, z]};
 }
-/** Shoots past a little and settles: the "punch". */
-const snap = (u: number) => {const v = clamp(u) - 1; return 1 + 2.1 * v * v * v + 1.1 * v * v;};
+/** Starts gently, speeds up, settles gently. */
+const slide = (u: number) => {const v = clamp(u); return v * v * (3 - 2 * v);};
 function cameraFor(s: Scene, i: number, t: number): Cam {
   // every shot creeps closer while it is held, so the picture is never frozen
-  const held = (k: number, at: number): Cam => {const c = shotFor(s, k); return {pos: [c.pos[0], c.pos[1], c.pos[2] - Math.min(.35, Math.max(0, at - s.beats[k].start) * .06)], look: c.look};};
+  const held = (k: number, at: number): Cam => {const c = shotFor(s, k, at); return {pos: [c.pos[0], c.pos[1], c.pos[2] - Math.min(.35, Math.max(0, at - s.beats[k].start) * .06)], look: c.look};};
   const now = held(i, t), u = (t - s.beats[i].start) / CUT;
   if (i === 0 || u >= 1) return now;
-  const before = held(i - 1, s.beats[i].start), k = snap(u);
+  const before = cameraFor(s, i - 1, s.beats[i].start), k = slide(u);   // from wherever the camera had got to
   const mix = (a: V, b: V) => a.map((v, j) => v + (b[j] - v) * k) as V;
   return {pos: mix(before.pos, now.pos), look: mix(before.look, now.look)};
 }
@@ -123,7 +148,7 @@ export function storyAt(story: Story, t: number): Moment {
   const actors = people.map((p): Player => {
     const mouthOpen = speaking && voice === p.who ? .2 + .65 * Math.abs(Math.sin(t * 17)) : 0;
     if (p.from && t < p.arrive) {
-      const u = clamp((t - p.since) / (p.arrive - p.since)), x = p.from[0] + (p.at[0] - p.from[0]) * u, z = p.from[1] + (p.at[1] - p.from[1]) * u;
+      const [x, z] = whereAt(p, t);
       const facing = p.at[0] > p.from[0] ? 1 : -1;
       return {who: p.who, x, z, view: 'side', facing, face: p.face, prop: p.prop, mouthOpen, pose: gaitPose(facing * x / (CYCLE * .004 * NOA_SCALE * sizeOf(p.who)), facing, 1)};
     }
