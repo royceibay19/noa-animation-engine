@@ -7,6 +7,8 @@ import type {Timed} from './motion.ts';
 import {cameraAt, transitionAt} from './camera.ts';
 import type {Cam, Transition} from './camera.ts';
 import {captionChunks, captionAt} from './captions.ts';
+import {crowdAt} from './crowd.ts';
+import type {Passerby} from './crowd.ts';
 import type {Caption, Chunk} from './captions.ts';
 import type {Face, View} from './noa.ts';
 
@@ -14,6 +16,8 @@ export type Video = {scenes: Timed[]; frames: number; spelling?: Record<string, 
 export type FrameState = {
   index: number; local: number; scene: Timed; pose: Pose; view: View; facing: 1 | -1; face: Face; mouthOpen: number; prop: string | null;
   camera: Cam; transition: Transition; blur: number; caption: Caption | null;
+  /** other people in the place, and the time that moves them (keeps going across cuts) */
+  crowd: Passerby[]; time: number;
   /** during a dissolve: the last frame of the scene being left */
   previous: FrameState | null;
   /** second panel of a split scene */
@@ -35,6 +39,7 @@ function look(scene: Timed, index: number, local: number, t: number): FrameState
     index, local, scene, pose, view: scene.view, facing: 1, face: scene.face as Face,
     mouthOpen: speaking ? .2 + .65 * Math.abs(Math.sin(t * 17)) : 0, prop: scene.prop,
     camera: cameraAt(scene, local, pose.root[0]), transition: {kind: 'none', u: 1}, blur: 0, caption: null, previous: null, split: null,
+    crowd: crowdAt(scene.place, (scene.from + local) / 30), time: (scene.from + local) / 30,
   };
 }
 

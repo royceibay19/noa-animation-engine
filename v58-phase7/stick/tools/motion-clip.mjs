@@ -11,7 +11,10 @@ const base = {say: '', place: 'street', time: 'day', action: 'idle', view: 'fron
 const video = parts => {let at = 0; const scenes = parts.map(([len, over]) => {const s = {...base, ...over, from: at, to: at + len}; at += len; return s;}); return {scenes, frames: at};};
 const r = await openRenderer();
 
-if (process.argv.includes('--look')) {
+if (process.argv.includes('--street')) {
+  const v = video([[75, {place: 'kalsada', action: 'walk-in', view: 'side'}], [90, {place: 'kalsada', face: 'happy', action: 'point', camera: 'pull-out'}], [75, {place: 'kalsada', face: 'worried', camera: 'drift-left'}]]);
+  await r.video({video: v, audio: null}, path.join(dir, 'kalsada.mp4'), {scale: 2, onProgress: () => {}});
+} else if (process.argv.includes('--look')) {
   const combos = [['work', 'day'], ['store', 'day'], ['street', 'day'], ['home', 'day'], ['home', 'evening'], ['home', 'night'], ['store', 'evening'], ['work', 'night'], ['mind', 'day']];
   const v = video([...combos.map(([place, time]) => [30, {place, time}]), [30, {place: 'home', split: {place: 'store', face: 'happy', action: 'point'}, face: 'sad'}], [30, {place: 'work', transition: 'whip'}], [30, {place: 'mind', transition: 'dissolve'}]]);
   const frames = [...v.scenes.slice(0, 10).map(s => s.from + 20), v.scenes[10].from + 1, v.scenes[11].from + 5];

@@ -5,7 +5,7 @@ export class SceneError extends Error {}
 
 /** Allowed values. The first one is the default (place and say must always be written). */
 export const ALLOWED = {
-  place: ['work', 'home', 'store', 'street', 'office', 'mind'],
+  place: ['work', 'home', 'store', 'street', 'office', 'mind', 'kalsada'],
   time: ['day', 'evening', 'night'],
   action: ['idle', 'walk-in', 'walk-out', 'walk-across', 'point', 'shrug', 'slump', 'jump', 'count', 'hold', 'give', 'sit'],
   view: ['front', 'side', 'back'],

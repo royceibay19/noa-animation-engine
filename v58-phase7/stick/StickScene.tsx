@@ -6,7 +6,9 @@ import {useThree} from '@react-three/fiber';
 import {CanvasTexture, Color, DoubleSide, LinearFilter, PerspectiveCamera, SRGBColorSpace} from 'three';
 import {EnvSet} from '../../v54/env/EnvSet';
 import {register4e} from '../env/envdefs4e.ts';
-import {noaSvg, NOA_DESIGN} from './noa.ts';
+import {noaSvg, NOA_DESIGN, PEOPLE} from './noa.ts';
+import {PhStreet} from './PhStreet';
+import type {Passerby} from './crowd.ts';
 import {NOA_SCALE} from './motion.ts';
 import {stateAt} from './state.ts';
 import type {Video, FrameState} from './state.ts';
@@ -15,12 +17,13 @@ import {Captions} from './Overlays';
 register4e();
 
 /** Each place: the set to draw, where Noa stands in it, the height of the floor there (measured from the set), and whether the sky is visible. */
-export const PLACES: Record<string, {key: string; spot: [number, number]; floor?: number; outdoor: boolean}> = {
+export const PLACES: Record<string, {key: string; spot: [number, number]; floor?: number; outdoor: boolean; wide?: number}> = {
   work: {key: 'flood_control_site/default@4e', spot: [0, .5], outdoor: true},
   home: {key: 'family_kitchen/table@4e', spot: [0, .9], outdoor: false},
   store: {key: 'sari_sari_store/default@4e', spot: [0, .8], floor: .125, outdoor: true},
   street: {key: 'barangay_street/doorstep@4e', spot: [0, .8], floor: .125, outdoor: true},
   office: {key: 'gov_office/office_floor', spot: [0, .9], outdoor: false},
+  kalsada: {key: 'ph-street', spot: [0, 0], outdoor: true, wide: 1.55},   // wider view so the busy street shows
   mind: {key: 'mind_space/stage@4e', spot: [0, .4], outdoor: false},
 };
 const SKY: Record<string, string> = {day: '#bcd6e4', evening: '#e8a46a', night: '#17203a'};
@@ -98,14 +101,24 @@ function Stool({x, z}: {x: number; z: number}) {
   </group>;
 }
 
+/** One of the other people, on the same kind of flat panel as Noa, sized for their age. */
+function Other({p}: {p: Passerby}) {
+  const size = p.who === 'noa' ? 1 : PEOPLE[p.who].size;
+  const svg = noaSvg({design: NOA_DESIGN, who: p.who, view: p.view, face: p.face, facing: p.facing, pose: p.pose});
+  return <group position={[p.x, 0, p.z]} scale={NOA_SCALE * size}><NoaPanel svg={svg} /></group>;
+}
+
 function World({s}: {s: FrameState}) {
-  const place = PLACES[s.scene.place], [sx, sz] = place.spot, floor = place.floor ?? 0, root = s.pose.root, c = s.camera;
+  const place = PLACES[s.scene.place], [sx, sz] = place.spot, floor = place.floor ?? 0, wide = place.wide ?? 1, root = s.pose.root, c = s.camera;
   const svg = noaSvg({design: NOA_DESIGN, view: s.view, face: s.face, pose: s.pose, mouthOpen: s.mouthOpen, facing: s.facing, prop: s.prop});
   return <>
-    <Camera pos={[sx + c.pos[0], c.pos[1], sz + c.pos[2]]} look={[sx + c.look[0], c.look[1], sz + c.look[2]]} fov={c.fov} />
+    <Camera pos={[sx + c.pos[0], c.look[1] + (c.pos[1] - c.look[1]) * wide, sz + c.pos[2] * wide]} look={[sx + c.look[0], c.look[1], sz + c.look[2]]} fov={c.fov} />
     <Sky color={place.outdoor ? SKY[s.scene.time] : '#241d1a'} />
     <Light time={s.scene.time} x={sx} z={sz} />
-    <EnvSet locKey={place.key} seed={11} ctx={{timeOfDay: s.scene.time, weather: 'clear'}} t={s.local / 30} quality={{rain: 0, anims: true}} target={[sx, .95, sz]} />
+    {place.key === 'ph-street'
+      ? <PhStreet t={s.time} />
+      : <EnvSet locKey={place.key} seed={11} ctx={{timeOfDay: s.scene.time, weather: 'clear'}} t={s.local / 30} quality={{rain: 0, anims: true}} target={[sx, .95, sz]} />}
+    {s.crowd.map((p, i) => <Other key={i} p={p} />)}
     {place.outdoor && s.scene.time !== 'night' && <group position={[0, floor, 0]}><LeafShade x={sx} z={sz} t={s.local / 30} /></group>}
     {s.scene.place === 'mind' && <Glow x={sx} z={sz} />}
     {s.scene.action === 'sit' && <group position={[0, floor, 0]}><Stool x={sx} z={sz - .28} /></group>}

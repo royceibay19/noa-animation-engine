@@ -12,7 +12,10 @@ export type Face = typeof FACES[number];
 export type View = typeof VIEWS[number];
 /** The design the user picked from the three options. */
 export const NOA_DESIGN: DesignId = 'b';
-export type NoaOpts = {design: DesignId; view: View; face: Face; pose?: Pose; mouthOpen?: number; facing?: 1 | -1; prop?: string | null};
+/** The people of a story. All are the same stick figure; they differ in size, hair and clothes. */
+export const WHO = ['noa', 'baby', 'child', 'teen', 'woman', 'man', 'lola'] as const;
+export type Who = typeof WHO[number];
+export type NoaOpts = {design: DesignId; view: View; face: Face; pose?: Pose; mouthOpen?: number; facing?: 1 | -1; prop?: string | null; who?: Who};
 
 const SKIN = '#BA7A4E', SKIN_LIGHT = '#D39A6C', SKIN_DARK = '#975D38';   // Filipino moreno
 const INK = '#1C1818', HAIR = '#2E2420', HAIR_LIGHT = '#5A463C', SHIRT = '#4B6587', TRIM = '#8CB4D0', STAR = '#FFE5AA';
@@ -184,11 +187,62 @@ function held(o: NoaOpts) {
   return `<g transform="translate(${f(a.x)},${f(a.y - 6)})">${HELD[o.prop]}</g>` + hand({x: a.x - 12, y: a.y + 6});
 }
 
+// ---------------------------------------------------------------- the other people
+type Other = {size: number; head: number; shirt: string; hair: 'tuft' | 'short' | 'pony' | 'long' | 'cap' | 'bun'; hairColor: string; glasses?: boolean; apron?: boolean; towel?: boolean};
+export const PEOPLE: Record<Exclude<Who, 'noa'>, Other> = {
+  baby: {size: .48, head: 1.18, shirt: '#8FD0E0', hair: 'tuft', hairColor: '#2A1B12'},
+  child: {size: .68, head: 1.08, shirt: '#F2B134', hair: 'short', hairColor: '#1F140E'},
+  teen: {size: .9, head: .98, shirt: '#F4F4EE', hair: 'pony', hairColor: '#1F140E'},
+  woman: {size: .97, head: .95, shirt: '#D9534F', hair: 'long', hairColor: '#1F140E', apron: true},
+  man: {size: 1.02, head: .95, shirt: '#4E9A6B', hair: 'cap', hairColor: '#1F140E', towel: true},
+  lola: {size: .86, head: .97, shirt: '#9B6FB0', hair: 'bun', hairColor: '#CFCBC3', glasses: true},
+};
+const shape = (d: string, fill: string) => `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+const blob = (x: number, y: number, rx: number, ry: number, fill: string) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="7"/>`;
+const CAP = '#B33A2C', FRINGE = 'M104 132 Q96 52 200 52 Q304 52 296 132 Q276 82 224 80 Q170 108 104 132 Z';
+/** Head of one of the other people. Drawn facing the camera, in profile (facing right, mirrored for left) or from behind. */
+function headOther(o: NoaOpts, p: Other) {
+  const c = p.hairColor, tilt = `rotate(${f(o.pose?.headTilt ?? 0)},200,215)`, grow = `translate(200,215) scale(${p.head}) translate(-200,-215)`;
+  const side = o.view === 'side', back = o.view === 'back';
+  const skull = side ? `<path d="${SIDE_SKULL}" fill="url(#face-${o.design})" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>` : `${HEAD} fill="url(#face-${o.design})" stroke="${INK}" stroke-width="9"/>`;
+  const behind = p.hair === 'long' ? shape(side ? 'M118 120 Q80 190 108 262 L176 250 Q150 190 168 120 Z' : 'M106 110 Q78 200 100 262 L300 262 Q322 200 294 110 Z', c)
+    : p.hair === 'pony' ? blob(side ? 108 : 306, 150, 24, 52, c) : p.hair === 'bun' ? blob(side ? 134 : 200, 54, 36, 30, c) : '';
+  let top = '';
+  if (back) top = p.hair === 'tuft' ? '' : shape(BACK_HAIR, c);
+  else if (p.hair === 'tuft') top = line('M196 60 Q190 30 218 34') + line('M204 60 Q222 42 240 52');
+  else if (side) top = shape(SIDE_HAIR, c);
+  else top = shape(FRINGE, c);
+  if (p.hair === 'cap') top += side ? shape('M118 100 Q130 42 206 44 Q276 46 280 96 Z', CAP) + shape('M266 80 Q322 72 340 100 Q300 108 262 98 Z', CAP)
+    : shape('M108 98 Q112 40 200 40 Q288 40 292 98 Z', CAP) + shape(back ? 'M160 92 H240 V106 H160 Z' : 'M138 90 Q200 76 262 90 Q200 108 138 90 Z', CAP);
+  let face = '';
+  if (!back) {
+    const open = o.mouthOpen ?? 0;
+    if (side) {
+      const x = SIDE_FACE[o.face];
+      face = line(x.brow) + `<ellipse cx="250" cy="146" rx="8" ry="11" fill="${INK}"/>` + x.mouth;
+      if (p.glasses) face += `<circle cx="250" cy="146" r="22" fill="none" stroke="#5B5148" stroke-width="5"/>`;
+    } else {
+      const x = FEATURES[o.face](o.pose?.blink ?? 1);
+      face = x.brows + x.eyes + (open > .05 ? `<ellipse cx="200" cy="190" rx="${f(10 + 5 * open)}" ry="${f(3 + 13 * open)}" fill="#702626" stroke="${INK}" stroke-width="5"/>` : x.mouth);
+      if (p.glasses) face += [168, 232].map(cx => `<circle cx="${cx}" cy="146" r="24" fill="none" stroke="#5B5148" stroke-width="5"/>`).join('') + `<path d="M192 146 H208" stroke="#5B5148" stroke-width="5"/>`;
+    }
+  }
+  const flip = side && o.facing === -1 ? 'translate(400,0) scale(-1,1)' : '';
+  return `<g transform="${tilt}"><g transform="${grow}"><g transform="${flip}">${back ? '' : behind}${skull}${face}${top}${back ? behind : ''}</g></g></g>`;
+}
+function bodyOther(view: View, p: Other) {
+  let b = `<path d="${BELL}" fill="${p.shirt}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="${SHADE}" fill="#000" opacity=".15"/>`;
+  if (p.apron && view !== 'back') b += shape('M166 282 H234 L250 386 H150 Z', '#F3E2B3');
+  if (p.towel) b += shape('M158 224 L182 220 L176 312 L154 308 Z', '#F4F1EA');
+  return view === 'side' ? `<g transform="translate(200,0) scale(.76,1) translate(-200,0)">${b}</g>` : b;
+}
+
 const defs = (d: DesignId) => `<defs><radialGradient id="face-${d}" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="${SKIN_LIGHT}"/><stop offset=".62" stop-color="${SKIN}"/><stop offset="1" stop-color="${SKIN_DARK}"/></radialGradient>`
   + `<linearGradient id="hair-${d}" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${HAIR_LIGHT}"/><stop offset=".5" stop-color="${HAIR}"/><stop offset="1" stop-color="#171110"/></linearGradient></defs>`;
 
 export function noaSvg(o: NoaOpts): string {
   const outfit = OUTFIT[o.design], p = o.pose;
+  const other = o.who && o.who !== 'noa' ? PEOPLE[o.who] : null;
   const xf = p ? `translate(${f(p.xf.dx)},${f(p.xf.dy)}) rotate(${f(p.xf.lean)},200,550)` : '';
   const squash = p ? `translate(200,0) scale(${f(p.xf.bs)},1) translate(-200,0)` : '';
   const narrow = (inner: string) => `<g transform="translate(200,0) scale(.76,1) translate(-200,0)">${inner}</g>`;
@@ -198,6 +252,9 @@ export function noaSvg(o: NoaOpts): string {
   const body = o.view === 'back' ? plain + hood : o.view === 'side' ? narrow(outfit.body) : outfit.body;
   const behind = o.view === 'back' ? '' : o.view === 'side' ? narrow(outfit.behind) : outfit.behind;
   const head3 = o.view === 'back' ? headBack(o) : o.view === 'side' ? headSide(o) : head(o);
+  const torso = other
+    ? legs(p) + arms(p, other.shirt, false) + bodyOther(o.view, other)
+    : legs(p) + behind + arms(p, outfit.sleeve, outfit.long) + body;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="800" height="1200">${defs(o.design)}`
-    + `<g transform="${xf}"><g transform="${squash}">${legs(p)}${behind}${arms(p, outfit.sleeve, outfit.long)}${body}${frontHands(p)}${held(o)}</g>${head3}</g></svg>`;
+    + `<g transform="${xf}"><g transform="${squash}">${torso}${frontHands(p)}${held(o)}</g>${other ? headOther(o, other) : head3}</g></svg>`;
 }
