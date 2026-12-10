@@ -1,0 +1,23 @@
+{
+  "title": "debt-noa",
+  "voice": {"id": "fil-PH-AngeloNeural", "rate": "+8%", "pitch": "+0Hz"},
+  "scenes": [
+    {"say": "Naranasan mo na bang sumahod,", "place": "work", "action": "hold", "prop": "envelope", "face": "happy", "camera": "push-in"},
+    {"say": "pero parang wala agad na tira?", "place": "home", "time": "evening", "action": "hold", "prop": "wallet", "face": "shocked", "effects": ["question"], "camera": "drift-left", "transition": "whip"},
+    {"say": "Ito ang kwento ni Noa.", "place": "street", "action": "walk-in", "view": "side", "face": "neutral", "camera": "push-in", "transition": "whip"},
+    {"say": "Araw-araw siyang nagtatrabaho,", "place": "work", "action": "walk-across", "view": "side", "effects": ["sweat"], "camera": "drift-right"},
+    {"say": "pero tuwing sumasahod siya, puro utang ang binabayaran.", "place": "store", "action": "give", "prop": "bill", "face": "sad", "camera": "push-in", "card": {"type": "ledger", "rows": [{"label": "Sahod", "amount": 12000}, {"label": "Utang", "amount": -11500}, {"label": "Natira", "amount": 500}]}},
+    {"say": "At kapag naubos ang pera,", "place": "home", "time": "evening", "action": "hold", "prop": "wallet", "face": "worried", "camera": "drift-left", "card": {"type": "money", "label": "Natira", "from": 500, "to": 0, "tone": "loss"}},
+    {"say": "uutang na naman siya.", "place": "store", "time": "evening", "action": "point", "face": "worried", "effects": ["coins"], "camera": "push-in"},
+    {"say": "Paulit-ulit, parang walang katapusan.", "place": "mind", "action": "walk-across", "view": "side", "face": "sad", "effects": ["calendar"], "camera": "drift-right", "transition": "dissolve"},
+    {"say": "Sa sikolohiya, may tinatawag na scarcity mindset.", "place": "mind", "action": "point", "effects": ["bulb"], "camera": "push-in"},
+    {"say": "Kapag kapos tayo sa pera, mas nakatuon ang isip natin sa kung paano makakaraos ngayon,", "place": "home", "time": "evening", "action": "count", "prop": "bill", "face": "worried", "camera": "drift-left"},
+    {"say": "kaysa sa paghahanda para sa kinabukasan.", "place": "mind", "view": "back", "camera": "push-in", "card": {"type": "compare", "before": {"label": "Ngayon", "amount": 500}, "after": {"label": "Bukas", "amount": 0}}},
+    {"say": "Hindi lahat ng taong may utang ay irresponsable.", "place": "street", "camera": "drift-right", "transition": "dissolve"},
+    {"say": "Minsan, kahit gaano ka kasipag, hindi talaga sapat ang kinikita mo.", "place": "work", "time": "evening", "action": "slump", "face": "sad", "effects": ["sweat"], "camera": "push-in"},
+    {"say": "Ang masakit, nagtatrabaho ka para mabuhay.", "place": "work", "time": "night", "view": "side", "face": "sad", "camera": "drift-left"},
+    {"say": "Pero parang nabubuhay ka na lang para magbayad ng utang.", "place": "home", "time": "night", "action": "sit", "face": "sad", "effects": ["tears"], "camera": "push-in"},
+    {"say": "Ikaw, naranasan mo na rin ba ito?", "place": "street", "action": "point", "effects": ["question"], "camera": "drift-right", "transition": "whip"},
+    {"say": "Ibahagi ang kwento mo sa comments at mag-subscribe para sa iba pang kwento tungkol sa sikolohiya ng buhay.", "place": "home", "face": "happy", "camera": "pull-out"}
+  ]
+}
