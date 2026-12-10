@@ -1,0 +1,12 @@
+{
+  "name": "noa-v5-storyboard",
+  "version": "5.0.0-m1",
+  "private": true,
+  "description": "Noa V5 M1: semantic storyboard planning + deterministic validation. No dependencies, no rendering, no voice generation.",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "test": "node --test tests/",
+    "report": "node src/cli.cjs report",
+    "check": "node src/cli.cjs check"
+  }
+}

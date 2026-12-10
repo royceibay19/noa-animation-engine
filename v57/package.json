@@ -1,0 +1,6 @@
+{
+  "name": "noa-v56-narrator",
+  "private": true,
+  "type": "module",
+  "description": "V5.6: visible narrator on top of V5.5. Pure .ts modules run natively in Node."
+}

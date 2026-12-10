@@ -1,0 +1,85 @@
+{
+  "about": "V5.2 voice engines per language. Only an APPROVED engine may generate narration. English = the unchanged approved Noa Chatterbox profile (V4 noa-permanent-profile.json: exaggeration 1.10, cfg 0.40, speed 0.75). Tagalog: none approved - see v52/VOICE-tl.md (evaluation 2026-11-27: every CPU-practical Tagalog TTS found has non-commercial weights; the user requires commercial-safe). A Tagalog narration RECORDED BY A PERSON can be used with --voice-wav (it is language-checked).",
+  "en": {
+    "engine": "chatterbox-noa-approved",
+    "status": "approved",
+    "script": "m7/voice/m7_voice.py",
+    "transcriber": "faster-whisper small.en (M7, unchanged)"
+  },
+  "tl": {
+    "engine": null,
+    "status": "none-approved",
+    "transcriber": "faster-whisper medium, language tl (v52/voice/v52_transcribe.py)",
+    "evaluated": [
+      {
+        "name": "Chatterbox multilingual (installed, MIT)",
+        "tagalog": false,
+        "note": "23 languages, no Tagalog; Malay is not Tagalog"
+      },
+      {
+        "name": "Meta MMS-TTS tgl",
+        "tagalog": true,
+        "license": "CC-BY-NC 4.0",
+        "cpu": "fast (VITS ~36M)",
+        "decision": "downloaded 2026-11-27 for NON-MONETISED tests only (user approval); auditions in out/v52-tl-auditions-20261127-133301; NOT approved for production; auditions NOT approved"
+      },
+      {
+        "name": "Piper tl-filipino voice",
+        "tagalog": true,
+        "license": "CC BY-NC-SA 4.0",
+        "cpu": "very fast",
+        "decision": "not downloaded: non-commercial"
+      },
+      {
+        "name": "OmniVoice (k2-fsa)",
+        "tagalog": "unverified",
+        "license": "code Apache-2.0, weights CC-BY-NC",
+        "cpu": "undocumented, 0.6B",
+        "decision": "not downloaded: non-commercial"
+      },
+      {
+        "name": "MOSS-TTS v1.5 / Local-Transformer v1.5",
+        "tagalog": true,
+        "license": "Apache-2.0",
+        "cpu": "8B / 4B params - not practical on Ryzen 5 5500 + 16 GB RAM in PyTorch; an unbenchmarked llama.cpp CPU path exists",
+        "decision": "not downloaded (user: no downloads); the only commercial-safe Tagalog candidate found"
+      },
+      {
+        "name": "MOSS-TTS-Nano",
+        "tagalog": false,
+        "license": "Apache-2.0",
+        "note": "CPU-friendly but 20 languages, no Tagalog"
+      },
+      {
+        "name": "ZONOS3-Mini (Zyphra)",
+        "tagalog": "listed",
+        "license": "weights Apache-2.0, code MIT",
+        "decision": "rejected 2026-11-27, then APPROVED for download + test by the user the same day; auditions in out/v52-tl-zonos3-auditions-20261127-143553 (pending listening approval; NOT approved for production)"
+      },
+      {
+        "name": "VoxCPM2 (OpenBMB)",
+        "tagalog": "listed",
+        "license": "Apache-2.0",
+        "decision": "rejected by user 2026-11-27 (not downloaded)"
+      },
+      {
+        "name": "Ming-3.0-tts",
+        "tagalog": false,
+        "license": "MIT",
+        "note": "7 languages"
+      },
+      {
+        "name": "Qwen3-TTS",
+        "tagalog": false,
+        "license": "Apache-2.0",
+        "note": "10 languages"
+      },
+      {
+        "name": "Cloud: Azure fil-PH / Google fil-PH / ElevenLabs Filipino",
+        "tagalog": true,
+        "license": "paid service terms",
+        "decision": "research only; needs user approval (uploads text)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,502 @@
+{
+  "id": "vote-selling",
+  "fps": 30,
+  "durationInFrames": 240,
+  "logline": "One father's doorstep choice on election eve, followed through the weeks after the money runs out - then reimagined.",
+  "cast": [
+    {
+      "role": "noa",
+      "character": "noa",
+      "wardrobe": "approved default"
+    },
+    {
+      "role": "voter",
+      "character": "noa",
+      "wardrobe": "approved default",
+      "notes": "M2: Noa plays the voter - only Noa has a pose/expression/hand rig in V4"
+    },
+    {
+      "role": "mother",
+      "character": "mia",
+      "wardrobe": "house dress"
+    },
+    {
+      "role": "child",
+      "character": "emma",
+      "wardrobe": "school uniform",
+      "standIn": true,
+      "notes": "no child design exists; emma is the shortest approved adult"
+    },
+    {
+      "role": "vote_buyer",
+      "character": "alex",
+      "wardrobe": "campaign shirt, sling bag"
+    },
+    {
+      "role": "driver",
+      "character": "sam",
+      "wardrobe": "jeepney driver towel on shoulder"
+    }
+  ],
+  "narration": {
+    "file": "narration/vote-selling.wav",
+    "source": "noa-engine/out/vote-selling-1795645186684/narration.wav",
+    "endFrame": 162,
+    "lastSentence": 1
+  },
+  "captions": [
+    {
+      "text": "Would",
+      "start": 0,
+      "end": 0.4
+    },
+    {
+      "text": "you",
+      "start": 0.4,
+      "end": 0.58
+    },
+    {
+      "text": "sell",
+      "start": 0.58,
+      "end": 0.8
+    },
+    {
+      "text": "your",
+      "start": 0.8,
+      "end": 0.98
+    },
+    {
+      "text": "future",
+      "start": 0.98,
+      "end": 1.28
+    },
+    {
+      "text": "for",
+      "start": 1.28,
+      "end": 1.5
+    },
+    {
+      "text": "five",
+      "start": 1.5,
+      "end": 1.98
+    },
+    {
+      "text": "hundred",
+      "start": 1.5,
+      "end": 1.98
+    },
+    {
+      "text": "pesos?",
+      "start": 1.98,
+      "end": 2.46
+    },
+    {
+      "text": "For",
+      "start": 2.84,
+      "end": 2.96
+    },
+    {
+      "text": "some",
+      "start": 2.96,
+      "end": 3.18
+    },
+    {
+      "text": "people,",
+      "start": 3.18,
+      "end": 3.5
+    },
+    {
+      "text": "that",
+      "start": 3.64,
+      "end": 3.84
+    },
+    {
+      "text": "money",
+      "start": 3.84,
+      "end": 4.06
+    },
+    {
+      "text": "means",
+      "start": 4.06,
+      "end": 4.36
+    },
+    {
+      "text": "food",
+      "start": 4.36,
+      "end": 4.6
+    },
+    {
+      "text": "on",
+      "start": 4.6,
+      "end": 4.76
+    },
+    {
+      "text": "the",
+      "start": 4.76,
+      "end": 4.86
+    },
+    {
+      "text": "table.",
+      "start": 4.86,
+      "end": 5.14
+    }
+  ],
+  "shots": [
+    {
+      "id": "V01",
+      "anchor": {
+        "sentence": 0,
+        "word": 0
+      },
+      "purpose": "hook",
+      "beat": {
+        "emotion": "shocked",
+        "intensity": 0.8,
+        "note": "temptation arrives at the door"
+      },
+      "meaning": {
+        "summary": "An envelope of cash is pushed toward the voter - the question made literal",
+        "claim": "question",
+        "polarity": "question"
+      },
+      "location": {
+        "id": "barangay_street",
+        "layout": "doorstep",
+        "timeOfDay": "night",
+        "weather": "clear",
+        "reason": "vote buying happens door to door on election eve"
+      },
+      "cast": [
+        {
+          "role": "vote_buyer",
+          "position": "left"
+        },
+        {
+          "role": "voter",
+          "position": "right"
+        }
+      ],
+      "props": [
+        {
+          "id": "envelope",
+          "holder": "vote_buyer",
+          "state": "open, peso bills visible"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "vote_buyer",
+          "verb": "offer",
+          "target": "envelope",
+          "to": "voter",
+          "start": 0,
+          "end": 0.6
+        },
+        {
+          "actor": "voter",
+          "verb": "look",
+          "start": 0.3,
+          "end": 1
+        }
+      ],
+      "camera": {
+        "size": "CU",
+        "angle": "eye",
+        "move": "push-in",
+        "subject": "envelope",
+        "screenPos": "center"
+      },
+      "lighting": "dramatic",
+      "sound": [
+        {
+          "id": "sfx_paper",
+          "type": "sfx",
+          "cue": "envelope slide"
+        },
+        {
+          "id": "amb_night_street",
+          "type": "ambience"
+        }
+      ],
+      "transitionIn": "cut",
+      "overlay": {
+        "text": "₱500?",
+        "style": "kinetic-title"
+      },
+      "hook": {
+        "event": "Cash envelope thrust toward the lens in the first frames",
+        "why": "Shows the dilemma before the narration finishes the question"
+      },
+      "startFrame": 0,
+      "endFrame": 38
+    },
+    {
+      "id": "V02",
+      "anchor": {
+        "sentence": 0,
+        "word": 5
+      },
+      "purpose": "hook",
+      "beat": {
+        "emotion": "fear",
+        "intensity": 0.6
+      },
+      "meaning": {
+        "summary": "The voter hesitates, glancing back into his house",
+        "claim": "question",
+        "polarity": "question"
+      },
+      "location": {
+        "id": "barangay_street",
+        "layout": "doorstep",
+        "timeOfDay": "night",
+        "weather": "clear",
+        "reason": "continuous action at the door"
+      },
+      "cast": [
+        {
+          "role": "voter",
+          "position": "center"
+        },
+        {
+          "role": "vote_buyer",
+          "position": "offscreen"
+        }
+      ],
+      "props": [
+        {
+          "id": "envelope",
+          "holder": "vote_buyer",
+          "state": "still offered"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "voter",
+          "verb": "hesitate",
+          "start": 0,
+          "end": 0.7
+        },
+        {
+          "actor": "voter",
+          "verb": "turn",
+          "start": 0.6,
+          "end": 1
+        }
+      ],
+      "camera": {
+        "size": "MCU",
+        "angle": "low",
+        "move": "static",
+        "subject": "voter",
+        "screenPos": "right-third"
+      },
+      "lighting": "dramatic",
+      "sound": [
+        {
+          "id": "amb_night_street",
+          "type": "ambience"
+        }
+      ],
+      "transitionIn": "cut",
+      "startFrame": 38,
+      "endFrame": 85
+    },
+    {
+      "id": "V03",
+      "anchor": {
+        "sentence": 1,
+        "word": 0
+      },
+      "purpose": "setup",
+      "beat": {
+        "emotion": "sad",
+        "intensity": 0.5
+      },
+      "meaning": {
+        "summary": "Inside: the last scoop of rice for a waiting family",
+        "claim": "statement",
+        "polarity": "neutral"
+      },
+      "location": {
+        "id": "family_kitchen",
+        "layout": "table",
+        "timeOfDay": "night",
+        "weather": "clear",
+        "reason": "what he glanced back at - why the money matters"
+      },
+      "cast": [
+        {
+          "role": "mother",
+          "position": "offscreen"
+        },
+        {
+          "role": "child",
+          "position": "left"
+        }
+      ],
+      "props": [
+        {
+          "id": "rice_container",
+          "holder": null,
+          "state": "almost empty"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "mother",
+          "verb": "serve-food",
+          "target": "rice_container",
+          "start": 0,
+          "end": 0.7
+        },
+        {
+          "actor": "child",
+          "verb": "look-up",
+          "start": 0.5,
+          "end": 1
+        }
+      ],
+      "camera": {
+        "size": "WS",
+        "angle": "high",
+        "move": "pull-out",
+        "subject": "table",
+        "screenPos": "center"
+      },
+      "lighting": "warm",
+      "sound": [
+        {
+          "id": "sfx_spoon_scrape",
+          "type": "sfx"
+        }
+      ],
+      "transitionIn": "cut",
+      "startFrame": 85,
+      "endFrame": 164
+    },
+    {
+      "id": "V04",
+      "anchor": {
+        "sentence": 2,
+        "word": 0
+      },
+      "purpose": "explain",
+      "beat": {
+        "emotion": "fear",
+        "intensity": 0.5
+      },
+      "meaning": {
+        "summary": "The voter counts too few coins on the table",
+        "claim": "statement",
+        "polarity": "negative",
+        "negationHandling": "'less important' is set up by showing today's need (coins) dominating the frame"
+      },
+      "location": {
+        "id": "family_kitchen",
+        "layout": "table",
+        "timeOfDay": "night",
+        "weather": "clear",
+        "reason": "same evening, he comes back inside"
+      },
+      "cast": [
+        {
+          "role": "voter",
+          "position": "center"
+        }
+      ],
+      "props": [
+        {
+          "id": "coin",
+          "holder": null,
+          "state": "three coins"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "voter",
+          "verb": "count-money",
+          "target": "coin",
+          "start": 0,
+          "end": 0.9
+        }
+      ],
+      "camera": {
+        "size": "INSERT",
+        "angle": "high",
+        "move": "static",
+        "subject": "coins",
+        "screenPos": "center"
+      },
+      "lighting": "cool",
+      "sound": [
+        {
+          "id": "sfx_coins",
+          "type": "sfx"
+        }
+      ],
+      "transitionIn": "cut",
+      "startFrame": 164,
+      "endFrame": 209
+    },
+    {
+      "id": "V05",
+      "anchor": {
+        "sentence": 2,
+        "word": 4
+      },
+      "purpose": "explain",
+      "beat": {
+        "emotion": "sad",
+        "intensity": 0.5
+      },
+      "meaning": {
+        "summary": "He turns the wall calendar - election day circled - face down",
+        "claim": "statement",
+        "polarity": "negative",
+        "negationHandling": "'tomorrow feels less important' = he literally turns the future (calendar) away"
+      },
+      "location": {
+        "id": "family_kitchen",
+        "layout": "table",
+        "timeOfDay": "night",
+        "weather": "clear",
+        "reason": "continuity: same room, new angle"
+      },
+      "cast": [
+        {
+          "role": "voter",
+          "position": "left"
+        }
+      ],
+      "props": [
+        {
+          "id": "wall_calendar",
+          "holder": null,
+          "state": "election day circled"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "voter",
+          "verb": "turn-object",
+          "target": "wall_calendar",
+          "start": 0.2,
+          "end": 0.7
+        }
+      ],
+      "camera": {
+        "size": "MS",
+        "angle": "eye",
+        "move": "track",
+        "subject": "voter",
+        "screenPos": "left-third"
+      },
+      "lighting": "cool",
+      "sound": [],
+      "transitionIn": "cut",
+      "startFrame": 209,
+      "endFrame": 240
+    }
+  ]
+}

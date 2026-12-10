@@ -1,0 +1,140 @@
+{
+  "$id": "noa-v5/storyboard.schema.json",
+  "title": "Noa V5 storyboard plan",
+  "description": "Produced by a semantic planner (Claude JSON now; optional local LLM later). Shots anchor to words of the ORIGINAL script; frames are computed from the real narration timing at validation time, so plans never hard-code frames.",
+  "type": "object",
+  "required": ["schemaVersion", "storyId", "planner", "logline", "cast", "locations", "shots"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"enum": ["5.0-m1"]},
+    "storyId": {"type": "string", "minLength": 1},
+    "planner": {
+      "type": "object", "required": ["provider", "model"], "additionalProperties": false,
+      "properties": {"provider": {"enum": ["claude-json", "local-llm", "human"]}, "model": {"type": "string"}, "notes": {"type": "string"}}
+    },
+    "logline": {"type": "string", "minLength": 10},
+    "cast": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["role", "character", "wardrobe"], "additionalProperties": false,
+        "properties": {
+          "role": {"type": "string", "minLength": 1},
+          "character": {"type": "string", "minLength": 1},
+          "wardrobe": {"type": "string"},
+          "standIn": {"type": "boolean"},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "locations": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "layout", "description"], "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string"}, "layout": {"type": "string"}, "description": {"type": "string", "minLength": 5},
+          "dressing": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "shots": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/shot"}}
+  },
+  "$defs": {
+    "shot": {
+      "type": "object",
+      "required": ["id", "anchor", "purpose", "beat", "meaning", "location", "cast", "props", "actions", "camera", "lighting", "sound", "transitionIn"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "anchor": {
+          "type": "object", "required": ["sentence", "word"], "additionalProperties": false,
+          "properties": {"sentence": {"type": "integer", "minimum": 0}, "word": {"type": "integer", "minimum": 0}}
+        },
+        "purpose": {"enum": ["hook", "setup", "explain", "evidence", "consequence", "turn", "reflection", "resolution", "cta"]},
+        "beat": {
+          "type": "object", "required": ["emotion", "intensity"], "additionalProperties": false,
+          "properties": {"emotion": {"type": "string"}, "intensity": {"type": "number", "minimum": 0, "maximum": 1}, "note": {"type": "string"}}
+        },
+        "meaning": {
+          "type": "object", "required": ["summary", "claim", "polarity"], "additionalProperties": false,
+          "properties": {
+            "summary": {"type": "string", "minLength": 5},
+            "claim": {"enum": ["factual", "fiction", "hypothetical", "concept", "opinion", "question", "cta", "statement"]},
+            "polarity": {"enum": ["positive", "negative", "contrast", "neutral", "question"]},
+            "negationHandling": {"type": "string"},
+            "qualifier": {"type": "string"},
+            "sourceNeeded": {"type": "boolean"}
+          }
+        },
+        "location": {
+          "type": "object", "required": ["id", "layout", "timeOfDay", "weather", "reason"], "additionalProperties": false,
+          "properties": {
+            "id": {"type": "string"}, "layout": {"type": "string"},
+            "timeOfDay": {"type": "string"}, "weather": {"type": "string"},
+            "reason": {"type": "string", "minLength": 5}
+          }
+        },
+        "cast": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["role", "position"], "additionalProperties": false,
+            "properties": {"role": {"type": "string"}, "position": {"enum": ["left", "center", "right", "background", "offscreen"]}, "facing": {"type": "string"}}
+          }
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["id", "holder"], "additionalProperties": false,
+            "properties": {"id": {"type": "string"}, "holder": {"type": ["string", "null"]}, "state": {"type": "string"}}
+          }
+        },
+        "actions": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "required": ["actor", "verb", "start", "end"], "additionalProperties": false,
+            "properties": {
+              "actor": {"type": "string"}, "verb": {"type": "string"},
+              "target": {"type": "string"}, "to": {"type": "string"},
+              "start": {"type": "number", "minimum": 0, "maximum": 1}, "end": {"type": "number", "minimum": 0, "maximum": 1},
+              "effect": {
+                "type": "object", "required": ["prop", "holder"], "additionalProperties": false,
+                "properties": {"prop": {"type": "string"}, "holder": {"type": ["string", "null"]}, "state": {"type": "string"}}
+              }
+            }
+          }
+        },
+        "camera": {
+          "type": "object", "required": ["size", "angle", "move", "subject", "screenPos"], "additionalProperties": false,
+          "properties": {
+            "size": {"type": "string"}, "angle": {"type": "string"}, "move": {"type": "string"},
+            "subject": {"type": "string"}, "screenPos": {"enum": ["center", "left-third", "right-third"]}
+          }
+        },
+        "lighting": {"type": "string"},
+        "sound": {
+          "type": "array",
+          "items": {
+            "type": "object", "required": ["id", "type"], "additionalProperties": false,
+            "properties": {"id": {"type": "string"}, "type": {"enum": ["ambience", "sfx", "music"]}, "cue": {"type": "string"}}
+          }
+        },
+        "transitionIn": {"type": "string"},
+        "overlay": {
+          "type": "object", "required": ["text", "style"], "additionalProperties": false,
+          "properties": {"text": {"type": "string"}, "style": {"type": "string"}}
+        },
+        "continuity": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "timeJump": {"type": "boolean"},
+            "changes": {"type": "array", "items": {"type": "string"}},
+            "callbackOf": {"type": "string"}
+          }
+        },
+        "hook": {
+          "type": "object", "required": ["event", "why"], "additionalProperties": false,
+          "properties": {"event": {"type": "string", "minLength": 5}, "why": {"type": "string", "minLength": 5}}
+        }
+      }
+    }
+  }
+}

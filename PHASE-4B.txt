@@ -1,0 +1,13 @@
+NOA V5.8 — PHASE 4B: CONTEXTUAL VISUAL STORYTELLING
+
+Continue the existing project in the current directory. Read CLAUDE.md and NOA-V58-HANDOVER.txt if present. Inspect actual source files and reports. Verify Phase 4A is complete and visually functional; if not, finish its outstanding work and report any blockers before proceeding.
+
+Implement Phase 4B as a reusable narration-driven visual storytelling system, not a hardcoded single-video solution. Use the existing approved Tagalog narration, speech timestamps and 23 contextual events for the Lito debt story in out/v57-escape-debt-tl-tl-20261130-103720. Support English and Tagalog. Every meaningful narration segment should drive a visible action, object, expression, setting or metaphor; grammatical filler does not require separate shots.
+
+Show salary receipt and counting, debt payments, an empty wallet, borrowing again, the repeating debt cycle, scarcity mindset (immediate needs competing with future savings), insufficient income, work and emotional reflection. Avoid blaming people in debt. Use occupation-appropriate environments, coherent prop ownership, natural gestures, and continuity. Preserve the Phase 3C.2 camera repair and Phase 4A physical interactions. Avoid foreground obstructions, clipped hands, inappropriate smiles and static filler scenes.
+
+Render a full preview covering all 23 events with the approved narration and original timing. Run automated checks for event coverage, timing, object ownership, visibility, continuity and missing assets. Inspect actual rendered frames across every beat, repair discovered defects and rerender. Distinguish sampled-frame checks from full-motion or human visual approval. Do not claim untested features are complete.
+
+Preserve V5.7, V4, approved voice and character assets. Back up affected files and retain previous outputs. Use existing dependencies and CPU/AMD-compatible solutions suitable for Ryzen 5 5500, RX 580 and 16 GB RAM. No paid APIs required. Ask before destructive operations or major architectural changes.
+
+Update CLAUDE.md with implementation details, test results, known gaps and the next milestone. Provide exact preview MP4 path, commands, and a concise completion report. Stop for human visual approval before Phase 4C. Work directly on the local project rather than merely suggesting code.

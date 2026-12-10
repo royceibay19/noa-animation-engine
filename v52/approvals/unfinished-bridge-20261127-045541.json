@@ -1,0 +1,20 @@
+{
+  "topic": "Unfinished bridge",
+  "lang": "both",
+  "approvedAt": "2026-11-27T04:55:41.575Z",
+  "scripts": {
+    "en": {
+      "file": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\v52\\input\\unfinished-bridge.en.txt",
+      "sha256": "4293b24f499e4024645cd797e5933f0d227a17b1ef175b5b8c2bf9b9aac1359c"
+    },
+    "tl": {
+      "file": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\v52\\input\\unfinished-bridge.tl.txt",
+      "sha256": "f1975d30793f4cf6366c0599d160624685060b13357c824870da7a6873377109"
+    }
+  },
+  "tlStrings": {
+    "status": "needs-approval"
+  },
+  "parityWarnings": [],
+  "note": "TEST approval passed by Claude with --approve for the V5.2 regression run (English script = the V5.1 test story; Tagalog script = Claude draft). NOT a user approval."
+}

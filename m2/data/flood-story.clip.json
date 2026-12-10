@@ -1,0 +1,447 @@
+{
+  "id": "flood-story",
+  "fps": 30,
+  "durationInFrames": 240,
+  "logline": "Noa wades under a 'flood control' billboard to a riverbank where the 'completed' project allegedly never existed - and the posters keep coming.",
+  "cast": [
+    {
+      "role": "noa",
+      "character": "noa",
+      "wardrobe": "rain jacket, rolled trousers"
+    },
+    {
+      "role": "resident",
+      "character": "mia",
+      "wardrobe": "rain boots, umbrella"
+    },
+    {
+      "role": "poster_crew",
+      "character": "alex",
+      "wardrobe": "campaign shirt"
+    }
+  ],
+  "narration": {
+    "file": "narration/flood-story.wav",
+    "source": "noa-engine/out/flood-story-1795637538330/narration.wav",
+    "endFrame": 223,
+    "lastSentence": 2
+  },
+  "captions": [
+    {
+      "text": "Billions",
+      "start": 0,
+      "end": 0.54
+    },
+    {
+      "text": "were",
+      "start": 0.54,
+      "end": 0.68
+    },
+    {
+      "text": "spent",
+      "start": 0.68,
+      "end": 0.88
+    },
+    {
+      "text": "on",
+      "start": 0.88,
+      "end": 1.08
+    },
+    {
+      "text": "flood",
+      "start": 1.08,
+      "end": 1.26
+    },
+    {
+      "text": "control.",
+      "start": 1.26,
+      "end": 1.68
+    },
+    {
+      "text": "So",
+      "start": 2.1,
+      "end": 2.22
+    },
+    {
+      "text": "why",
+      "start": 2.22,
+      "end": 2.52
+    },
+    {
+      "text": "is",
+      "start": 2.52,
+      "end": 2.7
+    },
+    {
+      "text": "Noa",
+      "start": 2.7,
+      "end": 2.9
+    },
+    {
+      "text": "still",
+      "start": 2.9,
+      "end": 3.16
+    },
+    {
+      "text": "wading",
+      "start": 3.16,
+      "end": 3.38
+    },
+    {
+      "text": "through",
+      "start": 3.38,
+      "end": 3.58
+    },
+    {
+      "text": "floodwater?",
+      "start": 3.58,
+      "end": 4.08
+    },
+    {
+      "text": "The",
+      "start": 4.36,
+      "end": 4.5
+    },
+    {
+      "text": "sign",
+      "start": 4.5,
+      "end": 4.78
+    },
+    {
+      "text": "says",
+      "start": 4.78,
+      "end": 4.98
+    },
+    {
+      "text": "completed,",
+      "start": 4.98,
+      "end": 5.34
+    },
+    {
+      "text": "but",
+      "start": 5.52,
+      "end": 5.58
+    },
+    {
+      "text": "the",
+      "start": 5.58,
+      "end": 5.7
+    },
+    {
+      "text": "project",
+      "start": 5.7,
+      "end": 5.96
+    },
+    {
+      "text": "was",
+      "start": 5.96,
+      "end": 6.16
+    },
+    {
+      "text": "allegedly",
+      "start": 6.16,
+      "end": 6.54
+    },
+    {
+      "text": "never",
+      "start": 6.54,
+      "end": 6.84
+    },
+    {
+      "text": "built.",
+      "start": 6.84,
+      "end": 7.18
+    }
+  ],
+  "shots": [
+    {
+      "id": "F01",
+      "anchor": {
+        "sentence": 0,
+        "word": 0
+      },
+      "purpose": "hook",
+      "beat": {
+        "emotion": "worried",
+        "intensity": 0.8
+      },
+      "meaning": {
+        "summary": "Push past a FLOOD CONTROL billboard down to Noa wading waist-deep beneath it",
+        "claim": "factual",
+        "polarity": "contrast",
+        "sourceNeeded": true,
+        "qualifier": "budget figure to be sourced on screen"
+      },
+      "location": {
+        "id": "flooded_street",
+        "layout": "default",
+        "timeOfDay": "day",
+        "weather": "flood",
+        "reason": "the money's promise and the flood in one frame"
+      },
+      "cast": [
+        {
+          "role": "noa",
+          "position": "center"
+        }
+      ],
+      "props": [
+        {
+          "id": "billboard",
+          "holder": null,
+          "state": "FLOOD CONTROL - ₱ BILLIONS"
+        },
+        {
+          "id": "bag",
+          "holder": "noa",
+          "state": "held over head"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "noa",
+          "verb": "wade",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "camera": {
+        "size": "WS",
+        "angle": "high",
+        "move": "reveal",
+        "subject": "billboard",
+        "screenPos": "center"
+      },
+      "lighting": "storm",
+      "sound": [
+        {
+          "id": "rain",
+          "type": "ambience"
+        },
+        {
+          "id": "sfx_water_slosh",
+          "type": "sfx"
+        }
+      ],
+      "transitionIn": "cut",
+      "overlay": {
+        "text": "BILLIONS SPENT (source)",
+        "style": "label"
+      },
+      "hook": {
+        "event": "Camera drops from a billboard promise to Noa wading below it",
+        "why": "Contradiction is visible before the narration asks the question"
+      },
+      "startFrame": 0,
+      "endFrame": 63
+    },
+    {
+      "id": "F02",
+      "anchor": {
+        "sentence": 1,
+        "word": 0
+      },
+      "purpose": "setup",
+      "beat": {
+        "emotion": "fear",
+        "intensity": 0.6
+      },
+      "meaning": {
+        "summary": "Close on Noa pushing through brown water, bag over head",
+        "claim": "question",
+        "polarity": "question"
+      },
+      "location": {
+        "id": "flooded_street",
+        "layout": "default",
+        "timeOfDay": "day",
+        "weather": "flood",
+        "reason": "continuous"
+      },
+      "cast": [
+        {
+          "role": "noa",
+          "position": "left"
+        }
+      ],
+      "props": [
+        {
+          "id": "bag",
+          "holder": "noa"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "noa",
+          "verb": "wade",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "camera": {
+        "size": "MCU",
+        "angle": "low",
+        "move": "track",
+        "subject": "noa",
+        "screenPos": "left-third"
+      },
+      "lighting": "storm",
+      "sound": [
+        {
+          "id": "sfx_water_slosh",
+          "type": "sfx"
+        }
+      ],
+      "transitionIn": "cut",
+      "startFrame": 63,
+      "endFrame": 131
+    },
+    {
+      "id": "F03",
+      "anchor": {
+        "sentence": 2,
+        "word": 0
+      },
+      "purpose": "evidence",
+      "beat": {
+        "emotion": "curious",
+        "intensity": 0.6
+      },
+      "meaning": {
+        "summary": "At the riverbank Noa reads the signboard: PROJECT COMPLETED",
+        "claim": "factual",
+        "polarity": "contrast",
+        "sourceNeeded": true,
+        "qualifier": "allegedly",
+        "negationHandling": "the sign's claim is shown first, then contradicted by the empty bank in F04"
+      },
+      "location": {
+        "id": "riverbank",
+        "layout": "default",
+        "timeOfDay": "day",
+        "weather": "rain",
+        "reason": "where the project was supposed to be"
+      },
+      "cast": [
+        {
+          "role": "noa",
+          "position": "left"
+        }
+      ],
+      "props": [
+        {
+          "id": "signboard_blank",
+          "holder": null,
+          "state": "PROJECT COMPLETED"
+        },
+        {
+          "id": "bag",
+          "holder": "noa"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "noa",
+          "verb": "inspect",
+          "target": "signboard_blank",
+          "start": 0,
+          "end": 1
+        }
+      ],
+      "camera": {
+        "size": "MS",
+        "angle": "low",
+        "move": "push-in",
+        "subject": "signboard_blank",
+        "screenPos": "right-third"
+      },
+      "lighting": "cool",
+      "sound": [
+        {
+          "id": "rain",
+          "type": "ambience"
+        }
+      ],
+      "transitionIn": "fade",
+      "continuity": {
+        "changes": [
+          "moves upstream to the riverbank"
+        ]
+      },
+      "startFrame": 131,
+      "endFrame": 166
+    },
+    {
+      "id": "F04",
+      "anchor": {
+        "sentence": 2,
+        "word": 4
+      },
+      "purpose": "evidence",
+      "beat": {
+        "emotion": "shocked",
+        "intensity": 0.8
+      },
+      "meaning": {
+        "summary": "Pan off the sign to the bank: bare survey stakes, no barrier wall",
+        "claim": "factual",
+        "polarity": "negative",
+        "sourceNeeded": true,
+        "qualifier": "allegedly",
+        "negationHandling": "'never built' = an empty bank with only stakes; no structure is ever shown"
+      },
+      "location": {
+        "id": "riverbank",
+        "layout": "default",
+        "timeOfDay": "day",
+        "weather": "rain",
+        "reason": "continuous"
+      },
+      "cast": [
+        {
+          "role": "noa",
+          "position": "background"
+        }
+      ],
+      "props": [
+        {
+          "id": "survey_stakes",
+          "holder": null
+        },
+        {
+          "id": "bag",
+          "holder": "noa"
+        }
+      ],
+      "actions": [
+        {
+          "actor": "noa",
+          "verb": "turn",
+          "start": 0,
+          "end": 0.4
+        }
+      ],
+      "camera": {
+        "size": "WS",
+        "angle": "eye",
+        "move": "pan",
+        "subject": "riverbank",
+        "screenPos": "center"
+      },
+      "lighting": "cool",
+      "sound": [
+        {
+          "id": "rain",
+          "type": "ambience"
+        }
+      ],
+      "transitionIn": "cut",
+      "overlay": {
+        "text": "ALLEGEDLY NEVER BUILT",
+        "style": "label"
+      },
+      "startFrame": 166,
+      "endFrame": 240
+    }
+  ]
+}

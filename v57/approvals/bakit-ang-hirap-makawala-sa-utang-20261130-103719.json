@@ -1,0 +1,41 @@
+{
+  "topic": "Bakit Ang Hirap Makawala sa Utang?",
+  "lang": "tl",
+  "approvedAt": "2026-11-30T10:37:19.846Z",
+  "scripts": {
+    "en": {
+      "file": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\escape-debt.txt",
+      "sha256": "6f1c0e9ea32dc3470e9dd4fc3ec8647f48f1e5661fadf1ec5bb3f5714bf1dcea"
+    },
+    "tl": {
+      "file": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\escape-debt-tl.txt",
+      "sha256": "af6380a280f02b6b2a08734a479e67e0084cff1934f6c9c9ba819e9cc9f884dd"
+    }
+  },
+  "tlStrings": {
+    "status": "approved",
+    "strings": {
+      "yesno1": "OO O HINDI?",
+      "yesno2": "I-COMMENT SA IBABA",
+      "why1": "BAKIT SA TINGIN MO?",
+      "what1": "ANO SA TINGIN MO?",
+      "open2": "SABIHIN SA COMMENTS",
+      "fictionalCharacter": "KATHANG-ISIP NA TAUHAN",
+      "fictionalLabel": "kathang-isip",
+      "sourceNote": "pinagmulan: idaragdag bago i-publish",
+      "sourceLabel": "pinagmulan",
+      "brandLine": "MARAMI PANG KUWENTONG GANITO",
+      "subscribe": "MAG-SUBSCRIBE",
+      "subscribed": "NAKA-SUBSCRIBE"
+    }
+  },
+  "parityWarnings": [
+    "sentence 1 names: \"Naranasan\" is capitalised in Tagalog but not a name in English (place name or English loanword? check)",
+    "sentence 2 length: Tagalog has 5 words for 10 English words - check nothing was left out or added",
+    "sentence 3 length: Tagalog has 11 words for 19 English words - check nothing was left out or added",
+    "sentence 5 length: Tagalog has 4 words for 9 English words - check nothing was left out or added",
+    "sentence 9 names: \"Minsan\" is capitalised in Tagalog but not a name in English (place name or English loanword? check)",
+    "sentence 12 names: \"Ikaw\" is capitalised in Tagalog but not a name in English (place name or English loanword? check)",
+    "sentence 13 names: \"Ibahagi\" is capitalised in Tagalog but not a name in English (place name or English loanword? check)"
+  ]
+}

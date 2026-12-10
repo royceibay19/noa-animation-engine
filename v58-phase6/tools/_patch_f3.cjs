@@ -1,0 +1,22 @@
+const fs = require('fs');
+function patch(f, list) { let s = fs.readFileSync(f, 'utf8'); for (const [a, b] of list) { const n = s.split(a).length - 1; if (n !== 1) throw Error(f + ' miss(' + n + '): ' + a.slice(0, 90)); s = s.replace(a, b); } fs.writeFileSync(f, s); }
+patch('v58-phase4f/fx/look4f.ts', [
+  ["export type Dir = {p: V3; c: string; i: number; shadow?: boolean};", "export type Dir = {p: V3; c: string; i: number; shadow?: boolean; spot?: {target: V3; angle: number; penumbra: number}};"],
+  ["  if (env === 'home' && tod === 'night') return {name: 'kitchen-evening', background: '#1b2133', fog: null, ambient: {c: '#8796c4', i: .2}, hemi: {sky: '#2b3654', ground: '#4a3424', i: .26},\n    key: {p: [.2, 3.2, .9], c: '#ffb46a', i: 1.25, shadow: true},            // motivated by the pendant lamp over the table",
+   "  if (env === 'home' && tod === 'night') return {name: 'kitchen-evening', background: '#1b2133', fog: null, ambient: {c: '#8796c4', i: .16}, hemi: {sky: '#2b3654', ground: '#4a3424', i: .2},\n    // KEY = the pendant lamp as a soft SPOT pool over the table / chairs (pages, wallet, faces stay readable; walls fall off into evening)\n    key: {p: [0, 2.6, .6], c: '#ffc285', i: 15, shadow: true, spot: {target: [-.45, .55, -.3], angle: .95, penumbra: .85}},"],
+  ["  if (env === 'mind') return {name: 'mind-stage', background: '#0d1120', fog: {c: '#0d1120', near: 7, far: 19}, ambient: {c: '#9aa6ff', i: .34}, hemi: {sky: '#3a4378', ground: '#141826', i: .3},\n    key: {p: [.6, 4.2, 3.6], c: '#e3e7ff', i: 1.65, shadow: true},",
+   "  if (env === 'mind') return {name: 'mind-stage', background: '#0d1120', fog: {c: '#0d1120', near: 7, far: 19}, ambient: {c: '#9aa6ff', i: .48}, hemi: {sky: '#3a4378', ground: '#141826', i: .4},\n    key: {p: [.6, 4.2, 3.6], c: '#e3e7ff', i: 2.1, shadow: true},"],
+  ["fx.push({type: 'floor-pool', params: {c: '#b9c4ff', r: 1.15, a: .22}", "fx.push({type: 'floor-pool', params: {c: '#b9c4ff', r: 1.15, a: .34}"],
+  ["n: hi ? 14 : 7, c: '#ffcf5a', target: 'ring'}", "n: hi ? 16 : 8, c: '#ffd76a', size: .26, target: 'ring'}"],
+  ["fx.push({type: 'scarcity-drift', params: {n: hi ? 10 : 5,", "fx.push({type: 'scarcity-drift', params: {n: hi ? 12 : 6, r: .06,"],
+]);
+patch('v58-phase4f/render/look4f.tsx', [
+  ["import {AdditiveBlending, CanvasTexture, Color, DoubleSide, Fog, Quaternion, RepeatWrapping, Vector3} from 'three';", "import {AdditiveBlending, CanvasTexture, Color, DoubleSide, Fog, Object3D, Quaternion, RepeatWrapping, Vector3} from 'three';"],
+  ["  const {scene} = useThree();\n  React.useLayoutEffect(() => {scene.background", "  const {scene} = useThree(), target = useMemo(() => new Object3D(), []);\n  React.useLayoutEffect(() => {scene.background"],
+  ["    <directionalLight position={rig.key.p} color={rig.key.c} intensity={rig.key.i} castShadow", "    {rig.key.spot ? <><primitive object={target} position={rig.key.spot.target} />\n      <spotLight position={rig.key.p} target={target} color={rig.key.c} intensity={rig.key.i} angle={rig.key.spot.angle} penumbra={rig.key.spot.penumbra} decay={2} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-.0001} shadow-normalBias={.02} shadow-radius={4} /></>\n    : <directionalLight position={rig.key.p} color={rig.key.c} intensity={rig.key.i} castShadow"],
+  ["shadow-camera-near={.5} shadow-camera-far={20} shadow-bias={-.0001} shadow-normalBias={.02} shadow-radius={4} />\n    <directionalLight position={rig.fill.p}", "shadow-camera-near={.5} shadow-camera-far={20} shadow-bias={-.0001} shadow-normalBias={.02} shadow-radius={4} />}\n    <directionalLight position={rig.fill.p}"],
+  ["rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[.16 * s + .04, .16 * s + .04]} />", "rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[P.size * s + .05, P.size * s + .05]} />"],
+  ["<cylinderGeometry args={[.045, .045, .008, 16]} /><meshStandardMaterial color={P.c} metalness={.5} roughness={.4} transparent opacity={(1 - u) * Math.min(1, u * 5)} />", "<cylinderGeometry args={[P.r, P.r, .01, 20]} /><meshBasicMaterial color={P.c} transparent opacity={(1 - u) * Math.min(1, u * 5)} toneMapped={false} />"],
+]);
+patch('v58-phase4f/tools/look4f-plan.mjs', [["s.rig.practicals.length >= 2 && s.rig.ambient.i <= .25 && s.grade.brightness < 1)", "s.rig.practicals.length >= 2 && s.rig.ambient.i <= .25 && !!s.rig.key.spot && s.grade.brightness < 1)"]]);
+console.log('patched f3');

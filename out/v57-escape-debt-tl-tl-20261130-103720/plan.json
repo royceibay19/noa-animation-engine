@@ -1,0 +1,915 @@
+{
+ "schemaVersion": "5.0-m1",
+ "storyId": "escape-debt-tl",
+ "planner": {
+  "provider": "rule-based",
+  "model": "m7-auto-planner",
+  "notes": "Generated automatically from the narration text (M7 rule-based planner; no hand-written storyboard)."
+ },
+ "logline": "have you ever received your salary, but felt like nothing was left immediately?",
+ "cast": [
+  {
+   "role": "lito",
+   "character": "mang-tonyo",
+   "wardrobe": "profile default",
+   "notes": "manual: --cast lito=mang-tonyo"
+  },
+  {
+   "role": "noa",
+   "character": "noa",
+   "wardrobe": "profile default",
+   "notes": "planner: narrator"
+  }
+ ],
+ "locations": [
+  {
+   "id": "mind_space",
+   "layout": "default",
+   "description": "Noa's explainer space (talks to the viewer)"
+  },
+  {
+   "id": "family_kitchen",
+   "layout": "table",
+   "description": "a family kitchen with a dining table"
+  },
+  {
+   "id": "gov_office",
+   "layout": "office_floor",
+   "description": "a public permits office with a front counter"
+  },
+  {
+   "id": "sari_sari_store",
+   "layout": "default",
+   "description": "neighbourhood sari-sari store window with a counter"
+  }
+ ],
+ "shots": [
+  {
+   "id": "P01",
+   "anchor": {
+    "sentence": 0,
+    "word": 0
+   },
+   "purpose": "hook",
+   "beat": {
+    "emotion": "curious",
+    "intensity": 0.9
+   },
+   "meaning": {
+    "summary": "have you ever received your salary, but felt like nothing was left immediately?",
+    "claim": "question",
+    "polarity": "question",
+    "negationHandling": "shown as an absence: noa reacts; \"nothing was left immediately\" is never shown happening"
+   },
+   "location": {
+    "id": "mind_space",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "the narration speaks to the viewer here"
+   },
+   "cast": [
+    {
+     "role": "noa",
+     "position": "center"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "noa",
+     "verb": "shrug",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "MS",
+    "angle": "eye",
+    "move": "push-in",
+    "subject": "noa",
+    "screenPos": "center"
+   },
+   "lighting": "neutral",
+   "sound": [],
+   "transitionIn": "cut",
+   "hook": {
+    "event": "Noa shrugs as the first line lands",
+    "why": "opens on the story question with motion and a push-in"
+   }
+  },
+  {
+   "id": "P02",
+   "anchor": {
+    "sentence": 1,
+    "word": 0
+   },
+   "purpose": "setup",
+   "beat": {
+    "emotion": "neutral",
+    "intensity": 0.5
+   },
+   "meaning": {
+    "summary": "this is the story of Lito, sitting inside his kitchen.",
+    "claim": "fiction",
+    "polarity": "neutral"
+   },
+   "location": {
+    "id": "family_kitchen",
+    "layout": "table",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "narration cue in sentence 1 (\"this is the story of Lito, sitting insid...\")"
+   },
+   "cast": [
+    {
+     "role": "lito",
+     "position": "left"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "lito",
+     "verb": "turn",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "WS",
+    "angle": "eye",
+    "move": "pull-out",
+    "subject": "lito",
+    "screenPos": "center"
+   },
+   "lighting": "neutral",
+   "sound": [],
+   "transitionIn": "cut",
+   "overlay": {
+    "text": "LITO (fictional)",
+    "style": "label"
+   }
+  },
+  {
+   "id": "P03",
+   "anchor": {
+    "sentence": 2,
+    "word": 0
+   },
+   "purpose": "turn",
+   "beat": {
+    "emotion": "neutral",
+    "intensity": 0.5
+   },
+   "meaning": {
+    "summary": "every day he works at the office,",
+    "claim": "fiction",
+    "polarity": "neutral"
+   },
+   "location": {
+    "id": "gov_office",
+    "layout": "office_floor",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "narration cue in sentence 2 (\"every day he works at the office, but wh...\")"
+   },
+   "cast": [
+    {
+     "role": "lito",
+     "position": "left"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "lito",
+     "verb": "shrug",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "MS",
+    "angle": "eye",
+    "move": "track",
+    "subject": "lito",
+    "screenPos": "center"
+   },
+   "lighting": "neutral",
+   "sound": [],
+   "transitionIn": "fade",
+   "continuity": {
+    "timeJump": true
+   }
+  },
+  {
+   "id": "P04",
+   "anchor": {
+    "sentence": 2,
+    "word": 7
+   },
+   "purpose": "turn",
+   "beat": {
+    "emotion": "neutral",
+    "intensity": 0.5
+   },
+   "meaning": {
+    "summary": "but whenever he receives his salary, it all goes toward paying debts.",
+    "claim": "fiction",
+    "polarity": "neutral"
+   },
+   "location": {
+    "id": "gov_office",
+    "layout": "office_floor",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "narration cue in sentence 2 (\"every day he works at the office, but wh...\")"
+   },
+   "cast": [
+    {
+     "role": "lito",
+     "position": "left"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "lito",
+     "verb": "walk",
+     "start": 0.58,
+     "end": 1
+    }
+   ],
+   "camera": {
+    "size": "WS",
+    "angle": "eye",
+    "move": "track",
+    "subject": "lito",
+    "screenPos": "center"
+   },
+   "lighting": "neutral",
+   "sound": [],
+   "transitionIn": "cut"
+  },
+  {
+   "id": "P05",
+   "anchor": {
+    "sentence": 3,
+    "word": 0
+   },
+   "purpose": "turn",
+   "beat": {
+    "emotion": "worried",
+    "intensity": 0.65
+   },
+   "meaning": {
+    "summary": "and when the money runs out, he borrows again at the sari-sari store.",
+    "claim": "fiction",
+    "polarity": "negative",
+    "negationHandling": "shown as an absence: lito reacts; \"runs the money\" is never shown happening"
+   },
+   "location": {
+    "id": "sari_sari_store",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "narration cue in sentence 3 (\"and when the money runs out, he borrows ...\")"
+   },
+   "cast": [
+    {
+     "role": "lito",
+     "position": "left"
+    }
+   ],
+   "props": [
+    {
+     "id": "money",
+     "holder": null
+    }
+   ],
+   "actions": [
+    {
+     "actor": "lito",
+     "verb": "hesitate",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "MS",
+    "angle": "eye",
+    "move": "static",
+    "subject": "lito",
+    "screenPos": "center"
+   },
+   "lighting": "cool",
+   "sound": [],
+   "transitionIn": "fade",
+   "continuity": {
+    "timeJump": true
+   }
+  },
+  {
+   "id": "P06",
+   "anchor": {
+    "sentence": 4,
+    "word": 0
+   },
+   "purpose": "turn",
+   "beat": {
+    "emotion": "worried",
+    "intensity": 0.65
+   },
+   "meaning": {
+    "summary": "it repeats endlessly, as if there is no end.",
+    "claim": "hypothetical",
+    "polarity": "negative",
+    "negationHandling": "shown as an absence: lito reacts; \"no end\" is never shown happening"
+   },
+   "location": {
+    "id": "sari_sari_store",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "narration cue in sentence 4 (\"it repeats endlessly, as if there is no ...\")"
+   },
+   "cast": [
+    {
+     "role": "lito",
+     "position": "left"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "lito",
+     "verb": "hesitate",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "MCU",
+    "angle": "eye",
+    "move": "track",
+    "subject": "lito",
+    "screenPos": "center"
+   },
+   "lighting": "cool",
+   "sound": [],
+   "transitionIn": "cut"
+  },
+  {
+   "id": "P07",
+   "anchor": {
+    "sentence": 5,
+    "word": 0
+   },
+   "purpose": "setup",
+   "beat": {
+    "emotion": "neutral",
+    "intensity": 0.5
+   },
+   "meaning": {
+    "summary": "in psychology, there is something called the scarcity mindset.",
+    "claim": "statement",
+    "polarity": "neutral"
+   },
+   "location": {
+    "id": "sari_sari_store",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "narration cue in sentence 5 (\"in psychology, there is something called...\")"
+   },
+   "cast": [
+    {
+     "role": "lito",
+     "position": "left"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "lito",
+     "verb": "shrug",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "CU",
+    "angle": "eye",
+    "move": "push-in",
+    "subject": "lito",
+    "screenPos": "center"
+   },
+   "lighting": "neutral",
+   "sound": [],
+   "transitionIn": "cut"
+  },
+  {
+   "id": "P08",
+   "anchor": {
+    "sentence": 6,
+    "word": 0
+   },
+   "purpose": "setup",
+   "beat": {
+    "emotion": "neutral",
+    "intensity": 0.5
+   },
+   "meaning": {
+    "summary": "when money is scarce,",
+    "claim": "statement",
+    "polarity": "neutral"
+   },
+   "location": {
+    "id": "sari_sari_store",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "narration cue in sentence 6 (\"when money is scarce, our minds focus mo...\")"
+   },
+   "cast": [
+    {
+     "role": "lito",
+     "position": "left"
+    }
+   ],
+   "props": [
+    {
+     "id": "money",
+     "holder": null
+    }
+   ],
+   "actions": [
+    {
+     "actor": "lito",
+     "verb": "hesitate",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "MCU",
+    "angle": "eye",
+    "move": "static",
+    "subject": "lito",
+    "screenPos": "center"
+   },
+   "lighting": "neutral",
+   "sound": [],
+   "transitionIn": "cut"
+  },
+  {
+   "id": "P09",
+   "anchor": {
+    "sentence": 6,
+    "word": 4
+   },
+   "purpose": "setup",
+   "beat": {
+    "emotion": "neutral",
+    "intensity": 0.5
+   },
+   "meaning": {
+    "summary": "our minds focus more on surviving today than preparing for the future.",
+    "claim": "statement",
+    "polarity": "neutral"
+   },
+   "location": {
+    "id": "sari_sari_store",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "narration cue in sentence 6 (\"when money is scarce, our minds focus mo...\")"
+   },
+   "cast": [
+    {
+     "role": "lito",
+     "position": "left"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "lito",
+     "verb": "look-up",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "CU",
+    "angle": "eye",
+    "move": "push-in",
+    "subject": "lito",
+    "screenPos": "center"
+   },
+   "lighting": "neutral",
+   "sound": [],
+   "transitionIn": "cut"
+  },
+  {
+   "id": "P10",
+   "anchor": {
+    "sentence": 7,
+    "word": 0
+   },
+   "purpose": "setup",
+   "beat": {
+    "emotion": "worried",
+    "intensity": 0.5
+   },
+   "meaning": {
+    "summary": "not everyone who has debt is irresponsible.",
+    "claim": "statement",
+    "polarity": "neutral"
+   },
+   "location": {
+    "id": "sari_sari_store",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "narration cue in sentence 7 (\"not everyone who has debt is irresponsib...\")"
+   },
+   "cast": [
+    {
+     "role": "lito",
+     "position": "left"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "lito",
+     "verb": "hesitate",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "MCU",
+    "angle": "eye",
+    "move": "static",
+    "subject": "lito",
+    "screenPos": "center"
+   },
+   "lighting": "cool",
+   "sound": [],
+   "transitionIn": "cut"
+  },
+  {
+   "id": "P11",
+   "anchor": {
+    "sentence": 8,
+    "word": 0
+   },
+   "purpose": "turn",
+   "beat": {
+    "emotion": "worried",
+    "intensity": 0.65
+   },
+   "meaning": {
+    "summary": "sometimes, no matter how hard you work,",
+    "claim": "statement",
+    "polarity": "negative",
+    "negationHandling": "shown as an absence: lito reacts; \"no matter how hard you work; not your income is simply enough\" is never shown happening"
+   },
+   "location": {
+    "id": "sari_sari_store",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "narration cue in sentence 8 (\"sometimes, no matter how hard you work, ...\")"
+   },
+   "cast": [
+    {
+     "role": "lito",
+     "position": "left"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "lito",
+     "verb": "hesitate",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "CU",
+    "angle": "eye",
+    "move": "push-in",
+    "subject": "lito",
+    "screenPos": "center"
+   },
+   "lighting": "cool",
+   "sound": [],
+   "transitionIn": "cut"
+  },
+  {
+   "id": "P12",
+   "anchor": {
+    "sentence": 8,
+    "word": 7
+   },
+   "purpose": "turn",
+   "beat": {
+    "emotion": "worried",
+    "intensity": 0.65
+   },
+   "meaning": {
+    "summary": "your income is simply not enough.",
+    "claim": "statement",
+    "polarity": "negative",
+    "negationHandling": "shown as an absence: lito reacts; \"no matter how hard you work; not your income is simply enough\" is never shown happening"
+   },
+   "location": {
+    "id": "sari_sari_store",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "narration cue in sentence 8 (\"sometimes, no matter how hard you work, ...\")"
+   },
+   "cast": [
+    {
+     "role": "lito",
+     "position": "left"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "lito",
+     "verb": "hesitate",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "MCU",
+    "angle": "eye",
+    "move": "track",
+    "subject": "lito",
+    "screenPos": "center"
+   },
+   "lighting": "cool",
+   "sound": [],
+   "transitionIn": "cut"
+  },
+  {
+   "id": "P13",
+   "anchor": {
+    "sentence": 9,
+    "word": 0
+   },
+   "purpose": "consequence",
+   "beat": {
+    "emotion": "neutral",
+    "intensity": 0.5
+   },
+   "meaning": {
+    "summary": "the painful part is that you work to live.",
+    "claim": "statement",
+    "polarity": "neutral"
+   },
+   "location": {
+    "id": "sari_sari_store",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "narration cue in sentence 9 (\"the painful part is that you work to liv...\")"
+   },
+   "cast": [
+    {
+     "role": "lito",
+     "position": "left"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "lito",
+     "verb": "look-up",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "CU",
+    "angle": "eye",
+    "move": "push-in",
+    "subject": "lito",
+    "screenPos": "center"
+   },
+   "lighting": "neutral",
+   "sound": [],
+   "transitionIn": "cut"
+  },
+  {
+   "id": "P14",
+   "anchor": {
+    "sentence": 10,
+    "word": 0
+   },
+   "purpose": "turn",
+   "beat": {
+    "emotion": "neutral",
+    "intensity": 0.5
+   },
+   "meaning": {
+    "summary": "but it feels like you live only to pay off debt.",
+    "claim": "statement",
+    "polarity": "neutral"
+   },
+   "location": {
+    "id": "sari_sari_store",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "narration cue in sentence 10 (\"but it feels like you live only to pay o...\")"
+   },
+   "cast": [
+    {
+     "role": "lito",
+     "position": "left"
+    }
+   ],
+   "props": [
+    {
+     "id": "money",
+     "holder": null
+    }
+   ],
+   "actions": [
+    {
+     "actor": "lito",
+     "verb": "look",
+     "start": 0.62,
+     "end": 1
+    }
+   ],
+   "camera": {
+    "size": "MCU",
+    "angle": "eye",
+    "move": "static",
+    "subject": "lito",
+    "screenPos": "center"
+   },
+   "lighting": "neutral",
+   "sound": [],
+   "transitionIn": "cut"
+  },
+  {
+   "id": "P15",
+   "anchor": {
+    "sentence": 11,
+    "word": 0
+   },
+   "purpose": "reflection",
+   "beat": {
+    "emotion": "curious",
+    "intensity": 0.6
+   },
+   "meaning": {
+    "summary": "have you experienced this too?",
+    "claim": "question",
+    "polarity": "question"
+   },
+   "location": {
+    "id": "mind_space",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "the narration speaks to the viewer here"
+   },
+   "cast": [
+    {
+     "role": "noa",
+     "position": "center"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "noa",
+     "verb": "shrug",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "CU",
+    "angle": "eye",
+    "move": "push-in",
+    "subject": "noa",
+    "screenPos": "center"
+   },
+   "lighting": "neutral",
+   "sound": [],
+   "transitionIn": "cut"
+  },
+  {
+   "id": "P16",
+   "anchor": {
+    "sentence": 12,
+    "word": 0
+   },
+   "purpose": "cta",
+   "beat": {
+    "emotion": "neutral",
+    "intensity": 0.5
+   },
+   "meaning": {
+    "summary": "share your story in the comments",
+    "claim": "cta",
+    "polarity": "neutral"
+   },
+   "location": {
+    "id": "mind_space",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "the narration speaks to the viewer here"
+   },
+   "cast": [
+    {
+     "role": "noa",
+     "position": "center"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "noa",
+     "verb": "point",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "MS",
+    "angle": "eye",
+    "move": "static",
+    "subject": "noa",
+    "screenPos": "center"
+   },
+   "lighting": "neutral",
+   "sound": [],
+   "transitionIn": "cut"
+  },
+  {
+   "id": "P17",
+   "anchor": {
+    "sentence": 12,
+    "word": 6
+   },
+   "purpose": "cta",
+   "beat": {
+    "emotion": "neutral",
+    "intensity": 0.5
+   },
+   "meaning": {
+    "summary": "and subscribe for more stories about the psychology of life.",
+    "claim": "cta",
+    "polarity": "neutral"
+   },
+   "location": {
+    "id": "mind_space",
+    "layout": "default",
+    "timeOfDay": "day",
+    "weather": "clear",
+    "reason": "the narration speaks to the viewer here"
+   },
+   "cast": [
+    {
+     "role": "noa",
+     "position": "center"
+    }
+   ],
+   "props": [],
+   "actions": [
+    {
+     "actor": "noa",
+     "verb": "shrug",
+     "start": 0.1,
+     "end": 0.7
+    }
+   ],
+   "camera": {
+    "size": "MCU",
+    "angle": "eye",
+    "move": "static",
+    "subject": "noa",
+    "screenPos": "center"
+   },
+   "lighting": "neutral",
+   "sound": [],
+   "transitionIn": "cut"
+  }
+ ]
+}

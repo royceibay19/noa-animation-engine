@@ -1,0 +1,160 @@
+{
+  "license": "CC0-1.0",
+  "author": "Noa V5 project (procedurally synthesized by m3/audio/synth.mjs)",
+  "sampleRate": 44100,
+  "sounds": {
+    "step_concrete": {
+      "files": [
+        "step_concrete_0.wav",
+        "step_concrete_1.wav",
+        "step_concrete_2.wav",
+        "step_concrete_3.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "step_floor": {
+      "files": [
+        "step_floor_0.wav",
+        "step_floor_1.wav",
+        "step_floor_2.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "step_water": {
+      "files": [
+        "step_water_0.wav",
+        "step_water_1.wav",
+        "step_water_2.wav",
+        "step_water_3.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "step_mud": {
+      "files": [
+        "step_mud_0.wav",
+        "step_mud_1.wav",
+        "step_mud_2.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "paper": {
+      "files": [
+        "paper_0.wav",
+        "paper_1.wav",
+        "paper_2.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "bill_flick": {
+      "files": [
+        "bill_flick_0.wav",
+        "bill_flick_1.wav",
+        "bill_flick_2.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "coin_clink": {
+      "files": [
+        "coin_clink_0.wav",
+        "coin_clink_1.wav",
+        "coin_clink_2.wav",
+        "coin_clink_3.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "plate_clink": {
+      "files": [
+        "plate_clink_0.wav",
+        "plate_clink_1.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "rice_pour": {
+      "files": [
+        "rice_pour_0.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "grab_soft": {
+      "files": [
+        "grab_soft_0.wav",
+        "grab_soft_1.wav",
+        "grab_soft_2.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "cloth_swish": {
+      "files": [
+        "cloth_swish_0.wav",
+        "cloth_swish_1.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "whoosh_short": {
+      "files": [
+        "whoosh_short_0.wav",
+        "whoosh_short_1.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "chair_creak": {
+      "files": [
+        "chair_creak_0.wav",
+        "chair_creak_1.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "tap_wood": {
+      "files": [
+        "tap_wood_0.wav",
+        "tap_wood_1.wav",
+        "tap_wood_2.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "paper_flip": {
+      "files": [
+        "paper_flip_0.wav",
+        "paper_flip_1.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "bucket_splash": {
+      "files": [
+        "bucket_splash_0.wav",
+        "bucket_splash_1.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": false
+    },
+    "amb_night": {
+      "files": [
+        "amb_night_0.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": true
+    },
+    "amb_kitchen": {
+      "files": [
+        "amb_kitchen_0.wav"
+      ],
+      "license": "CC0-1.0",
+      "loop": true
+    }
+  }
+}

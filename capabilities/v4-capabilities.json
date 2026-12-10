@@ -1,0 +1,92 @@
+{
+  "about": "What the frozen V4 engine (noa-engine @ v4.2.1) can actually render today. Read from V4 source; V4 is never modified. 'fidelity' is an honest rating of how well the asset delivers the idea on screen. Anything a plan needs that is not listed here is reported as UNSUPPORTED - never replaced by a default.",
+  "v4Ref": "noa-engine tag v4.2.1 (f43bcb5)",
+  "locations": {
+    "flooded_street": {"fidelity": "full-set", "source": "src/environments/sets/FloodedStreetSet.tsx", "weather": ["rain", "flood"], "layouts": ["default"]},
+    "riverbank": {"fidelity": "full-set", "source": "src/environments/sets/RiverbankSet.tsx", "weather": ["clear", "rain"], "layouts": ["default"], "notes": "includes one blank signboard"},
+    "classroom": {"fidelity": "full-set", "source": "src/environments/sets/ClassroomSet.tsx", "layouts": ["default"]},
+    "bedroom": {"fidelity": "full-set", "source": "src/environments/sets/BedroomSet.tsx", "layouts": ["default"]},
+    "living_room": {"fidelity": "full-set", "source": "src/environments/sets/LivingRoomSet.tsx", "layouts": ["default"], "notes": "V4 silent fallback location"},
+    "park": {"fidelity": "placeholder", "source": "src/Environment.tsx:17-24 + GlobalGraphics LandscapeDetails", "layouts": ["default"]},
+    "desk_room": {"fidelity": "placeholder", "source": "src/Environment.tsx:19-22 (floor, wall, one desk)", "layouts": ["default"]},
+    "mind_space": {"fidelity": "placeholder", "source": "src/Environment.tsx:19,23 (dark wall, two rings)", "layouts": ["default"]},
+    "street_world": {"fidelity": "blockout", "source": "src/ConnectedNarrationWorld.tsx (hospital/school delivery, river build, aid station, community)", "layouts": ["hospital_delivery", "school_delivery", "river_construction", "aid_station", "community_road"]},
+    "apartment": {"fidelity": "full-set", "source": "src/world/locations/ApartmentWorld.tsx", "layouts": ["default"]}
+  },
+  "characters": {
+    "noa": {"approved": true, "source": "src/characters/noa/Noa2D.tsx", "views": ["front"], "notes": "2D SVG billboard; side view only via yaw squash"},
+    "sam": {"approved": true, "source": "src/characters/noa/Noa2D.tsx (SAM)", "views": ["front"]},
+    "mia": {"approved": true, "source": "src/characters/core/CharacterRegistry.ts", "views": ["front"]},
+    "alex": {"approved": true, "source": "src/characters/core/CharacterRegistry.ts", "views": ["front"]},
+    "emma": {"approved": true, "source": "src/characters/core/CharacterRegistry.ts", "views": ["front"]},
+    "james": {"approved": true, "source": "src/characters/core/CharacterRegistry.ts", "views": ["front"]}
+  },
+  "actions": {
+    "idle": {"fidelity": "good", "source": "Noa2D autoBody + BodyExpression"},
+    "talk": {"fidelity": "ok", "source": "LipSync.ts (letter-based visemes)"},
+    "walk": {"fidelity": "good", "source": "Noa2D.tsx:70-84"},
+    "run": {"fidelity": "good", "source": "Noa2D.tsx:70-84"},
+    "wade": {"fidelity": "good", "source": "Noa2D.tsx + WaterInteraction.tsx"},
+    "point": {"fidelity": "static-pose", "source": "ActionEngine.ts:5"},
+    "inspect": {"fidelity": "static-pose", "source": "ActionEngine.ts:5"},
+    "push": {"fidelity": "static-pose", "source": "ActionEngine.ts:5"},
+    "shock": {"fidelity": "static-pose", "source": "ActionEngine.ts:5"},
+    "slump": {"fidelity": "static-pose", "source": "ActionEngine.ts:5"},
+    "stand-up": {"fidelity": "static-pose", "source": "ActionEngine.ts:5 (standUp)"},
+    "look-up": {"fidelity": "static-pose", "source": "ActionEngine.ts:5 (lookUp)"},
+    "turn": {"fidelity": "ok", "source": "CharacterViewContext yaw (ActionPreview.tsx:22)"},
+    "hold": {"fidelity": "ok", "source": "Props.tsx StoryProp (wallet, bag, phone, money only)"},
+    "carry": {"fidelity": "blockout", "source": "NarrationActivities.tsx Worker carry box"},
+    "deliver": {"fidelity": "blockout", "source": "NarrationActivities.tsx Delivery"},
+    "build": {"fidelity": "blockout", "source": "NarrationActivities.tsx Build (excavator + blocks)"},
+    "hand-over": {"fidelity": "blockout", "source": "NarrationStations.tsx Station (box moves between actors; no hand contact)"},
+    "drive": {"fidelity": "blockout", "source": "TrafficWorldPreview.tsx Vehicle"}
+  },
+  "props": {
+    "wallet": {"holdable": true, "source": "Props.tsx"},
+    "bag": {"holdable": true, "source": "Props.tsx"},
+    "phone": {"holdable": true, "source": "Props.tsx"},
+    "money": {"holdable": true, "source": "Props.tsx / ObjectLibrary.tsx", "notes": "generic bills, not peso design"},
+    "coin": {"holdable": false, "source": "ObjectLibrary.tsx"},
+    "receipt": {"holdable": false, "source": "ObjectLibrary.tsx"},
+    "clock": {"holdable": false, "source": "ObjectLibrary.tsx"},
+    "book": {"holdable": false, "source": "ObjectLibrary.tsx"},
+    "laptop": {"holdable": false, "source": "ObjectLibrary.tsx"},
+    "shopping_bag": {"holdable": false, "source": "ObjectLibrary.tsx"},
+    "gift": {"holdable": false, "source": "ObjectLibrary.tsx"},
+    "coffee": {"holdable": false, "source": "ObjectLibrary.tsx"},
+    "plant": {"holdable": false, "source": "ObjectLibrary.tsx"},
+    "question_mark": {"holdable": false, "source": "ObjectLibrary.tsx"},
+    "box": {"holdable": false, "source": "NarrationActivities.tsx"},
+    "signboard_blank": {"holdable": false, "source": "RiverbankSet.tsx:3"},
+    "crowd": {"holdable": false, "source": "SceneEffects.tsx"},
+    "barrier": {"holdable": false, "source": "SceneEffects.tsx"},
+    "vehicle_ambulance": {"holdable": false, "source": "TrafficWorldPreview.tsx:10"},
+    "vehicle_delivery": {"holdable": false, "source": "TrafficWorldPreview.tsx:10"},
+    "vehicle_bus": {"holdable": false, "source": "TrafficWorldPreview.tsx:10"},
+    "vehicle_car": {"holdable": false, "source": "TrafficWorldPreview.tsx:10"},
+    "vehicle_dump_truck": {"holdable": false, "source": "TrafficWorldPreview.tsx:10"},
+    "vehicle_jeepney": {"holdable": false, "source": "TrafficWorldPreview.tsx:10"},
+    "vehicle_police": {"holdable": false, "source": "TrafficWorldPreview.tsx:10"},
+    "excavator": {"holdable": false, "source": "NarrationActivities.tsx Build"}
+  },
+  "camera": {
+    "sizes": ["EWS", "WS", "MS", "MCU", "CU", "INSERT"],
+    "angles": ["eye", "high", "low"],
+    "moves": ["static", "push-in", "pull-out", "orbit", "track", "reveal"],
+    "notes": "ShotLibrary.ts (tracking, orbit, closeup, medium, wide, reveal, dollyIn, dollyOut) + DynamicCameraRig.ts. No camera roll (dutch), no whip-pan, no handheld shake, no overhead. Characters are flat billboards: orbits beyond ~35 deg expose flatness; INSERT only reliable on 3D props."
+  },
+  "lighting": ["storm", "warm", "cool", "memory", "neutral", "dramatic", "hopeful"],
+  "timesOfDay": ["day", "dusk", "night"],
+  "weather": ["clear", "rain", "flood"],
+  "sounds": {
+    "narration": {"file": "public/noa-permanent-preview/narration.wav", "type": "voice"},
+    "rain": {"file": "public/rain.mp3", "type": "ambience"},
+    "thunder": {"file": "public/thunder.mp3", "type": "sfx"},
+    "music_bed": {"file": "public/music.mp3", "type": "music", "notes": "single track, mood and license unverified"}
+  },
+  "transitions": ["cut", "fade", "flash", "flashback", "fade-black"],
+  "overlays": {
+    "subtitle": {"source": "SubtitleEngine.tsx", "notes": "one fixed style"}
+  }
+}

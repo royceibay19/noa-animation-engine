@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "dr-reyes",
+  "name": "Dr. Reyes",
+  "createdAt": "2026-11-27T13:20:33.652Z",
+  "versions": [
+    {
+      "version": 1,
+      "at": "2026-11-27T13:20:33.652Z",
+      "profile": {
+        "age": "adult",
+        "build": "average",
+        "stature": "average",
+        "head": "heart",
+        "eyes": "round",
+        "outfit": {
+          "style": "doctor-coat"
+        },
+        "accessories": [
+          "stethoscope",
+          "watch"
+        ],
+        "role": "doctor",
+        "kind": "custom",
+        "presentation": "female",
+        "skin": "fair",
+        "hair": {
+          "style": "straight",
+          "color": "dark-brown"
+        }
+      },
+      "note": "created",
+      "approval": {
+        "at": "2026-11-29T10:15:42.080Z",
+        "by": "project owner (instructed in Claude Code, 2026-11-29)"
+      },
+      "previews": [
+        "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\out\\v53-characters-20261127-212043\\sheets\\dr-reyes-v1.png",
+        "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\out\\v53-characters-20261129-095210\\dr-reyes-v1.png"
+      ]
+    }
+  ]
+}

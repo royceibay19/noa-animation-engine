@@ -1,0 +1,2 @@
+# Keep every file byte-for-byte: the engine checks sha256 fingerprints
+* -text

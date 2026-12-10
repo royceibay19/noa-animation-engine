@@ -1,0 +1,17 @@
+{
+  "topic": "Short cup",
+  "lang": "en",
+  "approvedAt": "2026-11-29T17:51:44.587Z",
+  "testOnly": true,
+  "approvedBy": "Claude Code - TEST-ONLY script approval for V5.4 testing (it is NOT an approval by the project owner)",
+  "scripts": {
+    "en": {
+      "file": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\v54\\input\\short-cup.en.txt",
+      "sha256": "2586a1682bcdc44d1d712dbc4c6ecdbd8249efe1cb40f8e6ebd5ce0fda789ed7"
+    }
+  },
+  "tlStrings": {
+    "status": "needs-approval"
+  },
+  "parityWarnings": []
+}

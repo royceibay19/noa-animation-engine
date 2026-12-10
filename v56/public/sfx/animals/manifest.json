@@ -1,0 +1,105 @@
+{
+ "generator": "v55/audio/animals-synth.mjs",
+ "license": "CC0-1.0 (synthesized by project code; no third-party material)",
+ "auditioned": false,
+ "files": {
+  "dog_bark": {
+   "file": "sfx/animals/dog_bark.wav",
+   "seconds": 0.32,
+   "peakDb": -1.9,
+   "rmsDb": -14.7,
+   "sha256": "287ec5589d17c1908b8701f497b6dd227e16286c36c2576b2be4e71c107db474"
+  },
+  "puppy_yip": {
+   "file": "sfx/animals/puppy_yip.wav",
+   "seconds": 0.22,
+   "peakDb": -1.9,
+   "rmsDb": -14,
+   "sha256": "a5352d726c99de4558ebcb700dc233151485cc1513a7bb56a8d332536d01ddde"
+  },
+  "dog_whimper": {
+   "file": "sfx/animals/dog_whimper.wav",
+   "seconds": 0.85,
+   "peakDb": -1.9,
+   "rmsDb": -9.7,
+   "sha256": "aa1f5668b33fe4e14a6d869180f7043a3d904e386deef4c023adf289ffee8051"
+  },
+  "cat_meow": {
+   "file": "sfx/animals/cat_meow.wav",
+   "seconds": 0.8,
+   "peakDb": -1.9,
+   "rmsDb": -11.1,
+   "sha256": "b25949ca671d19cc95e01da3d337203d87a138d4e28a5388ea712ef29dfd8952"
+  },
+  "cat_purr": {
+   "file": "sfx/animals/cat_purr.wav",
+   "seconds": 1.6,
+   "peakDb": -6,
+   "rmsDb": -23.2,
+   "sha256": "e0d741449f089fa2cbe3fea9e2c9f67a2d9cd04263292951ed2e714eac46bc67"
+  },
+  "hen_cluck": {
+   "file": "sfx/animals/hen_cluck.wav",
+   "seconds": 0.2,
+   "peakDb": -1.9,
+   "rmsDb": -16.4,
+   "sha256": "0db799cc1641548d6616ed5c29cf85abcfb2eb9ded208967efd657747d1aa2a2"
+  },
+  "rooster_crow": {
+   "file": "sfx/animals/rooster_crow.wav",
+   "seconds": 1.6,
+   "peakDb": -1.9,
+   "rmsDb": -10.9,
+   "sha256": "de4014cd8fddb680350f6ac5e1045be22f52ec8306adf8d061d5a9b007fe1bf4"
+  },
+  "bird_chirp": {
+   "file": "sfx/animals/bird_chirp.wav",
+   "seconds": 0.16,
+   "peakDb": -1.9,
+   "rmsDb": -10.4,
+   "sha256": "53986f0c13aa1fa6f5eed898e4e50a54c727c73cdd1b6ee47e7656dcd591f478"
+  },
+  "wing_flap": {
+   "file": "sfx/animals/wing_flap.wav",
+   "seconds": 0.36,
+   "peakDb": -1.9,
+   "rmsDb": -20.6,
+   "sha256": "d40c382a115a7147de65a46441e9d9973f2c3f88f422886258779735d737ec5a"
+  },
+  "cow_moo": {
+   "file": "sfx/animals/cow_moo.wav",
+   "seconds": 1.6,
+   "peakDb": -1.9,
+   "rmsDb": -14.4,
+   "sha256": "0a23d5c56b3bf09fbfbab36f8aa41f59f12d36cc2aba2c3338108c8af8fb4cbd"
+  },
+  "carabao_low": {
+   "file": "sfx/animals/carabao_low.wav",
+   "seconds": 1.3,
+   "peakDb": -1.9,
+   "rmsDb": -14.2,
+   "sha256": "6317e3ced7ac768308b36d0b77059902fb91c1975667342037c9d58cc02d090a"
+  },
+  "pig_oink": {
+   "file": "sfx/animals/pig_oink.wav",
+   "seconds": 0.42,
+   "peakDb": -1.9,
+   "rmsDb": -15.8,
+   "sha256": "f31645dbf03f74029cb8b5f21f6fcd2d8e00b68a9f8cd665a7b9a342fef587a0"
+  },
+  "goat_bleat": {
+   "file": "sfx/animals/goat_bleat.wav",
+   "seconds": 0.9,
+   "peakDb": -1.9,
+   "rmsDb": -14.5,
+   "sha256": "ba265fc1723bde61636574139a4239e28866c3627a1c94641546155d2ecc9cf1"
+  },
+  "birds_ambience": {
+   "file": "sfx/animals/birds_ambience.wav",
+   "seconds": 6,
+   "peakDb": -6,
+   "rmsDb": -21.9,
+   "sha256": "77b5143a0be1e504b4c1a37a12656ad4f2a9e997f4f2158120d5df8267b40425"
+  }
+ }
+}

@@ -1,0 +1,95 @@
+  // V5.5 arms: two-bone IK from the (view-aware) shoulder; the elbow bends outward in the front view (V4 look) and
+  // behind the travel / facing direction in the side view, blended through straight (no flip pop).
+  const sideDir = Math.sign(Math.sin(turn ? th : hg)) || 1;
+  const wsArm = ref ? 0 : turn ? smooth((Math.abs(Math.sin(th)) - .3) / .4) : gw * Math.abs(Math.sin(hg)) * .8;
+  const armIK = (s: Hand, target: P): Limb => {
+    const sf = (s === 'L' ? ELBOW_L : -ELBOW_L) * (cw < 0 ? -1 : 1), ss = sideDir;   // ss: +1 = joint behind a rightward walker
+    return bentIK(shoulder(s), target, BONES.upperArm, BONES.foreArm, sf * (1 - wsArm) + ss * wsArm);
+  };
+  const arms = {L: armIK('L', hands.L), R: armIK('R', hands.R)};
+
+  // --- V5.5 legs: 3D two-bone IK (body-local svg units, z toward the camera) from the hip to the planted / swinging
+  // foot; the knee bends toward the travel direction (front view: the V4 rest bend at rest, toward the camera - i.e.
+  // along the leg in the drawing - while walking). Drawn through the ground-slope projection. Sitting: as V5.4.
+  const legs = {} as Record<Hand, LegDraw>;
+  const feet = {} as Record<Hand, {planted: boolean; lift: number; world: [number, number]}>;
+  for (const s of ['L', 'R'] as Hand[]) {
+    const {w, lift} = feetPlan[s];
+    feet[s] = {planted: lift <= 1e-6, lift, world: w};
+    const groundSvg = p(200 + (w[0] - root[0]) * k, 556 + (restFoot(s).y - 556) * xf.h - lift * gw * xf.h);
+    const footLocal = svgToLocal(xf, groundSvg), fz = (w[1] - root[2]) * k / xf.h;
+    const h = hip(s), hz = lateral3(s, 200 - REST.hipL.x).z;
+    if (sit > .01) {
+      const knee = add(h, p((s === 'L' ? -1 : 1) * 18, 22));
+      const ik = solveTwoBone(h, footLocal, BONES.thigh, BONES.shin, s === 'L' ? 1 : -1);
+      const j = lerpP(ik.joint, knee, sit), e = footLocal;
+      legs[s] = {root: h, joint: j, end: e, ctrl: sub(scale(j, 2), lerpP(h, e, .5)), foreshortened: true};
+      continue;
+    }
+    const H = {x: h.x, y: h.y, z: hz}, F = {x: footLocal.x, y: footLocal.y, z: fz};
+    const d3 = {x: F.x - H.x, y: F.y - H.y, z: F.z - H.z}, D = Math.hypot(d3.x, d3.y, d3.z) || 1e-6;
+    const l1 = BONES.thigh, l2 = BONES.shin, r = Math.max(Math.abs(l1 - l2) + 1e-3, Math.min(l1 + l2 - 1e-3, D));
+    const u = {x: d3.x / D, y: d3.y / D, z: d3.z / D};
+    const ca = (l1 * l1 + r * r - l2 * l2) / (2 * l1 * r), al = Math.acos(Math.max(-1, Math.min(1, ca)));
+    // bend direction: front rest bend (in the picture plane) blended with knee-forward (3D), made perpendicular to the leg
+    const len2 = Math.hypot(u.x, u.y) || 1e-6, perp2 = {x: -u.y / len2, y: u.x / len2};
+    const sf = solveSign(s) * (turn && cw < 0 ? -1 : 1);
+    const wsLeg = ref ? 0 : turn ? Math.max(gw, smooth((Math.abs(Math.sin(th)) - .3) / .4)) : gw;
+    const fr = {x: perp2.x * sf, y: perp2.y * sf, z: 0}, kf = {x: fwd3.x, y: 0, z: fwd3.z};
+    let n = {x: fr.x * (1 - wsLeg) + kf.x * wsLeg, y: fr.y * (1 - wsLeg), z: kf.z * wsLeg};
+    const dn = n.x * u.x + n.y * u.y + n.z * u.z; n = {x: n.x - u.x * dn, y: n.y - u.y * dn, z: n.z - u.z * dn};
+    const nl = Math.hypot(n.x, n.y, n.z); n = nl > 1e-4 ? {x: n.x / nl, y: n.y / nl, z: n.z / nl} : fr;
+    const J = {x: H.x + u.x * l1 * Math.cos(al) + n.x * l1 * Math.sin(al), y: H.y + u.y * l1 * Math.cos(al) + n.y * l1 * Math.sin(al), z: H.z + u.z * l1 * Math.cos(al) + n.z * l1 * Math.sin(al)};
+    const E = {x: H.x + u.x * r, y: H.y + u.y * r, z: H.z + u.z * r};
+    const proj = (q: {x: number; y: number; z: number}) => p(q.x, q.y + q.z * DEPTH_Y);
+    const joint = proj(J), end = proj(E);
+    legs[s] = {root: h, joint, end, ctrl: sub(scale(joint, 2), lerpP(h, end, .5)), foreshortened: false};
+  }
+
+  const face = faceAt(a.emotions, f, emoOverride);
+  const lip = a.words ? lipAt(a.words, f, fps) : {speaking: false, width: 1, open: 0};
+  const torso = (q: P) => q.x > 140 && q.x < 260 && q.y > 215 && q.y < 387;
+  // V5.5: which hands are on the camera side of the body (a far-side hand's prop sits just behind the billboard, so
+  // the body hides it where they overlap, exactly like the drawn hand)
+  const near = {L: !turn || Math.cos(th) + Math.sin(th) * .9 >= -.05, R: !turn || Math.cos(th) - Math.sin(th) * .9 >= -.05};
+  const handWorld = {L: svgToWorld(xf, localToSvg(xf, arms.L.end), near.L ? .03 : -.03), R: svgToWorld(xf, localToSvg(xf, arms.R.end), near.R ? .03 : -.03)};
+  const kind: ViewKind = !turn ? 'front' : Math.abs(th) < .35 ? 'front' : Math.abs(th) < 1.15 ? 'three-quarter' : Math.abs(th) <= 2.0 ? 'profile' : 'back';
+  return {
+    xf, yaw, headTilt: headTilt + (ref ? 0 : face.tilt), arms, legs, face, blink: ref ? 1 : blinkAt(seed, f, fps), gaze,
+    mouth: {speaking: lip.speaking, width: lip.width, open: lip.open}, handFront: {L: near.L && torso(arms.L.end), R: near.R && torso(arms.R.end)},
+    handWorld, root, diagnostics: diag, view: {theta: th, heading: hg, turn, kind, near, run, tired}, feet,
+    ...(headYaw ? {yaw: Math.max(-1, Math.min(1, yaw + headYaw))} : {}),
+  } as Pose;
+}
+
+/** Two-bone IK with a continuous bend factor (+1 / -1 = the two mirror solutions of solveTwoBone, 0 = straight in
+ *  the drawing, i.e. the joint bends toward / away from the camera). Bone lengths are exact in 3D. */
+export function bentIK(root: P, target: P, l1: number, l2: number, bend: number): Limb {
+  const d = sub(target, root), D = len(d) || 1e-6;
+  const r = Math.max(Math.abs(l1 - l2) + 1e-3, Math.min(l1 + l2 - 1e-3, D)), dir = scale(d, 1 / D);
+  const al = Math.acos(Math.max(-1, Math.min(1, (l1 * l1 + r * r - l2 * l2) / (2 * l1 * r))));
+  const perp = p(-dir.y, dir.x), b = Math.max(-1, Math.min(1, bend));
+  const joint = add(root, add(scale(dir, l1 * Math.cos(al)), scale(perp, l1 * Math.sin(al) * b)));
+  const end = add(root, scale(dir, r));
+  return {root, joint, end, reached: Math.abs(D - r) < .5, ctrl: sub(scale(joint, 2), lerpP(root, end, .5))};
+}
+
+/** V5.5: world (x, z) where a foot is planted when the actor's gait phase reaches ph (heel strike): a quarter stride
+ *  ahead along the travel direction, beside the body line by the hip spacing (turned with the drawn body for turn
+ *  artwork; front-only artwork keeps the V4 front spacing). Before any walking: under the body at the start; strikes
+ *  beyond the baked path: under the final position. */
+function plantWorld(b: Baked, id: string, ph: number, s: Hand): [number, number] {
+  const phs = b.phase[id], r = b.roots[id], a = b.actors[id], N = r.length - 1;
+  let lo = 0;
+  if (ph > 0 && phs[N] < ph) lo = N;
+  else if (ph > 0) {let hi = N; while (lo < hi) {const m = (lo + hi) >> 1; if (phs[m] >= ph) hi = m; else lo = m + 1;}}
+  const moving = ph > 0 && lo < N && b.speed[id][lo] > 1e-4;
+  const d = b.dir[id][lo], ahead = moving ? strideOf(b.speed[id][lo], a.scale, b.style[id][lo]) / 4 : 0;
+  const k = 400 / (PLANE_W * a.scale), half = (200 - REST.footL.x) * a.height / k, side = s === 'L' ? 1 : -1;
+  const ang = a.turn ? b.view[id][lo] : 0;
+  return [r[lo][0] + d[0] * ahead - Math.cos(ang) * half * side, r[lo][2] + d[1] * ahead + Math.sin(ang) * half * side];
+}
+
+// Knee / elbow bend directions consistent with the V4 rest pose.
+const KNEE_L = (() => {const r = solveTwoBone(REST.hipL, REST.footL, BONES.thigh, BONES.shin, 1); return Math.abs(r.ctrl.x - 169) < 1 ? 1 : -1;})();
+const ELBOW_L = (() => {const e = lerpP(REST.armCtrlL, lerpP(REST.shoulderL, REST.handL, .5), .5), d = sub(REST.handL, REST.shoulderL), q = sub(e, REST.shoulderL); return Math.sign(d.x * q.y - d.y * q.x) || 1;})();

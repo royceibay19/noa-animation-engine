@@ -1,0 +1,72 @@
+{
+ "walk screen-right": {
+  "movingFrames": 88,
+  "plantedFootFrames": 8,
+  "footSlipPlantedX_m": 0,
+  "footSlipPlantedZ_m": 0,
+  "armOppositeOwnLegFrames": 84,
+  "armWithOwnLegFrames": 82,
+  "armsSameScreenDirFrames": 90,
+  "armsOppositeScreenDirFrames": 0,
+  "yawSignMismatchFrames": 0,
+  "maxYawWhileStopped": 0.012,
+  "meanStride_m": 0.621
+ },
+ "walk screen-left": {
+  "movingFrames": 88,
+  "plantedFootFrames": 9,
+  "footSlipPlantedX_m": 0,
+  "footSlipPlantedZ_m": 0,
+  "armOppositeOwnLegFrames": 82,
+  "armWithOwnLegFrames": 84,
+  "armsSameScreenDirFrames": 90,
+  "armsOppositeScreenDirFrames": 0,
+  "yawSignMismatchFrames": 0,
+  "maxYawWhileStopped": 0.012,
+  "meanStride_m": 0.621
+ },
+ "walk toward camera": {
+  "movingFrames": 88,
+  "plantedFootFrames": 80,
+  "footSlipPlantedX_m": 0,
+  "footSlipPlantedZ_m": 2.672,
+  "armOppositeOwnLegFrames": 0,
+  "armWithOwnLegFrames": 0,
+  "armsSameScreenDirFrames": 89,
+  "armsOppositeScreenDirFrames": 0,
+  "yawSignMismatchFrames": 0,
+  "maxYawWhileStopped": 0,
+  "meanStride_m": 0.622
+ },
+ "walk away from camera": {
+  "movingFrames": 88,
+  "plantedFootFrames": 80,
+  "footSlipPlantedX_m": 0,
+  "footSlipPlantedZ_m": 2.672,
+  "armOppositeOwnLegFrames": 0,
+  "armWithOwnLegFrames": 0,
+  "armsSameScreenDirFrames": 89,
+  "armsOppositeScreenDirFrames": 0,
+  "yawSignMismatchFrames": 0,
+  "maxYawWhileStopped": 0,
+  "meanStride_m": 0.622
+ },
+ "run screen-right": {
+  "movingFrames": 60,
+  "plantedFootFrames": 1,
+  "footSlipPlantedX_m": 0.004,
+  "footSlipPlantedZ_m": 0,
+  "armOppositeOwnLegFrames": 57,
+  "armWithOwnLegFrames": 57,
+  "armsSameScreenDirFrames": 18,
+  "armsOppositeScreenDirFrames": 46,
+  "yawSignMismatchFrames": 0,
+  "maxYawWhileStopped": 0,
+  "meanStride_m": 1.44
+ },
+ "sideConvention": {
+  "rigL_shoulderX": 151,
+  "rigL_restHandX": 99,
+  "note": "rig 'L' is drawn on the viewer's LEFT of a front-facing figure = the character's anatomical RIGHT side"
+ }
+}

@@ -1,0 +1,1632 @@
+{
+  "fps": 30,
+  "cast": [
+    {
+      "role": "lito",
+      "character": "mang-tonyo",
+      "wardrobe": "profile default",
+      "notes": "manual: --cast lito=mang-tonyo"
+    },
+    {
+      "role": "noa",
+      "character": "noa",
+      "wardrobe": "profile default",
+      "notes": "planner: narrator"
+    },
+    {
+      "role": "counterparty58",
+      "character": "james"
+    }
+  ],
+  "beats": [
+    {
+      "id": "B1",
+      "kind": "salary",
+      "phrase": "Naranasan mo na bang sumahod,",
+      "wordStart": 0,
+      "wordEnd": 4,
+      "status": "compiled",
+      "reason": "Illustrative cash transfer; location and supporting character are pilot defaults",
+      "anchorFrame": 47,
+      "giver": "counterparty58",
+      "receiver": "lito",
+      "shot": {
+        "id": "V58-B1",
+        "startFrame": 0,
+        "endFrame": 70,
+        "purpose": "story",
+        "beat": {
+          "emotion": "neutral",
+          "intensity": 0.5
+        },
+        "location": {
+          "id": "family_kitchen",
+          "layout": "table",
+          "timeOfDay": "day",
+          "weather": "clear",
+          "reason": "narration cue in sentence 1 (\"this is the story of Lito, sitting insid...\")"
+        },
+        "cast": [
+          {
+            "role": "lito",
+            "position": "left"
+          },
+          {
+            "role": "counterparty58",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "id": "money",
+            "holder": "counterparty58"
+          }
+        ],
+        "actions": [
+          {
+            "actor": "counterparty58",
+            "verb": "give",
+            "target": "money",
+            "to": "lito",
+            "start": 0.5142857142857142,
+            "end": 0.8285714285714286,
+            "effect": {
+              "prop": "money",
+              "holder": "lito"
+            }
+          }
+        ],
+        "camera": {
+          "size": "MS",
+          "angle": "eye",
+          "move": "hold",
+          "subject": "money",
+          "screenPos": "center"
+        }
+      },
+      "stagingReport": {
+        "unsupported": [],
+        "unmappedVerbs": [],
+        "placeholders": [],
+        "adjustments": [
+          "lito walks 1.09 m to receive money from counterparty58 (f14-36)"
+        ]
+      },
+      "contactFrame": 47,
+      "syncErrorMs": 0,
+      "diagnostics": [],
+      "run": {
+        "key": "run0",
+        "location": "family_kitchen/table",
+        "set": "family_kitchen",
+        "lightingEnv": "street",
+        "timeOfDay": "day",
+        "from": 0,
+        "to": 70,
+        "scene": {
+          "fps": 30,
+          "frames": 70,
+          "actors": [
+            {
+              "id": "lito",
+              "character": "mang-tonyo",
+              "scale": 0.8,
+              "height": 0.94,
+              "seed": 11570,
+              "path": [
+                {
+                  "f": 0,
+                  "x": -1.05,
+                  "z": -0.3
+                },
+                {
+                  "f": 14,
+                  "x": -1.05,
+                  "z": -0.3
+                },
+                {
+                  "f": 36,
+                  "x": -0.19999999999999996,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 0,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "stand",
+                  "start": 0,
+                  "end": 14
+                },
+                {
+                  "type": "receive",
+                  "from": "counterparty58",
+                  "hand": "R",
+                  "start": 36,
+                  "end": 58
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                0,
+                70
+              ],
+              "sitting": {
+                "seatY": 0.45
+              }
+            },
+            {
+              "id": "counterparty58",
+              "character": "james",
+              "scale": 0.8,
+              "height": 0.98,
+              "seed": 33270,
+              "path": [
+                {
+                  "f": 0,
+                  "x": 0.5,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 0,
+                  "e": "neutral"
+                },
+                {
+                  "f": 36,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "start": 36,
+                  "end": 58,
+                  "type": "give",
+                  "prop": "money",
+                  "hand": "L",
+                  "to": "lito",
+                  "toHand": "R"
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                0,
+                70
+              ],
+              "yaw": [
+                {
+                  "f": 0,
+                  "v": 0
+                },
+                {
+                  "f": 30,
+                  "v": 0
+                },
+                {
+                  "f": 40,
+                  "v": -0.35
+                },
+                {
+                  "f": 58,
+                  "v": -0.35
+                },
+                {
+                  "f": 68,
+                  "v": 0
+                }
+              ]
+            }
+          ],
+          "props": [
+            {
+              "id": "money",
+              "kind": "paper",
+              "rest": [
+                0.5,
+                0.8,
+                -0.6799999999999999
+              ],
+              "holdOffset": [
+                0,
+                0.02,
+                0.03
+              ],
+              "carry": "chest",
+              "heldBy": {
+                "actor": "counterparty58",
+                "hand": "L"
+              }
+            },
+            {
+              "id": "ladle",
+              "kind": "utensil",
+              "rest": [
+                0.07,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.05,
+                0.03
+              ],
+              "carry": "chest"
+            },
+            {
+              "id": "plate",
+              "kind": "plate",
+              "rest": [
+                0.2,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.03,
+                0.03
+              ],
+              "carry": "chest"
+            }
+          ]
+        },
+        "ambience": [
+          {
+            "id": "amb_kitchen",
+            "gain": 0.35
+          }
+        ],
+        "subjects": {
+          "V58-B1": {
+            "mix": [
+              "prop:money",
+              "head:lito",
+              0.3
+            ]
+          }
+        },
+        "panFrom": {},
+        "visuals": [
+          {
+            "id": "money",
+            "visual": "money"
+          },
+          {
+            "id": "ladle",
+            "visual": "ladle"
+          },
+          {
+            "id": "plate",
+            "visual": "plate"
+          }
+        ],
+        "visualEvents": []
+      }
+    },
+    {
+      "id": "B2",
+      "kind": "empty-wallet",
+      "phrase": "pero parang wala agad na tira?",
+      "wordStart": 5,
+      "wordEnd": 10,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B3",
+      "kind": "intro",
+      "phrase": "Ito ang kwento ni Lito.",
+      "wordStart": 11,
+      "wordEnd": 15,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B4",
+      "kind": "work",
+      "phrase": "Araw-araw siyang nagtatrabaho,",
+      "wordStart": 16,
+      "wordEnd": 19,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B5",
+      "kind": "salary",
+      "phrase": "pero tuwing sumasahod siya,",
+      "wordStart": 20,
+      "wordEnd": 23,
+      "status": "review",
+      "reason": "Illustrative cash transfer; location and supporting character are pilot defaults",
+      "anchorFrame": 308,
+      "giver": "counterparty58",
+      "receiver": "lito",
+      "shot": {
+        "id": "V58-B5",
+        "startFrame": 286,
+        "endFrame": 334,
+        "purpose": "story",
+        "beat": {
+          "emotion": "neutral",
+          "intensity": 0.5
+        },
+        "location": {
+          "id": "family_kitchen",
+          "layout": "table",
+          "timeOfDay": "day",
+          "weather": "clear",
+          "reason": "narration cue in sentence 1 (\"this is the story of Lito, sitting insid...\")"
+        },
+        "cast": [
+          {
+            "role": "lito",
+            "position": "left"
+          },
+          {
+            "role": "counterparty58",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "id": "money",
+            "holder": "counterparty58"
+          }
+        ],
+        "actions": [
+          {
+            "actor": "counterparty58",
+            "verb": "give",
+            "target": "money",
+            "to": "lito",
+            "start": 0.22916666666666666,
+            "end": 0.6875,
+            "effect": {
+              "prop": "money",
+              "holder": "lito"
+            }
+          }
+        ],
+        "camera": {
+          "size": "MS",
+          "angle": "eye",
+          "move": "hold",
+          "subject": "money",
+          "screenPos": "center"
+        }
+      },
+      "stagingReport": {
+        "unsupported": [],
+        "unmappedVerbs": [],
+        "placeholders": [],
+        "adjustments": [
+          "lito walks 1.09 m to receive money from counterparty58 (f300-297)"
+        ]
+      },
+      "contactFrame": 308,
+      "syncErrorMs": 0,
+      "diagnostics": [
+        "counterparty58 L hand target 92 units out of reach at f308",
+        "lito R hand target 84 units out of reach at f308"
+      ],
+      "run": {
+        "key": "run0",
+        "location": "family_kitchen/table",
+        "set": "family_kitchen",
+        "lightingEnv": "street",
+        "timeOfDay": "day",
+        "from": 286,
+        "to": 334,
+        "scene": {
+          "fps": 30,
+          "frames": 334,
+          "actors": [
+            {
+              "id": "lito",
+              "character": "mang-tonyo",
+              "scale": 0.8,
+              "height": 0.94,
+              "seed": 11570,
+              "path": [
+                {
+                  "f": 286,
+                  "x": -1.05,
+                  "z": -0.3
+                },
+                {
+                  "f": 297,
+                  "x": -0.19999999999999996,
+                  "z": -0.98
+                },
+                {
+                  "f": 300,
+                  "x": -1.05,
+                  "z": -0.3
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 286,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "stand",
+                  "start": 286,
+                  "end": 300
+                },
+                {
+                  "type": "receive",
+                  "from": "counterparty58",
+                  "hand": "R",
+                  "start": 297,
+                  "end": 319
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                286,
+                334
+              ],
+              "sitting": {
+                "seatY": 0.45
+              }
+            },
+            {
+              "id": "counterparty58",
+              "character": "james",
+              "scale": 0.8,
+              "height": 0.98,
+              "seed": 33270,
+              "path": [
+                {
+                  "f": 286,
+                  "x": 0.5,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 286,
+                  "e": "neutral"
+                },
+                {
+                  "f": 297,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "start": 297,
+                  "end": 319,
+                  "type": "give",
+                  "prop": "money",
+                  "hand": "L",
+                  "to": "lito",
+                  "toHand": "R"
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                286,
+                334
+              ],
+              "yaw": [
+                {
+                  "f": 286,
+                  "v": 0
+                },
+                {
+                  "f": 291,
+                  "v": 0
+                },
+                {
+                  "f": 301,
+                  "v": -0.35
+                },
+                {
+                  "f": 319,
+                  "v": -0.35
+                },
+                {
+                  "f": 329,
+                  "v": 0
+                }
+              ]
+            }
+          ],
+          "props": [
+            {
+              "id": "money",
+              "kind": "paper",
+              "rest": [
+                0.5,
+                0.8,
+                -0.6799999999999999
+              ],
+              "holdOffset": [
+                0,
+                0.02,
+                0.03
+              ],
+              "carry": "chest",
+              "heldBy": {
+                "actor": "counterparty58",
+                "hand": "L"
+              }
+            },
+            {
+              "id": "ladle",
+              "kind": "utensil",
+              "rest": [
+                0.07,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.05,
+                0.03
+              ],
+              "carry": "chest"
+            },
+            {
+              "id": "plate",
+              "kind": "plate",
+              "rest": [
+                0.2,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.03,
+                0.03
+              ],
+              "carry": "chest"
+            }
+          ]
+        },
+        "ambience": [
+          {
+            "id": "amb_kitchen",
+            "gain": 0.35
+          }
+        ],
+        "subjects": {
+          "V58-B5": {
+            "mix": [
+              "prop:money",
+              "head:lito",
+              0.3
+            ]
+          }
+        },
+        "panFrom": {},
+        "visuals": [
+          {
+            "id": "money",
+            "visual": "money"
+          },
+          {
+            "id": "ladle",
+            "visual": "ladle"
+          },
+          {
+            "id": "plate",
+            "visual": "plate"
+          }
+        ],
+        "visualEvents": []
+      }
+    },
+    {
+      "id": "B6",
+      "kind": "payment",
+      "phrase": "puro utang ang binabayaran.",
+      "wordStart": 24,
+      "wordEnd": 27,
+      "status": "compiled",
+      "reason": "Illustrative cash transfer; location and supporting character are pilot defaults",
+      "anchorFrame": 373,
+      "giver": "lito",
+      "receiver": "counterparty58",
+      "shot": {
+        "id": "V58-B6",
+        "startFrame": 334,
+        "endFrame": 400,
+        "purpose": "story",
+        "beat": {
+          "emotion": "neutral",
+          "intensity": 0.5
+        },
+        "location": {
+          "id": "family_kitchen",
+          "layout": "table",
+          "timeOfDay": "day",
+          "weather": "clear",
+          "reason": "narration cue in sentence 1 (\"this is the story of Lito, sitting insid...\")"
+        },
+        "cast": [
+          {
+            "role": "lito",
+            "position": "left"
+          },
+          {
+            "role": "counterparty58",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "id": "money",
+            "holder": "lito"
+          }
+        ],
+        "actions": [
+          {
+            "actor": "lito",
+            "verb": "give",
+            "target": "money",
+            "to": "counterparty58",
+            "start": 0.42424242424242425,
+            "end": 0.7575757575757576,
+            "effect": {
+              "prop": "money",
+              "holder": "counterparty58"
+            }
+          }
+        ],
+        "camera": {
+          "size": "MS",
+          "angle": "eye",
+          "move": "hold",
+          "subject": "money",
+          "screenPos": "center"
+        }
+      },
+      "stagingReport": {
+        "unsupported": [],
+        "unmappedVerbs": [],
+        "placeholders": [],
+        "adjustments": [
+          "counterparty58 walks 1.09 m to receive money from lito (f334-375)",
+          "counterparty58 walks 1.17 m to take money from lito (f334-378)"
+        ]
+      },
+      "contactFrame": 373,
+      "syncErrorMs": 0,
+      "diagnostics": [],
+      "run": {
+        "key": "run0",
+        "location": "family_kitchen/table",
+        "set": "family_kitchen",
+        "lightingEnv": "street",
+        "timeOfDay": "day",
+        "from": 334,
+        "to": 400,
+        "scene": {
+          "fps": 30,
+          "frames": 400,
+          "actors": [
+            {
+              "id": "lito",
+              "character": "mang-tonyo",
+              "scale": 0.8,
+              "height": 0.94,
+              "seed": 11570,
+              "path": [
+                {
+                  "f": 334,
+                  "x": -1.05,
+                  "z": -0.3
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 334,
+                  "e": "neutral"
+                },
+                {
+                  "f": 362,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "start": 362,
+                  "end": 384,
+                  "type": "give",
+                  "prop": "money",
+                  "hand": "R",
+                  "to": "counterparty58",
+                  "toHand": "L"
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                334,
+                400
+              ],
+              "sitting": {
+                "seatY": 0.45
+              },
+              "yaw": [
+                {
+                  "f": 334,
+                  "v": 0
+                },
+                {
+                  "f": 356,
+                  "v": 0
+                },
+                {
+                  "f": 366,
+                  "v": 0.35
+                },
+                {
+                  "f": 384,
+                  "v": 0.35
+                },
+                {
+                  "f": 394,
+                  "v": 0
+                }
+              ]
+            },
+            {
+              "id": "counterparty58",
+              "character": "james",
+              "scale": 0.8,
+              "height": 0.98,
+              "seed": 33270,
+              "path": [
+                {
+                  "f": 334,
+                  "x": 0.5,
+                  "z": -0.98
+                },
+                {
+                  "f": 334,
+                  "x": 0.5,
+                  "z": -0.98
+                },
+                {
+                  "f": 334,
+                  "x": 0.5,
+                  "z": -0.98
+                },
+                {
+                  "f": 375,
+                  "x": -0.3500000000000001,
+                  "z": -0.3
+                },
+                {
+                  "f": 378,
+                  "x": -0.45000000000000007,
+                  "z": -0.3
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 334,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "receive",
+                  "from": "lito",
+                  "hand": "L",
+                  "start": 362,
+                  "end": 384
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                334,
+                400
+              ]
+            }
+          ],
+          "props": [
+            {
+              "id": "money",
+              "kind": "paper",
+              "rest": [
+                -1.05,
+                0.8,
+                0
+              ],
+              "holdOffset": [
+                0,
+                0.02,
+                0.03
+              ],
+              "carry": "chest",
+              "heldBy": {
+                "actor": "lito",
+                "hand": "R"
+              }
+            },
+            {
+              "id": "ladle",
+              "kind": "utensil",
+              "rest": [
+                0.07,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.05,
+                0.03
+              ],
+              "carry": "chest"
+            },
+            {
+              "id": "plate",
+              "kind": "plate",
+              "rest": [
+                0.2,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.03,
+                0.03
+              ],
+              "carry": "chest"
+            }
+          ]
+        },
+        "ambience": [
+          {
+            "id": "amb_kitchen",
+            "gain": 0.35
+          }
+        ],
+        "subjects": {
+          "V58-B6": {
+            "mix": [
+              "prop:money",
+              "head:counterparty58",
+              0.3
+            ]
+          }
+        },
+        "panFrom": {},
+        "visuals": [
+          {
+            "id": "money",
+            "visual": "money"
+          },
+          {
+            "id": "ladle",
+            "visual": "ladle"
+          },
+          {
+            "id": "plate",
+            "visual": "plate"
+          }
+        ],
+        "visualEvents": []
+      }
+    },
+    {
+      "id": "B7",
+      "kind": "empty-wallet",
+      "phrase": "At kapag naubos ang pera,",
+      "wordStart": 28,
+      "wordEnd": 32,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B8",
+      "kind": "borrow",
+      "phrase": "u-utang na naman siya.",
+      "wordStart": 33,
+      "wordEnd": 37,
+      "status": "review",
+      "reason": "Illustrative cash transfer; location and supporting character are pilot defaults",
+      "anchorFrame": 463,
+      "giver": "counterparty58",
+      "receiver": "lito",
+      "shot": {
+        "id": "V58-B8",
+        "startFrame": 454,
+        "endFrame": 535,
+        "purpose": "story",
+        "beat": {
+          "emotion": "neutral",
+          "intensity": 0.5
+        },
+        "location": {
+          "id": "family_kitchen",
+          "layout": "table",
+          "timeOfDay": "day",
+          "weather": "clear",
+          "reason": "narration cue in sentence 1 (\"this is the story of Lito, sitting insid...\")"
+        },
+        "cast": [
+          {
+            "role": "lito",
+            "position": "left"
+          },
+          {
+            "role": "counterparty58",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "id": "money",
+            "holder": "counterparty58"
+          }
+        ],
+        "actions": [
+          {
+            "actor": "counterparty58",
+            "verb": "give",
+            "target": "money",
+            "to": "lito",
+            "start": 0,
+            "end": 0.2716049382716049,
+            "effect": {
+              "prop": "money",
+              "holder": "lito"
+            }
+          }
+        ],
+        "camera": {
+          "size": "MS",
+          "angle": "eye",
+          "move": "hold",
+          "subject": "money",
+          "screenPos": "center"
+        }
+      },
+      "stagingReport": {
+        "unsupported": [],
+        "unmappedVerbs": [],
+        "placeholders": [],
+        "adjustments": [
+          "lito walks 1.09 m to receive money from counterparty58 (f468-454)"
+        ]
+      },
+      "contactFrame": 465,
+      "syncErrorMs": 67,
+      "diagnostics": [
+        "counterparty58 L hand target 74 units out of reach at f465",
+        "lito R hand target 125 units out of reach at f465"
+      ],
+      "run": {
+        "key": "run0",
+        "location": "family_kitchen/table",
+        "set": "family_kitchen",
+        "lightingEnv": "street",
+        "timeOfDay": "day",
+        "from": 454,
+        "to": 535,
+        "scene": {
+          "fps": 30,
+          "frames": 535,
+          "actors": [
+            {
+              "id": "lito",
+              "character": "mang-tonyo",
+              "scale": 0.8,
+              "height": 0.94,
+              "seed": 11570,
+              "path": [
+                {
+                  "f": 454,
+                  "x": -1.05,
+                  "z": -0.3
+                },
+                {
+                  "f": 454,
+                  "x": -0.19999999999999996,
+                  "z": -0.98
+                },
+                {
+                  "f": 468,
+                  "x": -1.05,
+                  "z": -0.3
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 454,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "stand",
+                  "start": 454,
+                  "end": 468
+                },
+                {
+                  "type": "receive",
+                  "from": "counterparty58",
+                  "hand": "R",
+                  "start": 454,
+                  "end": 476
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                454,
+                535
+              ],
+              "sitting": {
+                "seatY": 0.45
+              }
+            },
+            {
+              "id": "counterparty58",
+              "character": "james",
+              "scale": 0.8,
+              "height": 0.98,
+              "seed": 33270,
+              "path": [
+                {
+                  "f": 454,
+                  "x": 0.5,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 454,
+                  "e": "neutral"
+                },
+                {
+                  "f": 454,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "start": 454,
+                  "end": 476,
+                  "type": "give",
+                  "prop": "money",
+                  "hand": "L",
+                  "to": "lito",
+                  "toHand": "R"
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                454,
+                535
+              ],
+              "yaw": [
+                {
+                  "f": 454,
+                  "v": 0
+                },
+                {
+                  "f": 448,
+                  "v": 0
+                },
+                {
+                  "f": 458,
+                  "v": -0.35
+                },
+                {
+                  "f": 476,
+                  "v": -0.35
+                },
+                {
+                  "f": 486,
+                  "v": 0
+                }
+              ]
+            }
+          ],
+          "props": [
+            {
+              "id": "money",
+              "kind": "paper",
+              "rest": [
+                0.5,
+                0.8,
+                -0.6799999999999999
+              ],
+              "holdOffset": [
+                0,
+                0.02,
+                0.03
+              ],
+              "carry": "chest",
+              "heldBy": {
+                "actor": "counterparty58",
+                "hand": "L"
+              }
+            },
+            {
+              "id": "ladle",
+              "kind": "utensil",
+              "rest": [
+                0.07,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.05,
+                0.03
+              ],
+              "carry": "chest"
+            },
+            {
+              "id": "plate",
+              "kind": "plate",
+              "rest": [
+                0.2,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.03,
+                0.03
+              ],
+              "carry": "chest"
+            }
+          ]
+        },
+        "ambience": [
+          {
+            "id": "amb_kitchen",
+            "gain": 0.35
+          }
+        ],
+        "subjects": {
+          "V58-B8": {
+            "mix": [
+              "prop:money",
+              "head:lito",
+              0.3
+            ]
+          }
+        },
+        "panFrom": {},
+        "visuals": [
+          {
+            "id": "money",
+            "visual": "money"
+          },
+          {
+            "id": "ladle",
+            "visual": "ladle"
+          },
+          {
+            "id": "plate",
+            "visual": "plate"
+          }
+        ],
+        "visualEvents": []
+      }
+    },
+    {
+      "id": "B9",
+      "kind": "cycle",
+      "phrase": "Pauulit-ulit, parang walang katapusan.",
+      "wordStart": 38,
+      "wordEnd": 42,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B10",
+      "kind": "scarcity",
+      "phrase": "Sa psikolojia, may tinatawag na scarcity mindset.",
+      "wordStart": 43,
+      "wordEnd": 49,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B11",
+      "kind": "scarcity",
+      "phrase": "Kapag kapos tayo sa pera,",
+      "wordStart": 50,
+      "wordEnd": 54,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B12",
+      "kind": "scarcity",
+      "phrase": "mas nakatuon ang isip natin sa kung paano makakaraos",
+      "wordStart": 55,
+      "wordEnd": 63,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B13",
+      "kind": "continuation",
+      "phrase": "ngayon.",
+      "wordStart": 64,
+      "wordEnd": 64,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B14",
+      "kind": "future-contrast",
+      "phrase": "Kaysa sa paghahanda para sa kinabukasan,",
+      "wordStart": 65,
+      "wordEnd": 70,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B15",
+      "kind": "nonjudgment",
+      "phrase": "hindi lahat ng taong may utang ay irresponsable.",
+      "wordStart": 71,
+      "wordEnd": 78,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B16",
+      "kind": "work",
+      "phrase": "Minsan, kahit gaano ka kasipag,",
+      "wordStart": 79,
+      "wordEnd": 83,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B17",
+      "kind": "income-shortfall",
+      "phrase": "hindi talaga sapat ang kinikita mo.",
+      "wordStart": 84,
+      "wordEnd": 89,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B18",
+      "kind": "work",
+      "phrase": "Ang masakit, nagtatrabaho ka para mabuhay.",
+      "wordStart": 90,
+      "wordEnd": 95,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B19",
+      "kind": "payment",
+      "phrase": "Pero parang nabubuhay ka nalang para magbayad ng utang.",
+      "wordStart": 96,
+      "wordEnd": 104,
+      "status": "compiled",
+      "reason": "Illustrative cash transfer; location and supporting character are pilot defaults",
+      "anchorFrame": 1451,
+      "giver": "lito",
+      "receiver": "counterparty58",
+      "shot": {
+        "id": "V58-B19",
+        "startFrame": 1375,
+        "endFrame": 1504,
+        "purpose": "story",
+        "beat": {
+          "emotion": "neutral",
+          "intensity": 0.5
+        },
+        "location": {
+          "id": "family_kitchen",
+          "layout": "table",
+          "timeOfDay": "day",
+          "weather": "clear",
+          "reason": "narration cue in sentence 1 (\"this is the story of Lito, sitting insid...\")"
+        },
+        "cast": [
+          {
+            "role": "lito",
+            "position": "left"
+          },
+          {
+            "role": "counterparty58",
+            "position": "right"
+          }
+        ],
+        "props": [
+          {
+            "id": "money",
+            "holder": "lito"
+          }
+        ],
+        "actions": [
+          {
+            "actor": "lito",
+            "verb": "give",
+            "target": "money",
+            "to": "counterparty58",
+            "start": 0.5038759689922481,
+            "end": 0.6744186046511628,
+            "effect": {
+              "prop": "money",
+              "holder": "counterparty58"
+            }
+          }
+        ],
+        "camera": {
+          "size": "MS",
+          "angle": "eye",
+          "move": "hold",
+          "subject": "money",
+          "screenPos": "center"
+        }
+      },
+      "stagingReport": {
+        "unsupported": [],
+        "unmappedVerbs": [],
+        "placeholders": [],
+        "adjustments": [
+          "counterparty58 walks 1.09 m to receive money from lito (f1399-1440)"
+        ]
+      },
+      "contactFrame": 1451,
+      "syncErrorMs": 0,
+      "diagnostics": [],
+      "run": {
+        "key": "run0",
+        "location": "family_kitchen/table",
+        "set": "family_kitchen",
+        "lightingEnv": "street",
+        "timeOfDay": "day",
+        "from": 1375,
+        "to": 1504,
+        "scene": {
+          "fps": 30,
+          "frames": 1504,
+          "actors": [
+            {
+              "id": "lito",
+              "character": "mang-tonyo",
+              "scale": 0.8,
+              "height": 0.94,
+              "seed": 11570,
+              "path": [
+                {
+                  "f": 1375,
+                  "x": -1.05,
+                  "z": -0.3
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 1375,
+                  "e": "neutral"
+                },
+                {
+                  "f": 1440,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "start": 1440,
+                  "end": 1462,
+                  "type": "give",
+                  "prop": "money",
+                  "hand": "R",
+                  "to": "counterparty58",
+                  "toHand": "L"
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                1375,
+                1504
+              ],
+              "sitting": {
+                "seatY": 0.45
+              },
+              "yaw": [
+                {
+                  "f": 1375,
+                  "v": 0
+                },
+                {
+                  "f": 1434,
+                  "v": 0
+                },
+                {
+                  "f": 1444,
+                  "v": 0.35
+                },
+                {
+                  "f": 1462,
+                  "v": 0.35
+                },
+                {
+                  "f": 1472,
+                  "v": 0
+                }
+              ]
+            },
+            {
+              "id": "counterparty58",
+              "character": "james",
+              "scale": 0.8,
+              "height": 0.98,
+              "seed": 33270,
+              "path": [
+                {
+                  "f": 1375,
+                  "x": 0.5,
+                  "z": -0.98
+                },
+                {
+                  "f": 1399,
+                  "x": 0.5,
+                  "z": -0.98
+                },
+                {
+                  "f": 1440,
+                  "x": -0.3500000000000001,
+                  "z": -0.3
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 1375,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "receive",
+                  "from": "lito",
+                  "hand": "L",
+                  "start": 1440,
+                  "end": 1462
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                1375,
+                1504
+              ]
+            }
+          ],
+          "props": [
+            {
+              "id": "money",
+              "kind": "paper",
+              "rest": [
+                -1.05,
+                0.8,
+                0
+              ],
+              "holdOffset": [
+                0,
+                0.02,
+                0.03
+              ],
+              "carry": "chest",
+              "heldBy": {
+                "actor": "lito",
+                "hand": "R"
+              }
+            },
+            {
+              "id": "ladle",
+              "kind": "utensil",
+              "rest": [
+                0.07,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.05,
+                0.03
+              ],
+              "carry": "chest"
+            },
+            {
+              "id": "plate",
+              "kind": "plate",
+              "rest": [
+                0.2,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.03,
+                0.03
+              ],
+              "carry": "chest"
+            }
+          ]
+        },
+        "ambience": [
+          {
+            "id": "amb_kitchen",
+            "gain": 0.35
+          }
+        ],
+        "subjects": {
+          "V58-B19": {
+            "mix": [
+              "prop:money",
+              "head:counterparty58",
+              0.3
+            ]
+          }
+        },
+        "panFrom": {},
+        "visuals": [
+          {
+            "id": "money",
+            "visual": "money"
+          },
+          {
+            "id": "ladle",
+            "visual": "ladle"
+          },
+          {
+            "id": "plate",
+            "visual": "plate"
+          }
+        ],
+        "visualEvents": []
+      }
+    },
+    {
+      "id": "B20",
+      "kind": "question",
+      "phrase": "Ikaw, naranasan mo na rin ba ito?",
+      "wordStart": 105,
+      "wordEnd": 111,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B21",
+      "kind": "comment",
+      "phrase": "Ibahagi ang kwento mo sa comments at mag-subscribe",
+      "wordStart": 112,
+      "wordEnd": 120,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B22",
+      "kind": "continuation",
+      "phrase": "para sa iba pang kwento tungkol sa psikologia ng",
+      "wordStart": 121,
+      "wordEnd": 129,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    },
+    {
+      "id": "B23",
+      "kind": "continuation",
+      "phrase": "buhay.",
+      "wordStart": 130,
+      "wordEnd": 130,
+      "status": "unsupported",
+      "reason": "Requires additional visual action or asset development"
+    }
+  ]
+}

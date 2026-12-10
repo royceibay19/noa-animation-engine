@@ -1,0 +1,99 @@
+{
+  "run": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\out\\v54-short-cup-en-20261129-181104",
+  "scene": "market/default",
+  "frameRange": [
+    0,
+    149
+  ],
+  "machine": {
+    "cpu": "AMD Ryzen 5 5500 (6C/12T)",
+    "gpu": "RX 580 2048SP (Chrome default GL backend)",
+    "ramGB": 16
+  },
+  "results": [
+    {
+      "preset": "draft",
+      "concurrency": 2,
+      "frames": 150,
+      "seconds": 17.9,
+      "fps": 8.36,
+      "extras": 0,
+      "vehicles": 0,
+      "cpuAvgPct": 21.2,
+      "cpuPeakPct": 28.65,
+      "ramPeakGB": 6.76,
+      "ramAddedPeakGB": 1.04,
+      "freeMinGB": 9.14
+    },
+    {
+      "preset": "standard",
+      "concurrency": 2,
+      "frames": 150,
+      "seconds": 20.8,
+      "fps": 7.22,
+      "extras": 2,
+      "vehicles": 2,
+      "cpuAvgPct": 17.2,
+      "cpuPeakPct": 32.81,
+      "ramPeakGB": 6.53,
+      "ramAddedPeakGB": 1.17,
+      "freeMinGB": 9.37
+    },
+    {
+      "preset": "high",
+      "concurrency": 2,
+      "frames": 150,
+      "seconds": 20.5,
+      "fps": 7.31,
+      "extras": 2,
+      "vehicles": 2,
+      "cpuAvgPct": 20.1,
+      "cpuPeakPct": 34.46,
+      "ramPeakGB": 6.54,
+      "ramAddedPeakGB": 1.21,
+      "freeMinGB": 9.35
+    },
+    {
+      "preset": "standard",
+      "concurrency": 1,
+      "frames": 150,
+      "seconds": 26.2,
+      "fps": 5.72,
+      "extras": 2,
+      "vehicles": 2,
+      "cpuAvgPct": 13.4,
+      "cpuPeakPct": 32.79,
+      "ramPeakGB": 6.38,
+      "ramAddedPeakGB": 1.02,
+      "freeMinGB": 9.52
+    },
+    {
+      "preset": "standard",
+      "concurrency": 3,
+      "frames": 150,
+      "seconds": 20.6,
+      "fps": 7.28,
+      "extras": 2,
+      "vehicles": 2,
+      "cpuAvgPct": 18.8,
+      "cpuPeakPct": 37.53,
+      "ramPeakGB": 6.55,
+      "ramAddedPeakGB": 1.24,
+      "freeMinGB": 9.34
+    },
+    {
+      "preset": "standard",
+      "concurrency": 4,
+      "frames": 150,
+      "seconds": 19.6,
+      "fps": 7.67,
+      "extras": 2,
+      "vehicles": 2,
+      "cpuAvgPct": 22.1,
+      "cpuPeakPct": 37.24,
+      "ramPeakGB": 6.61,
+      "ramAddedPeakGB": 1.3,
+      "freeMinGB": 9.29
+    }
+  ]
+}

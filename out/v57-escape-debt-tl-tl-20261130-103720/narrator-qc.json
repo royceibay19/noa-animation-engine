@@ -1,0 +1,1405 @@
+{
+ "plan": {
+  "version": 1,
+  "narrated": [
+   0,
+   1762
+  ],
+  "shots": [
+   {
+    "shot": "P01",
+    "mode": "actor",
+    "why": "Noa is the story actor of this shot: he speaks the narration himself",
+    "tried": 0,
+    "gestures": []
+   },
+   {
+    "shot": "P02",
+    "mode": "world",
+    "at": [
+     -2.091,
+     0,
+     -1.598
+    ],
+    "side": "left",
+    "r": [
+     0.062,
+     0.062
+    ],
+    "why": "world position left of frame, face radius 0.062-0.062; 13 of 72 positions passed the quick checks, 1 validated",
+    "tried": 1,
+    "gestures": [
+     "looks at lito (f155-199)"
+    ]
+   },
+   {
+    "shot": "P03",
+    "mode": "world",
+    "at": [
+     -1.189,
+     0,
+     -0.975
+    ],
+    "side": "left",
+    "r": [
+     0.109,
+     0.109
+    ],
+    "why": "world position left of frame, face radius 0.109-0.109; 1 of 48 positions passed the quick checks, 1 validated",
+    "tried": 1,
+    "gestures": []
+   },
+   {
+    "shot": "P04",
+    "mode": "world",
+    "at": [
+     0.33,
+     0,
+     -1.571
+    ],
+    "side": "right",
+    "r": [
+     0.062,
+     0.062
+    ],
+    "why": "world position right of frame, face radius 0.062-0.062; 6 of 72 positions passed the quick checks, 1 validated",
+    "tried": 1,
+    "gestures": [
+     "looks at lito (f353-388)"
+    ]
+   },
+   {
+    "shot": "P05",
+    "mode": "inset",
+    "corner": "top-left",
+    "why": "no world position passed the full QC (widened camera x1.3/0.12: top edge of the store-back (3.1 m) visible: nothing is built above it) -> inset top-left",
+    "tried": 0,
+    "gestures": []
+   },
+   {
+    "shot": "P06",
+    "mode": "inset",
+    "corner": "top-right",
+    "why": "no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right",
+    "tried": 0,
+    "gestures": []
+   },
+   {
+    "shot": "P07",
+    "mode": "inset",
+    "corner": "top-right",
+    "why": "CU: the face fills the frame by design -> inset top-right",
+    "tried": 0,
+    "gestures": []
+   },
+   {
+    "shot": "P08",
+    "mode": "inset",
+    "corner": "top-right",
+    "why": "no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right",
+    "tried": 0,
+    "gestures": []
+   },
+   {
+    "shot": "P09",
+    "mode": "inset",
+    "corner": "top-right",
+    "why": "CU: the face fills the frame by design -> inset top-right",
+    "tried": 0,
+    "gestures": []
+   },
+   {
+    "shot": "P10",
+    "mode": "inset",
+    "corner": "top-right",
+    "why": "CU: the face fills the frame by design -> inset top-right",
+    "tried": 0,
+    "gestures": []
+   },
+   {
+    "shot": "P11",
+    "mode": "inset",
+    "corner": "top-right",
+    "why": "CU: the face fills the frame by design -> inset top-right",
+    "tried": 0,
+    "gestures": []
+   },
+   {
+    "shot": "P12",
+    "mode": "inset",
+    "corner": "top-right",
+    "why": "no world position passed the full QC (widened camera x1.3/0.12: top edge of the store-back (3.1 m) visible: nothing is built above it) -> inset top-right",
+    "tried": 0,
+    "gestures": []
+   },
+   {
+    "shot": "P13",
+    "mode": "inset",
+    "corner": "top-right",
+    "why": "no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right",
+    "tried": 0,
+    "gestures": []
+   },
+   {
+    "shot": "P14",
+    "mode": "inset",
+    "corner": "top-right",
+    "why": "no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right",
+    "tried": 0,
+    "gestures": []
+   },
+   {
+    "shot": "P15",
+    "mode": "actor",
+    "why": "Noa is the story actor of this shot: he speaks the narration himself",
+    "tried": 0,
+    "gestures": []
+   },
+   {
+    "shot": "P16",
+    "mode": "actor",
+    "why": "Noa is the story actor of this shot: he speaks the narration himself",
+    "tried": 0,
+    "gestures": []
+   },
+   {
+    "shot": "P17",
+    "mode": "actor",
+    "why": "Noa is the story actor of this shot: he speaks the narration himself",
+    "tried": 0,
+    "gestures": []
+   }
+  ],
+  "inset": {
+   "actor": {
+    "id": "narr-inset",
+    "character": "noa",
+    "scale": 0.8,
+    "height": 1,
+    "seed": 35288,
+    "path": [
+     {
+      "f": 0,
+      "x": 0,
+      "z": 0
+     }
+    ],
+    "emotions": [
+     {
+      "f": 0,
+      "e": "neutral"
+     },
+     {
+      "f": 400,
+      "e": "neutral"
+     },
+     {
+      "f": 408,
+      "e": "sad"
+     },
+     {
+      "f": 556,
+      "e": "neutral"
+     },
+     {
+      "f": 556,
+      "e": "neutral"
+     },
+     {
+      "f": 564,
+      "e": "sad"
+     },
+     {
+      "f": 634,
+      "e": "neutral"
+     },
+     {
+      "f": 634,
+      "e": "neutral"
+     },
+     {
+      "f": 749,
+      "e": "neutral"
+     },
+     {
+      "f": 749,
+      "e": "neutral"
+     },
+     {
+      "f": 807,
+      "e": "neutral"
+     },
+     {
+      "f": 807,
+      "e": "neutral"
+     },
+     {
+      "f": 993,
+      "e": "neutral"
+     },
+     {
+      "f": 993,
+      "e": "neutral"
+     },
+     {
+      "f": 1001,
+      "e": "sad"
+     },
+     {
+      "f": 1094,
+      "e": "neutral"
+     },
+     {
+      "f": 1094,
+      "e": "neutral"
+     },
+     {
+      "f": 1102,
+      "e": "sad"
+     },
+     {
+      "f": 1165,
+      "e": "neutral"
+     },
+     {
+      "f": 1165,
+      "e": "neutral"
+     },
+     {
+      "f": 1173,
+      "e": "sad"
+     },
+     {
+      "f": 1266,
+      "e": "neutral"
+     },
+     {
+      "f": 1266,
+      "e": "neutral"
+     },
+     {
+      "f": 1375,
+      "e": "neutral"
+     },
+     {
+      "f": 1375,
+      "e": "neutral"
+     },
+     {
+      "f": 1504,
+      "e": "neutral"
+     }
+    ],
+    "actions": [],
+    "surface": "floor",
+    "words": [
+     {
+      "text": "Naranasan",
+      "start": 0,
+      "end": 0.8
+     },
+     {
+      "text": "mo",
+      "start": 0.8,
+      "end": 0.92
+     },
+     {
+      "text": "na",
+      "start": 0.92,
+      "end": 1
+     },
+     {
+      "text": "bang",
+      "start": 1,
+      "end": 1.16
+     },
+     {
+      "text": "sumahod,",
+      "start": 1.16,
+      "end": 1.98
+     },
+     {
+      "text": "pero",
+      "start": 2.32,
+      "end": 2.7
+     },
+     {
+      "text": "parang",
+      "start": 2.7,
+      "end": 3.1
+     },
+     {
+      "text": "wala",
+      "start": 3.1,
+      "end": 3.4
+     },
+     {
+      "text": "agad",
+      "start": 3.4,
+      "end": 3.64
+     },
+     {
+      "text": "na",
+      "start": 3.64,
+      "end": 3.84
+     },
+     {
+      "text": "tira?",
+      "start": 3.84,
+      "end": 4.14
+     },
+     {
+      "text": "Ito",
+      "start": 4.84,
+      "end": 5.48
+     },
+     {
+      "text": "ang",
+      "start": 5.48,
+      "end": 5.68
+     },
+     {
+      "text": "kwento",
+      "start": 5.68,
+      "end": 6.14
+     },
+     {
+      "text": "ni",
+      "start": 6.14,
+      "end": 6.36
+     },
+     {
+      "text": "Lito.",
+      "start": 6.36,
+      "end": 7.14
+     },
+     {
+      "text": "Araw-araw",
+      "start": 7.74,
+      "end": 8.08
+     },
+     {
+      "text": "siyang",
+      "start": 8.08,
+      "end": 8.24
+     },
+     {
+      "text": "nagtatrabaho,",
+      "start": 8.24,
+      "end": 9.34
+     },
+     {
+      "text": "pero",
+      "start": 9.54,
+      "end": 9.7
+     },
+     {
+      "text": "tuwing",
+      "start": 9.7,
+      "end": 9.96
+     },
+     {
+      "text": "sumasahod",
+      "start": 9.96,
+      "end": 10.56
+     },
+     {
+      "text": "siya,",
+      "start": 10.56,
+      "end": 11.12
+     },
+     {
+      "text": "puro",
+      "start": 11.14,
+      "end": 11.48
+     },
+     {
+      "text": "utang",
+      "start": 11.48,
+      "end": 11.88
+     },
+     {
+      "text": "ang",
+      "start": 11.88,
+      "end": 12.02
+     },
+     {
+      "text": "binabayaran.",
+      "start": 12.02,
+      "end": 12.82
+     },
+     {
+      "text": "At",
+      "start": 13.32,
+      "end": 13.5
+     },
+     {
+      "text": "kapag",
+      "start": 13.5,
+      "end": 13.72
+     },
+     {
+      "text": "naubos",
+      "start": 13.72,
+      "end": 14.16
+     },
+     {
+      "text": "ang",
+      "start": 14.16,
+      "end": 14.3
+     },
+     {
+      "text": "pera,",
+      "start": 14.3,
+      "end": 14.88
+     },
+     {
+      "text": "uutang",
+      "start": 15.24,
+      "end": 15.6
+     },
+     {
+      "text": "na",
+      "start": 15.6,
+      "end": 15.74
+     },
+     {
+      "text": "naman",
+      "start": 15.74,
+      "end": 15.98
+     },
+     {
+      "text": "siya.",
+      "start": 15.98,
+      "end": 16.68
+     },
+     {
+      "text": "Pauulit-ulit,",
+      "start": 18.52,
+      "end": 19.2
+     },
+     {
+      "text": "parang",
+      "start": 19.34,
+      "end": 19.66
+     },
+     {
+      "text": "walang",
+      "start": 19.66,
+      "end": 19.94
+     },
+     {
+      "text": "katapusan.",
+      "start": 19.94,
+      "end": 20.52
+     },
+     {
+      "text": "Sa",
+      "start": 21.14,
+      "end": 21.32
+     },
+     {
+      "text": "psikolojia,",
+      "start": 21.32,
+      "end": 22.18
+     },
+     {
+      "text": "may",
+      "start": 22.24,
+      "end": 22.46
+     },
+     {
+      "text": "tinatawag",
+      "start": 22.46,
+      "end": 23.12
+     },
+     {
+      "text": "na",
+      "start": 23.12,
+      "end": 23.28
+     },
+     {
+      "text": "scarcity",
+      "start": 23.28,
+      "end": 23.9
+     },
+     {
+      "text": "mindset.",
+      "start": 23.9,
+      "end": 24.54
+     },
+     {
+      "text": "Kapag",
+      "start": 24.96,
+      "end": 25.22
+     },
+     {
+      "text": "kapos",
+      "start": 25.22,
+      "end": 25.58
+     },
+     {
+      "text": "tayo",
+      "start": 25.58,
+      "end": 25.76
+     },
+     {
+      "text": "sa",
+      "start": 25.76,
+      "end": 25.94
+     },
+     {
+      "text": "pera,",
+      "start": 25.94,
+      "end": 26.42
+     },
+     {
+      "text": "mas",
+      "start": 26.54,
+      "end": 26.72
+     },
+     {
+      "text": "nakatuon",
+      "start": 26.72,
+      "end": 27.22
+     },
+     {
+      "text": "ang",
+      "start": 27.22,
+      "end": 27.36
+     },
+     {
+      "text": "isip",
+      "start": 27.36,
+      "end": 27.7
+     },
+     {
+      "text": "natin",
+      "start": 27.7,
+      "end": 28.1
+     },
+     {
+      "text": "sa",
+      "start": 28.1,
+      "end": 28.28
+     },
+     {
+      "text": "kung",
+      "start": 28.28,
+      "end": 28.4
+     },
+     {
+      "text": "paano",
+      "start": 28.4,
+      "end": 28.8
+     },
+     {
+      "text": "makakaraos",
+      "start": 28.8,
+      "end": 29.58
+     },
+     {
+      "text": "ngayon,",
+      "start": 29.58,
+      "end": 29.98
+     },
+     {
+      "text": "kaysa",
+      "start": 30,
+      "end": 30.44
+     },
+     {
+      "text": "sa",
+      "start": 30.44,
+      "end": 30.58
+     },
+     {
+      "text": "paghahanda",
+      "start": 30.58,
+      "end": 31.22
+     },
+     {
+      "text": "para",
+      "start": 31.22,
+      "end": 31.5
+     },
+     {
+      "text": "sa",
+      "start": 31.5,
+      "end": 31.7
+     },
+     {
+      "text": "kinabukasan.",
+      "start": 31.7,
+      "end": 32.7
+     },
+     {
+      "text": "Hindi",
+      "start": 33.1,
+      "end": 33.32
+     },
+     {
+      "text": "lahat",
+      "start": 33.32,
+      "end": 33.6
+     },
+     {
+      "text": "ng",
+      "start": 33.6,
+      "end": 33.78
+     },
+     {
+      "text": "taong",
+      "start": 33.78,
+      "end": 34.1
+     },
+     {
+      "text": "may",
+      "start": 34.1,
+      "end": 34.3
+     },
+     {
+      "text": "utang",
+      "start": 34.3,
+      "end": 34.72
+     },
+     {
+      "text": "ay",
+      "start": 34.72,
+      "end": 34.98
+     },
+     {
+      "text": "irresponsable.",
+      "start": 34.98,
+      "end": 35.92
+     },
+     {
+      "text": "Minsan,",
+      "start": 36.46,
+      "end": 37.06
+     },
+     {
+      "text": "kahit",
+      "start": 37.36,
+      "end": 37.54
+     },
+     {
+      "text": "gaano",
+      "start": 37.54,
+      "end": 37.9
+     },
+     {
+      "text": "ka",
+      "start": 37.9,
+      "end": 38.14
+     },
+     {
+      "text": "kasipag,",
+      "start": 38.14,
+      "end": 38.88
+     },
+     {
+      "text": "hindi",
+      "start": 39.08,
+      "end": 39.32
+     },
+     {
+      "text": "talaga",
+      "start": 39.32,
+      "end": 39.6
+     },
+     {
+      "text": "sapat",
+      "start": 39.6,
+      "end": 39.94
+     },
+     {
+      "text": "ang",
+      "start": 39.94,
+      "end": 40.08
+     },
+     {
+      "text": "kinikita",
+      "start": 40.08,
+      "end": 40.56
+     },
+     {
+      "text": "mo.",
+      "start": 40.56,
+      "end": 40.86
+     },
+     {
+      "text": "Ang",
+      "start": 42.2,
+      "end": 42.38
+     },
+     {
+      "text": "masakit,",
+      "start": 42.38,
+      "end": 43.22
+     },
+     {
+      "text": "nagtatrabaho",
+      "start": 43.34,
+      "end": 44.26
+     },
+     {
+      "text": "ka",
+      "start": 44.26,
+      "end": 44.52
+     },
+     {
+      "text": "para",
+      "start": 44.52,
+      "end": 44.82
+     },
+     {
+      "text": "mabuhay.",
+      "start": 44.82,
+      "end": 45.66
+     },
+     {
+      "text": "Pero",
+      "start": 45.84,
+      "end": 46
+     },
+     {
+      "text": "parang",
+      "start": 46,
+      "end": 46.4
+     },
+     {
+      "text": "nabubuhay",
+      "start": 46.4,
+      "end": 47.06
+     },
+     {
+      "text": "ka",
+      "start": 47.06,
+      "end": 47.22
+     },
+     {
+      "text": "na",
+      "start": 47.22,
+      "end": 47.22
+     },
+     {
+      "text": "lang",
+      "start": 47.22,
+      "end": 47.74
+     },
+     {
+      "text": "para",
+      "start": 47.74,
+      "end": 48.06
+     },
+     {
+      "text": "magbayad",
+      "start": 48.06,
+      "end": 48.68
+     },
+     {
+      "text": "ng",
+      "start": 48.68,
+      "end": 48.82
+     },
+     {
+      "text": "utang.",
+      "start": 48.82,
+      "end": 49.48
+     },
+     {
+      "text": "Ikaw,",
+      "start": 50.12,
+      "end": 50.68
+     },
+     {
+      "text": "naranasan",
+      "start": 50.88,
+      "end": 51.42
+     },
+     {
+      "text": "mo",
+      "start": 51.42,
+      "end": 51.54
+     },
+     {
+      "text": "na",
+      "start": 51.54,
+      "end": 51.62
+     },
+     {
+      "text": "rin",
+      "start": 51.62,
+      "end": 51.76
+     },
+     {
+      "text": "ba",
+      "start": 51.76,
+      "end": 51.88
+     },
+     {
+      "text": "ito?",
+      "start": 51.88,
+      "end": 52.22
+     },
+     {
+      "text": "Ibahagi",
+      "start": 52.62,
+      "end": 53.18
+     },
+     {
+      "text": "ang",
+      "start": 53.18,
+      "end": 53.34
+     },
+     {
+      "text": "kwento",
+      "start": 53.34,
+      "end": 53.62
+     },
+     {
+      "text": "mo",
+      "start": 53.62,
+      "end": 53.76
+     },
+     {
+      "text": "sa",
+      "start": 53.76,
+      "end": 53.92
+     },
+     {
+      "text": "comments",
+      "start": 53.92,
+      "end": 54.4
+     },
+     {
+      "text": "at",
+      "start": 54.4,
+      "end": 54.7
+     },
+     {
+      "text": "mag-subscribe",
+      "start": 54.9,
+      "end": 55.46
+     },
+     {
+      "text": "para",
+      "start": 55.46,
+      "end": 55.78
+     },
+     {
+      "text": "sa",
+      "start": 55.78,
+      "end": 55.94
+     },
+     {
+      "text": "iba",
+      "start": 55.94,
+      "end": 56.12
+     },
+     {
+      "text": "pang",
+      "start": 56.12,
+      "end": 56.36
+     },
+     {
+      "text": "kwento",
+      "start": 56.36,
+      "end": 56.78
+     },
+     {
+      "text": "tungkol",
+      "start": 56.78,
+      "end": 57.2
+     },
+     {
+      "text": "sa",
+      "start": 57.2,
+      "end": 57.36
+     },
+     {
+      "text": "psikologia",
+      "start": 57.36,
+      "end": 57.94
+     },
+     {
+      "text": "ng",
+      "start": 57.94,
+      "end": 58.18
+     },
+     {
+      "text": "buhay.",
+      "start": 58.18,
+      "end": 58.58
+     }
+    ]
+   },
+   "segments": [
+    {
+     "from": 400,
+     "to": 556,
+     "corner": "top-left",
+     "shot": "P05"
+    },
+    {
+     "from": 556,
+     "to": 634,
+     "corner": "top-right",
+     "shot": "P06"
+    },
+    {
+     "from": 634,
+     "to": 749,
+     "corner": "top-right",
+     "shot": "P07"
+    },
+    {
+     "from": 749,
+     "to": 807,
+     "corner": "top-right",
+     "shot": "P08"
+    },
+    {
+     "from": 807,
+     "to": 993,
+     "corner": "top-right",
+     "shot": "P09"
+    },
+    {
+     "from": 993,
+     "to": 1094,
+     "corner": "top-right",
+     "shot": "P10"
+    },
+    {
+     "from": 1094,
+     "to": 1165,
+     "corner": "top-right",
+     "shot": "P11"
+    },
+    {
+     "from": 1165,
+     "to": 1266,
+     "corner": "top-right",
+     "shot": "P12"
+    },
+    {
+     "from": 1266,
+     "to": 1375,
+     "corner": "top-right",
+     "shot": "P13"
+    },
+    {
+     "from": 1375,
+     "to": 1504,
+     "corner": "top-right",
+     "shot": "P14"
+    }
+   ]
+  }
+ },
+ "coverage": {
+  "narrated": 1763,
+  "visible": 1763,
+  "pct": 100,
+  "world": 255,
+  "actor": 404,
+  "inset": 1104
+ },
+ "lipSync": {
+  "checked": 1331,
+  "mismatched": 0,
+  "pct": 0
+ },
+ "pixel": {
+  "samples": 39,
+  "visible": 39,
+  "minShare": 0.927
+ },
+ "samples": [
+  {
+   "f": 162,
+   "videoFrame": 180,
+   "shot": "P02",
+   "mode": "world",
+   "share": 0.927,
+   "visible": true,
+   "still": "narr-on-f162.png"
+  },
+  {
+   "f": 188,
+   "videoFrame": 206,
+   "shot": "P02",
+   "mode": "world",
+   "share": 0.929,
+   "visible": true,
+   "still": "narr-on-f188.png"
+  },
+  {
+   "f": 218,
+   "videoFrame": 236,
+   "shot": "P02",
+   "mode": "world",
+   "share": 0.937,
+   "visible": true,
+   "still": "narr-on-f218.png"
+  },
+  {
+   "f": 243,
+   "videoFrame": 261,
+   "shot": "P03",
+   "mode": "world",
+   "share": 0.958,
+   "visible": true,
+   "still": "narr-on-f243.png"
+  },
+  {
+   "f": 260,
+   "videoFrame": 278,
+   "shot": "P03",
+   "mode": "world",
+   "share": 0.955,
+   "visible": true,
+   "still": "narr-on-f260.png"
+  },
+  {
+   "f": 279,
+   "videoFrame": 297,
+   "shot": "P03",
+   "mode": "world",
+   "share": 0.953,
+   "visible": true,
+   "still": "narr-on-f279.png"
+  },
+  {
+   "f": 310,
+   "videoFrame": 328,
+   "shot": "P04",
+   "mode": "world",
+   "share": 0.957,
+   "visible": true,
+   "still": "narr-on-f310.png"
+  },
+  {
+   "f": 344,
+   "videoFrame": 362,
+   "shot": "P04",
+   "mode": "world",
+   "share": 0.957,
+   "visible": true,
+   "still": "narr-on-f344.png"
+  },
+  {
+   "f": 383,
+   "videoFrame": 401,
+   "shot": "P04",
+   "mode": "world",
+   "share": 0.954,
+   "visible": true,
+   "still": "narr-on-f383.png"
+  },
+  {
+   "f": 431,
+   "videoFrame": 449,
+   "shot": "P05",
+   "mode": "inset",
+   "share": 0.985,
+   "visible": true,
+   "still": "narr-on-f431.png"
+  },
+  {
+   "f": 478,
+   "videoFrame": 496,
+   "shot": "P05",
+   "mode": "inset",
+   "share": 0.988,
+   "visible": true,
+   "still": "narr-on-f478.png"
+  },
+  {
+   "f": 532,
+   "videoFrame": 550,
+   "shot": "P05",
+   "mode": "inset",
+   "share": 0.988,
+   "visible": true,
+   "still": "narr-on-f532.png"
+  },
+  {
+   "f": 571,
+   "videoFrame": 589,
+   "shot": "P06",
+   "mode": "inset",
+   "share": 0.978,
+   "visible": true,
+   "still": "narr-on-f571.png"
+  },
+  {
+   "f": 595,
+   "videoFrame": 613,
+   "shot": "P06",
+   "mode": "inset",
+   "share": 0.98,
+   "visible": true,
+   "still": "narr-on-f595.png"
+  },
+  {
+   "f": 622,
+   "videoFrame": 640,
+   "shot": "P06",
+   "mode": "inset",
+   "share": 0.972,
+   "visible": true,
+   "still": "narr-on-f622.png"
+  },
+  {
+   "f": 657,
+   "videoFrame": 675,
+   "shot": "P07",
+   "mode": "inset",
+   "share": 0.987,
+   "visible": true,
+   "still": "narr-on-f657.png"
+  },
+  {
+   "f": 691,
+   "videoFrame": 709,
+   "shot": "P07",
+   "mode": "inset",
+   "share": 0.987,
+   "visible": true,
+   "still": "narr-on-f691.png"
+  },
+  {
+   "f": 731,
+   "videoFrame": 749,
+   "shot": "P07",
+   "mode": "inset",
+   "share": 0.989,
+   "visible": true,
+   "still": "narr-on-f731.png"
+  },
+  {
+   "f": 760,
+   "videoFrame": 778,
+   "shot": "P08",
+   "mode": "inset",
+   "share": 0.97,
+   "visible": true,
+   "still": "narr-on-f760.png"
+  },
+  {
+   "f": 778,
+   "videoFrame": 796,
+   "shot": "P08",
+   "mode": "inset",
+   "share": 0.971,
+   "visible": true,
+   "still": "narr-on-f778.png"
+  },
+  {
+   "f": 798,
+   "videoFrame": 816,
+   "shot": "P08",
+   "mode": "inset",
+   "share": 0.979,
+   "visible": true,
+   "still": "narr-on-f798.png"
+  },
+  {
+   "f": 844,
+   "videoFrame": 862,
+   "shot": "P09",
+   "mode": "inset",
+   "share": 0.963,
+   "visible": true,
+   "still": "narr-on-f844.png"
+  },
+  {
+   "f": 900,
+   "videoFrame": 918,
+   "shot": "P09",
+   "mode": "inset",
+   "share": 0.937,
+   "visible": true,
+   "still": "narr-on-f900.png"
+  },
+  {
+   "f": 965,
+   "videoFrame": 983,
+   "shot": "P09",
+   "mode": "inset",
+   "share": 0.981,
+   "visible": true,
+   "still": "narr-on-f965.png"
+  },
+  {
+   "f": 1013,
+   "videoFrame": 1031,
+   "shot": "P10",
+   "mode": "inset",
+   "share": 0.983,
+   "visible": true,
+   "still": "narr-on-f1013.png"
+  },
+  {
+   "f": 1043,
+   "videoFrame": 1061,
+   "shot": "P10",
+   "mode": "inset",
+   "share": 0.985,
+   "visible": true,
+   "still": "narr-on-f1043.png"
+  },
+  {
+   "f": 1078,
+   "videoFrame": 1096,
+   "shot": "P10",
+   "mode": "inset",
+   "share": 0.989,
+   "visible": true,
+   "still": "narr-on-f1078.png"
+  },
+  {
+   "f": 1108,
+   "videoFrame": 1126,
+   "shot": "P11",
+   "mode": "inset",
+   "share": 0.984,
+   "visible": true,
+   "still": "narr-on-f1108.png"
+  },
+  {
+   "f": 1129,
+   "videoFrame": 1147,
+   "shot": "P11",
+   "mode": "inset",
+   "share": 0.979,
+   "visible": true,
+   "still": "narr-on-f1129.png"
+  },
+  {
+   "f": 1154,
+   "videoFrame": 1172,
+   "shot": "P11",
+   "mode": "inset",
+   "share": 0.986,
+   "visible": true,
+   "still": "narr-on-f1154.png"
+  },
+  {
+   "f": 1185,
+   "videoFrame": 1203,
+   "shot": "P12",
+   "mode": "inset",
+   "share": 0.965,
+   "visible": true,
+   "still": "narr-on-f1185.png"
+  },
+  {
+   "f": 1215,
+   "videoFrame": 1233,
+   "shot": "P12",
+   "mode": "inset",
+   "share": 0.966,
+   "visible": true,
+   "still": "narr-on-f1215.png"
+  },
+  {
+   "f": 1250,
+   "videoFrame": 1268,
+   "shot": "P12",
+   "mode": "inset",
+   "share": 0.973,
+   "visible": true,
+   "still": "narr-on-f1250.png"
+  },
+  {
+   "f": 1287,
+   "videoFrame": 1305,
+   "shot": "P13",
+   "mode": "inset",
+   "share": 0.967,
+   "visible": true,
+   "still": "narr-on-f1287.png"
+  },
+  {
+   "f": 1320,
+   "videoFrame": 1338,
+   "shot": "P13",
+   "mode": "inset",
+   "share": 0.955,
+   "visible": true,
+   "still": "narr-on-f1320.png"
+  },
+  {
+   "f": 1358,
+   "videoFrame": 1376,
+   "shot": "P13",
+   "mode": "inset",
+   "share": 0.956,
+   "visible": true,
+   "still": "narr-on-f1358.png"
+  },
+  {
+   "f": 1400,
+   "videoFrame": 1418,
+   "shot": "P14",
+   "mode": "inset",
+   "share": 0.983,
+   "visible": true,
+   "still": "narr-on-f1400.png"
+  },
+  {
+   "f": 1439,
+   "videoFrame": 1457,
+   "shot": "P14",
+   "mode": "inset",
+   "share": 0.983,
+   "visible": true,
+   "still": "narr-on-f1439.png"
+  },
+  {
+   "f": 1484,
+   "videoFrame": 1502,
+   "shot": "P14",
+   "mode": "inset",
+   "share": 0.981,
+   "visible": true,
+   "still": "narr-on-f1484.png"
+  }
+ ],
+ "findings": [
+  {
+   "level": "info",
+   "check": "narrator-visible",
+   "at": "story",
+   "detail": "Noa readable on screen in 1763/1763 narrated frames (100%): world 255, as story actor 404, inset 1104"
+  },
+  {
+   "level": "info",
+   "check": "speaker-attribution",
+   "at": "story",
+   "detail": "narration words on noa, narr-P02, narr-P03, narr-P04 (+ inset: yes); the planner has no dialogue lines, so all speech is attributed to Noa"
+  },
+  {
+   "level": "info",
+   "check": "lip-sync timing",
+   "at": "story",
+   "detail": "mouth state vs narration word timestamps: 0/1331 checked frames disagree (0%)"
+  },
+  {
+   "level": "info",
+   "check": "narrator-modes",
+   "at": "story",
+   "detail": "P01 actor, P02 world left, P03 world left, P04 world right, P05 inset top-left, P06 inset top-right, P07 inset top-right, P08 inset top-right, P09 inset top-right, P10 inset top-right, P11 inset top-right, P12 inset top-right, P13 inset top-right, P14 inset top-right, P15 actor, P16 actor, P17 actor"
+  },
+  {
+   "level": "info",
+   "check": "narrator-pixels",
+   "at": "story",
+   "detail": "39/39 sampled rendered frames show the narrator's face (>= 35% of the face region changed; min 0.93)"
+  }
+ ]
+}

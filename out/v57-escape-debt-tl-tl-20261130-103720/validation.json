@@ -1,0 +1,167 @@
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [
+  {
+   "code": "long",
+   "shot": "P01",
+   "msg": "shot lasts 4.84s (> 4.5s) - consider a cut or camera move"
+  },
+  {
+   "code": "long",
+   "shot": "P05",
+   "msg": "shot lasts 5.20s (> 4.5s) - consider a cut or camera move"
+  },
+  {
+   "code": "long",
+   "shot": "P09",
+   "msg": "shot lasts 6.20s (> 4.5s) - consider a cut or camera move"
+  },
+  {
+   "code": "static-hold",
+   "shot": "P14",
+   "msg": "4.3s with static camera and no action"
+  },
+  {
+   "code": "hook",
+   "shot": "P01",
+   "msg": "first shot lasts 4.8s; hooks work best under 3s"
+  },
+  {
+   "code": "repeat",
+   "shot": "P09",
+   "msg": "P09 looks like P07 (visual 0.88); mark continuity.callbackOf if intentional"
+  },
+  {
+   "code": "repeat",
+   "shot": "P10",
+   "msg": "P10 looks like P06 (visual 0.88); mark continuity.callbackOf if intentional"
+  },
+  {
+   "code": "repeat",
+   "shot": "P10",
+   "msg": "P10 looks like P08 (visual 0.92); mark continuity.callbackOf if intentional"
+  },
+  {
+   "code": "repeat",
+   "shot": "P12",
+   "msg": "P12 looks like P10 (visual 0.88); mark continuity.callbackOf if intentional"
+  },
+  {
+   "code": "repeat",
+   "shot": "P13",
+   "msg": "P13 looks like P09 (visual 1); mark continuity.callbackOf if intentional"
+  },
+  {
+   "code": "location-share",
+   "shot": null,
+   "msg": "one location fills 63% of the runtime"
+  }
+ ],
+ "unsupported": [
+  {
+   "kind": "location-upgrade",
+   "id": "mind_space (placeholder)",
+   "shots": [
+    "P01",
+    "P15",
+    "P16",
+    "P17"
+   ],
+   "note": "exists in V4 only as placeholder"
+  },
+  {
+   "kind": "action",
+   "id": "shrug",
+   "shots": [
+    "P01",
+    "P03",
+    "P07",
+    "P15",
+    "P17"
+   ],
+   "note": ""
+  },
+  {
+   "kind": "location",
+   "id": "family_kitchen",
+   "shots": [
+    "P02"
+   ],
+   "note": "a family kitchen with a dining table"
+  },
+  {
+   "kind": "overlay",
+   "id": "label",
+   "shots": [
+    "P02"
+   ],
+   "note": ""
+  },
+  {
+   "kind": "location",
+   "id": "gov_office",
+   "shots": [
+    "P03",
+    "P04"
+   ],
+   "note": "a public permits office with a front counter"
+  },
+  {
+   "kind": "location",
+   "id": "sari_sari_store",
+   "shots": [
+    "P05",
+    "P06",
+    "P07",
+    "P08",
+    "P09",
+    "P10",
+    "P11",
+    "P12",
+    "P13",
+    "P14"
+   ],
+   "note": "neighbourhood sari-sari store window with a counter"
+  },
+  {
+   "kind": "action",
+   "id": "hesitate",
+   "shots": [
+    "P05",
+    "P06",
+    "P08",
+    "P10",
+    "P11",
+    "P12"
+   ],
+   "note": ""
+  },
+  {
+   "kind": "action-upgrade",
+   "id": "look-up (static-pose)",
+   "shots": [
+    "P09",
+    "P13"
+   ],
+   "note": "exists but would read as a frozen/box pose"
+  },
+  {
+   "kind": "action",
+   "id": "look",
+   "shots": [
+    "P14"
+   ],
+   "note": ""
+  },
+  {
+   "kind": "action-upgrade",
+   "id": "point (static-pose)",
+   "shots": [
+    "P16"
+   ],
+   "note": "exists but would read as a frozen/box pose"
+  }
+ ],
+ "notes": []
+}

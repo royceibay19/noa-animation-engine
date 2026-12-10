@@ -1,0 +1,1642 @@
+{
+  "status": "rendered",
+  "input": {
+    "file": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\escape-debt-tl.txt",
+    "words": 128,
+    "sentences": 13,
+    "sha256": "af6380a280f02b6b2a08734a479e67e0084cff1934f6c9c9ba819e9cc9f884dd"
+  },
+  "started": "2026-11-30T10:37:20.036Z",
+  "stages": {
+    "1 voice (Chatterbox, approved Noa settings)": 7.4,
+    "2 transcription (faster-whisper medium, language tl)": 40.8,
+    "3 script analysis + word alignment": 0,
+    "4 automatic storyboard + M1 validation": 0,
+    "5 full-length automatic staging (M4)": 0,
+    "5b camera selection (V5.1, rule-based)": 0,
+    "6 hook selection + camera safety + framing/continuity/sign/occlusion QC": 30.6,
+    "6a jump-cut variety (V5.6)": 0,
+    "6b visible narrator (V5.6)": 0.3,
+    "7 render + pixel/post-render QC + audio sync": 622
+  },
+  "decisions": [
+    {
+      "level": "info",
+      "at": "S1",
+      "text": "setting family_kitchen/table: scores family_kitchen 3"
+    },
+    {
+      "level": "info",
+      "at": "S2",
+      "text": "setting gov_office/office_floor: scores gov_office 3"
+    },
+    {
+      "level": "info",
+      "at": "S3",
+      "text": "setting sari_sari_store/default: scores sari_sari_store 6"
+    },
+    {
+      "level": "info",
+      "at": "S8",
+      "text": "setting none named: gov_office: \"work\" is negated (absent), not used as its setting"
+    },
+    {
+      "level": "info",
+      "at": "S9",
+      "text": "setting none named: only weak cues (gov_office 1): no new setting"
+    },
+    {
+      "level": "info",
+      "at": "S4",
+      "text": "no place named: continues in sari_sari_store/default (same scene as before)"
+    },
+    {
+      "level": "info",
+      "at": "S5",
+      "text": "no place named: continues in sari_sari_store/default (same scene as before)"
+    },
+    {
+      "level": "info",
+      "at": "S6",
+      "text": "no place named: continues in sari_sari_store/default (same scene as before)"
+    },
+    {
+      "level": "info",
+      "at": "S7",
+      "text": "no place named: continues in sari_sari_store/default (same scene as before)"
+    },
+    {
+      "level": "info",
+      "at": "S8",
+      "text": "no place named: continues in sari_sari_store/default (same scene as before)"
+    },
+    {
+      "level": "info",
+      "at": "S9",
+      "text": "no place named: continues in sari_sari_store/default (same scene as before)"
+    },
+    {
+      "level": "info",
+      "at": "S10",
+      "text": "no place named: continues in sari_sari_store/default (same scene as before)"
+    },
+    {
+      "level": "info",
+      "at": "cast",
+      "text": "protagonist \"lito\"; names: Lito"
+    },
+    {
+      "level": "info",
+      "at": "P01",
+      "text": "no action words: \"shrug\" from the beat (curious)"
+    },
+    {
+      "level": "info",
+      "at": "P02",
+      "text": "no action words: \"turn\" from the beat (neutral)"
+    },
+    {
+      "level": "info",
+      "at": "P03",
+      "text": "no action words: \"shrug\" from the beat (neutral)"
+    },
+    {
+      "level": "info",
+      "at": "P05",
+      "text": "\"the money runs\": the subject is not a character - no action"
+    },
+    {
+      "level": "info",
+      "at": "P05",
+      "text": "no action words: \"hesitate\" from the beat (worried)"
+    },
+    {
+      "level": "info",
+      "at": "P06",
+      "text": "no action words: \"hesitate\" from the beat (worried)"
+    },
+    {
+      "level": "info",
+      "at": "P07",
+      "text": "no action words: \"shrug\" from the beat (neutral)"
+    },
+    {
+      "level": "info",
+      "at": "P08",
+      "text": "no action words: \"hesitate\" from the beat (neutral)"
+    },
+    {
+      "level": "info",
+      "at": "P09",
+      "text": "no action words: \"look-up\" from the beat (neutral)"
+    },
+    {
+      "level": "info",
+      "at": "P10",
+      "text": "no action words: \"hesitate\" from the beat (worried)"
+    },
+    {
+      "level": "info",
+      "at": "P11",
+      "text": "no action words: \"hesitate\" from the beat (worried)"
+    },
+    {
+      "level": "info",
+      "at": "P12",
+      "text": "no action words: \"hesitate\" from the beat (worried)"
+    },
+    {
+      "level": "info",
+      "at": "P13",
+      "text": "no action words: \"look-up\" from the beat (neutral)"
+    },
+    {
+      "level": "info",
+      "at": "P14",
+      "text": "pay: nobody to give to - shown as a look"
+    },
+    {
+      "level": "info",
+      "at": "P15",
+      "text": "no action words: \"shrug\" from the beat (curious)"
+    },
+    {
+      "level": "info",
+      "at": "P16",
+      "text": "no action words: \"point\" from the beat (neutral)"
+    },
+    {
+      "level": "info",
+      "at": "P17",
+      "text": "no action words: \"shrug\" from the beat (neutral)"
+    }
+  ],
+  "qc": {
+    "narrator": {
+      "coverage": {
+        "narrated": 1763,
+        "visible": 1763,
+        "pct": 100,
+        "world": 255,
+        "actor": 404,
+        "inset": 1104
+      },
+      "lipSync": {
+        "checked": 1331,
+        "mismatched": 0,
+        "pct": 0
+      },
+      "pixel": {
+        "samples": 39,
+        "visible": 39,
+        "minShare": 0.927
+      },
+      "modes": [
+        {
+          "shot": "P01",
+          "mode": "actor",
+          "side": null,
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P02",
+          "mode": "world",
+          "side": "left",
+          "camera": null,
+          "gestures": [
+            "looks at lito (f155-199)"
+          ]
+        },
+        {
+          "shot": "P03",
+          "mode": "world",
+          "side": "left",
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P04",
+          "mode": "world",
+          "side": "right",
+          "camera": null,
+          "gestures": [
+            "looks at lito (f353-388)"
+          ]
+        },
+        {
+          "shot": "P05",
+          "mode": "inset",
+          "side": "top-left",
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P06",
+          "mode": "inset",
+          "side": "top-right",
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P07",
+          "mode": "inset",
+          "side": "top-right",
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P08",
+          "mode": "inset",
+          "side": "top-right",
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P09",
+          "mode": "inset",
+          "side": "top-right",
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P10",
+          "mode": "inset",
+          "side": "top-right",
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P11",
+          "mode": "inset",
+          "side": "top-right",
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P12",
+          "mode": "inset",
+          "side": "top-right",
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P13",
+          "mode": "inset",
+          "side": "top-right",
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P14",
+          "mode": "inset",
+          "side": "top-right",
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P15",
+          "mode": "actor",
+          "side": null,
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P16",
+          "mode": "actor",
+          "side": null,
+          "camera": null,
+          "gestures": []
+        },
+        {
+          "shot": "P17",
+          "mode": "actor",
+          "side": null,
+          "camera": null,
+          "gestures": []
+        }
+      ]
+    },
+    "perf": {
+      "samples": 208,
+      "cpuAvgPct": 17.8,
+      "cpuPeakPct": 37.2,
+      "ramBaselineGB": 7.47,
+      "ramPeakGB": 9.36,
+      "ramAddedPeakGB": 1.89,
+      "freeMinGB": 6.54,
+      "nodeRssPeakGB": 0.23,
+      "totalGB": 15.9,
+      "cores": 12,
+      "cpu": "AMD Ryzen 5 5500",
+      "memoryGuardTripped": false
+    },
+    "video": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\out\\v57-escape-debt-tl-tl-20261130-103720\\escape-debt-tl.mp4",
+    "sheet": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\out\\v57-escape-debt-tl-tl-20261130-103720\\escape-debt-tl-sheet.png",
+    "renderSeconds": 208.7,
+    "music": {
+      "file": "music_tense",
+      "startFrames": 15,
+      "trackFrames": 576
+    },
+    "durationSeconds": 61.824,
+    "findings": [
+      {
+        "level": "info",
+        "check": "camera reduced",
+        "at": "P09",
+        "detail": "tilt@0.6: intensity 0.6 -> 0.36: framing cost 64.0 > hold 0.0 (set-edge)"
+      },
+      {
+        "level": "info",
+        "check": "camera reduced",
+        "at": "P13",
+        "detail": "tilt@0.6: intensity 0.6 -> 0.36: framing cost 38.0 > hold 0.0 (set-edge)"
+      },
+      {
+        "level": "info",
+        "check": "framing (auto-fixed)",
+        "at": "P05",
+        "detail": "158 problem frame(s) -> 0: pedestal up 0.28 screen (158 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "level": "info",
+        "check": "framing (auto-fixed)",
+        "at": "P06",
+        "detail": "156 problem frame(s) -> 0: pedestal up 0.05 screen (156 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "level": "info",
+        "check": "framing (auto-fixed)",
+        "at": "P07",
+        "detail": "115 problem frame(s) -> 0: pedestal up 0.07 screen (115 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "level": "info",
+        "check": "framing (auto-fixed)",
+        "at": "P08",
+        "detail": "116 problem frame(s) -> 0: pedestal up 0.05 screen (116 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "level": "info",
+        "check": "framing (auto-fixed)",
+        "at": "P09",
+        "detail": "140 problem frame(s) -> 0: pedestal up 0.15 screen (140 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "level": "info",
+        "check": "framing (auto-fixed)",
+        "at": "P10",
+        "detail": "202 problem frame(s) -> 0: pedestal up 0.05 screen (202 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "level": "info",
+        "check": "framing (auto-fixed)",
+        "at": "P11",
+        "detail": "36 problem frame(s) -> 0: pedestal up 0.07 screen (36 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "level": "info",
+        "check": "framing (auto-fixed)",
+        "at": "P12",
+        "detail": "202 problem frame(s) -> 0: pedestal up 0.05 screen (202 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "level": "info",
+        "check": "framing (auto-fixed)",
+        "at": "P13",
+        "detail": "83 problem frame(s) -> 0: pedestal up 0.15 screen (83 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "level": "info",
+        "check": "framing (auto-fixed)",
+        "at": "P14",
+        "detail": "258 problem frame(s) -> 0: pedestal up 0.05 screen (258 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "level": "info",
+        "check": "framing (auto-fixed)",
+        "at": "P15",
+        "detail": "50 problem frame(s) -> 0: pedestal up 0.07 screen, truck left 0.10 screen (50 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "level": "info",
+        "check": "framing (auto-fixed)",
+        "at": "P16",
+        "detail": "15 problem frame(s) -> 0: pedestal up 0.10 screen (15 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "level": "info",
+        "check": "lighting (measured)",
+        "at": "P01",
+        "detail": "9% clipped highlights -> exposure x1.286"
+      },
+      {
+        "level": "info",
+        "check": "lighting (measured)",
+        "at": "P15",
+        "detail": "47% clipped highlights"
+      },
+      {
+        "level": "info",
+        "check": "lighting (measured)",
+        "at": "P16",
+        "detail": "8% clipped highlights -> exposure x1.284"
+      },
+      {
+        "level": "info",
+        "check": "lighting (measured)",
+        "at": "P17",
+        "detail": "19% clipped highlights"
+      },
+      {
+        "level": "info",
+        "check": "lighting jump (measured)",
+        "at": "P15->P16",
+        "detail": "brightness 0.66 -> 0.30 in one scene -> exposure x1.45 on P16"
+      },
+      {
+        "level": "info",
+        "check": "lighting (clip-safe exposure)",
+        "at": "P01",
+        "detail": "9.2% clipped highlights: exposure x1.286 -> x0.96 (never brighten into clipping)"
+      },
+      {
+        "level": "info",
+        "check": "lighting (clip-safe exposure)",
+        "at": "P15",
+        "detail": "47.4% clipped highlights: exposure x1 -> x0.96 (never brighten into clipping)"
+      },
+      {
+        "level": "info",
+        "check": "lighting (clip-safe exposure)",
+        "at": "P16",
+        "detail": "8.2% clipped highlights: exposure x1.45 -> x0.96 (never brighten into clipping)"
+      },
+      {
+        "level": "info",
+        "check": "lighting (clip-safe exposure)",
+        "at": "P17",
+        "detail": "19.2% clipped highlights: exposure x1 -> x0.96 (never brighten into clipping)"
+      },
+      {
+        "level": "info",
+        "check": "visual repetition (auto-fixed)",
+        "at": "P12",
+        "detail": "MCU looked like another shot (this or another video) -> re-planned as MS (nearest now 56/64 bits equal; pre-render QC passed)"
+      },
+      {
+        "level": "info",
+        "check": "visual repetition (auto-fixed)",
+        "at": "P10",
+        "detail": "MCU looked like another shot (this or another video) -> re-planned as CU (nearest now 54/64 bits equal; pre-render QC passed)"
+      },
+      {
+        "level": "info",
+        "check": "visual repetition (auto-fixed)",
+        "at": "P13",
+        "detail": "CU looked like another shot (this or another video) -> re-planned as MCU (nearest now 40/64 bits equal; pre-render QC passed)"
+      },
+      {
+        "level": "warning",
+        "check": "music start",
+        "at": "music_tense",
+        "detail": "start 0 leaves 0.45 s of uncovered quiet bed at 4.75 s -> bed starts 0.5 s in; longest uncovered quiet bed 0.2 s"
+      },
+      {
+        "level": "info",
+        "check": "narrator-visible",
+        "at": "story",
+        "detail": "Noa readable on screen in 1763/1763 narrated frames (100%): world 255, as story actor 404, inset 1104"
+      },
+      {
+        "level": "info",
+        "check": "speaker-attribution",
+        "at": "story",
+        "detail": "narration words on noa, narr-P02, narr-P03, narr-P04 (+ inset: yes); the planner has no dialogue lines, so all speech is attributed to Noa"
+      },
+      {
+        "level": "info",
+        "check": "lip-sync timing",
+        "at": "story",
+        "detail": "mouth state vs narration word timestamps: 0/1331 checked frames disagree (0%)"
+      },
+      {
+        "level": "info",
+        "check": "narrator-modes",
+        "at": "story",
+        "detail": "P01 actor, P02 world left, P03 world left, P04 world right, P05 inset top-left, P06 inset top-right, P07 inset top-right, P08 inset top-right, P09 inset top-right, P10 inset top-right, P11 inset top-right, P12 inset top-right, P13 inset top-right, P14 inset top-right, P15 actor, P16 actor, P17 actor"
+      },
+      {
+        "level": "info",
+        "check": "narrator-pixels",
+        "at": "story",
+        "detail": "39/39 sampled rendered frames show the narrator's face (>= 35% of the face region changed; min 0.93)"
+      },
+      {
+        "level": "info",
+        "check": "audio sync (auto-fixed)",
+        "at": "video",
+        "detail": "audio was 40 ms late (encoder latency) -> re-muxed, now 0 ms"
+      }
+    ],
+    "shots": [
+      {
+        "id": "P01",
+        "exposure": 0.96,
+        "contrast": 1,
+        "mean": 0.2267,
+        "std": 0.2323,
+        "dark": 0,
+        "bright": 0.0112,
+        "sharp": 1167.3,
+        "hash": "00000e8e0e0f4f2f",
+        "correction": ""
+      },
+      {
+        "id": "P02",
+        "exposure": 1,
+        "contrast": 1,
+        "mean": 0.6825,
+        "std": 0.1616,
+        "dark": 0,
+        "bright": 0.0099,
+        "sharp": 1804,
+        "hash": "00006058d893902d",
+        "correction": ""
+      },
+      {
+        "id": "P03",
+        "exposure": 1,
+        "contrast": 1,
+        "mean": 0.609,
+        "std": 0.2249,
+        "dark": 0,
+        "bright": 0.0376,
+        "sharp": 3253.8,
+        "hash": "7479e434594a0000",
+        "correction": "V5.6 narrator room: pull back x1.15, truck right 0.12 screen"
+      },
+      {
+        "id": "P04",
+        "exposure": 1,
+        "contrast": 1,
+        "mean": 0.7038,
+        "std": 0.1964,
+        "dark": 0,
+        "bright": 0.0168,
+        "sharp": 2171.3,
+        "hash": "7c7c71b01200bb60",
+        "correction": ""
+      },
+      {
+        "id": "P05",
+        "exposure": 1,
+        "contrast": 1,
+        "mean": 0.4437,
+        "std": 0.2108,
+        "dark": 0,
+        "bright": 0,
+        "sharp": 2145.5,
+        "hash": "1169341430176903",
+        "correction": "pedestal up 0.28 screen (158 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "id": "P06",
+        "exposure": 1,
+        "contrast": 1,
+        "mean": 0.4127,
+        "std": 0.2065,
+        "dark": 0,
+        "bright": 0,
+        "sharp": 2218.9,
+        "hash": "1015a9aa74561250",
+        "correction": "pedestal up 0.05 screen (156 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "id": "P07",
+        "exposure": 1,
+        "contrast": 1,
+        "mean": 0.3247,
+        "std": 0.1659,
+        "dark": 0,
+        "bright": 0,
+        "sharp": 1010.1,
+        "hash": "efd9c8e136222333",
+        "correction": "pedestal up 0.07 screen (115 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "id": "P08",
+        "exposure": 1,
+        "contrast": 1,
+        "mean": 0.4115,
+        "std": 0.206,
+        "dark": 0,
+        "bright": 0,
+        "sharp": 2185.4,
+        "hash": "002da9aa749494b0",
+        "correction": "pedestal up 0.05 screen (116 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "id": "P09",
+        "exposure": 1,
+        "contrast": 1,
+        "mean": 0.3237,
+        "std": 0.1538,
+        "dark": 0,
+        "bright": 0,
+        "sharp": 616.9,
+        "hash": "27e6a619ce3b3933",
+        "correction": "pedestal up 0.15 screen (140 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "id": "P10",
+        "exposure": 1,
+        "contrast": 1,
+        "mean": 0.3206,
+        "std": 0.1668,
+        "dark": 0,
+        "bright": 0,
+        "sharp": 1053.3,
+        "hash": "ef99c8d963b23333",
+        "correction": "pedestal up 0.07 screen (101 problem(s) in sampled frames -> 0)",
+        "size": "CU"
+      },
+      {
+        "id": "P11",
+        "exposure": 1,
+        "contrast": 1,
+        "mean": 0.3212,
+        "std": 0.1514,
+        "dark": 0,
+        "bright": 0,
+        "sharp": 763.9,
+        "hash": "e78ddcdd33b23371",
+        "correction": "pedestal up 0.07 screen (36 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "id": "P12",
+        "exposure": 1,
+        "contrast": 1,
+        "mean": 0.4687,
+        "std": 0.2112,
+        "dark": 0,
+        "bright": 0,
+        "sharp": 2178.1,
+        "hash": "05293c1410137803",
+        "correction": "pedestal up 0.23 screen (202 problem(s) in sampled frames -> 0)",
+        "size": "MS"
+      },
+      {
+        "id": "P13",
+        "exposure": 1,
+        "contrast": 1,
+        "mean": 0.4086,
+        "std": 0.1942,
+        "dark": 0,
+        "bright": 0,
+        "sharp": 1642.4,
+        "hash": "e8aa7e169614296b",
+        "correction": "pedestal up 0.30 screen (138 problem(s) in sampled frames -> 0)",
+        "size": "MCU"
+      },
+      {
+        "id": "P14",
+        "exposure": 1,
+        "contrast": 1,
+        "mean": 0.4108,
+        "std": 0.2052,
+        "dark": 0,
+        "bright": 0,
+        "sharp": 2330,
+        "hash": "2017e8aa74969631",
+        "correction": "pedestal up 0.05 screen (258 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "id": "P15",
+        "exposure": 0.96,
+        "contrast": 1,
+        "mean": 0.6305,
+        "std": 0.3462,
+        "dark": 0,
+        "bright": 0.0191,
+        "sharp": 2475.3,
+        "hash": "0bdc8c33371fbd32",
+        "correction": "pedestal up 0.07 screen, truck left 0.10 screen (50 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "id": "P16",
+        "exposure": 0.96,
+        "contrast": 1,
+        "mean": 0.2269,
+        "std": 0.244,
+        "dark": 0,
+        "bright": 0.0097,
+        "sharp": 1153.4,
+        "hash": "000e8e960e0f0f2e",
+        "correction": "pedestal up 0.10 screen (15 problem(s) in sampled frames -> 0)"
+      },
+      {
+        "id": "P17",
+        "exposure": 0.96,
+        "contrast": 1,
+        "mean": 0.354,
+        "std": 0.3362,
+        "dark": 0,
+        "bright": 0.0165,
+        "sharp": 2176.6,
+        "hash": "000f0f2b170f170f",
+        "correction": ""
+      }
+    ],
+    "post": [
+      {
+        "id": "P01",
+        "mean": 0.249,
+        "minStd": 0.161
+      },
+      {
+        "id": "P02",
+        "mean": 0.679,
+        "minStd": 0.157
+      },
+      {
+        "id": "P03",
+        "mean": 0.61,
+        "minStd": 0.223
+      },
+      {
+        "id": "P04",
+        "mean": 0.709,
+        "minStd": 0.196
+      },
+      {
+        "id": "P05",
+        "mean": 0.456,
+        "minStd": 0.215
+      },
+      {
+        "id": "P06",
+        "mean": 0.426,
+        "minStd": 0.211
+      },
+      {
+        "id": "P07",
+        "mean": 0.346,
+        "minStd": 0.182
+      },
+      {
+        "id": "P08",
+        "mean": 0.426,
+        "minStd": 0.215
+      },
+      {
+        "id": "P09",
+        "mean": 0.345,
+        "minStd": 0.176
+      },
+      {
+        "id": "P10",
+        "mean": 0.348,
+        "minStd": 0.187
+      },
+      {
+        "id": "P11",
+        "mean": 0.346,
+        "minStd": 0.176
+      },
+      {
+        "id": "P12",
+        "mean": 0.481,
+        "minStd": 0.215
+      },
+      {
+        "id": "P13",
+        "mean": 0.43,
+        "minStd": 0.204
+      },
+      {
+        "id": "P14",
+        "mean": 0.425,
+        "minStd": 0.209
+      },
+      {
+        "id": "P15",
+        "mean": 0.631,
+        "minStd": 0.341
+      },
+      {
+        "id": "P16",
+        "mean": 0.232,
+        "minStd": 0.248
+      },
+      {
+        "id": "P17",
+        "mean": 0.374,
+        "minStd": 0.339
+      }
+    ],
+    "audio": {
+      "silences": 0,
+      "peakDb": -2.5
+    },
+    "sync": {
+      "expectedMs": 600,
+      "foundMs": 600,
+      "errorMs": 0,
+      "correlation": 0.868,
+      "correctedFromMs": 40
+    },
+    "longestStill": 21,
+    "visual": [
+      {
+        "key": "escape-debt-tl/P01",
+        "hash": "0e0e0e8e0e0f4f2f",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P02",
+        "hash": "80804058d89b902d",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P03",
+        "hash": "7479e434594a0200",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P04",
+        "hash": "7c7c71b01237b360",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P05",
+        "hash": "1169341430176807",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P06",
+        "hash": "1015a9aa74161250",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P07",
+        "hash": "efd9c9e136232373",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P08",
+        "hash": "002da9aa741494b0",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P09",
+        "hash": "27612119ce3b3931",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P10",
+        "hash": "ef99c9d963223333",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P11",
+        "hash": "e789d9dd33b23371",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P12",
+        "hash": "1529391410137803",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P13",
+        "hash": "e8a879969616296b",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P14",
+        "hash": "2015e9aa74169631",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P15",
+        "hash": "0bdc8c33371fbd32",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P16",
+        "hash": "000e0e960e0f0f2e",
+        "story": "escape-debt-tl"
+      },
+      {
+        "key": "escape-debt-tl/P17",
+        "hash": "000f0f2b170f1b0f",
+        "story": "escape-debt-tl"
+      }
+    ],
+    "hookHash": "00006058d893902d",
+    "hook": {
+      "template": "character_intro",
+      "seconds": 4.83,
+      "offsetSeconds": 0.6,
+      "why": [
+        "named character \"Lito\"",
+        "mood \"curious\" -> music_tense/music_pulse/music_suspense; least recently used: music_tense",
+        "opening line is already a hook (question/number): 0.6 s pre-roll",
+        "auto: end of the opening idea (first sentence end inside 3-9 s) = 4.83 s"
+      ],
+      "comment": {
+        "from": 1706,
+        "to": 1849,
+        "kind": "yesno",
+        "line1": "OO O HINDI?",
+        "line2": "I-COMMENT SA IBABA"
+      },
+      "outro": {
+        "from": 1781,
+        "to": 1853,
+        "logo": 1783,
+        "word": 1789,
+        "button": 1797,
+        "press": 1821
+      }
+    }
+  },
+  "outputs": {
+    "narration": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\out\\v57-escape-debt-tl-tl-20261130-103720\\narration.wav",
+    "video": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\out\\v57-escape-debt-tl-tl-20261130-103720\\escape-debt-tl.mp4"
+  },
+  "lang": "tl",
+  "voice": {
+    "source": "recording",
+    "file": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\escape-debt-tl.wav"
+  },
+  "alignment": {
+    "matchRate": 0.969,
+    "insertions": []
+  },
+  "cast": [
+    {
+      "role": "lito",
+      "character": "mang-tonyo",
+      "version": 1,
+      "source": "manual",
+      "why": "--cast lito=mang-tonyo",
+      "name": "Mang Tonyo",
+      "approved": true,
+      "sha256": "c747fc7838be7a46c49d88de11328508211e6c8786f86b6eb319bb4dcac4ca84"
+    },
+    {
+      "role": "noa",
+      "character": "noa",
+      "version": 1,
+      "source": "planner",
+      "why": "narrator",
+      "name": "Noa",
+      "approved": true,
+      "sha256": "4c66823d47780680a70cf8f1f375dee07f305a3871a420521771985614295f9e"
+    }
+  ],
+  "wardrobe": [],
+  "collisions": [],
+  "env": {
+    "mode": "v54",
+    "quality": "standard",
+    "seed": 2869580607,
+    "runs": [
+      {
+        "run": "run0",
+        "location": "mind_space/default",
+        "family": null,
+        "renderer": "legacy set (no V5.4 family for this location)",
+        "extras": 0,
+        "vehicles": 0
+      },
+      {
+        "run": "run1",
+        "location": "family_kitchen/table",
+        "family": "family_kitchen",
+        "renderer": "v54 family",
+        "extras": 0,
+        "vehicles": 0
+      },
+      {
+        "run": "run2",
+        "location": "gov_office/office_floor",
+        "family": "gov_office",
+        "renderer": "v54 family",
+        "extras": 2,
+        "vehicles": 0
+      },
+      {
+        "run": "run3",
+        "location": "sari_sari_store/default",
+        "family": "sari_sari_store",
+        "renderer": "v54 family",
+        "extras": 1,
+        "vehicles": 0
+      },
+      {
+        "run": "run4",
+        "location": "mind_space/default",
+        "family": null,
+        "renderer": "legacy set (no V5.4 family for this location)",
+        "extras": 0,
+        "vehicles": 0
+      }
+    ]
+  },
+  "animals": {
+    "mode": "auto",
+    "turnArt": "approved front-only drawings",
+    "shown": [],
+    "unsupported": [],
+    "interactions": [],
+    "mentions": []
+  },
+  "staging": {
+    "adjustments": [
+      "P02: turn had no target",
+      "P04: walk with no path in gov_office/office_floor",
+      "P16: point had no target",
+      "P07: lighting neutral -> cool (same continuous scene as the previous shot)",
+      "P08: lighting neutral -> cool (same continuous scene as the previous shot)",
+      "P09: lighting neutral -> cool (same continuous scene as the previous shot)",
+      "P13: lighting neutral -> cool (same continuous scene as the previous shot)",
+      "P14: lighting neutral -> cool (same continuous scene as the previous shot)"
+    ]
+  },
+  "camera": {
+    "mode": "auto",
+    "overrides": {},
+    "selected": [
+      {
+        "shot": "P01",
+        "family": "dolly-in",
+        "intensity": 1,
+        "reasons": [
+          "score 0.88: +0.70 hook: controlled dolly-in; +0.10 storyboard asked for \"push-in\""
+        ]
+      },
+      {
+        "shot": "P02",
+        "family": "pan",
+        "intensity": 0.6,
+        "reasons": [
+          "score 0.58: +0.50 establishing a new location"
+        ]
+      },
+      {
+        "shot": "P03",
+        "family": "hold",
+        "intensity": 0.45,
+        "reasons": [
+          "score 0.65: +0.20 short shot; +0.15 previous two shots moved"
+        ]
+      },
+      {
+        "shot": "P04",
+        "family": "truck",
+        "intensity": 0.6,
+        "reasons": [
+          "score 0.98: +0.80 walking: truck with the movement; +0.10 storyboard asked for \"track\""
+        ]
+      },
+      {
+        "shot": "P05",
+        "family": "dolly-in",
+        "intensity": 0.69,
+        "reasons": [
+          "score 0.48: +0.40 emotional beat: slow dolly-in"
+        ]
+      },
+      {
+        "shot": "P06",
+        "family": "hold",
+        "intensity": 0.69,
+        "reasons": [
+          "score 0.45: +0.15 previous two shots moved"
+        ]
+      },
+      {
+        "shot": "P07",
+        "family": "hold",
+        "intensity": 0.6,
+        "reasons": [
+          "score 0.3: base preference"
+        ]
+      },
+      {
+        "shot": "P08",
+        "family": "hold",
+        "intensity": 0.45,
+        "reasons": [
+          "score 0.6: +0.20 short shot; +0.10 storyboard asked for \"static\""
+        ]
+      },
+      {
+        "shot": "P09",
+        "family": "tilt",
+        "intensity": 0.6,
+        "reasons": [
+          "score 0.58: +0.50 object / sign reveal"
+        ]
+      },
+      {
+        "shot": "P10",
+        "family": "hold",
+        "intensity": 0.6,
+        "reasons": [
+          "score 0.4: +0.10 storyboard asked for \"static\""
+        ]
+      },
+      {
+        "shot": "P11",
+        "family": "dolly-in",
+        "intensity": 0.69,
+        "reasons": [
+          "score 0.58: +0.40 emotional beat: slow dolly-in; +0.10 storyboard asked for \"push-in\""
+        ]
+      },
+      {
+        "shot": "P12",
+        "family": "hold",
+        "intensity": 0.69,
+        "reasons": [
+          "score 0.3: base preference"
+        ]
+      },
+      {
+        "shot": "P13",
+        "family": "tilt",
+        "intensity": 0.6,
+        "reasons": [
+          "score 0.58: +0.50 object / sign reveal"
+        ]
+      },
+      {
+        "shot": "P14",
+        "family": "hold",
+        "intensity": 0.6,
+        "reasons": [
+          "score 0.4: +0.10 storyboard asked for \"static\""
+        ]
+      },
+      {
+        "shot": "P15",
+        "family": "pan",
+        "intensity": 0.66,
+        "reasons": [
+          "score 0.58: +0.50 establishing a new location"
+        ]
+      },
+      {
+        "shot": "P16",
+        "family": "tilt",
+        "intensity": 0.6,
+        "reasons": [
+          "score 0.43: +0.50 object / sign reveal; -0.15 used in the last 3 shots"
+        ]
+      },
+      {
+        "shot": "P17",
+        "family": "hold",
+        "intensity": 0.6,
+        "reasons": [
+          "score 0.85: +0.30 ending; +0.15 previous two shots moved; +0.10 storyboard asked for \"static\""
+        ]
+      }
+    ]
+  },
+  "fallbacks54": [],
+  "cameraQC": [
+    {
+      "shot": "P01",
+      "requested": {
+        "family": "dolly-in",
+        "intensity": 1
+      },
+      "final": {
+        "family": "dolly-in",
+        "intensity": 1,
+        "dir": 1
+      },
+      "outcome": "accepted",
+      "reason": "safe on every frame"
+    },
+    {
+      "shot": "P02",
+      "requested": {
+        "family": "pan",
+        "intensity": 0.6
+      },
+      "final": {
+        "family": "pan",
+        "intensity": 0.6,
+        "dir": -1
+      },
+      "outcome": "accepted",
+      "reason": "safe on every frame"
+    },
+    {
+      "shot": "P03",
+      "requested": {
+        "family": "hold",
+        "intensity": 0.45
+      },
+      "final": {
+        "family": "hold",
+        "intensity": 0.45,
+        "dir": 1
+      },
+      "outcome": "hold",
+      "reason": "score 0.65: +0.20 short shot; +0.15 previous two shots moved"
+    },
+    {
+      "shot": "P04",
+      "requested": {
+        "family": "truck",
+        "intensity": 0.6
+      },
+      "final": {
+        "family": "truck",
+        "intensity": 0.6,
+        "dir": 1
+      },
+      "outcome": "accepted",
+      "reason": "safe on every frame"
+    },
+    {
+      "shot": "P05",
+      "requested": {
+        "family": "dolly-in",
+        "intensity": 0.69
+      },
+      "final": {
+        "family": "dolly-in",
+        "intensity": 0.69,
+        "dir": 1
+      },
+      "outcome": "accepted",
+      "reason": "safe on every frame"
+    },
+    {
+      "shot": "P06",
+      "requested": {
+        "family": "hold",
+        "intensity": 0.69
+      },
+      "final": {
+        "family": "hold",
+        "intensity": 0.69,
+        "dir": 1
+      },
+      "outcome": "hold",
+      "reason": "score 0.45: +0.15 previous two shots moved"
+    },
+    {
+      "shot": "P07",
+      "requested": {
+        "family": "hold",
+        "intensity": 0.6
+      },
+      "final": {
+        "family": "hold",
+        "intensity": 0.6,
+        "dir": 1
+      },
+      "outcome": "hold",
+      "reason": "score 0.3: base preference"
+    },
+    {
+      "shot": "P08",
+      "requested": {
+        "family": "hold",
+        "intensity": 0.45
+      },
+      "final": {
+        "family": "hold",
+        "intensity": 0.45,
+        "dir": 1
+      },
+      "outcome": "hold",
+      "reason": "score 0.6: +0.20 short shot; +0.10 storyboard asked for \"static\""
+    },
+    {
+      "shot": "P09",
+      "requested": {
+        "family": "tilt",
+        "intensity": 0.6
+      },
+      "final": {
+        "family": "tilt",
+        "intensity": 0.36,
+        "dir": 1
+      },
+      "outcome": "reduced",
+      "reason": "intensity 0.6 -> 0.36: framing cost 64.0 > hold 0.0 (set-edge)"
+    },
+    {
+      "shot": "P10",
+      "requested": {
+        "family": "hold",
+        "intensity": 0.6
+      },
+      "final": {
+        "family": "hold",
+        "intensity": 0.6,
+        "dir": 1
+      },
+      "outcome": "hold",
+      "reason": "score 0.4: +0.10 storyboard asked for \"static\""
+    },
+    {
+      "shot": "P11",
+      "requested": {
+        "family": "dolly-in",
+        "intensity": 0.69
+      },
+      "final": {
+        "family": "dolly-in",
+        "intensity": 0.69,
+        "dir": 1
+      },
+      "outcome": "accepted",
+      "reason": "safe on every frame"
+    },
+    {
+      "shot": "P12",
+      "requested": {
+        "family": "hold",
+        "intensity": 0.69
+      },
+      "final": {
+        "family": "hold",
+        "intensity": 0.69,
+        "dir": 1
+      },
+      "outcome": "hold",
+      "reason": "score 0.3: base preference"
+    },
+    {
+      "shot": "P13",
+      "requested": {
+        "family": "tilt",
+        "intensity": 0.6
+      },
+      "final": {
+        "family": "tilt",
+        "intensity": 0.36,
+        "dir": 1
+      },
+      "outcome": "reduced",
+      "reason": "intensity 0.6 -> 0.36: framing cost 38.0 > hold 0.0 (set-edge)"
+    },
+    {
+      "shot": "P14",
+      "requested": {
+        "family": "hold",
+        "intensity": 0.6
+      },
+      "final": {
+        "family": "hold",
+        "intensity": 0.6,
+        "dir": 1
+      },
+      "outcome": "hold",
+      "reason": "score 0.4: +0.10 storyboard asked for \"static\""
+    },
+    {
+      "shot": "P15",
+      "requested": {
+        "family": "pan",
+        "intensity": 0.66
+      },
+      "final": {
+        "family": "pan",
+        "intensity": 0.66,
+        "dir": -1
+      },
+      "outcome": "accepted",
+      "reason": "safe on every frame"
+    },
+    {
+      "shot": "P16",
+      "requested": {
+        "family": "tilt",
+        "intensity": 0.6
+      },
+      "final": {
+        "family": "tilt",
+        "intensity": 0.6,
+        "dir": 1
+      },
+      "outcome": "accepted",
+      "reason": "safe on every frame"
+    },
+    {
+      "shot": "P17",
+      "requested": {
+        "family": "hold",
+        "intensity": 0.6
+      },
+      "final": {
+        "family": "hold",
+        "intensity": 0.6,
+        "dir": 1
+      },
+      "outcome": "hold",
+      "reason": "score 0.85: +0.30 ending; +0.15 previous two shots moved; +0.10 storyboard asked for \"static\""
+    }
+  ],
+  "narrator": {
+    "shots": [
+      {
+        "shot": "P01",
+        "mode": "actor",
+        "why": "Noa is the story actor of this shot: he speaks the narration himself",
+        "tried": 0,
+        "gestures": []
+      },
+      {
+        "shot": "P02",
+        "mode": "world",
+        "at": [
+          -2.091,
+          0,
+          -1.598
+        ],
+        "side": "left",
+        "r": [
+          0.062,
+          0.062
+        ],
+        "why": "world position left of frame, face radius 0.062-0.062; 13 of 72 positions passed the quick checks, 1 validated",
+        "tried": 1,
+        "gestures": [
+          "looks at lito (f155-199)"
+        ]
+      },
+      {
+        "shot": "P03",
+        "mode": "world",
+        "at": [
+          -1.189,
+          0,
+          -0.975
+        ],
+        "side": "left",
+        "r": [
+          0.109,
+          0.109
+        ],
+        "why": "world position left of frame, camera pull back x1.15, truck right 0.12 screen, face radius 0.109-0.109; 1 of 136 positions passed the quick checks, 1 validated",
+        "tried": 1,
+        "gestures": [],
+        "camera": "pull back x1.15, truck right 0.12 screen"
+      },
+      {
+        "shot": "P04",
+        "mode": "world",
+        "at": [
+          0.33,
+          0,
+          -1.571
+        ],
+        "side": "right",
+        "r": [
+          0.062,
+          0.062
+        ],
+        "why": "world position right of frame, face radius 0.062-0.062; 6 of 72 positions passed the quick checks, 1 validated",
+        "tried": 1,
+        "gestures": [
+          "looks at lito (f353-388)"
+        ]
+      },
+      {
+        "shot": "P05",
+        "mode": "inset",
+        "corner": "top-left",
+        "why": "no world position passed the full QC (widened camera x1.3/0.12: top edge of the store-back (3.1 m) visible: nothing is built above it) -> inset top-left",
+        "tried": 0,
+        "gestures": []
+      },
+      {
+        "shot": "P06",
+        "mode": "inset",
+        "corner": "top-right",
+        "why": "no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right",
+        "tried": 0,
+        "gestures": []
+      },
+      {
+        "shot": "P07",
+        "mode": "inset",
+        "corner": "top-right",
+        "why": "CU: the face fills the frame by design -> inset top-right",
+        "tried": 0,
+        "gestures": []
+      },
+      {
+        "shot": "P08",
+        "mode": "inset",
+        "corner": "top-right",
+        "why": "no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right",
+        "tried": 0,
+        "gestures": []
+      },
+      {
+        "shot": "P09",
+        "mode": "inset",
+        "corner": "top-right",
+        "why": "CU: the face fills the frame by design -> inset top-right",
+        "tried": 0,
+        "gestures": []
+      },
+      {
+        "shot": "P10",
+        "mode": "inset",
+        "corner": "top-right",
+        "why": "no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right",
+        "tried": 0,
+        "gestures": []
+      },
+      {
+        "shot": "P11",
+        "mode": "inset",
+        "corner": "top-right",
+        "why": "CU: the face fills the frame by design -> inset top-right",
+        "tried": 0,
+        "gestures": []
+      },
+      {
+        "shot": "P12",
+        "mode": "inset",
+        "corner": "top-right",
+        "why": "no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right",
+        "tried": 0,
+        "gestures": []
+      },
+      {
+        "shot": "P13",
+        "mode": "inset",
+        "corner": "top-right",
+        "why": "CU: the face fills the frame by design -> inset top-right",
+        "tried": 0,
+        "gestures": []
+      },
+      {
+        "shot": "P14",
+        "mode": "inset",
+        "corner": "top-right",
+        "why": "no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right",
+        "tried": 0,
+        "gestures": []
+      },
+      {
+        "shot": "P15",
+        "mode": "actor",
+        "why": "Noa is the story actor of this shot: he speaks the narration himself",
+        "tried": 0,
+        "gestures": []
+      },
+      {
+        "shot": "P16",
+        "mode": "actor",
+        "why": "Noa is the story actor of this shot: he speaks the narration himself",
+        "tried": 0,
+        "gestures": []
+      },
+      {
+        "shot": "P17",
+        "mode": "actor",
+        "why": "Noa is the story actor of this shot: he speaks the narration himself",
+        "tried": 0,
+        "gestures": []
+      }
+    ]
+  },
+  "perf": {
+    "samples": 208,
+    "cpuAvgPct": 17.8,
+    "cpuPeakPct": 37.2,
+    "ramBaselineGB": 7.47,
+    "ramPeakGB": 9.36,
+    "ramAddedPeakGB": 1.89,
+    "freeMinGB": 6.54,
+    "nodeRssPeakGB": 0.23,
+    "totalGB": 15.9,
+    "cores": 12,
+    "cpu": "AMD Ryzen 5 5500",
+    "memoryGuardTripped": false
+  },
+  "historyCheck": {
+    "entriesBefore": 0,
+    "entriesAfter": 1,
+    "thisHook": "character_intro",
+    "nextRunWouldPick": "flashforward"
+  },
+  "elapsedSeconds": 701.3
+}

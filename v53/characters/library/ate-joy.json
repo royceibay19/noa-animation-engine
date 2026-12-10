@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "ate-joy",
+  "name": "Ate Joy",
+  "createdAt": "2026-11-27T13:20:33.968Z",
+  "versions": [
+    {
+      "version": 1,
+      "at": "2026-11-27T13:20:33.969Z",
+      "profile": {
+        "age": "adult",
+        "build": "slim",
+        "stature": "average",
+        "head": "round",
+        "eyes": "round",
+        "outfit": {
+          "style": "blouse",
+          "color": "sky"
+        },
+        "accessories": [
+          "id-lanyard",
+          "glasses"
+        ],
+        "role": null,
+        "kind": "custom",
+        "presentation": "female",
+        "skin": "light-medium",
+        "hair": {
+          "style": "curly",
+          "color": "brown"
+        }
+      },
+      "note": "created",
+      "approval": {
+        "at": "2026-11-29T10:15:42.405Z",
+        "by": "project owner (instructed in Claude Code, 2026-11-29)"
+      },
+      "previews": [
+        "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\out\\v53-characters-20261127-212043\\sheets\\ate-joy-v1.png",
+        "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\out\\v53-characters-20261129-095210\\ate-joy-v1.png"
+      ]
+    }
+  ]
+}

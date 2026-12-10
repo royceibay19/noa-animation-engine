@@ -1,0 +1,3 @@
+{"note": "Phase 7 cross-story test: the cast of the V5.4 'unfinished bridge' story (out/v54-unfinished-bridge-en-20261129-193302), written out so the story can run in script mode. Its narration is the V5.4 English voice: NOT Noa, run with --test-voice.",
+ "lang": "en", "names": ["Alex"],
+ "cast": [{"role": "alex", "character": "alex"}, {"role": "noa", "character": "noa"}, {"role": "clerk", "character": "sam"}]}

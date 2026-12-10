@@ -1,0 +1,900 @@
+{
+  "mode": "isolated standing transfer test",
+  "results": [
+    {
+      "id": "B1",
+      "kind": "salary",
+      "status": "compiled",
+      "errorMs": 0,
+      "ownership": true,
+      "diagnostics": [],
+      "run": {
+        "key": "run0",
+        "location": "family_kitchen/table",
+        "set": "family_kitchen",
+        "lightingEnv": "street",
+        "timeOfDay": "day",
+        "from": 0,
+        "to": 70,
+        "scene": {
+          "fps": 30,
+          "frames": 70,
+          "actors": [
+            {
+              "id": "lito",
+              "character": "mang-tonyo",
+              "scale": 0.8,
+              "height": 0.94,
+              "seed": 11570,
+              "path": [
+                {
+                  "f": 0,
+                  "x": -0.35,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 0,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "receive",
+                  "from": "counterparty58",
+                  "hand": "R",
+                  "start": 36,
+                  "end": 58
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                0,
+                70
+              ]
+            },
+            {
+              "id": "counterparty58",
+              "character": "james",
+              "scale": 0.8,
+              "height": 0.98,
+              "seed": 33270,
+              "path": [
+                {
+                  "f": 0,
+                  "x": 0.35,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 0,
+                  "e": "neutral"
+                },
+                {
+                  "f": 36,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "start": 36,
+                  "end": 58,
+                  "type": "give",
+                  "prop": "money",
+                  "hand": "L",
+                  "to": "lito",
+                  "toHand": "R"
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                0,
+                70
+              ]
+            }
+          ],
+          "props": [
+            {
+              "id": "money",
+              "kind": "paper",
+              "rest": [
+                0.5,
+                0.8,
+                -0.6799999999999999
+              ],
+              "holdOffset": [
+                0,
+                0.02,
+                0.03
+              ],
+              "carry": "chest",
+              "heldBy": {
+                "actor": "counterparty58",
+                "hand": "L"
+              }
+            },
+            {
+              "id": "ladle",
+              "kind": "utensil",
+              "rest": [
+                0.07,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.05,
+                0.03
+              ],
+              "carry": "chest"
+            },
+            {
+              "id": "plate",
+              "kind": "plate",
+              "rest": [
+                0.2,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.03,
+                0.03
+              ],
+              "carry": "chest"
+            }
+          ]
+        },
+        "ambience": [
+          {
+            "id": "amb_kitchen",
+            "gain": 0.35
+          }
+        ],
+        "subjects": {
+          "V58-B1": {
+            "mix": [
+              "prop:money",
+              "head:lito",
+              0.3
+            ]
+          }
+        },
+        "panFrom": {},
+        "visuals": [
+          {
+            "id": "money",
+            "visual": "money"
+          },
+          {
+            "id": "ladle",
+            "visual": "ladle"
+          },
+          {
+            "id": "plate",
+            "visual": "plate"
+          }
+        ],
+        "visualEvents": []
+      }
+    },
+    {
+      "id": "B5",
+      "kind": "salary",
+      "status": "compiled",
+      "errorMs": 0,
+      "ownership": true,
+      "diagnostics": [],
+      "run": {
+        "key": "run0",
+        "location": "family_kitchen/table",
+        "set": "family_kitchen",
+        "lightingEnv": "street",
+        "timeOfDay": "day",
+        "from": 286,
+        "to": 334,
+        "scene": {
+          "fps": 30,
+          "frames": 334,
+          "actors": [
+            {
+              "id": "lito",
+              "character": "mang-tonyo",
+              "scale": 0.8,
+              "height": 0.94,
+              "seed": 11570,
+              "path": [
+                {
+                  "f": 286,
+                  "x": -0.35,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 286,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "receive",
+                  "from": "counterparty58",
+                  "hand": "R",
+                  "start": 297,
+                  "end": 319
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                286,
+                334
+              ]
+            },
+            {
+              "id": "counterparty58",
+              "character": "james",
+              "scale": 0.8,
+              "height": 0.98,
+              "seed": 33270,
+              "path": [
+                {
+                  "f": 286,
+                  "x": 0.35,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 286,
+                  "e": "neutral"
+                },
+                {
+                  "f": 297,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "start": 297,
+                  "end": 319,
+                  "type": "give",
+                  "prop": "money",
+                  "hand": "L",
+                  "to": "lito",
+                  "toHand": "R"
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                286,
+                334
+              ]
+            }
+          ],
+          "props": [
+            {
+              "id": "money",
+              "kind": "paper",
+              "rest": [
+                0.5,
+                0.8,
+                -0.6799999999999999
+              ],
+              "holdOffset": [
+                0,
+                0.02,
+                0.03
+              ],
+              "carry": "chest",
+              "heldBy": {
+                "actor": "counterparty58",
+                "hand": "L"
+              }
+            },
+            {
+              "id": "ladle",
+              "kind": "utensil",
+              "rest": [
+                0.07,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.05,
+                0.03
+              ],
+              "carry": "chest"
+            },
+            {
+              "id": "plate",
+              "kind": "plate",
+              "rest": [
+                0.2,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.03,
+                0.03
+              ],
+              "carry": "chest"
+            }
+          ]
+        },
+        "ambience": [
+          {
+            "id": "amb_kitchen",
+            "gain": 0.35
+          }
+        ],
+        "subjects": {
+          "V58-B5": {
+            "mix": [
+              "prop:money",
+              "head:lito",
+              0.3
+            ]
+          }
+        },
+        "panFrom": {},
+        "visuals": [
+          {
+            "id": "money",
+            "visual": "money"
+          },
+          {
+            "id": "ladle",
+            "visual": "ladle"
+          },
+          {
+            "id": "plate",
+            "visual": "plate"
+          }
+        ],
+        "visualEvents": []
+      }
+    },
+    {
+      "id": "B6",
+      "kind": "payment",
+      "status": "compiled",
+      "errorMs": 0,
+      "ownership": true,
+      "diagnostics": [],
+      "run": {
+        "key": "run0",
+        "location": "family_kitchen/table",
+        "set": "family_kitchen",
+        "lightingEnv": "street",
+        "timeOfDay": "day",
+        "from": 334,
+        "to": 400,
+        "scene": {
+          "fps": 30,
+          "frames": 400,
+          "actors": [
+            {
+              "id": "lito",
+              "character": "mang-tonyo",
+              "scale": 0.8,
+              "height": 0.94,
+              "seed": 11570,
+              "path": [
+                {
+                  "f": 334,
+                  "x": -0.35,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 334,
+                  "e": "neutral"
+                },
+                {
+                  "f": 362,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "start": 362,
+                  "end": 384,
+                  "type": "give",
+                  "prop": "money",
+                  "hand": "R",
+                  "to": "counterparty58",
+                  "toHand": "L"
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                334,
+                400
+              ]
+            },
+            {
+              "id": "counterparty58",
+              "character": "james",
+              "scale": 0.8,
+              "height": 0.98,
+              "seed": 33270,
+              "path": [
+                {
+                  "f": 334,
+                  "x": 0.35,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 334,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "receive",
+                  "from": "lito",
+                  "hand": "L",
+                  "start": 362,
+                  "end": 384
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                334,
+                400
+              ]
+            }
+          ],
+          "props": [
+            {
+              "id": "money",
+              "kind": "paper",
+              "rest": [
+                -1.05,
+                0.8,
+                0
+              ],
+              "holdOffset": [
+                0,
+                0.02,
+                0.03
+              ],
+              "carry": "chest",
+              "heldBy": {
+                "actor": "lito",
+                "hand": "R"
+              }
+            },
+            {
+              "id": "ladle",
+              "kind": "utensil",
+              "rest": [
+                0.07,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.05,
+                0.03
+              ],
+              "carry": "chest"
+            },
+            {
+              "id": "plate",
+              "kind": "plate",
+              "rest": [
+                0.2,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.03,
+                0.03
+              ],
+              "carry": "chest"
+            }
+          ]
+        },
+        "ambience": [
+          {
+            "id": "amb_kitchen",
+            "gain": 0.35
+          }
+        ],
+        "subjects": {
+          "V58-B6": {
+            "mix": [
+              "prop:money",
+              "head:counterparty58",
+              0.3
+            ]
+          }
+        },
+        "panFrom": {},
+        "visuals": [
+          {
+            "id": "money",
+            "visual": "money"
+          },
+          {
+            "id": "ladle",
+            "visual": "ladle"
+          },
+          {
+            "id": "plate",
+            "visual": "plate"
+          }
+        ],
+        "visualEvents": []
+      }
+    },
+    {
+      "id": "B8",
+      "kind": "borrow",
+      "status": "compiled",
+      "errorMs": 67,
+      "ownership": true,
+      "diagnostics": [],
+      "run": {
+        "key": "run0",
+        "location": "family_kitchen/table",
+        "set": "family_kitchen",
+        "lightingEnv": "street",
+        "timeOfDay": "day",
+        "from": 454,
+        "to": 535,
+        "scene": {
+          "fps": 30,
+          "frames": 535,
+          "actors": [
+            {
+              "id": "lito",
+              "character": "mang-tonyo",
+              "scale": 0.8,
+              "height": 0.94,
+              "seed": 11570,
+              "path": [
+                {
+                  "f": 454,
+                  "x": -0.35,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 454,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "receive",
+                  "from": "counterparty58",
+                  "hand": "R",
+                  "start": 454,
+                  "end": 476
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                454,
+                535
+              ]
+            },
+            {
+              "id": "counterparty58",
+              "character": "james",
+              "scale": 0.8,
+              "height": 0.98,
+              "seed": 33270,
+              "path": [
+                {
+                  "f": 454,
+                  "x": 0.35,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 454,
+                  "e": "neutral"
+                },
+                {
+                  "f": 454,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "start": 454,
+                  "end": 476,
+                  "type": "give",
+                  "prop": "money",
+                  "hand": "L",
+                  "to": "lito",
+                  "toHand": "R"
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                454,
+                535
+              ]
+            }
+          ],
+          "props": [
+            {
+              "id": "money",
+              "kind": "paper",
+              "rest": [
+                0.5,
+                0.8,
+                -0.6799999999999999
+              ],
+              "holdOffset": [
+                0,
+                0.02,
+                0.03
+              ],
+              "carry": "chest",
+              "heldBy": {
+                "actor": "counterparty58",
+                "hand": "L"
+              }
+            },
+            {
+              "id": "ladle",
+              "kind": "utensil",
+              "rest": [
+                0.07,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.05,
+                0.03
+              ],
+              "carry": "chest"
+            },
+            {
+              "id": "plate",
+              "kind": "plate",
+              "rest": [
+                0.2,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.03,
+                0.03
+              ],
+              "carry": "chest"
+            }
+          ]
+        },
+        "ambience": [
+          {
+            "id": "amb_kitchen",
+            "gain": 0.35
+          }
+        ],
+        "subjects": {
+          "V58-B8": {
+            "mix": [
+              "prop:money",
+              "head:lito",
+              0.3
+            ]
+          }
+        },
+        "panFrom": {},
+        "visuals": [
+          {
+            "id": "money",
+            "visual": "money"
+          },
+          {
+            "id": "ladle",
+            "visual": "ladle"
+          },
+          {
+            "id": "plate",
+            "visual": "plate"
+          }
+        ],
+        "visualEvents": []
+      }
+    },
+    {
+      "id": "B19",
+      "kind": "payment",
+      "status": "compiled",
+      "errorMs": 0,
+      "ownership": true,
+      "diagnostics": [],
+      "run": {
+        "key": "run0",
+        "location": "family_kitchen/table",
+        "set": "family_kitchen",
+        "lightingEnv": "street",
+        "timeOfDay": "day",
+        "from": 1375,
+        "to": 1504,
+        "scene": {
+          "fps": 30,
+          "frames": 1504,
+          "actors": [
+            {
+              "id": "lito",
+              "character": "mang-tonyo",
+              "scale": 0.8,
+              "height": 0.94,
+              "seed": 11570,
+              "path": [
+                {
+                  "f": 1375,
+                  "x": -0.35,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 1375,
+                  "e": "neutral"
+                },
+                {
+                  "f": 1440,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "start": 1440,
+                  "end": 1462,
+                  "type": "give",
+                  "prop": "money",
+                  "hand": "R",
+                  "to": "counterparty58",
+                  "toHand": "L"
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                1375,
+                1504
+              ]
+            },
+            {
+              "id": "counterparty58",
+              "character": "james",
+              "scale": 0.8,
+              "height": 0.98,
+              "seed": 33270,
+              "path": [
+                {
+                  "f": 1375,
+                  "x": 0.35,
+                  "z": -0.98
+                }
+              ],
+              "emotions": [
+                {
+                  "f": 1375,
+                  "e": "neutral"
+                }
+              ],
+              "actions": [
+                {
+                  "type": "receive",
+                  "from": "lito",
+                  "hand": "L",
+                  "start": 1440,
+                  "end": 1462
+                }
+              ],
+              "surface": "floor",
+              "present": [
+                1375,
+                1504
+              ]
+            }
+          ],
+          "props": [
+            {
+              "id": "money",
+              "kind": "paper",
+              "rest": [
+                -1.05,
+                0.8,
+                0
+              ],
+              "holdOffset": [
+                0,
+                0.02,
+                0.03
+              ],
+              "carry": "chest",
+              "heldBy": {
+                "actor": "lito",
+                "hand": "R"
+              }
+            },
+            {
+              "id": "ladle",
+              "kind": "utensil",
+              "rest": [
+                0.07,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.05,
+                0.03
+              ],
+              "carry": "chest"
+            },
+            {
+              "id": "plate",
+              "kind": "plate",
+              "rest": [
+                0.2,
+                0.785,
+                -0.63
+              ],
+              "holdOffset": [
+                0,
+                -0.03,
+                0.03
+              ],
+              "carry": "chest"
+            }
+          ]
+        },
+        "ambience": [
+          {
+            "id": "amb_kitchen",
+            "gain": 0.35
+          }
+        ],
+        "subjects": {
+          "V58-B19": {
+            "mix": [
+              "prop:money",
+              "head:counterparty58",
+              0.3
+            ]
+          }
+        },
+        "panFrom": {},
+        "visuals": [
+          {
+            "id": "money",
+            "visual": "money"
+          },
+          {
+            "id": "ladle",
+            "visual": "ladle"
+          },
+          {
+            "id": "plate",
+            "visual": "plate"
+          }
+        ],
+        "visualEvents": []
+      }
+    }
+  ]
+}

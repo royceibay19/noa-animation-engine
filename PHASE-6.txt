@@ -1,0 +1,93 @@
+NOA V5.8 — PHASE 6: INTELLIGENT QUALITY CONTROL AND GENERALIZATION
+
+Act as senior animation engineer and QA lead. Work directly in
+D:-animation-engine-28sec-v5-storyboard. Read CLAUDE.md, the handover,
+Phase 5 source, manifests, tests and latest output. Confirm user
+visual/audio approval of Phase 5 before proceeding. Preserve V4, V5.7,
+all prior phase sources, outputs, approved character designs and
+narration hashes. Make a separate Phase 6 module and safe source backup;
+never use broad cleanup globs or delete prior outputs. No paid APIs or
+CUDA dependency.
+
+1. Baseline and blockers
+
+Verify the reported 184 tests and 68 checks, 18/21 synchronized moments,
+83.4% mouth timing agreement, 49 generated sound effects and 0.0 ms mux
+offset. Distinguish test assertions from actual quality. Inspect the
+three unsynchronized/merged moments: work block contact 13 frames early,
+writing 17 frames late, repeated comment beat merged. Do not count
+merged or infeasible events as exact matches. Retain approved WAV and
+word alignment. Fix feasible timing by scheduling preparation earlier,
+changing staging or using motivated cuts; never teleport props or
+globally retime narration.
+
+2. General-purpose story compiler
+
+The current debt-specific contextual planner reportedly labels 92–100%
+of unrelated English story phrases continuation. Audit this limitation
+and replace debt-only assumptions with reusable semantic event
+categories, bilingual lexical/context rules, actor/target/prop/location
+extraction, action capability mapping, and explicit
+uncertainty/fallbacks. Support work, travel, conversation, decisions,
+cause/effect, emotion, social behavior, abstract concepts and physical
+interactions. Use existing local dependencies and optional local
+inference only if available and practical. Never hardcode event IDs or
+silently invent facts. Preserve meaningful coverage of every timed word
+while grouping grammatical filler into adjacent beats. Report
+unsupported actions and semantic uncertainty. Test on held-out scripts,
+not only fixtures used to build the rules.
+
+3. Automated QA and bounded repair
+
+Validate timeline coverage, anchor error, shot continuity, actor
+identity, ownership, contact/reach, penetration, pose discontinuities,
+camera path and framing, label safe areas, narrator overlap, environment
+consistency, missing assets, blank frames, audio mux delay, clipping and
+SFX balance. Use shared renderer geometry where possible; explicitly
+report box approximation limits. Sample actual rendered frames at cuts,
+contacts, extrema and risky intervals; create contact sheets and
+filmstrips. Implement bounded repair attempts with recorded reasons,
+before/after metrics, deterministic output and safe fallback. Never
+suppress failures or lower thresholds just to pass. Separate blocking
+failures, warnings, unsupported capabilities and human-review
+requirements. Use <=2 frames for feasible discrete anchors, report all
+misses in frames/ms, and do not claim perfect lip sync from word windows
+alone.
+
+4. Cross-story validation
+
+Render the existing debt story and at least two genuinely different
+stories, including one English and one Tagalog non-debt story, using
+existing approved aligned audio where available. If matching audio is
+unavailable, use the existing local voice/alignment pipeline for new
+test assets only, or report the blocker; do not overwrite approved
+narration. Verify semantic relevance manually from sampled frames and
+manifests. Report continuation rate, meaningful event coverage, anchor
+accuracy, unsupported events, runtime and memory for each. Do not claim
+universal storytelling from three examples. Include held-out tests and
+negative cases for missed anchors, camera obstruction, bad ownership,
+corrupt outputs and audio offsets.
+
+5. Performance and production safety
+
+Windows Ryzen 5 5500, RX 580, 16 GB RAM, no CUDA. Keep 540x960 30fps
+previews, preserve 1080x1920 as Phase 7 production target. Limit
+concurrency based on measured RAM. Use unique output folders, atomic
+completion markers, ffprobe validation, safe interrupted-render recovery
+and explicit failure exit codes. Provide a tested CMD launcher with
+quoted paths. Preserve narration-only and mixed variants. Do not add
+unsupported VFX or redesign Noa. Track remaining inset-only narrator,
+gaze, rig, true DOF, motion blur, slow motion and full-HD integration as
+limitations.
+
+6. Deliverables and approval gate
+
+Implement actual code and tests, run regression suites, render previews,
+inspect real frames and repair defects. Save per-story semantic/sync/QC
+manifests, repair logs, contact sheets, runtime reports and exact video
+paths. Update CLAUDE.md with commands, verified results, known gaps and
+Phase 7 prerequisites. State clearly whether full-motion
+playback/listening was possible. Stop for human visual/audio approval
+before Phase 7. Do not claim completion if required cross-story renders
+or blocking checks fail; report precise blockers and next steps. Begin
+with audit and approval confirmation.

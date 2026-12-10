@@ -1,0 +1,22 @@
+[
+  {
+    "story": "escape-debt-tl",
+    "at": "2026-11-30T10:49:01.343Z",
+    "template": "character_intro",
+    "title": "NARANASAN MO NA BANG… | LITO",
+    "titleTokens": [
+      "naranasan",
+      "mo",
+      "na",
+      "bang",
+      "lito"
+    ],
+    "teaser": {
+      "location": "family_kitchen",
+      "verb": "turn",
+      "size": "WS"
+    },
+    "music": "music_tense",
+    "signature": "3q7hkg"
+  }
+]

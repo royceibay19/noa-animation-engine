@@ -1,0 +1,660 @@
+[
+ {
+  "shot": "P01",
+  "requested": {
+   "family": "dolly-in",
+   "intensity": 1
+  },
+  "final": {
+   "family": "dolly-in",
+   "dir": 1,
+   "intensity": 1,
+   "window": [
+    0,
+    0.9
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.88: +0.70 hook: controlled dolly-in; +0.10 storyboard asked for \"push-in\""
+   ],
+   "requested": {
+    "family": "dolly-in",
+    "intensity": 1
+   }
+  },
+  "attempts": [
+   {
+    "intensity": 1,
+    "cost": 0,
+    "errors": 0,
+    "interactionOff": 0,
+    "orderFlips": 0,
+    "kinds": [],
+    "accepted": true
+   }
+  ],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "accepted",
+  "reason": "safe on every frame"
+ },
+ {
+  "shot": "P02",
+  "requested": {
+   "family": "pan",
+   "intensity": 0.6
+  },
+  "final": {
+   "family": "pan",
+   "dir": -1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    0.8
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.58: +0.50 establishing a new location"
+   ],
+   "requested": {
+    "family": "pan",
+    "intensity": 0.6
+   }
+  },
+  "attempts": [
+   {
+    "intensity": 0.6,
+    "cost": 0,
+    "errors": 0,
+    "interactionOff": 0,
+    "orderFlips": 0,
+    "kinds": [],
+    "accepted": true
+   }
+  ],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "accepted",
+  "reason": "safe on every frame"
+ },
+ {
+  "shot": "P03",
+  "requested": {
+   "family": "hold",
+   "intensity": 0.45
+  },
+  "final": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.45,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.65: +0.20 short shot; +0.15 previous two shots moved"
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.45
+   }
+  },
+  "attempts": [],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "hold",
+  "reason": "score 0.65: +0.20 short shot; +0.15 previous two shots moved"
+ },
+ {
+  "shot": "P04",
+  "requested": {
+   "family": "truck",
+   "intensity": 0.6
+  },
+  "final": {
+   "family": "truck",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.98: +0.80 walking: truck with the movement; +0.10 storyboard asked for \"track\""
+   ],
+   "requested": {
+    "family": "truck",
+    "intensity": 0.6
+   }
+  },
+  "attempts": [
+   {
+    "intensity": 0.6,
+    "cost": 0,
+    "errors": 0,
+    "interactionOff": 0,
+    "orderFlips": 0,
+    "kinds": [],
+    "accepted": true
+   }
+  ],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "accepted",
+  "reason": "safe on every frame"
+ },
+ {
+  "shot": "P05",
+  "requested": {
+   "family": "dolly-in",
+   "intensity": 0.69
+  },
+  "final": {
+   "family": "dolly-in",
+   "dir": 1,
+   "intensity": 0.69,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.48: +0.40 emotional beat: slow dolly-in"
+   ],
+   "requested": {
+    "family": "dolly-in",
+    "intensity": 0.69
+   }
+  },
+  "attempts": [
+   {
+    "intensity": 0.69,
+    "cost": 0,
+    "errors": 0,
+    "interactionOff": 0,
+    "orderFlips": 0,
+    "kinds": [],
+    "accepted": true
+   }
+  ],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "accepted",
+  "reason": "safe on every frame"
+ },
+ {
+  "shot": "P06",
+  "requested": {
+   "family": "hold",
+   "intensity": 0.69
+  },
+  "final": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.69,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.45: +0.15 previous two shots moved"
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.69
+   }
+  },
+  "attempts": [],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "hold",
+  "reason": "score 0.45: +0.15 previous two shots moved"
+ },
+ {
+  "shot": "P07",
+  "requested": {
+   "family": "hold",
+   "intensity": 0.6
+  },
+  "final": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.3: base preference"
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.6
+   }
+  },
+  "attempts": [],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "hold",
+  "reason": "score 0.3: base preference"
+ },
+ {
+  "shot": "P08",
+  "requested": {
+   "family": "hold",
+   "intensity": 0.45
+  },
+  "final": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.45,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.6: +0.20 short shot; +0.10 storyboard asked for \"static\""
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.45
+   }
+  },
+  "attempts": [],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "hold",
+  "reason": "score 0.6: +0.20 short shot; +0.10 storyboard asked for \"static\""
+ },
+ {
+  "shot": "P09",
+  "requested": {
+   "family": "tilt",
+   "intensity": 0.6
+  },
+  "final": {
+   "family": "tilt",
+   "dir": 1,
+   "intensity": 0.36,
+   "window": [
+    0,
+    0.8
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.58: +0.50 object / sign reveal"
+   ],
+   "requested": {
+    "family": "tilt",
+    "intensity": 0.6
+   }
+  },
+  "attempts": [
+   {
+    "intensity": 0.6,
+    "cost": 64,
+    "errors": 0,
+    "interactionOff": 0,
+    "orderFlips": 0,
+    "kinds": [
+     "set-edge"
+    ],
+    "accepted": false,
+    "why": "framing cost 64.0 > hold 0.0 (set-edge)"
+   },
+   {
+    "intensity": 0.36,
+    "cost": 0,
+    "errors": 0,
+    "interactionOff": 0,
+    "orderFlips": 0,
+    "kinds": [],
+    "accepted": true
+   }
+  ],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "reduced",
+  "reason": "intensity 0.6 -> 0.36: framing cost 64.0 > hold 0.0 (set-edge)"
+ },
+ {
+  "shot": "P10",
+  "requested": {
+   "family": "hold",
+   "intensity": 0.6
+  },
+  "final": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.4: +0.10 storyboard asked for \"static\""
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.6
+   }
+  },
+  "attempts": [],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "hold",
+  "reason": "score 0.4: +0.10 storyboard asked for \"static\""
+ },
+ {
+  "shot": "P11",
+  "requested": {
+   "family": "dolly-in",
+   "intensity": 0.69
+  },
+  "final": {
+   "family": "dolly-in",
+   "dir": 1,
+   "intensity": 0.69,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.58: +0.40 emotional beat: slow dolly-in; +0.10 storyboard asked for \"push-in\""
+   ],
+   "requested": {
+    "family": "dolly-in",
+    "intensity": 0.69
+   }
+  },
+  "attempts": [
+   {
+    "intensity": 0.69,
+    "cost": 0,
+    "errors": 0,
+    "interactionOff": 0,
+    "orderFlips": 0,
+    "kinds": [],
+    "accepted": true
+   }
+  ],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "accepted",
+  "reason": "safe on every frame"
+ },
+ {
+  "shot": "P12",
+  "requested": {
+   "family": "hold",
+   "intensity": 0.69
+  },
+  "final": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.69,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.3: base preference"
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.69
+   }
+  },
+  "attempts": [],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "hold",
+  "reason": "score 0.3: base preference"
+ },
+ {
+  "shot": "P13",
+  "requested": {
+   "family": "tilt",
+   "intensity": 0.6
+  },
+  "final": {
+   "family": "tilt",
+   "dir": 1,
+   "intensity": 0.36,
+   "window": [
+    0,
+    0.8
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.58: +0.50 object / sign reveal"
+   ],
+   "requested": {
+    "family": "tilt",
+    "intensity": 0.6
+   }
+  },
+  "attempts": [
+   {
+    "intensity": 0.6,
+    "cost": 38,
+    "errors": 0,
+    "interactionOff": 0,
+    "orderFlips": 0,
+    "kinds": [
+     "set-edge"
+    ],
+    "accepted": false,
+    "why": "framing cost 38.0 > hold 0.0 (set-edge)"
+   },
+   {
+    "intensity": 0.36,
+    "cost": 0,
+    "errors": 0,
+    "interactionOff": 0,
+    "orderFlips": 0,
+    "kinds": [],
+    "accepted": true
+   }
+  ],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "reduced",
+  "reason": "intensity 0.6 -> 0.36: framing cost 38.0 > hold 0.0 (set-edge)"
+ },
+ {
+  "shot": "P14",
+  "requested": {
+   "family": "hold",
+   "intensity": 0.6
+  },
+  "final": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.4: +0.10 storyboard asked for \"static\""
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.6
+   }
+  },
+  "attempts": [],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "hold",
+  "reason": "score 0.4: +0.10 storyboard asked for \"static\""
+ },
+ {
+  "shot": "P15",
+  "requested": {
+   "family": "pan",
+   "intensity": 0.66
+  },
+  "final": {
+   "family": "pan",
+   "dir": -1,
+   "intensity": 0.66,
+   "window": [
+    0,
+    0.8
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.58: +0.50 establishing a new location"
+   ],
+   "requested": {
+    "family": "pan",
+    "intensity": 0.66
+   }
+  },
+  "attempts": [
+   {
+    "intensity": 0.66,
+    "cost": 0,
+    "errors": 0,
+    "interactionOff": 0,
+    "orderFlips": 0,
+    "kinds": [],
+    "accepted": true
+   }
+  ],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "accepted",
+  "reason": "safe on every frame"
+ },
+ {
+  "shot": "P16",
+  "requested": {
+   "family": "tilt",
+   "intensity": 0.6
+  },
+  "final": {
+   "family": "tilt",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    0.8
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.43: +0.50 object / sign reveal; -0.15 used in the last 3 shots"
+   ],
+   "requested": {
+    "family": "tilt",
+    "intensity": 0.6
+   }
+  },
+  "attempts": [
+   {
+    "intensity": 0.6,
+    "cost": 0,
+    "errors": 0,
+    "interactionOff": 0,
+    "orderFlips": 0,
+    "kinds": [],
+    "accepted": true
+   }
+  ],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "accepted",
+  "reason": "safe on every frame"
+ },
+ {
+  "shot": "P17",
+  "requested": {
+   "family": "hold",
+   "intensity": 0.6
+  },
+  "final": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.85: +0.30 ending; +0.15 previous two shots moved; +0.10 storyboard asked for \"static\""
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.6
+   }
+  },
+  "attempts": [],
+  "hold": {
+   "cost": 0,
+   "errors": 0,
+   "interactionOff": 0
+  },
+  "outcome": "hold",
+  "reason": "score 0.85: +0.30 ending; +0.15 previous two shots moved; +0.10 storyboard asked for \"static\""
+ }
+]

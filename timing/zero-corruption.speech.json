@@ -1,0 +1,371 @@
+{
+  "ready": true,
+  "duration": 22.897333333333332,
+  "words": [
+    {
+      "text": "Imagine",
+      "start": 0,
+      "end": 0.62
+    },
+    {
+      "text": "waking",
+      "start": 0.62,
+      "end": 0.9
+    },
+    {
+      "text": "up",
+      "start": 0.9,
+      "end": 1.14
+    },
+    {
+      "text": "tomorrow",
+      "start": 1.14,
+      "end": 1.42
+    },
+    {
+      "text": "in",
+      "start": 1.42,
+      "end": 1.64
+    },
+    {
+      "text": "a",
+      "start": 1.64,
+      "end": 1.74
+    },
+    {
+      "text": "world",
+      "start": 1.74,
+      "end": 1.9
+    },
+    {
+      "text": "without",
+      "start": 1.9,
+      "end": 2.24
+    },
+    {
+      "text": "corruption.",
+      "start": 2.24,
+      "end": 2.7
+    },
+    {
+      "text": "Money",
+      "start": 3.24,
+      "end": 3.34
+    },
+    {
+      "text": "meant",
+      "start": 3.34,
+      "end": 3.56
+    },
+    {
+      "text": "for",
+      "start": 3.56,
+      "end": 3.74
+    },
+    {
+      "text": "hospitals",
+      "start": 3.74,
+      "end": 4.16
+    },
+    {
+      "text": "actually",
+      "start": 4.16,
+      "end": 4.66
+    },
+    {
+      "text": "reaches",
+      "start": 4.66,
+      "end": 5.1
+    },
+    {
+      "text": "hospitals.",
+      "start": 5.1,
+      "end": 5.6
+    },
+    {
+      "text": "Flood",
+      "start": 6.12,
+      "end": 6.16
+    },
+    {
+      "text": "control",
+      "start": 6.16,
+      "end": 6.5
+    },
+    {
+      "text": "projects",
+      "start": 6.5,
+      "end": 6.92
+    },
+    {
+      "text": "are",
+      "start": 6.92,
+      "end": 7.08
+    },
+    {
+      "text": "built.",
+      "start": 7.08,
+      "end": 7.3
+    },
+    {
+      "text": "Children",
+      "start": 7.68,
+      "end": 7.8
+    },
+    {
+      "text": "have",
+      "start": 7.8,
+      "end": 8.1
+    },
+    {
+      "text": "better",
+      "start": 8.1,
+      "end": 8.3
+    },
+    {
+      "text": "classrooms.",
+      "start": 8.3,
+      "end": 8.84
+    },
+    {
+      "text": "Families",
+      "start": 9.28,
+      "end": 9.46
+    },
+    {
+      "text": "receive",
+      "start": 9.46,
+      "end": 9.8
+    },
+    {
+      "text": "the",
+      "start": 9.8,
+      "end": 9.96
+    },
+    {
+      "text": "help",
+      "start": 9.96,
+      "end": 10.1
+    },
+    {
+      "text": "they",
+      "start": 10.1,
+      "end": 10.28
+    },
+    {
+      "text": "deserve.",
+      "start": 10.28,
+      "end": 10.66
+    },
+    {
+      "text": "Imagine",
+      "start": 11.12,
+      "end": 11.34
+    },
+    {
+      "text": "succeeding",
+      "start": 11.34,
+      "end": 11.82
+    },
+    {
+      "text": "because",
+      "start": 11.82,
+      "end": 12.14
+    },
+    {
+      "text": "of",
+      "start": 12.14,
+      "end": 12.28
+    },
+    {
+      "text": "your",
+      "start": 12.28,
+      "end": 12.42
+    },
+    {
+      "text": "abilities,",
+      "start": 12.42,
+      "end": 12.88
+    },
+    {
+      "text": "not",
+      "start": 13.16,
+      "end": 13.32
+    },
+    {
+      "text": "because",
+      "start": 13.32,
+      "end": 13.58
+    },
+    {
+      "text": "of",
+      "start": 13.58,
+      "end": 13.74
+    },
+    {
+      "text": "who",
+      "start": 13.74,
+      "end": 13.84
+    },
+    {
+      "text": "you",
+      "start": 13.84,
+      "end": 14.0
+    },
+    {
+      "text": "know.",
+      "start": 14.0,
+      "end": 14.2
+    },
+    {
+      "text": "It",
+      "start": 14.48,
+      "end": 14.62
+    },
+    {
+      "text": "wouldn't",
+      "start": 14.62,
+      "end": 14.86
+    },
+    {
+      "text": "solve",
+      "start": 14.86,
+      "end": 15.06
+    },
+    {
+      "text": "every",
+      "start": 15.06,
+      "end": 15.34
+    },
+    {
+      "text": "problem,",
+      "start": 15.34,
+      "end": 15.72
+    },
+    {
+      "text": "but",
+      "start": 15.92,
+      "end": 16.06
+    },
+    {
+      "text": "it",
+      "start": 16.06,
+      "end": 16.16
+    },
+    {
+      "text": "could",
+      "start": 16.16,
+      "end": 16.3
+    },
+    {
+      "text": "give",
+      "start": 16.3,
+      "end": 16.48
+    },
+    {
+      "text": "millions",
+      "start": 16.48,
+      "end": 16.94
+    },
+    {
+      "text": "of",
+      "start": 16.94,
+      "end": 17.2
+    },
+    {
+      "text": "people",
+      "start": 17.2,
+      "end": 17.5
+    },
+    {
+      "text": "a",
+      "start": 17.5,
+      "end": 17.68
+    },
+    {
+      "text": "fairer",
+      "start": 17.68,
+      "end": 18.02
+    },
+    {
+      "text": "chance.",
+      "start": 18.02,
+      "end": 18.32
+    },
+    {
+      "text": "Maybe",
+      "start": 18.74,
+      "end": 18.84
+    },
+    {
+      "text": "the",
+      "start": 18.84,
+      "end": 19.06
+    },
+    {
+      "text": "greatest",
+      "start": 19.06,
+      "end": 19.36
+    },
+    {
+      "text": "thing",
+      "start": 19.36,
+      "end": 19.62
+    },
+    {
+      "text": "corruption",
+      "start": 19.62,
+      "end": 19.92
+    },
+    {
+      "text": "steals",
+      "start": 19.92,
+      "end": 20.4
+    },
+    {
+      "text": "isn't",
+      "start": 20.4,
+      "end": 20.78
+    },
+    {
+      "text": "money,",
+      "start": 20.78,
+      "end": 21.04
+    },
+    {
+      "text": "it's",
+      "start": 21.3,
+      "end": 21.44
+    },
+    {
+      "text": "the",
+      "start": 21.44,
+      "end": 21.6
+    },
+    {
+      "text": "future",
+      "start": 21.6,
+      "end": 21.84
+    },
+    {
+      "text": "we",
+      "start": 21.84,
+      "end": 22.1
+    },
+    {
+      "text": "could",
+      "start": 22.1,
+      "end": 22.26
+    },
+    {
+      "text": "have",
+      "start": 22.26,
+      "end": 22.36
+    },
+    {
+      "text": "had.",
+      "start": 22.36,
+      "end": 22.68
+    }
+  ]
+}

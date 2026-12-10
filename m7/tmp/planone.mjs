@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+import {autoPlan} from '../planner/autoPlan.ts';
+const require = createRequire(import.meta.url);
+const {analyzeScript} = require('../../src/analyzer.cjs');
+const {estimateTiming} = require('../../src/timing.cjs');
+const a = analyzeScript(fs.readFileSync(process.argv[2], 'utf8'));
+const r = autoPlan('x', a, estimateTiming(a.sentences));
+console.log(r.errors, a.names);
+for (const d of r.decisions) console.log('  ', d.level, d.at, d.text);
+for (const s of r.plan?.shots ?? []) console.log(`   ${s.id} S${s.anchor.sentence}:${s.anchor.word} ${s.location.id}/${s.location.timeOfDay}/${s.location.weather} ${s.camera.size}/${s.camera.angle}/${s.camera.move} subj=${s.camera.subject} cast=${s.cast.map(c => c.role).join('+')} acts=${s.actions.map(a => a.actor + ':' + a.verb + (a.target ? '>' + a.target : '') + (a.to ? '>>' + a.to : '')).join(',')} props=${s.props.map(p => p.id + '@' + p.holder + (p.state ? '"' + p.state + '"' : '')).join(',')} ${s.overlay ? 'OV:' + s.overlay.text : ''} ${s.continuity ? JSON.stringify(s.continuity) : ''}`);
+console.log(r.plan?.cast);

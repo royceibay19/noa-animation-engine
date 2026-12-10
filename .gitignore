@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+*.pyc
+.render.lock
+*.mp4
+*.mov
+*.webm
+.env
+.env.*
+*.pem
+*.key
+
+# Rendered output stays on the PC, except the approved debt story (narration + data, no video)
+/out/*
+!/out/v57-escape-debt-tl-tl-20261130-103720/

@@ -1,0 +1,76 @@
+NOA V5.8 — PHASE 5: ADVANCED VISUAL SYNCHRONIZATION
+
+Act as senior animation engineer and cinematic timing director. Read
+CLAUDE.md, NOA-V58-HANDOVER.txt and the actual Phase 4F implementation
+and reports. Confirm human approval of 4F before changing code. Preserve
+V4, V5.7, all prior source and output folders, approved character assets
+and narration. Make a non-destructive source backup and isolate Phase 5
+changes. Never use broad cleanup globs.
+
+Objective
+
+Implement reusable meaning-driven narration-to-action synchronization,
+not literal illustrations of grammatical filler. Use the existing
+approved word timestamps, contextual events, physical actions, camera
+trajectories and renderer. Audit actual timeline offsets, frame rounding
+and audio duration. Preserve all 131 timed entries and 23 events in the
+debt-story fixture, without hardcoding their IDs. Support English and
+Tagalog. Keep the approved audio unchanged.
+
+Implementation
+
+-   Build a semantic timing compiler with explicit anticipation, action
+    onset, contact/reveal, reaction and recovery anchors. Distinguish
+    spoken-word timing from physical action duration. Schedule feasible
+    movement before contact and avoid snapping or impossible reach.
+    Merge filler into neighboring meaningful beats. Record unsupported
+    actions and conflicts rather than silently dropping them.
+-   Synchronize salary receipt, envelope opening, individual bill
+    counting, debt payments, wallet depletion, borrowing, writing,
+    debt-cycle metaphors, scarcity, budgeting and emotional reactions to
+    the relevant spoken phrases. Preserve object ownership and
+    continuity across cuts. Align camera reveals and effects to
+    meaningful anchors without cutting away from contact. Avoid
+    repetitive gestures and unnecessary visual clutter.
+-   Reuse the approved Noa narrator rig and word alignment. Improve
+    viseme timing, pauses, blinks and gaze where feasible; do not
+    lip-sync silent story actors to narrator audio. Preserve safe inset
+    placement; report any world-narrator limitations rather than
+    redesigning the rig. Do not force 100% narrator visibility at the
+    expense of storytelling.
+-   Add optional locally generated or appropriately licensed Foley and
+    ambience, anchored to actual physical contacts, with conservative
+    gain and narration priority. Keep narration source immutable;
+    provide narration-only and optional mixed previews. No paid APIs or
+    copyrighted music. If audio effects are not feasible, report that
+    explicitly.
+-   Do not implement global speed ramps that break contact or speech
+    timing. Depth of field, true AO, motion blur, slow motion, bloom and
+    full-HD integration were not completed in 4F; retain them as
+    explicit gaps, not claimed features. Focus on synchronization now.
+
+Validation and deliverables
+
+Run all prior regression suites and new tests for monotonic timing,
+complete semantic coverage, offsets, frame rounding, contact timing,
+ownership, camera/prop visibility, lip-sync timing, silence, audio
+duration and deterministic outputs. Measure anchor error in frames and
+milliseconds; target within 2 frames for feasible discrete contacts and
+reveals, report exceptions and their reasons. Test a different English
+and Tagalog fixture to detect hardcoding; render a short English fixture
+if suitable aligned audio exists, otherwise report the blocker. Render
+the complete approved Tagalog story at 540x960 30 fps, using existing
+CPU/AMD-compatible tools and conservative concurrency for 16 GB RAM.
+Inspect actual frames around anchors and cuts, contact sheets and
+filmstrips; distinguish frame inspection from motion playback. Verify
+audio hash/source preservation, decoded audio presence, duration, no
+blank frames, and no regression in 4F effects or visibility. Fix defects
+and rerender as needed without deleting previous outputs.
+
+Create a per-event synchronization manifest and QC report showing
+phrase, word range, target time, actual action time, error, camera, prop
+ownership, and any fallback. Provide exact preview paths, a one-command
+Windows CMD launcher, test counts, render time and memory, known
+limitations and next steps. Update CLAUDE.md with verified status. Stop
+for human visual and audio approval before Phase 6. Do not claim full
+production readiness or untested features.

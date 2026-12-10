@@ -1,0 +1,6 @@
+{
+  "name": "noa-v5-m3",
+  "private": true,
+  "type": "module",
+  "description": "M3: rigged cast, reusable actions, procedural CC0 SFX. Pure .ts modules run natively in Node 26 (type stripping) for tests."
+}

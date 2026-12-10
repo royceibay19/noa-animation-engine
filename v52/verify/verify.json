@@ -1,0 +1,103 @@
+{
+  "suites": [
+    {
+      "name": "M1",
+      "pass": 28,
+      "fail": 0,
+      "seconds": 0.3,
+      "failures": []
+    },
+    {
+      "name": "M3",
+      "pass": 11,
+      "fail": 0,
+      "seconds": 0.3,
+      "failures": []
+    },
+    {
+      "name": "M4",
+      "pass": 10,
+      "fail": 0,
+      "seconds": 0.2,
+      "failures": []
+    },
+    {
+      "name": "M5",
+      "pass": 12,
+      "fail": 0,
+      "seconds": 0.2,
+      "failures": []
+    },
+    {
+      "name": "M6",
+      "pass": 17,
+      "fail": 0,
+      "seconds": 18.6,
+      "failures": []
+    },
+    {
+      "name": "M7",
+      "pass": 14,
+      "fail": 0,
+      "seconds": 2.5,
+      "failures": []
+    },
+    {
+      "name": "V5.1",
+      "pass": 26,
+      "fail": 0,
+      "seconds": 168.8,
+      "failures": []
+    },
+    {
+      "name": "V5.2",
+      "pass": 15,
+      "fail": 0,
+      "seconds": 59.5,
+      "failures": []
+    }
+  ],
+  "tsc": [
+    {
+      "dir": "m3",
+      "ok": true
+    },
+    {
+      "dir": "m4",
+      "ok": true
+    },
+    {
+      "dir": "m5",
+      "ok": true
+    },
+    {
+      "dir": "m6",
+      "ok": true
+    },
+    {
+      "dir": "m7",
+      "ok": true
+    },
+    {
+      "dir": "v51",
+      "ok": true
+    },
+    {
+      "dir": "v52",
+      "ok": true
+    }
+  ],
+  "baseline": {
+    "ok": true,
+    "detail": "baseline: 2338/2338 files unchanged"
+  },
+  "v4": {
+    "status": [
+      "?? noa-v5-m3.txt",
+      "?? noa-v5-m7.txt",
+      "?? noa-v51-camera.txt",
+      "?? noa-v52-bilingual.txt"
+    ],
+    "tag": "v4.2.1"
+  }
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "key": "vote-selling/V01",
+    "hash": "6cd82cbd3d302de0",
+    "story": "vote-selling",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "vote-selling/V02",
+    "hash": "0dfac7968d969496",
+    "story": "vote-selling",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "vote-selling/V03",
+    "hash": "17170d311a031e07",
+    "story": "vote-selling",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "vote-selling/V04",
+    "hash": "cf1979e168d40f01",
+    "story": "vote-selling",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "vote-selling/V05",
+    "hash": "0f0fa72b31d0f8c4",
+    "story": "vote-selling",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "vote-selling/hook",
+    "hash": "01fac7968d929496",
+    "story": "vote-selling",
+    "kind": "hook",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "flood-story/F01",
+    "hash": "17af57574e5ecccd",
+    "story": "flood-story",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "flood-story/F02",
+    "hash": "17973cac5c325b3a",
+    "story": "flood-story",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "flood-story/F03",
+    "hash": "94e3247171276fd7",
+    "story": "flood-story",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "flood-story/F04",
+    "hash": "aab5964c6d2f497f",
+    "story": "flood-story",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "flood-story/hook",
+    "hash": "0dad1757ce5eccc9",
+    "story": "flood-story",
+    "kind": "hook",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "good-people-corrupt/G01",
+    "hash": "391dcac88ca02c2e",
+    "story": "good-people-corrupt",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "good-people-corrupt/G02",
+    "hash": "8848c80808dc0002",
+    "story": "good-people-corrupt",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "good-people-corrupt/G03",
+    "hash": "e09160719c96e907",
+    "story": "good-people-corrupt",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "good-people-corrupt/G04",
+    "hash": "636ab2c8cc638d01",
+    "story": "good-people-corrupt",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "good-people-corrupt/G05",
+    "hash": "481cb2462d970d00",
+    "story": "good-people-corrupt",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "good-people-corrupt/G06",
+    "hash": "63abe7833df849de",
+    "story": "good-people-corrupt",
+    "kind": "shot",
+    "at": "2026-11-26T19:25:21.395Z"
+  },
+  {
+    "key": "good-people-corrupt/hook",
+    "hash": "63ebe7833d000000",
+    "story": "good-people-corrupt",
+    "kind": "hook",
+    "at": "2026-11-26T19:25:21.395Z"
+  }
+]

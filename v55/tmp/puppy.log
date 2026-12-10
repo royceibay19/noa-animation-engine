@@ -1,0 +1,113 @@
+
+=== ENGLISH production ===
+V5.5 production [en] env=v54 quality=standard: D:\noa-animation-engine-28sec\noa-v5-storyboard\v55\input\lost-puppy.en.txt
+  83 words, 10 sentences -> D:\noa-animation-engine-28sec\noa-v5-storyboard\out\v55-lost-puppy-en-20261130-050916
+
+[1 voice (Chatterbox, approved Noa settings)]
+  re-used voice from D:\noa-animation-engine-28sec\noa-v5-storyboard\out\v55-lost-puppy-en-20261130-035019
+  (0 s)
+
+[2 transcription (faster-whisper small.en)]
+  re-used transcript
+  (0 s)
+
+[3 script analysis + word alignment]
+  10 sentences; 98.8% of script words matched the transcript; audio 27.38 s
+  (0 s)
+
+[4 automatic storyboard + M1 validation]
+  animals: SHOW puppy1 "Bantay": puppy-brown (sentences 4, 5, 6, 7, 8)
+  animals:   puppy1 "whimpered" (sentence 4) -> whimper
+  animals:   puppy1 "petted" (sentence 5) -> pet
+  animals:   puppy1 "fed" (sentence 6) -> feed
+  animals:   puppy1 "wagged" (sentence 7) -> wag
+  animals:   puppy1 "barked" (sentence 7) -> bark
+  animals:   puppy1 "followed" (sentence 8) -> follow
+  animals: not shown: "puppy" (sentence 1) - hypothetical: not present: "if you found a lost"
+  casting: casting pool (selection.json): dr-reyes, mang-tonyo, officer-dela-cruz
+  cast lito = Ben (ben v1) <- manual: --cast lito=ben
+  cast neighbor = Liza (liza v1) <- manual: --cast neighbor=liza
+  cast noa = Noa (noa v1) <- planner: narrator
+  10 shots, locations mind_space, barangay_street, cast lito=ben, noa=noa, neighbor=liza
+  validator: ok, 3 warning(s)
+  (0 s)
+
+[5 full-length automatic staging (M4)]
+  3 scene run(s), 6 performed actions, 4 automatic adjustment(s)
+  world run1 (barangay_street/doorstep): vehicle1 tricycle on "side-street" f100-171
+  world run1 (barangay_street/doorstep): vehicle2 tricycle on "side-street" f231-313
+  environment: v54, quality standard, seed 1229327860; run0 mind_space/default [legacy set]; run1 barangay_street/doorstep (0 extras, 2 vehicles); run2 mind_space/default [legacy set]
+  ground: run1: raised floor - lito +0.12, neighbor +0.12 m
+  animals: run1: lito pets puppy1 (puppy) on the head with the left hand, crouching; contact point -0.28, 0.45, 0.50
+  animals: run1: lito places a bowl at -0.30, 0.15, 0.56 with the left hand; puppy1 eats from it f502-556
+  animals: run1: lito look replaced by pet puppy1
+  animals: run1: lito react replaced by feed puppy1
+  animals: run1: pet puppy1 shortened to f458 so the feed can follow
+  animals: run1: feed puppy1 starts after the pet (f460)
+  animals: run1: unused plate removed - the feeding bowl replaces it
+  animals: P04: camera angle high (small animal in frame)
+  animals: P04: framing CU -> MS (person and puppy1 together)
+  animals: P05: camera angle high (small animal in frame)
+  animals: P05: framing MCU -> MS (person and puppy1 together)
+  animals: P06: camera angle high (small animal in frame)
+  animals: P07: camera angle high (small animal in frame)
+  animals: P07: framing MCU -> MS (person and puppy1 together)
+  animals: P08: camera angle high (small animal in frame)
+  animals: puppy1 (puppy-brown) in run1
+  WARNING animals: run1: follow puppy1: lito is not staged to walk f595-773 (the planner placed no walk) - following is NOT visible; the animal only stays beside them
+  (0 s)
+
+[5b camera selection (V5.1, rule-based)]
+  mode auto
+  P01 2.8 s: dolly-in@1 dir 1 <- score 0.88: +0.70 hook: controlled dolly-in; +0.10 storyboard asked for "push-in" | next: hold 0.3, dolly-out 0.08
+  P02 2.5 s: pan@0.6 dir -1 <- score 0.58: +0.50 establishing a new location | next: crane 0.48, hold 0.4
+  P03 2.9 s: hold <- score 0.45: +0.15 previous two shots moved | next: truck 0.06, dolly-out -0.04
+  P04 3.5 s: hold <- score 0.3: base preference | next: dolly-out 0.08, truck 0.08
+  P05 2.9 s: hold <- score 0.4: +0.10 storyboard asked for "static" | next: dolly-in 0.08, dolly-out 0.08
+  P06 2.2 s: hold <- score 0.3: base preference | next: dolly-in 0.18, dolly-out 0.08
+  P07 2.9 s: hold <- score 0.4: +0.10 storyboard asked for "static" | next: dolly-in 0.08, dolly-out 0.08
+  P08 3.6 s: truck@0.6 dir 1 <- score 0.98: +0.80 walking: truck with the movement; +0.10 storyboard asked for "track" | next: hold 0.3, dolly-out 0.23
+  P09 2.3 s: hold <- score 0.3: base preference | next: dolly-in 0.08, dolly-out 0.08
+  P10 1.6 s: hold <- score 0.9: +0.20 short shot; +0.30 ending; +0.10 storyboard asked for "static" | next: pan 0.58, tilt 0.58
+  (0 s)
+
+[6 hook selection + camera safety + framing/continuity/sign/occlusion QC]
+  camera P01: dolly-in@1 -> dolly-in@1 (accepted)
+  camera P02: pan@0.6 -> pan@0.6 (accepted)
+  camera P03: hold@0.6 -> hold (hold)
+  camera P04: hold@0.6 -> hold (hold)
+  camera P05: hold@0.6 -> hold (hold)
+  camera P06: hold@0.6 -> hold (hold)
+  camera P07: hold@0.6 -> hold (hold)
+  camera P08: truck@0.6 -> truck@0.6 (accepted)
+  camera P09: hold@0.6 -> hold (hold)
+  camera P10: hold@0.563 -> hold (hold)
+  hook: question_card (score -0.2), 3.13 s; narration starts at 0.6 s; music music_pulse
+  why: opening question | title 100% similar to a recent hook (-0.5) | same teaser place+action as a recent hook (-0.3) | mood "curious" -> music_tense/music_pulse/music_suspense; least recently used: music_pulse | opening line is already a hook (question/number): 0.6 s pre-roll | auto: end of the opening idea (first sentence end inside 3-9 s) = 3.13 s
+  comment CTA 25.5-30.3 s of 30.4 s; TheQuietWhy end card at 28.0 s
+  [warning] jump cut P04->P05: same size/angle/subject and the camera moved only 0 cm
+  5 automatic correction(s) / note(s)
+  (0.3 s)
+
+[7 render + pixel/post-render QC + audio sync]
+  bundle 2.5 s
+  repetition variant P01 MS -> MCU: nearest other-video shot 46/64 bits equal
+  repetition variant P10 MS -> MCU: nearest other-video shot 45/64 bits equal
+  pixel QC 98.0 s: 2 tone correction(s), 0 repetition warning(s)
+  music music_pulse: start 0.0 s into the 19.2 s bed (bed position 0 is already safe; longest uncovered quiet 0.21 s)
+  render 10%
+  render 30%
+  render 50%
+  render 70%
+  render 90%
+  measured during render: CPU avg 17.6% / peak 49.36% (12 threads), RAM used 6.35 -> peak 7.67 GB of 15.9 (+1.33), min free 8.22 GB, concurrency 2
+  render 101.6 s (0.30x realtime), 1080x1920, 30.46 s, silences 0, peak -0.9 dB, audio sync error 0 ms (r=0.967), longest still 18 f
+  (206.4 s)
+
+  hook history 14 -> 15; re-running this story would pick "character_intro" (repetition avoided: true)
+
+status: rendered; total 206.8 s; stages {"1 voice (Chatterbox, approved Noa settings)":0,"2 transcription (faster-whisper small.en)":0,"3 script analysis + word alignment":0,"4 automatic storyboard + M1 validation":0,"5 full-length automatic staging (M4)":0,"5b camera selection (V5.1, rule-based)":0,"6 hook selection + camera safety + framing/continuity/sign/occlusion QC":0.3,"7 render + pixel/post-render QC + audio sync":206.4}
+report: D:\noa-animation-engine-28sec\noa-v5-storyboard\out\v55-lost-puppy-en-20261130-050916\report.json
+
+=== summary ===
+en: OK

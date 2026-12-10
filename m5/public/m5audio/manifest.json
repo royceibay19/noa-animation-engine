@@ -1,0 +1,109 @@
+{
+  "license": "CC0-1.0",
+  "author": "Noa V5 project (procedurally synthesized by m5/audio/music.mjs)",
+  "sampleRate": 44100,
+  "bpm": 100,
+  "sounds": {
+    "music_tense": {
+      "files": [
+        "music_tense.wav"
+      ],
+      "loop": true,
+      "license": "CC0-1.0"
+    },
+    "music_pulse": {
+      "files": [
+        "music_pulse.wav"
+      ],
+      "loop": true,
+      "license": "CC0-1.0"
+    },
+    "music_suspense": {
+      "files": [
+        "music_suspense.wav"
+      ],
+      "loop": true,
+      "license": "CC0-1.0"
+    },
+    "impact": {
+      "files": [
+        "impact_0.wav"
+      ],
+      "loop": false,
+      "license": "CC0-1.0"
+    },
+    "riser": {
+      "files": [
+        "riser_0.wav"
+      ],
+      "loop": false,
+      "license": "CC0-1.0"
+    },
+    "hit": {
+      "files": [
+        "hit_0.wav"
+      ],
+      "loop": false,
+      "license": "CC0-1.0"
+    },
+    "rewind": {
+      "files": [
+        "rewind_0.wav"
+      ],
+      "loop": false,
+      "license": "CC0-1.0"
+    },
+    "whoosh": {
+      "files": [
+        "whoosh_0.wav",
+        "whoosh_1.wav"
+      ],
+      "loop": false,
+      "license": "CC0-1.0"
+    },
+    "pop": {
+      "files": [
+        "pop_0.wav",
+        "pop_1.wav"
+      ],
+      "loop": false,
+      "license": "CC0-1.0"
+    },
+    "tick": {
+      "files": [
+        "tick_0.wav",
+        "tick_1.wav"
+      ],
+      "loop": false,
+      "license": "CC0-1.0"
+    },
+    "click": {
+      "files": [
+        "click_0.wav"
+      ],
+      "loop": false,
+      "license": "CC0-1.0"
+    },
+    "bell": {
+      "files": [
+        "bell_0.wav"
+      ],
+      "loop": false,
+      "license": "CC0-1.0"
+    },
+    "amb_room": {
+      "files": [
+        "amb_room_0.wav"
+      ],
+      "loop": true,
+      "license": "CC0-1.0"
+    },
+    "amb_office": {
+      "files": [
+        "amb_office_0.wav"
+      ],
+      "loop": true,
+      "license": "CC0-1.0"
+    }
+  }
+}

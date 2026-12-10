@@ -1,0 +1,11 @@
+const fs = require('fs');
+function patch(f, list) { let s = fs.readFileSync(f, 'utf8'); for (const [a, b, all] of list) { const n = s.split(a).length - 1; if (n < 1 || (!all && n !== 1)) throw Error(f + ' miss(' + n + '): ' + a.slice(0, 90)); s = all ? s.split(a).join(b) : s.replace(a, b); } fs.writeFileSync(f, s); }
+patch('v58-phase4d/rig/planner4d.ts', [
+  ["function foregroundCover(cam: Cam, set: string, subjectDepth: number): {cover: number; by: Record<string, number>} {\n  const occ = ((OCCLUDERS[set] ?? []) as Box[]).filter(bx => ![0, 1, 2].every(i => Math.abs(cam.look[i] - bx.c[i]) <= bx.s[i] / 2 + .16));",
+   "function foregroundCover(cam: Cam, set: string, subjectDepth: number, ignore: Set<string> = new Set()): {cover: number; by: Record<string, number>} {\n  const occ = ((OCCLUDERS[set] ?? []) as Box[]).filter(bx => !ignore.has(bx.name));"],
+  ["/** 3C.2 foregroundCover with one rule: a solid that SUPPORTS the subject (it touches the look-at point: the table under a ledger, the bench under the bills)\n *  is not \"foreground\". Everything else that stands between camera and subject counts exactly as before. */",
+   "/** Surfaces (table / counter / bench tops) that a KEY prop rests on: the stage of the shot, not an obstruction. A table standing in front of a person (props are not above its footprint) still counts. */\nfunction supportNames(set: string, pts: {kind: string; key: boolean; p: V3}[]) {\n  const out = new Set<string>();\n  for (const bx of ((OCCLUDERS[set] ?? []) as Box[])) {if (bx.role !== 'surface') continue; const top = bx.c[1] + bx.s[1] / 2;\n    for (const q of pts) if (q.kind === 'prop' && q.key && Math.abs(q.p[0] - bx.c[0]) <= bx.s[0] / 2 + .1 && Math.abs(q.p[2] - bx.c[2]) <= bx.s[2] / 2 + .1 && q.p[1] >= top - .03 && q.p[1] <= top + .8) {out.add(bx.name); break;}}\n  return out;\n}\n/** 3C.2 foregroundCover (same 18x32 ray grid); `ignore` = supporting surfaces. */"],
+  ["  const fg = foregroundCover(cam, set, subjectDepth), inside = cameraInsideSolid(cam, set);", "  const fg = foregroundCover(cam, set, subjectDepth, supportNames(set, pts)), inside = cameraInsideSolid(cam, set);"],
+  ["const m = measure(set, cam, pts, d0 * sc); total++;", "const m = measure(set, cam, pts, Math.hypot(cam.look[0] - cam.pos[0], cam.look[1] - cam.pos[1], cam.look[2] - cam.pos[2])); total++;"],
+]);
+console.log('patched p4');

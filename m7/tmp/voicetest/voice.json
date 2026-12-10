@@ -1,0 +1,19 @@
+{
+  "settings": {
+    "exaggeration": 1.1,
+    "cfg_weight": 0.4,
+    "speed": 0.75
+  },
+  "profile": "..\\noa-engine\\noa-permanent-profile.json",
+  "chunks": [
+    "Why did Mia's street flood again this year? Every morning, Mia checks the calendar in her kitchen and counts the coins for rice.",
+    "Last month, she walked into the permits office with a form for a new drainage canal.",
+    "The clerk stamped her form, then slid an envelope across the counter and waited. Mia did not pay.",
+    "The clerk put her form in a drawer, and nobody called her back. When the rain came, the floodwater rose to her doorstep in one night.",
+    "At the riverbank, a sign still says the canal is coming soon. Mia is fictional, but the waiting is real for many families.",
+    "Would you have paid the fee?"
+  ],
+  "seed": 1234,
+  "sampleRate": 24000,
+  "sha256": "e6ab8622b0289b68064e7bbed0d4738af93e609994618c581cab2c449d95afe5"
+}

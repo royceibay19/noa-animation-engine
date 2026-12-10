@@ -1,0 +1,70 @@
+{
+  "cast": [
+    {
+      "role": "lito",
+      "character": "mang-tonyo",
+      "version": 1,
+      "source": "manual",
+      "why": "--cast lito=mang-tonyo"
+    },
+    {
+      "role": "noa",
+      "character": "noa",
+      "version": 1,
+      "source": "planner",
+      "why": "narrator"
+    }
+  ],
+  "wardrobe": [],
+  "profiles": {
+    "mang-tonyo": {
+      "id": "mang-tonyo",
+      "name": "Mang Tonyo",
+      "builtin": false,
+      "version": 1,
+      "profile": {
+        "age": "adult",
+        "build": "heavy",
+        "stature": "average",
+        "head": "round",
+        "eyes": "round",
+        "outfit": {
+          "style": "work-vest"
+        },
+        "accessories": [
+          "hard-hat"
+        ],
+        "role": "worker",
+        "kind": "custom",
+        "presentation": "male",
+        "skin": "deep",
+        "hair": {
+          "style": "bald",
+          "color": "black"
+        }
+      },
+      "approved": true,
+      "approval": {
+        "at": "2026-11-29T10:15:42.292Z",
+        "by": "project owner (instructed in Claude Code, 2026-11-29)"
+      },
+      "sha256": "c747fc7838be7a46c49d88de11328508211e6c8786f86b6eb319bb4dcac4ca84"
+    },
+    "noa": {
+      "id": "noa",
+      "name": "Noa",
+      "builtin": true,
+      "version": 1,
+      "profile": {
+        "kind": "noa-original",
+        "role": null
+      },
+      "approved": true,
+      "approval": {
+        "at": "2026-11-26T00:00:00.000Z",
+        "by": "V4 approved design (v4.2.1)"
+      },
+      "sha256": "4c66823d47780680a70cf8f1f375dee07f305a3871a420521771985614295f9e"
+    }
+  }
+}

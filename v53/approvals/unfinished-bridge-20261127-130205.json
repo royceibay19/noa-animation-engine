@@ -1,0 +1,15 @@
+{
+  "topic": "Unfinished bridge",
+  "lang": "en",
+  "approvedAt": "2026-11-27T13:02:05.870Z",
+  "scripts": {
+    "en": {
+      "file": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\v52\\input\\unfinished-bridge.en.txt",
+      "sha256": "4293b24f499e4024645cd797e5933f0d227a17b1ef175b5b8c2bf9b9aac1359c"
+    }
+  },
+  "tlStrings": {
+    "status": "needs-approval"
+  },
+  "parityWarnings": []
+}

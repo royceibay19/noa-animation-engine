@@ -1,0 +1,11 @@
+{
+  "about": "Test set for M1. Scripts and narration timings were COPIED from noa-engine/out/<run>/ (V4 renders made before M1). No voice was generated in M1.",
+  "stories": [
+    {"id": "vote-selling", "script": "stories/vote-selling.txt", "timing": "timing/vote-selling.speech.json", "from": "noa-engine/out/vote-selling-1795645186684"},
+    {"id": "good-people-corrupt", "script": "stories/good-people-corrupt.txt", "timing": "timing/good-people-corrupt.speech.json", "from": "noa-engine/out/good-people-corrupt-1795650510542"},
+    {"id": "zero-corruption", "script": "stories/zero-corruption.txt", "timing": "timing/zero-corruption.speech.json", "from": "noa-engine/out/zero-corruption-1795634928118"},
+    {"id": "flood-story", "script": "stories/flood-story.txt", "timing": "timing/flood-story.speech.json", "from": "noa-engine/out/flood-story-1795637538330"},
+    {"id": "lonely", "script": "stories/lonely.txt", "timing": "timing/lonely.speech.json", "from": "noa-engine/out/my-story-1795635595088 (my-story.txt)"},
+    {"id": "TEST-loss-aversion", "script": "stories/TEST-loss-aversion.txt", "timing": null, "from": "new labelled test script (no narration; estimated timing)"}
+  ]
+}

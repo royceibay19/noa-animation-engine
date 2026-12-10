@@ -1,0 +1,6 @@
+const fs = require('fs');
+const f = 'v58-phase4d/tools/make-scene4d.cjs'; let s = fs.readFileSync(f, 'utf8');
+function once(a, b) { if (s.split(a).length !== 2) throw Error('miss: ' + a.slice(0, 80)); s = s.replace(a, b); }
+// 1. the 4C renderer reads story.cam4c; the 4D story carries cam4d -> rename in the derived source (otherwise every planned camera is silently ignored)
+once("fs.mkdirSync(dst, { recursive: true });", "s = s.replace(/cam4c/g, 'cam4d').replace(/camAt4c/g, 'camAt4d');\n// 2. daytime sky: LightingSystem re-attaches its own background colour on every render; a layout effect that runs after it wins\ns = once(s, \"import {PerspectiveCamera} from 'three';\", \"import {PerspectiveCamera, Color, Fog} from 'three';\");\ns = once(s, '{skyDay && <><color attach=\"background\" args={[SKY]} /><fog attach=\"fog\" args={[SKY, 14, 40]} /></>}', '<SkyOverride on={skyDay} color={SKY} />');\ns += `\nfunction SkyOverride({on, color}: {on: boolean; color: string}) {\n  const {scene} = useThree();\n  React.useLayoutEffect(() => {if (on) {scene.background = new Color(color); scene.fog = new Fog(color, 14, 40);}});\n  return null;\n}\n`;\nfs.mkdirSync(dst, { recursive: true });");
+fs.writeFileSync(f, s); console.log('patched make-scene4d');

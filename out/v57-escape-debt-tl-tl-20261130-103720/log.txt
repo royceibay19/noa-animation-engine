@@ -1,0 +1,137 @@
+V5.7.0 production [tl] env=v54 quality=standard narrator=visible: D:\noa-animation-engine-28sec\noa-v5-storyboard\escape-debt-tl.txt
+  128 words, 13 sentences -> D:\noa-animation-engine-28sec\noa-v5-storyboard\out\v57-escape-debt-tl-tl-20261130-103720
+
+[1 voice (Chatterbox, approved Noa settings)]
+{"detected": "tl", "detectedProbability": 0.996, "requested": "tl", "requestedProbability": 0.996, "ok": true}
+  recording D:\noa-animation-engine-28sec\noa-v5-storyboard\escape-debt-tl.wav (sha256 b5bd946b01556dcd...) passed the tl language check
+  (7.4 s)
+
+[2 transcription (faster-whisper medium, language tl)]
+words: 131 duration: 58.7 detected: tl (1.00)
+
+  (40.8 s)
+
+[3 script analysis + word alignment]
+  storyboard planned from the approved English script (13 sentences); timing from the Tagalog narration
+  13 sentences; 96.9% of script words matched the transcript; audio 58.75 s
+  (0 s)
+
+[4 automatic storyboard + M1 validation]
+  animals: no animal words in this script - no animals (nothing is added)
+  casting: casting pool (selection.json): dr-reyes, mang-tonyo, officer-dela-cruz
+  cast lito = Mang Tonyo (mang-tonyo v1) <- manual: --cast lito=mang-tonyo
+  cast noa = Noa (noa v1) <- planner: narrator
+  17 shots, locations mind_space, family_kitchen, gov_office, sari_sari_store, cast lito=mang-tonyo, noa=noa
+  validator: ok, 11 warning(s)
+  (0 s)
+
+[5 full-length automatic staging (M4)]
+  5 scene run(s), 14 performed actions, 8 automatic adjustment(s)
+  world run2 (gov_office/office_floor): extra1 (james): clerk at a back desk at (-1.6, -1.55)
+  world run2 (gov_office/office_floor): extra2 (emma): clerk at a back desk at (2, -1.55)
+  world run3 (sari_sari_store/default): extra1 (mia): vendor behind the counter at (0, -1.28)
+  environment: v54, quality standard, seed 2869580607; run0 mind_space/default [legacy set]; run1 family_kitchen/table (0 extras, 0 vehicles); run2 gov_office/office_floor (2 extras, 0 vehicles); run3 sari_sari_store/default (1 extras, 0 vehicles); run4 mind_space/default [legacy set]
+  ground: run3: raised floor - lito +0.12 m
+  animals: none
+  (0 s)
+
+[5b camera selection (V5.1, rule-based)]
+  mode auto
+  P01 4.8 s: dolly-in@1 dir 1 <- score 0.88: +0.70 hook: controlled dolly-in; +0.10 storyboard asked for "push-in" | next: hold 0.3, dolly-out 0.08
+  P02 2.9 s: pan@0.6 dir -1 <- score 0.58: +0.50 establishing a new location | next: crane 0.48, hold 0.4
+  P03 1.9 s: hold <- score 0.65: +0.20 short shot; +0.15 previous two shots moved | next: crane 0.36, truck 0.06
+  P04 3.7 s: truck@0.6 dir 1 <- score 0.98: +0.80 walking: truck with the movement; +0.10 storyboard asked for "track" | next: hold 0.3, dolly-out 0.08
+  P05 5.2 s: dolly-in@0.69 dir 1 <- score 0.48: +0.40 emotional beat: slow dolly-in | next: crane 0.48, pan 0.43
+  P06 2.6 s: hold <- score 0.45: +0.15 previous two shots moved | next: dolly-out 0.11, dolly-in -0.04
+  P07 3.8 s: hold <- score 0.3: base preference | next: dolly-out 0.08, pan 0.08
+  P08 1.9 s: hold <- score 0.6: +0.20 short shot; +0.10 storyboard asked for "static" | next: dolly-out 0.08, truck 0.08
+  P09 6.2 s: tilt@0.6 dir 1 <- score 0.58: +0.50 object / sign reveal | next: pan 0.38, hold 0.3
+  P10 3.4 s: hold <- score 0.4: +0.10 storyboard asked for "static" | next: dolly-out 0.23, dolly-in 0.08
+  P11 2.4 s: dolly-in@0.69 dir 1 <- score 0.58: +0.40 emotional beat: slow dolly-in; +0.10 storyboard asked for "push-in" | next: hold 0.3, dolly-out 0.23
+  P12 3.4 s: hold <- score 0.3: base preference | next: dolly-out 0.23, truck 0.18
+  P13 3.6 s: tilt@0.6 dir 1 <- score 0.58: +0.50 object / sign reveal | next: pan 0.38, hold 0.3
+  P14 4.3 s: hold <- score 0.4: +0.10 storyboard asked for "static" | next: dolly-out 0.08, truck 0.08
+  P15 2.5 s: pan@0.66 dir -1 <- score 0.58: +0.50 establishing a new location | next: hold 0.3, dolly-in 0.18
+  P16 2.2 s: tilt@0.6 dir 1 <- score 0.43: +0.50 object / sign reveal; -0.15 used in the last 3 shots | next: hold 0.4, dolly-in 0.18
+  P17 3.9 s: hold <- score 0.85: +0.30 ending; +0.15 previous two shots moved; +0.10 storyboard asked for "static" | next: dolly-out 0.26, crane 0.26
+  (0 s)
+
+[6 hook selection + camera safety + framing/continuity/sign/occlusion QC]
+  camera P01: dolly-in@1 -> dolly-in@1 (accepted)
+  camera P02: pan@0.6 -> pan@0.6 (accepted)
+  camera P03: hold@0.45 -> hold (hold)
+  camera P04: truck@0.6 -> truck@0.6 (accepted)
+  camera P05: dolly-in@0.69 -> dolly-in@0.69 (accepted)
+  camera P06: hold@0.69 -> hold (hold)
+  camera P07: hold@0.6 -> hold (hold)
+  camera P08: hold@0.45 -> hold (hold)
+  camera P09: tilt@0.6 -> tilt@0.36 (reduced: intensity 0.6 -> 0.36: framing cost 64.0 > hold 0.0 (set-edge))
+  camera P10: hold@0.6 -> hold (hold)
+  camera P11: dolly-in@0.69 -> dolly-in@0.69 (accepted)
+  camera P12: hold@0.69 -> hold (hold)
+  camera P13: tilt@0.6 -> tilt@0.36 (reduced: intensity 0.6 -> 0.36: framing cost 38.0 > hold 0.0 (set-edge))
+  camera P14: hold@0.6 -> hold (hold)
+  camera P15: pan@0.66 -> pan@0.66 (accepted)
+  camera P16: tilt@0.6 -> tilt@0.6 (accepted)
+  camera P17: hold@0.6 -> hold (hold)
+  hook: character_intro (score 0.9), 4.83 s; narration starts at 0.6 s; music music_tense
+  why: named character "Lito" | mood "curious" -> music_tense/music_pulse/music_suspense; least recently used: music_tense | opening line is already a hook (question/number): 0.6 s pre-roll | auto: end of the opening idea (first sentence end inside 3-9 s) = 4.83 s
+  comment CTA 56.9-61.6 s of 61.8 s; TheQuietWhy end card at 59.4 s
+  14 automatic correction(s) / note(s)
+  (30.6 s)
+
+[6a jump-cut variety (V5.6)]
+  (0 s)
+
+[6b visible narrator (V5.6)]
+    P05: inset top-left - no world position passed the full QC (widened camera x1.3/0.12: top edge of the store-back (3.1 m) visible: nothing is built above it)
+    P06: inset top-right - no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back)
+    P07: inset top-right - CU: the face fills the frame by design
+    P08: inset top-right - no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back)
+    P09: inset top-right - CU: the face fills the frame by design
+    P10: inset top-right - no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back)
+    P11: inset top-right - CU: the face fills the frame by design
+    P12: inset top-right - no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back)
+    P13: inset top-right - CU: the face fills the frame by design
+    P14: inset top-right - no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back)
+  P01 actor: Noa is the story actor of this shot: he speaks the narration himself
+  P02 world left: world position left of frame, face radius 0.062-0.062; 13 of 72 positions passed the quick checks, 1 validated | looks at lito (f155-199)
+  P03 world left [camera pull back x1.15, truck right 0.12 screen]: world position left of frame, camera pull back x1.15, truck right 0.12 screen, face radius 0.109-0.109; 1 of 136 positions passed the quick checks, 1 validated
+  P04 world right: world position right of frame, face radius 0.062-0.062; 6 of 72 positions passed the quick checks, 1 validated | looks at lito (f353-388)
+  P05 inset top-left: no world position passed the full QC (widened camera x1.3/0.12: top edge of the store-back (3.1 m) visible: nothing is built above it) -> inset top-left
+  P06 inset top-right: no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right
+  P07 inset top-right: CU: the face fills the frame by design -> inset top-right
+  P08 inset top-right: no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right
+  P09 inset top-right: CU: the face fills the frame by design -> inset top-right
+  P10 inset top-right: no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right
+  P11 inset top-right: CU: the face fills the frame by design -> inset top-right
+  P12 inset top-right: no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right
+  P13 inset top-right: CU: the face fills the frame by design -> inset top-right
+  P14 inset top-right: no world position passed the quick checks (most common: face hidden by wall store-side-1; stands behind lito; face hidden by wall store-back) -> inset top-right
+  P15 actor: Noa is the story actor of this shot: he speaks the narration himself
+  P16 actor: Noa is the story actor of this shot: he speaks the narration himself
+  P17 actor: Noa is the story actor of this shot: he speaks the narration himself
+  (0.3 s)
+
+[7 render + pixel/post-render QC + audio sync]
+  bundle 2.5 s
+  repetition variant P12 MCU -> MS: nearest other shot 56/64 bits equal
+  repetition variant P10 MCU -> MS: nearest other shot 58/64 bits equal
+  repetition variant P10 MCU -> CU: nearest other shot 54/64 bits equal
+  repetition variant P13 CU -> MCU: nearest other shot 40/64 bits equal
+  pixel QC 277.5 s: 4 tone correction(s), 0 repetition warning(s)
+  music music_tense: start 0.5 s into the 19.2 s bed (start 0 leaves 0.45 s of uncovered quiet bed at 4.75 s -> bed starts 0.5 s in; longest uncovered quiet 0.2 s)
+  narrator QC 126.2 s: visible in 1763/1763 narrated frames (100%: world 255, actor 404, inset 1104); lip sync 0/1331 frames off; pixel check 39/39 sampled frames visible
+  render 10%
+  render 30%
+  render 50%
+  render 70%
+  render 90%
+  measured during render: CPU avg 17.8% / peak 37.2% (12 threads), RAM used 7.47 -> peak 9.36 GB of 15.9 (+1.89), min free 6.54 GB, concurrency 2
+  render 208.7 s (0.30x realtime), 1080x1920, 61.82 s, silences 0, peak -2.5 dB, audio sync error 0 ms (r=0.868), longest still 21 f
+  (622 s)
+
+  hook history 0 -> 1; re-running this story would pick "flashforward" (repetition avoided: true)
+
+status: rendered; total 701.3 s; stages {"1 voice (Chatterbox, approved Noa settings)":7.4,"2 transcription (faster-whisper medium, language tl)":40.8,"3 script analysis + word alignment":0,"4 automatic storyboard + M1 validation":0,"5 full-length automatic staging (M4)":0,"5b camera selection (V5.1, rule-based)":0,"6 hook selection + camera safety + framing/continuity/sign/occlusion QC":30.6,"6a jump-cut variety (V5.6)":0,"6b visible narrator (V5.6)":0.3,"7 render + pixel/post-render QC + audio sync":622}
+report: D:\noa-animation-engine-28sec\noa-v5-storyboard\out\v57-escape-debt-tl-tl-20261130-103720\report.json

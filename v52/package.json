@@ -1,0 +1,6 @@
+{
+  "name": "noa-v52-bilingual",
+  "private": true,
+  "type": "module",
+  "description": "V5.2: bilingual (English / Tagalog) production on top of V5.1. Pure .ts modules run natively in Node."
+}

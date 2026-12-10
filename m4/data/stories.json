@@ -1,0 +1,5466 @@
+[
+ {
+  "id": "vote-selling",
+  "fps": 30,
+  "durationInFrames": 293,
+  "narration": {
+   "file": "narration/vote-selling.wav",
+   "source": "noa-engine/out/vote-selling-1795645186684/narration.wav",
+   "sha256": "2ab87e4b58dd6c952ff42f47c07af33fa27ddc4b88203e499f19eb40e4f2073e",
+   "endFrame": 269,
+   "lastSentence": 2
+  },
+  "words": [
+   {
+    "text": "Would",
+    "start": 0,
+    "end": 0.4,
+    "s": 0,
+    "i": 0
+   },
+   {
+    "text": "you",
+    "start": 0.4,
+    "end": 0.58,
+    "s": 0,
+    "i": 1
+   },
+   {
+    "text": "sell",
+    "start": 0.58,
+    "end": 0.8,
+    "s": 0,
+    "i": 2
+   },
+   {
+    "text": "your",
+    "start": 0.8,
+    "end": 0.98,
+    "s": 0,
+    "i": 3
+   },
+   {
+    "text": "future",
+    "start": 0.98,
+    "end": 1.28,
+    "s": 0,
+    "i": 4
+   },
+   {
+    "text": "for",
+    "start": 1.28,
+    "end": 1.5,
+    "s": 0,
+    "i": 5
+   },
+   {
+    "text": "five",
+    "start": 1.5,
+    "end": 1.98,
+    "s": 0,
+    "i": 6
+   },
+   {
+    "text": "hundred",
+    "start": 1.5,
+    "end": 1.98,
+    "s": 0,
+    "i": 7
+   },
+   {
+    "text": "pesos?",
+    "start": 1.98,
+    "end": 2.46,
+    "s": 0,
+    "i": 8
+   },
+   {
+    "text": "For",
+    "start": 2.84,
+    "end": 2.96,
+    "s": 1,
+    "i": 0
+   },
+   {
+    "text": "some",
+    "start": 2.96,
+    "end": 3.18,
+    "s": 1,
+    "i": 1
+   },
+   {
+    "text": "people,",
+    "start": 3.18,
+    "end": 3.5,
+    "s": 1,
+    "i": 2
+   },
+   {
+    "text": "that",
+    "start": 3.64,
+    "end": 3.84,
+    "s": 1,
+    "i": 3
+   },
+   {
+    "text": "money",
+    "start": 3.84,
+    "end": 4.06,
+    "s": 1,
+    "i": 4
+   },
+   {
+    "text": "means",
+    "start": 4.06,
+    "end": 4.36,
+    "s": 1,
+    "i": 5
+   },
+   {
+    "text": "food",
+    "start": 4.36,
+    "end": 4.6,
+    "s": 1,
+    "i": 6
+   },
+   {
+    "text": "on",
+    "start": 4.6,
+    "end": 4.76,
+    "s": 1,
+    "i": 7
+   },
+   {
+    "text": "the",
+    "start": 4.76,
+    "end": 4.86,
+    "s": 1,
+    "i": 8
+   },
+   {
+    "text": "table.",
+    "start": 4.86,
+    "end": 5.14,
+    "s": 1,
+    "i": 9
+   },
+   {
+    "text": "When",
+    "start": 5.46,
+    "end": 5.66,
+    "s": 2,
+    "i": 0
+   },
+   {
+    "text": "survival",
+    "start": 5.66,
+    "end": 5.96,
+    "s": 2,
+    "i": 1
+   },
+   {
+    "text": "becomes",
+    "start": 5.96,
+    "end": 6.38,
+    "s": 2,
+    "i": 2
+   },
+   {
+    "text": "urgent,",
+    "start": 6.38,
+    "end": 6.76,
+    "s": 2,
+    "i": 3
+   },
+   {
+    "text": "tomorrow",
+    "start": 6.96,
+    "end": 7.2,
+    "s": 2,
+    "i": 4
+   },
+   {
+    "text": "can",
+    "start": 7.2,
+    "end": 7.46,
+    "s": 2,
+    "i": 5
+   },
+   {
+    "text": "feel",
+    "start": 7.46,
+    "end": 7.66,
+    "s": 2,
+    "i": 6
+   },
+   {
+    "text": "less",
+    "start": 7.66,
+    "end": 7.88,
+    "s": 2,
+    "i": 7
+   },
+   {
+    "text": "important",
+    "start": 7.88,
+    "end": 8.2,
+    "s": 2,
+    "i": 8
+   },
+   {
+    "text": "than",
+    "start": 8.2,
+    "end": 8.42,
+    "s": 2,
+    "i": 9
+   },
+   {
+    "text": "today.",
+    "start": 8.42,
+    "end": 8.78,
+    "s": 2,
+    "i": 10
+   }
+  ],
+  "cast": [
+   {
+    "role": "noa",
+    "character": "noa",
+    "wardrobe": "approved default"
+   },
+   {
+    "role": "voter",
+    "character": "noa",
+    "wardrobe": "approved default",
+    "notes": "M2: Noa plays the voter - only Noa has a pose/expression/hand rig in V4"
+   },
+   {
+    "role": "mother",
+    "character": "mia",
+    "wardrobe": "house dress"
+   },
+   {
+    "role": "child",
+    "character": "emma",
+    "wardrobe": "school uniform",
+    "standIn": true,
+    "notes": "no child design exists; emma is the shortest approved adult"
+   },
+   {
+    "role": "vote_buyer",
+    "character": "alex",
+    "wardrobe": "campaign shirt, sling bag"
+   },
+   {
+    "role": "driver",
+    "character": "sam",
+    "wardrobe": "jeepney driver towel on shoulder"
+   }
+  ],
+  "shots": [
+   {
+    "id": "V01",
+    "anchor": {
+     "sentence": 0,
+     "word": 0
+    },
+    "purpose": "hook",
+    "beat": {
+     "emotion": "shocked",
+     "intensity": 0.8,
+     "note": "temptation arrives at the door"
+    },
+    "meaning": {
+     "summary": "An envelope of cash is pushed toward the voter - the question made literal",
+     "claim": "question",
+     "polarity": "question"
+    },
+    "location": {
+     "id": "barangay_street",
+     "layout": "doorstep",
+     "timeOfDay": "night",
+     "weather": "clear",
+     "reason": "vote buying happens door to door on election eve"
+    },
+    "cast": [
+     {
+      "role": "vote_buyer",
+      "position": "left"
+     },
+     {
+      "role": "voter",
+      "position": "right"
+     }
+    ],
+    "props": [
+     {
+      "id": "envelope",
+      "holder": "vote_buyer",
+      "state": "open, peso bills visible"
+     }
+    ],
+    "actions": [
+     {
+      "actor": "vote_buyer",
+      "verb": "offer",
+      "target": "envelope",
+      "to": "voter",
+      "start": 0,
+      "end": 0.6
+     },
+     {
+      "actor": "voter",
+      "verb": "look",
+      "start": 0.3,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "CU",
+     "angle": "eye",
+     "move": "push-in",
+     "subject": "envelope",
+     "screenPos": "center"
+    },
+    "lighting": "dramatic",
+    "sound": [
+     {
+      "id": "sfx_paper",
+      "type": "sfx",
+      "cue": "envelope slide"
+     },
+     {
+      "id": "amb_night_street",
+      "type": "ambience"
+     }
+    ],
+    "transitionIn": "cut",
+    "overlay": {
+     "text": "₱500?",
+     "style": "kinetic-title"
+    },
+    "hook": {
+     "event": "Cash envelope thrust toward the lens in the first frames",
+     "why": "Shows the dilemma before the narration finishes the question"
+    },
+    "startFrame": 0,
+    "endFrame": 38
+   },
+   {
+    "id": "V02",
+    "anchor": {
+     "sentence": 0,
+     "word": 5
+    },
+    "purpose": "hook",
+    "beat": {
+     "emotion": "fear",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "summary": "The voter hesitates, glancing back into his house",
+     "claim": "question",
+     "polarity": "question"
+    },
+    "location": {
+     "id": "barangay_street",
+     "layout": "doorstep",
+     "timeOfDay": "night",
+     "weather": "clear",
+     "reason": "continuous action at the door"
+    },
+    "cast": [
+     {
+      "role": "voter",
+      "position": "center"
+     },
+     {
+      "role": "vote_buyer",
+      "position": "offscreen"
+     }
+    ],
+    "props": [
+     {
+      "id": "envelope",
+      "holder": "vote_buyer",
+      "state": "still offered"
+     }
+    ],
+    "actions": [
+     {
+      "actor": "voter",
+      "verb": "hesitate",
+      "start": 0,
+      "end": 0.7
+     },
+     {
+      "actor": "voter",
+      "verb": "turn",
+      "start": 0.6,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "MCU",
+     "angle": "low",
+     "move": "static",
+     "subject": "voter",
+     "screenPos": "right-third"
+    },
+    "lighting": "dramatic",
+    "sound": [
+     {
+      "id": "amb_night_street",
+      "type": "ambience"
+     }
+    ],
+    "transitionIn": "cut",
+    "startFrame": 38,
+    "endFrame": 85
+   },
+   {
+    "id": "V03",
+    "anchor": {
+     "sentence": 1,
+     "word": 0
+    },
+    "purpose": "setup",
+    "beat": {
+     "emotion": "sad",
+     "intensity": 0.5
+    },
+    "meaning": {
+     "summary": "Inside: the last scoop of rice for a waiting family",
+     "claim": "statement",
+     "polarity": "neutral"
+    },
+    "location": {
+     "id": "family_kitchen",
+     "layout": "table",
+     "timeOfDay": "night",
+     "weather": "clear",
+     "reason": "what he glanced back at - why the money matters"
+    },
+    "cast": [
+     {
+      "role": "mother",
+      "position": "offscreen"
+     },
+     {
+      "role": "child",
+      "position": "left"
+     }
+    ],
+    "props": [
+     {
+      "id": "rice_container",
+      "holder": null,
+      "state": "almost empty"
+     }
+    ],
+    "actions": [
+     {
+      "actor": "mother",
+      "verb": "serve-food",
+      "target": "rice_container",
+      "start": 0,
+      "end": 0.7
+     },
+     {
+      "actor": "child",
+      "verb": "look-up",
+      "start": 0.5,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "high",
+     "move": "pull-out",
+     "subject": "table",
+     "screenPos": "center"
+    },
+    "lighting": "warm",
+    "sound": [
+     {
+      "id": "sfx_spoon_scrape",
+      "type": "sfx"
+     }
+    ],
+    "transitionIn": "cut",
+    "startFrame": 85,
+    "endFrame": 164
+   },
+   {
+    "id": "V04",
+    "anchor": {
+     "sentence": 2,
+     "word": 0
+    },
+    "purpose": "explain",
+    "beat": {
+     "emotion": "fear",
+     "intensity": 0.5
+    },
+    "meaning": {
+     "summary": "The voter counts too few coins on the table",
+     "claim": "statement",
+     "polarity": "negative",
+     "negationHandling": "'less important' is set up by showing today's need (coins) dominating the frame"
+    },
+    "location": {
+     "id": "family_kitchen",
+     "layout": "table",
+     "timeOfDay": "night",
+     "weather": "clear",
+     "reason": "same evening, he comes back inside"
+    },
+    "cast": [
+     {
+      "role": "voter",
+      "position": "center"
+     }
+    ],
+    "props": [
+     {
+      "id": "coin",
+      "holder": null,
+      "state": "three coins"
+     }
+    ],
+    "actions": [
+     {
+      "actor": "voter",
+      "verb": "count-money",
+      "target": "coin",
+      "start": 0,
+      "end": 0.9
+     }
+    ],
+    "camera": {
+     "size": "INSERT",
+     "angle": "high",
+     "move": "static",
+     "subject": "coins",
+     "screenPos": "center"
+    },
+    "lighting": "cool",
+    "sound": [
+     {
+      "id": "sfx_coins",
+      "type": "sfx"
+     }
+    ],
+    "transitionIn": "cut",
+    "startFrame": 164,
+    "endFrame": 209
+   },
+   {
+    "id": "V05",
+    "anchor": {
+     "sentence": 2,
+     "word": 4
+    },
+    "purpose": "explain",
+    "beat": {
+     "emotion": "sad",
+     "intensity": 0.5
+    },
+    "meaning": {
+     "summary": "He turns the wall calendar - election day circled - face down",
+     "claim": "statement",
+     "polarity": "negative",
+     "negationHandling": "'tomorrow feels less important' = he literally turns the future (calendar) away"
+    },
+    "location": {
+     "id": "family_kitchen",
+     "layout": "table",
+     "timeOfDay": "night",
+     "weather": "clear",
+     "reason": "continuity: same room, new angle"
+    },
+    "cast": [
+     {
+      "role": "voter",
+      "position": "left"
+     }
+    ],
+    "props": [
+     {
+      "id": "wall_calendar",
+      "holder": null,
+      "state": "election day circled"
+     }
+    ],
+    "actions": [
+     {
+      "actor": "voter",
+      "verb": "turn-object",
+      "target": "wall_calendar",
+      "start": 0.2,
+      "end": 0.7
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "eye",
+     "move": "track",
+     "subject": "voter",
+     "screenPos": "left-third"
+    },
+    "lighting": "cool",
+    "sound": [],
+    "transitionIn": "cut",
+    "startFrame": 209,
+    "endFrame": 293
+   }
+  ],
+  "runs": [
+   {
+    "key": "run0",
+    "location": "barangay_street/doorstep",
+    "set": "barangay_street",
+    "lightingEnv": "street",
+    "timeOfDay": "night",
+    "from": 0,
+    "to": 85,
+    "scene": {
+     "fps": 30,
+     "frames": 85,
+     "actors": [
+      {
+       "id": "vote_buyer",
+       "character": "alex",
+       "scale": 0.8,
+       "height": 1,
+       "seed": 84138,
+       "path": [
+        {
+         "f": 0,
+         "x": -0.62,
+         "z": 0.78
+        }
+       ],
+       "emotions": [
+        {
+         "f": 0,
+         "e": "neutral"
+        },
+        {
+         "f": 0,
+         "e": "shocked"
+        }
+       ],
+       "actions": [
+        {
+         "start": 0,
+         "end": 23,
+         "type": "offer",
+         "to": "voter",
+         "hand": "R"
+        }
+       ],
+       "surface": "concrete",
+       "present": [
+        0,
+        85
+       ],
+       "yaw": [
+        {
+         "f": 0,
+         "v": 0
+        },
+        {
+         "f": -6,
+         "v": 0
+        },
+        {
+         "f": 4,
+         "v": 0.35
+        },
+        {
+         "f": 23,
+         "v": 0.35
+        },
+        {
+         "f": 33,
+         "v": 0
+        }
+       ]
+      },
+      {
+       "id": "voter",
+       "character": "noa",
+       "scale": 0.8,
+       "height": 1,
+       "seed": 33139,
+       "path": [
+        {
+         "f": 0,
+         "x": 0.3,
+         "z": 0.45
+        }
+       ],
+       "emotions": [
+        {
+         "f": 0,
+         "e": "neutral"
+        },
+        {
+         "f": 11,
+         "e": "shocked"
+        },
+        {
+         "f": 38,
+         "e": "fear"
+        },
+        {
+         "f": 66,
+         "e": "fear"
+        }
+       ],
+       "actions": [
+        {
+         "start": 11,
+         "end": 38,
+         "type": "look",
+         "target": "vote_buyer"
+        },
+        {
+         "start": 38,
+         "end": 71,
+         "type": "hesitate",
+         "target": "envelope",
+         "hand": "L"
+        },
+        {
+         "start": 66,
+         "end": 85,
+         "type": "look",
+         "target": [
+          0.3,
+          1.2,
+          -2.5
+         ]
+        }
+       ],
+       "surface": "concrete",
+       "present": [
+        0,
+        85
+       ],
+       "yaw": [
+        {
+         "f": 0,
+         "v": 0
+        },
+        {
+         "f": 5,
+         "v": 0
+        },
+        {
+         "f": 15,
+         "v": -0.35
+        },
+        {
+         "f": 38,
+         "v": -0.35
+        },
+        {
+         "f": 48,
+         "v": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "id": "envelope",
+       "kind": "paper",
+       "rest": [
+        -0.62,
+        0.8,
+        1.08
+       ],
+       "holdOffset": [
+        0,
+        0.02,
+        0.03
+       ],
+       "carry": "chest",
+       "heldBy": {
+        "actor": "vote_buyer",
+        "hand": "R"
+       }
+      }
+     ]
+    },
+    "ambience": [
+     {
+      "id": "amb_night",
+      "gain": 0.32
+     }
+    ],
+    "subjects": {
+     "V01": {
+      "mix": [
+       "prop:envelope",
+       "head:voter",
+       0.3
+      ]
+     },
+     "V02": "head:voter"
+    },
+    "panFrom": {},
+    "visuals": [
+     {
+      "id": "envelope",
+      "visual": "envelope",
+      "state": "open, peso bills visible"
+     }
+    ],
+    "visualEvents": []
+   },
+   {
+    "key": "run1",
+    "location": "family_kitchen/table",
+    "set": "family_kitchen",
+    "lightingEnv": "street",
+    "timeOfDay": "night",
+    "from": 85,
+    "to": 293,
+    "scene": {
+     "fps": 30,
+     "frames": 293,
+     "actors": [
+      {
+       "id": "mother",
+       "character": "mia",
+       "scale": 0.8,
+       "height": 0.9,
+       "seed": 28107,
+       "path": [
+        {
+         "f": 85,
+         "x": 0.95,
+         "z": -0.98
+        },
+        {
+         "f": 85,
+         "x": 0.95,
+         "z": -0.98
+        },
+        {
+         "f": 109,
+         "x": 0.5,
+         "z": -0.98
+        }
+       ],
+       "emotions": [
+        {
+         "f": 85,
+         "e": "neutral"
+        },
+        {
+         "f": 85,
+         "e": "sad"
+        }
+       ],
+       "actions": [
+        {
+         "type": "grab",
+         "prop": "ladle",
+         "hand": "L",
+         "hold": "chest",
+         "start": 86,
+         "end": 110
+        },
+        {
+         "type": "move",
+         "at": [
+          0.6399999999999999,
+          0.9450000000000001,
+          -0.63
+         ],
+         "hand": "L",
+         "cue": "rice_pour",
+         "start": 110,
+         "end": 132
+        },
+        {
+         "type": "move",
+         "at": [
+          0.3799999999999999,
+          0.925,
+          -0.63
+         ],
+         "hand": "L",
+         "cue": "plate_clink",
+         "start": 132,
+         "end": 154
+        },
+        {
+         "type": "place",
+         "prop": "ladle",
+         "at": [
+          0.5099999999999999,
+          0.785,
+          -0.63
+         ],
+         "hand": "L",
+         "start": 154,
+         "end": 174
+        }
+       ],
+       "surface": "floor",
+       "present": [
+        85,
+        164
+       ]
+      },
+      {
+       "id": "child",
+       "character": "emma",
+       "scale": 0.62,
+       "height": 0.85,
+       "seed": 65733,
+       "path": [
+        {
+         "f": 85,
+         "x": -1.05,
+         "z": -0.3
+        }
+       ],
+       "emotions": [
+        {
+         "f": 85,
+         "e": "neutral"
+        },
+        {
+         "f": 125,
+         "e": "sad"
+        }
+       ],
+       "actions": [
+        {
+         "start": 125,
+         "end": 164,
+         "type": "look",
+         "target": "mother"
+        }
+       ],
+       "surface": "floor",
+       "present": [
+        85,
+        164
+       ],
+       "sitting": {
+        "seatY": 0.34875
+       },
+       "yaw": [
+        {
+         "f": 85,
+         "v": 0
+        },
+        {
+         "f": 119,
+         "v": 0
+        },
+        {
+         "f": 129,
+         "v": 0.35
+        },
+        {
+         "f": 164,
+         "v": 0.35
+        },
+        {
+         "f": 174,
+         "v": 0
+        }
+       ]
+      },
+      {
+       "id": "voter",
+       "character": "noa",
+       "scale": 0.8,
+       "height": 1,
+       "seed": 33139,
+       "path": [
+        {
+         "f": 85,
+         "x": -0.15,
+         "z": -0.98
+        },
+        {
+         "f": 209,
+         "x": -0.15,
+         "z": -0.98
+        },
+        {
+         "f": 238,
+         "x": -0.2,
+         "z": -1.76
+        }
+       ],
+       "emotions": [
+        {
+         "f": 85,
+         "e": "neutral"
+        },
+        {
+         "f": 164,
+         "e": "fear"
+        },
+        {
+         "f": 226,
+         "e": "sad"
+        }
+       ],
+       "actions": [
+        {
+         "start": 164,
+         "end": 205,
+         "type": "count",
+         "item": "coin",
+         "count": 4,
+         "coins": [
+          "coin_1",
+          "coin_2",
+          "coin_3",
+          "coin_4"
+         ],
+         "stackAt": [
+          -0.09,
+          0.785,
+          -0.65
+         ],
+         "hand": "R"
+        },
+        {
+         "start": 238,
+         "end": 280,
+         "type": "flip",
+         "prop": "wall_calendar",
+         "hand": "L"
+        }
+       ],
+       "surface": "floor",
+       "present": [
+        164,
+        293
+       ]
+      }
+     ],
+     "props": [
+      {
+       "id": "rice_container",
+       "kind": "utensil",
+       "rest": [
+        0.6399999999999999,
+        0.785,
+        -0.63
+       ],
+       "holdOffset": [
+        0,
+        -0.1,
+        0.03
+       ],
+       "carry": "none"
+      },
+      {
+       "id": "wall_calendar",
+       "kind": "paper",
+       "rest": [
+        -0.55,
+        1.22,
+        -2.13
+       ],
+       "holdOffset": [
+        0,
+        0,
+        0
+       ],
+       "carry": "none"
+      },
+      {
+       "id": "ladle",
+       "kind": "utensil",
+       "rest": [
+        0.5099999999999999,
+        0.785,
+        -0.63
+       ],
+       "holdOffset": [
+        0,
+        -0.05,
+        0.03
+       ],
+       "carry": "chest"
+      },
+      {
+       "id": "plate",
+       "kind": "plate",
+       "rest": [
+        0.3799999999999999,
+        0.785,
+        -0.63
+       ],
+       "holdOffset": [
+        0,
+        -0.03,
+        0.03
+       ],
+       "carry": "chest"
+      },
+      {
+       "id": "coin_1",
+       "kind": "coin",
+       "rest": [
+        0.07,
+        0.785,
+        -0.63
+       ],
+       "holdOffset": [
+        0,
+        -0.01,
+        0.02
+       ],
+       "carry": "none"
+      },
+      {
+       "id": "coin_2",
+       "kind": "coin",
+       "rest": [
+        0.13,
+        0.785,
+        -0.63
+       ],
+       "holdOffset": [
+        0,
+        -0.01,
+        0.02
+       ],
+       "carry": "none"
+      },
+      {
+       "id": "coin_3",
+       "kind": "coin",
+       "rest": [
+        0.07,
+        0.785,
+        -0.69
+       ],
+       "holdOffset": [
+        0,
+        -0.01,
+        0.02
+       ],
+       "carry": "none"
+      },
+      {
+       "id": "coin_4",
+       "kind": "coin",
+       "rest": [
+        0.13,
+        0.785,
+        -0.69
+       ],
+       "holdOffset": [
+        0,
+        -0.01,
+        0.02
+       ],
+       "carry": "none"
+      }
+     ]
+    },
+    "ambience": [
+     {
+      "id": "amb_kitchen",
+      "gain": 0.35
+     }
+    ],
+    "subjects": {
+     "V03": [
+      0.05,
+      0.86,
+      -0.5
+     ],
+     "V04": [
+      0.1,
+      0.8150000000000001,
+      -0.6599999999999999
+     ],
+     "V05": "head:voter"
+    },
+    "panFrom": {},
+    "visuals": [
+     {
+      "id": "rice_container",
+      "visual": "rice_container",
+      "state": "almost empty"
+     },
+     {
+      "id": "wall_calendar",
+      "visual": "wall_calendar",
+      "state": "election day circled"
+     },
+     {
+      "id": "ladle",
+      "visual": "ladle"
+     },
+     {
+      "id": "plate",
+      "visual": "plate"
+     },
+     {
+      "id": "coin_1",
+      "visual": "coin"
+     },
+     {
+      "id": "coin_2",
+      "visual": "coin"
+     },
+     {
+      "id": "coin_3",
+      "visual": "coin"
+     },
+     {
+      "id": "coin_4",
+      "visual": "coin"
+     }
+    ],
+    "visualEvents": [
+     {
+      "prop": "rice_container",
+      "f": 119,
+      "key": "fill",
+      "to": 0.15,
+      "ramp": 6
+     },
+     {
+      "prop": "plate",
+      "f": 142,
+      "key": "rice",
+      "to": 1,
+      "ramp": 8
+     },
+     {
+      "prop": "wall_calendar",
+      "f": 257,
+      "key": "flip",
+      "to": 1,
+      "ramp": 14
+     }
+    ]
+   }
+  ],
+  "report": {
+   "unsupported": [],
+   "unmappedVerbs": [],
+   "placeholders": [],
+   "adjustments": [
+    "mother walks 0.45 m to serve (f85-109)",
+    "voter walks 0.78 m to turn wall_calendar (f209-238)"
+   ]
+  },
+  "sentences": [
+   {
+    "id": 0,
+    "text": "Would you sell your future for five hundred pesos?",
+    "words": [
+     "Would",
+     "you",
+     "sell",
+     "your",
+     "future",
+     "for",
+     "five",
+     "hundred",
+     "pesos?"
+    ],
+    "claimHint": "question",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 1,
+    "text": "For some people, that money means food on the table.",
+    "words": [
+     "For",
+     "some",
+     "people,",
+     "that",
+     "money",
+     "means",
+     "food",
+     "on",
+     "the",
+     "table."
+    ],
+    "claimHint": "statement",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 2,
+    "text": "When survival becomes urgent, tomorrow can feel less important than today.",
+    "words": [
+     "When",
+     "survival",
+     "becomes",
+     "urgent,",
+     "tomorrow",
+     "can",
+     "feel",
+     "less",
+     "important",
+     "than",
+     "today."
+    ],
+    "claimHint": "statement",
+    "negations": [
+     {
+      "cue": "less"
+     }
+    ],
+    "mustQualify": null
+   },
+   {
+    "id": 3,
+    "text": "Psychologists call this present bias.",
+    "words": [
+     "Psychologists",
+     "call",
+     "this",
+     "present",
+     "bias."
+    ],
+    "claimHint": "concept",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 4,
+    "text": "But after the money runs out, the problems may remain.",
+    "words": [
+     "But",
+     "after",
+     "the",
+     "money",
+     "runs",
+     "out,",
+     "the",
+     "problems",
+     "may",
+     "remain."
+    ],
+    "claimHint": "statement",
+    "negations": [
+     {
+      "cue": "runs"
+     }
+    ],
+    "mustQualify": null
+   },
+   {
+    "id": 5,
+    "text": "Damaged roads.",
+    "words": [
+     "Damaged",
+     "roads."
+    ],
+    "claimHint": "statement",
+    "negations": [
+     {
+      "cue": "Damaged"
+     }
+    ],
+    "mustQualify": null
+   },
+   {
+    "id": 6,
+    "text": "Poorly equipped hospitals.",
+    "words": [
+     "Poorly",
+     "equipped",
+     "hospitals."
+    ],
+    "claimHint": "statement",
+    "negations": [
+     {
+      "cue": "Poorly"
+     }
+    ],
+    "mustQualify": null
+   },
+   {
+    "id": 7,
+    "text": "Children without enough school supplies.",
+    "words": [
+     "Children",
+     "without",
+     "enough",
+     "school",
+     "supplies."
+    ],
+    "claimHint": "statement",
+    "negations": [
+     {
+      "cue": "without"
+     }
+    ],
+    "mustQualify": null
+   },
+   {
+    "id": 8,
+    "text": "Poverty can make people vulnerable to vote-buying.",
+    "words": [
+     "Poverty",
+     "can",
+     "make",
+     "people",
+     "vulnerable",
+     "to",
+     "vote-buying."
+    ],
+    "claimHint": "statement",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 9,
+    "text": "Imagine a future where nobody has to choose between feeding their family and protecting their vote.",
+    "words": [
+     "Imagine",
+     "a",
+     "future",
+     "where",
+     "nobody",
+     "has",
+     "to",
+     "choose",
+     "between",
+     "feeding",
+     "their",
+     "family",
+     "and",
+     "protecting",
+     "their",
+     "vote."
+    ],
+    "claimHint": "hypothetical",
+    "negations": [
+     {
+      "cue": "nobody"
+     }
+    ],
+    "mustQualify": null
+   },
+   {
+    "id": 10,
+    "text": "A vote is more than a piece of paper.",
+    "words": [
+     "A",
+     "vote",
+     "is",
+     "more",
+     "than",
+     "a",
+     "piece",
+     "of",
+     "paper."
+    ],
+    "claimHint": "hypothetical?",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 11,
+    "text": "It's a voice.",
+    "words": [
+     "It's",
+     "a",
+     "voice."
+    ],
+    "claimHint": "hypothetical?",
+    "negations": [],
+    "mustQualify": null
+   }
+  ],
+  "names": [],
+  "planShots": [
+   {
+    "id": "V01",
+    "beat": {
+     "emotion": "shocked",
+     "intensity": 0.8,
+     "note": "temptation arrives at the door"
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "overlay": {
+     "text": "₱500?"
+    },
+    "location": {
+     "id": "barangay_street",
+     "layout": "doorstep",
+     "timeOfDay": "night",
+     "weather": "clear",
+     "reason": "vote buying happens door to door on election eve"
+    },
+    "actions": [
+     {
+      "actor": "vote_buyer",
+      "verb": "offer",
+      "target": "envelope",
+      "to": "voter",
+      "start": 0,
+      "end": 0.6
+     },
+     {
+      "actor": "voter",
+      "verb": "look",
+      "start": 0.3,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "CU",
+     "angle": "eye",
+     "move": "push-in",
+     "subject": "envelope",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "V02",
+    "beat": {
+     "emotion": "fear",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "barangay_street",
+     "layout": "doorstep",
+     "timeOfDay": "night",
+     "weather": "clear",
+     "reason": "continuous action at the door"
+    },
+    "actions": [
+     {
+      "actor": "voter",
+      "verb": "hesitate",
+      "start": 0,
+      "end": 0.7
+     },
+     {
+      "actor": "voter",
+      "verb": "turn",
+      "start": 0.6,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "MCU",
+     "angle": "low",
+     "move": "static",
+     "subject": "voter",
+     "screenPos": "right-third"
+    }
+   },
+   {
+    "id": "V03",
+    "beat": {
+     "emotion": "sad",
+     "intensity": 0.5
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "family_kitchen",
+     "layout": "table",
+     "timeOfDay": "night",
+     "weather": "clear",
+     "reason": "what he glanced back at - why the money matters"
+    },
+    "actions": [
+     {
+      "actor": "mother",
+      "verb": "serve-food",
+      "target": "rice_container",
+      "start": 0,
+      "end": 0.7
+     },
+     {
+      "actor": "child",
+      "verb": "look-up",
+      "start": 0.5,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "high",
+     "move": "pull-out",
+     "subject": "table",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "V04",
+    "beat": {
+     "emotion": "fear",
+     "intensity": 0.5
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "family_kitchen",
+     "layout": "table",
+     "timeOfDay": "night",
+     "weather": "clear",
+     "reason": "same evening, he comes back inside"
+    },
+    "actions": [
+     {
+      "actor": "voter",
+      "verb": "count-money",
+      "target": "coin",
+      "start": 0,
+      "end": 0.9
+     }
+    ],
+    "camera": {
+     "size": "INSERT",
+     "angle": "high",
+     "move": "static",
+     "subject": "coins",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "V05",
+    "beat": {
+     "emotion": "sad",
+     "intensity": 0.5
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "family_kitchen",
+     "layout": "table",
+     "timeOfDay": "night",
+     "weather": "clear",
+     "reason": "continuity: same room, new angle"
+    },
+    "actions": [
+     {
+      "actor": "voter",
+      "verb": "turn-object",
+      "target": "wall_calendar",
+      "start": 0.2,
+      "end": 0.7
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "eye",
+     "move": "track",
+     "subject": "voter",
+     "screenPos": "left-third"
+    }
+   },
+   {
+    "id": "V06",
+    "beat": {
+     "emotion": "curious",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "overlay": {
+     "text": "PRESENT BIAS"
+    },
+    "location": {
+     "id": "mind_space",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "a named concept needs an explainer space, separate from the family story"
+    },
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "point",
+      "target": "balance_scale",
+      "start": 0,
+      "end": 0.4
+     },
+     {
+      "actor": "noa",
+      "verb": "talk",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "eye",
+     "move": "orbit",
+     "subject": "balance_scale",
+     "screenPos": "right-third"
+    }
+   },
+   {
+    "id": "V07",
+    "beat": {
+     "emotion": "sad",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "barangay_street",
+     "layout": "pothole_road",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "back in his street after the election"
+    },
+    "actions": [
+     {
+      "actor": "voter",
+      "verb": "search-pockets",
+      "target": "wallet",
+      "start": 0,
+      "end": 0.8
+     }
+    ],
+    "camera": {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "static",
+     "subject": "wallet",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "V08",
+    "beat": {
+     "emotion": "sad",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "barangay_street",
+     "layout": "pothole_road",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "continuous with V07"
+    },
+    "actions": [
+     {
+      "actor": "voter",
+      "verb": "walk",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "high",
+     "move": "pull-out",
+     "subject": "street",
+     "screenPos": "right-third"
+    }
+   },
+   {
+    "id": "V09",
+    "beat": {
+     "emotion": "shocked",
+     "intensity": 0.5
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "barangay_street",
+     "layout": "pothole_road",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "same road, the damage in action"
+    },
+    "actions": [
+     {
+      "actor": "driver",
+      "verb": "drive",
+      "target": "vehicle_jeepney",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "INSERT",
+     "angle": "low",
+     "move": "static",
+     "subject": "wheel",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "V10",
+    "beat": {
+     "emotion": "sad",
+     "intensity": 0.7
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "hospital_ward",
+     "layout": "corridor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "the family's consequence: they need care"
+    },
+    "actions": [
+     {
+      "actor": "mother",
+      "verb": "sit",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "actor": "child",
+      "verb": "slump",
+      "start": 0,
+      "end": 0.5
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "eye",
+     "move": "track",
+     "subject": "corridor",
+     "screenPos": "left-third"
+    }
+   },
+   {
+    "id": "V11",
+    "beat": {
+     "emotion": "sad",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "classroom",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "the child's school day"
+    },
+    "actions": [
+     {
+      "actor": "child",
+      "verb": "tear-paper",
+      "target": "book",
+      "start": 0.1,
+      "end": 0.6
+     }
+    ],
+    "camera": {
+     "size": "MCU",
+     "angle": "high",
+     "move": "push-in",
+     "subject": "child",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "V12",
+    "beat": {
+     "emotion": "determined",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "barangay_street",
+     "layout": "doorstep",
+     "timeOfDay": "night",
+     "weather": "clear",
+     "reason": "the cycle returns to where it started"
+    },
+    "actions": [
+     {
+      "actor": "vote_buyer",
+      "verb": "walk",
+      "start": 0,
+      "end": 0.6
+     },
+     {
+      "actor": "vote_buyer",
+      "verb": "knock",
+      "start": 0.6,
+      "end": 0.9
+     }
+    ],
+    "camera": {
+     "size": "EWS",
+     "angle": "high",
+     "move": "reveal",
+     "subject": "street",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "V13",
+    "beat": {
+     "emotion": "hopeful",
+     "intensity": 0.7
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "overlay": {
+     "text": "IMAGINE"
+    },
+    "location": {
+     "id": "family_kitchen",
+     "layout": "table",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "mirror of V03 so the change is readable"
+    },
+    "actions": [
+     {
+      "actor": "mother",
+      "verb": "serve-food",
+      "target": "rice_container",
+      "start": 0,
+      "end": 0.6
+     },
+     {
+      "actor": "child",
+      "verb": "smile",
+      "start": 0.4,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "high",
+     "move": "push-in",
+     "subject": "table",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "V14",
+    "beat": {
+     "emotion": "hopeful",
+     "intensity": 0.7
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "family_kitchen",
+     "layout": "table",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "same imagined morning"
+    },
+    "actions": [
+     {
+      "actor": "voter",
+      "verb": "pocket",
+      "target": "voter_id",
+      "start": 0.1,
+      "end": 0.6
+     }
+    ],
+    "camera": {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "static",
+     "subject": "voter",
+     "screenPos": "right-third"
+    }
+   },
+   {
+    "id": "V15",
+    "beat": {
+     "emotion": "determined",
+     "intensity": 0.8
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "polling_precinct",
+     "layout": "ballot_table",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "where the vote is actually cast"
+    },
+    "actions": [
+     {
+      "actor": "voter",
+      "verb": "cast-vote",
+      "target": "ballot_box",
+      "start": 0.2,
+      "end": 0.7,
+      "effect": {
+       "prop": "ballot",
+       "holder": null,
+       "state": "in ballot box"
+      }
+     }
+    ],
+    "camera": {
+     "size": "INSERT",
+     "angle": "low",
+     "move": "push-in",
+     "subject": "ballot",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "V16",
+    "beat": {
+     "emotion": "determined",
+     "intensity": 0.9
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "overlay": {
+     "text": "IT'S A VOICE."
+    },
+    "location": {
+     "id": "polling_precinct",
+     "layout": "ballot_table",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "close on the same location; host sign-off"
+    },
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "raise-hand",
+      "start": 0,
+      "end": 0.5
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "low",
+     "move": "pull-out",
+     "subject": "noa",
+     "screenPos": "center"
+    }
+   }
+  ]
+ },
+ {
+  "id": "flood-story",
+  "fps": 30,
+  "durationInFrames": 245,
+  "narration": {
+   "file": "narration/flood-story.wav",
+   "source": "noa-engine/out/flood-story-1795637538330/narration.wav",
+   "sha256": "690312e93303bbfba4b285a21e4fc94a0569a9dbee2ebd74733288b1cdfc03ef",
+   "endFrame": 221,
+   "lastSentence": 2
+  },
+  "words": [
+   {
+    "text": "Billions",
+    "start": 0,
+    "end": 0.54,
+    "s": 0,
+    "i": 0
+   },
+   {
+    "text": "were",
+    "start": 0.54,
+    "end": 0.68,
+    "s": 0,
+    "i": 1
+   },
+   {
+    "text": "spent",
+    "start": 0.68,
+    "end": 0.88,
+    "s": 0,
+    "i": 2
+   },
+   {
+    "text": "on",
+    "start": 0.88,
+    "end": 1.08,
+    "s": 0,
+    "i": 3
+   },
+   {
+    "text": "flood",
+    "start": 1.08,
+    "end": 1.26,
+    "s": 0,
+    "i": 4
+   },
+   {
+    "text": "control.",
+    "start": 1.26,
+    "end": 1.68,
+    "s": 0,
+    "i": 5
+   },
+   {
+    "text": "So",
+    "start": 2.1,
+    "end": 2.22,
+    "s": 1,
+    "i": 0
+   },
+   {
+    "text": "why",
+    "start": 2.22,
+    "end": 2.52,
+    "s": 1,
+    "i": 1
+   },
+   {
+    "text": "is",
+    "start": 2.52,
+    "end": 2.7,
+    "s": 1,
+    "i": 2
+   },
+   {
+    "text": "Noa",
+    "start": 2.7,
+    "end": 2.9,
+    "s": 1,
+    "i": 3
+   },
+   {
+    "text": "still",
+    "start": 2.9,
+    "end": 3.16,
+    "s": 1,
+    "i": 4
+   },
+   {
+    "text": "wading",
+    "start": 3.16,
+    "end": 3.38,
+    "s": 1,
+    "i": 5
+   },
+   {
+    "text": "through",
+    "start": 3.38,
+    "end": 3.58,
+    "s": 1,
+    "i": 6
+   },
+   {
+    "text": "floodwater?",
+    "start": 3.58,
+    "end": 4.08,
+    "s": 1,
+    "i": 7
+   },
+   {
+    "text": "The",
+    "start": 4.36,
+    "end": 4.5,
+    "s": 2,
+    "i": 0
+   },
+   {
+    "text": "sign",
+    "start": 4.5,
+    "end": 4.78,
+    "s": 2,
+    "i": 1
+   },
+   {
+    "text": "says",
+    "start": 4.78,
+    "end": 4.98,
+    "s": 2,
+    "i": 2
+   },
+   {
+    "text": "completed,",
+    "start": 4.98,
+    "end": 5.34,
+    "s": 2,
+    "i": 3
+   },
+   {
+    "text": "but",
+    "start": 5.52,
+    "end": 5.58,
+    "s": 2,
+    "i": 4
+   },
+   {
+    "text": "the",
+    "start": 5.58,
+    "end": 5.7,
+    "s": 2,
+    "i": 5
+   },
+   {
+    "text": "project",
+    "start": 5.7,
+    "end": 5.96,
+    "s": 2,
+    "i": 6
+   },
+   {
+    "text": "was",
+    "start": 5.96,
+    "end": 6.16,
+    "s": 2,
+    "i": 7
+   },
+   {
+    "text": "allegedly",
+    "start": 6.16,
+    "end": 6.54,
+    "s": 2,
+    "i": 8
+   },
+   {
+    "text": "never",
+    "start": 6.54,
+    "end": 6.84,
+    "s": 2,
+    "i": 9
+   },
+   {
+    "text": "built.",
+    "start": 6.84,
+    "end": 7.18,
+    "s": 2,
+    "i": 10
+   }
+  ],
+  "cast": [
+   {
+    "role": "noa",
+    "character": "noa",
+    "wardrobe": "rain jacket, rolled trousers"
+   },
+   {
+    "role": "resident",
+    "character": "mia",
+    "wardrobe": "rain boots, umbrella"
+   },
+   {
+    "role": "poster_crew",
+    "character": "alex",
+    "wardrobe": "campaign shirt"
+   }
+  ],
+  "shots": [
+   {
+    "id": "F01",
+    "anchor": {
+     "sentence": 0,
+     "word": 0
+    },
+    "purpose": "hook",
+    "beat": {
+     "emotion": "worried",
+     "intensity": 0.8
+    },
+    "meaning": {
+     "summary": "Push past a FLOOD CONTROL billboard down to Noa wading waist-deep beneath it",
+     "claim": "factual",
+     "polarity": "contrast",
+     "sourceNeeded": true,
+     "qualifier": "budget figure to be sourced on screen"
+    },
+    "location": {
+     "id": "flooded_street",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "flood",
+     "reason": "the money's promise and the flood in one frame"
+    },
+    "cast": [
+     {
+      "role": "noa",
+      "position": "center"
+     }
+    ],
+    "props": [
+     {
+      "id": "billboard",
+      "holder": null,
+      "state": "FLOOD CONTROL - ₱ BILLIONS"
+     },
+     {
+      "id": "bag",
+      "holder": "noa",
+      "state": "held over head"
+     }
+    ],
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "wade",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "high",
+     "move": "reveal",
+     "subject": "billboard",
+     "screenPos": "center"
+    },
+    "lighting": "storm",
+    "sound": [
+     {
+      "id": "rain",
+      "type": "ambience"
+     },
+     {
+      "id": "sfx_water_slosh",
+      "type": "sfx"
+     }
+    ],
+    "transitionIn": "cut",
+    "overlay": {
+     "text": "BILLIONS SPENT (source)",
+     "style": "label"
+    },
+    "hook": {
+     "event": "Camera drops from a billboard promise to Noa wading below it",
+     "why": "Contradiction is visible before the narration asks the question"
+    },
+    "startFrame": 0,
+    "endFrame": 63
+   },
+   {
+    "id": "F02",
+    "anchor": {
+     "sentence": 1,
+     "word": 0
+    },
+    "purpose": "setup",
+    "beat": {
+     "emotion": "fear",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "summary": "Close on Noa pushing through brown water, bag over head",
+     "claim": "question",
+     "polarity": "question"
+    },
+    "location": {
+     "id": "flooded_street",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "flood",
+     "reason": "continuous"
+    },
+    "cast": [
+     {
+      "role": "noa",
+      "position": "left"
+     }
+    ],
+    "props": [
+     {
+      "id": "bag",
+      "holder": "noa"
+     }
+    ],
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "wade",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "MCU",
+     "angle": "low",
+     "move": "track",
+     "subject": "noa",
+     "screenPos": "left-third"
+    },
+    "lighting": "storm",
+    "sound": [
+     {
+      "id": "sfx_water_slosh",
+      "type": "sfx"
+     }
+    ],
+    "transitionIn": "cut",
+    "startFrame": 63,
+    "endFrame": 131
+   },
+   {
+    "id": "F03",
+    "anchor": {
+     "sentence": 2,
+     "word": 0
+    },
+    "purpose": "evidence",
+    "beat": {
+     "emotion": "curious",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "summary": "At the riverbank Noa reads the signboard: PROJECT COMPLETED",
+     "claim": "factual",
+     "polarity": "contrast",
+     "sourceNeeded": true,
+     "qualifier": "allegedly",
+     "negationHandling": "the sign's claim is shown first, then contradicted by the empty bank in F04"
+    },
+    "location": {
+     "id": "riverbank",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "rain",
+     "reason": "where the project was supposed to be"
+    },
+    "cast": [
+     {
+      "role": "noa",
+      "position": "left"
+     }
+    ],
+    "props": [
+     {
+      "id": "signboard_blank",
+      "holder": null,
+      "state": "PROJECT COMPLETED"
+     },
+     {
+      "id": "bag",
+      "holder": "noa"
+     }
+    ],
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "inspect",
+      "target": "signboard_blank",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "low",
+     "move": "push-in",
+     "subject": "signboard_blank",
+     "screenPos": "right-third"
+    },
+    "lighting": "cool",
+    "sound": [
+     {
+      "id": "rain",
+      "type": "ambience"
+     }
+    ],
+    "transitionIn": "fade",
+    "continuity": {
+     "changes": [
+      "moves upstream to the riverbank"
+     ]
+    },
+    "startFrame": 131,
+    "endFrame": 166
+   },
+   {
+    "id": "F04",
+    "anchor": {
+     "sentence": 2,
+     "word": 4
+    },
+    "purpose": "evidence",
+    "beat": {
+     "emotion": "shocked",
+     "intensity": 0.8
+    },
+    "meaning": {
+     "summary": "Pan off the sign to the bank: bare survey stakes, no barrier wall",
+     "claim": "factual",
+     "polarity": "negative",
+     "sourceNeeded": true,
+     "qualifier": "allegedly",
+     "negationHandling": "'never built' = an empty bank with only stakes; no structure is ever shown"
+    },
+    "location": {
+     "id": "riverbank",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "rain",
+     "reason": "continuous"
+    },
+    "cast": [
+     {
+      "role": "noa",
+      "position": "background"
+     }
+    ],
+    "props": [
+     {
+      "id": "survey_stakes",
+      "holder": null
+     },
+     {
+      "id": "bag",
+      "holder": "noa"
+     }
+    ],
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "turn",
+      "start": 0,
+      "end": 0.4
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "eye",
+     "move": "pan",
+     "subject": "riverbank",
+     "screenPos": "center"
+    },
+    "lighting": "cool",
+    "sound": [
+     {
+      "id": "rain",
+      "type": "ambience"
+     }
+    ],
+    "transitionIn": "cut",
+    "overlay": {
+     "text": "ALLEGEDLY NEVER BUILT",
+     "style": "label"
+    },
+    "startFrame": 166,
+    "endFrame": 245
+   }
+  ],
+  "runs": [
+   {
+    "key": "run0",
+    "location": "flooded_street/default",
+    "set": "flooded_street",
+    "lightingEnv": "flood",
+    "timeOfDay": "day",
+    "waterY": 0.35,
+    "from": 0,
+    "to": 131,
+    "scene": {
+     "fps": 30,
+     "frames": 131,
+     "actors": [
+      {
+       "id": "noa",
+       "character": "noa",
+       "scale": 0.8,
+       "height": 1,
+       "seed": 89871,
+       "path": [
+        {
+         "f": 0,
+         "x": -0.12,
+         "z": -0.7
+        },
+        {
+         "f": 0,
+         "x": -0.12,
+         "z": -0.7
+        },
+        {
+         "f": 63,
+         "x": 0.18219081872947984,
+         "z": 0.19538020364290332
+        },
+        {
+         "f": 63,
+         "x": 0.1821908187294799,
+         "z": 0.19538020364290354
+        },
+        {
+         "f": 131,
+         "x": 0.42000000000000004,
+         "z": 0.9000000000000001
+        }
+       ],
+       "emotions": [
+        {
+         "f": 0,
+         "e": "neutral"
+        },
+        {
+         "f": 0,
+         "e": "worried"
+        },
+        {
+         "f": 63,
+         "e": "fear"
+        }
+       ],
+       "actions": [
+        {
+         "type": "holdHigh",
+         "prop": "bag",
+         "start": -12,
+         "end": 141
+        }
+       ],
+       "surface": "water",
+       "present": [
+        0,
+        131
+       ]
+      }
+     ],
+     "props": [
+      {
+       "id": "billboard",
+       "kind": "sign",
+       "rest": [
+        0,
+        4.75,
+        -7.6
+       ],
+       "holdOffset": [
+        0,
+        0,
+        0
+       ],
+       "carry": "none"
+      },
+      {
+       "id": "bag",
+       "kind": "bag",
+       "rest": [
+        -0.12,
+        0.8,
+        -0.39999999999999997
+       ],
+       "holdOffset": [
+        0,
+        -0.03,
+        0.03
+       ],
+       "carry": "side",
+       "heldBy": {
+        "actor": "noa",
+        "hand": "R"
+       }
+      }
+     ]
+    },
+    "ambience": [
+     {
+      "id": "rain",
+      "gain": 0.24
+     }
+    ],
+    "subjects": {
+     "F01": "prop:billboard",
+     "F02": "head:noa"
+    },
+    "panFrom": {},
+    "visuals": [
+     {
+      "id": "billboard",
+      "visual": "billboard",
+      "text": "FLOOD CONTROL - ₱ BILLIONS",
+      "state": "FLOOD CONTROL - ₱ BILLIONS"
+     },
+     {
+      "id": "bag",
+      "visual": "paper_bag",
+      "state": "held over head"
+     }
+    ],
+    "visualEvents": []
+   },
+   {
+    "key": "run1",
+    "location": "riverbank/default",
+    "set": "riverbank",
+    "lightingEnv": "riverbank",
+    "timeOfDay": "day",
+    "from": 131,
+    "to": 245,
+    "scene": {
+     "fps": 30,
+     "frames": 245,
+     "actors": [
+      {
+       "id": "noa",
+       "character": "noa",
+       "scale": 0.8,
+       "height": 1,
+       "seed": 89871,
+       "path": [
+        {
+         "f": 131,
+         "x": 0.15,
+         "z": 0.05
+        }
+       ],
+       "emotions": [
+        {
+         "f": 131,
+         "e": "neutral"
+        },
+        {
+         "f": 131,
+         "e": "curious"
+        },
+        {
+         "f": 166,
+         "e": "shocked"
+        }
+       ],
+       "actions": [
+        {
+         "start": 131,
+         "end": 166,
+         "type": "point",
+         "target": [
+          0.95,
+          1.35,
+          -0.153
+         ],
+         "hand": "R"
+        },
+        {
+         "type": "look",
+         "target": [
+          0.95,
+          1.35,
+          -0.153
+         ],
+         "start": 131,
+         "end": 166
+        },
+        {
+         "start": 166,
+         "end": 198,
+         "type": "look",
+         "target": [
+          -1.35,
+          0.72,
+          -1.1
+         ]
+        }
+       ],
+       "surface": "mud",
+       "present": [
+        131,
+        245
+       ]
+      }
+     ],
+     "props": [
+      {
+       "id": "signboard_blank",
+       "kind": "sign",
+       "rest": [
+        0.95,
+        1.35,
+        -0.153
+       ],
+       "holdOffset": [
+        0,
+        0,
+        0
+       ],
+       "carry": "none"
+      },
+      {
+       "id": "bag",
+       "kind": "bag",
+       "rest": [
+        0.15,
+        0.8,
+        0.35
+       ],
+       "holdOffset": [
+        0,
+        -0.03,
+        0.03
+       ],
+       "carry": "side",
+       "heldBy": {
+        "actor": "noa",
+        "hand": "R"
+       }
+      },
+      {
+       "id": "survey_stakes",
+       "kind": "wood",
+       "rest": [
+        -0.31,
+        0.05,
+        -0.96
+       ],
+       "holdOffset": [
+        0,
+        0,
+        0
+       ],
+       "carry": "none"
+      }
+     ]
+    },
+    "ambience": [
+     {
+      "id": "rain",
+      "gain": 0.2
+     }
+    ],
+    "subjects": {
+     "F03": {
+      "mix": [
+       "head:noa",
+       "prop:signboard_blank",
+       0.68
+      ]
+     },
+     "F04": [
+      -1.35,
+      0.72,
+      -1.1
+     ]
+    },
+    "panFrom": {
+     "F04": {
+      "mix": [
+       "head:noa",
+       "prop:signboard_blank",
+       0.68
+      ]
+     }
+    },
+    "visuals": [
+     {
+      "id": "signboard_blank",
+      "visual": "signboard",
+      "text": "PROJECT COMPLETED",
+      "state": "PROJECT COMPLETED"
+     },
+     {
+      "id": "bag",
+      "visual": "paper_bag"
+     },
+     {
+      "id": "survey_stakes",
+      "visual": "survey_stakes"
+     }
+    ],
+    "visualEvents": []
+   }
+  ],
+  "report": {
+   "unsupported": [],
+   "unmappedVerbs": [],
+   "placeholders": [],
+   "adjustments": []
+  },
+  "sentences": [
+   {
+    "id": 0,
+    "text": "Billions were spent on flood control.",
+    "words": [
+     "Billions",
+     "were",
+     "spent",
+     "on",
+     "flood",
+     "control."
+    ],
+    "claimHint": "factual",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 1,
+    "text": "So why is Noa still wading through floodwater?",
+    "words": [
+     "So",
+     "why",
+     "is",
+     "Noa",
+     "still",
+     "wading",
+     "through",
+     "floodwater?"
+    ],
+    "claimHint": "question",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 2,
+    "text": "The sign says completed, but the project was allegedly never built.",
+    "words": [
+     "The",
+     "sign",
+     "says",
+     "completed,",
+     "but",
+     "the",
+     "project",
+     "was",
+     "allegedly",
+     "never",
+     "built."
+    ],
+    "claimHint": "factual",
+    "negations": [
+     {
+      "cue": "never"
+     }
+    ],
+    "mustQualify": "allegedly"
+   },
+   {
+    "id": 3,
+    "text": "Corruption survives when the rewards are huge and the consequences are small.",
+    "words": [
+     "Corruption",
+     "survives",
+     "when",
+     "the",
+     "rewards",
+     "are",
+     "huge",
+     "and",
+     "the",
+     "consequences",
+     "are",
+     "small."
+    ],
+    "claimHint": "statement",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 4,
+    "text": "After so many broken promises, people stop expecting anything.",
+    "words": [
+     "After",
+     "so",
+     "many",
+     "broken",
+     "promises,",
+     "people",
+     "stop",
+     "expecting",
+     "anything."
+    ],
+    "claimHint": "statement",
+    "negations": [
+     {
+      "cue": "broken"
+     },
+     {
+      "cue": "stop"
+     }
+    ],
+    "mustQualify": null
+   },
+   {
+    "id": 5,
+    "text": "But giving up keeps the cycle alive.",
+    "words": [
+     "But",
+     "giving",
+     "up",
+     "keeps",
+     "the",
+     "cycle",
+     "alive."
+    ],
+    "claimHint": "statement",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 6,
+    "text": "Send this to someone who still believes things can change.",
+    "words": [
+     "Send",
+     "this",
+     "to",
+     "someone",
+     "who",
+     "still",
+     "believes",
+     "things",
+     "can",
+     "change."
+    ],
+    "claimHint": "cta",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 7,
+    "text": "Because next rainy season, we'll hear it again...",
+    "words": [
+     "Because",
+     "next",
+     "rainy",
+     "season,",
+     "we'll",
+     "hear",
+     "it",
+     "again..."
+    ],
+    "claimHint": "statement",
+    "negations": [],
+    "mustQualify": null
+   }
+  ],
+  "names": [
+   "Noa"
+  ],
+  "planShots": [
+   {
+    "id": "F01",
+    "beat": {
+     "emotion": "worried",
+     "intensity": 0.8
+    },
+    "meaning": {
+     "sourceNeeded": true
+    },
+    "overlay": {
+     "text": "BILLIONS SPENT (source)"
+    },
+    "location": {
+     "id": "flooded_street",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "flood",
+     "reason": "the money's promise and the flood in one frame"
+    },
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "wade",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "high",
+     "move": "reveal",
+     "subject": "billboard",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "F02",
+    "beat": {
+     "emotion": "fear",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "flooded_street",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "flood",
+     "reason": "continuous"
+    },
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "wade",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "MCU",
+     "angle": "low",
+     "move": "track",
+     "subject": "noa",
+     "screenPos": "left-third"
+    }
+   },
+   {
+    "id": "F03",
+    "beat": {
+     "emotion": "curious",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": true
+    },
+    "location": {
+     "id": "riverbank",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "rain",
+     "reason": "where the project was supposed to be"
+    },
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "inspect",
+      "target": "signboard_blank",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "low",
+     "move": "push-in",
+     "subject": "signboard_blank",
+     "screenPos": "right-third"
+    }
+   },
+   {
+    "id": "F04",
+    "beat": {
+     "emotion": "shocked",
+     "intensity": 0.8
+    },
+    "meaning": {
+     "sourceNeeded": true
+    },
+    "overlay": {
+     "text": "ALLEGEDLY NEVER BUILT"
+    },
+    "location": {
+     "id": "riverbank",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "rain",
+     "reason": "continuous"
+    },
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "turn",
+      "start": 0,
+      "end": 0.4
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "eye",
+     "move": "pan",
+     "subject": "riverbank",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "F05",
+    "beat": {
+     "emotion": "angry",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "mind_space",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "an argument, not an event - explainer space"
+    },
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "look-up",
+      "start": 0,
+      "end": 0.6
+     }
+    ],
+    "camera": {
+     "size": "EWS",
+     "angle": "low",
+     "move": "pull-out",
+     "subject": "money",
+     "screenPos": "left-third"
+    }
+   },
+   {
+    "id": "F06",
+    "beat": {
+     "emotion": "angry",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "mind_space",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "continuous"
+    },
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "hold",
+      "target": "fine_ticket",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "INSERT",
+     "angle": "eye",
+     "move": "push-in",
+     "subject": "fine_ticket",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "F07",
+    "beat": {
+     "emotion": "sad",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "flooded_street",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "flood",
+     "reason": "back in the flood, where the promises were made"
+    },
+    "actions": [
+     {
+      "actor": "resident",
+      "verb": "wade",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "eye",
+     "move": "track",
+     "subject": "campaign_posters",
+     "screenPos": "right-third"
+    }
+   },
+   {
+    "id": "F08",
+    "beat": {
+     "emotion": "sad",
+     "intensity": 0.7
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "flooded_street",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "flood",
+     "reason": "continuous"
+    },
+    "actions": [
+     {
+      "actor": "poster_crew",
+      "verb": "paste-poster",
+      "target": "campaign_posters",
+      "start": 0,
+      "end": 0.7
+     },
+     {
+      "actor": "resident",
+      "verb": "wade",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "eye",
+     "move": "static",
+     "subject": "resident",
+     "screenPos": "left-third"
+    }
+   },
+   {
+    "id": "F09",
+    "beat": {
+     "emotion": "determined",
+     "intensity": 0.7
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "flooded_street",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "flood",
+     "reason": "the cycle, literally layered"
+    },
+    "actions": [
+     {
+      "actor": "poster_crew",
+      "verb": "paste-poster",
+      "target": "campaign_posters",
+      "start": 0,
+      "end": 0.8
+     }
+    ],
+    "camera": {
+     "size": "INSERT",
+     "angle": "eye",
+     "move": "push-in",
+     "subject": "campaign_posters",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "F10",
+    "beat": {
+     "emotion": "determined",
+     "intensity": 0.8
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "flooded_street",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "flood",
+     "reason": "the call to action comes from inside the problem"
+    },
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "use-phone",
+      "target": "phone",
+      "start": 0.1,
+      "end": 0.8
+     }
+    ],
+    "camera": {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "push-in",
+     "subject": "noa",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "F11",
+    "beat": {
+     "emotion": "worried",
+     "intensity": 0.8
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "flooded_street",
+     "layout": "default",
+     "timeOfDay": "dusk",
+     "weather": "flood",
+     "reason": "returns to the opening billboard"
+    },
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "look-up",
+      "start": 0,
+      "end": 0.5
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "low",
+     "move": "pull-out",
+     "subject": "billboard",
+     "screenPos": "center"
+    }
+   }
+  ]
+ },
+ {
+  "id": "good-people-corrupt",
+  "fps": 30,
+  "durationInFrames": 308,
+  "narration": {
+   "file": "narration/good-people-corrupt.wav",
+   "source": "noa-engine/out/good-people-corrupt-1795650510542/narration.wav",
+   "sha256": "84f57b8e6916824d5ec61449895a05abdd8e4e104929a575a9654131d09b1117",
+   "endFrame": 284,
+   "lastSentence": 3
+  },
+  "words": [
+   {
+    "text": "Nobody",
+    "start": 0,
+    "end": 0.5,
+    "s": 0,
+    "i": 0
+   },
+   {
+    "text": "wakes",
+    "start": 0.5,
+    "end": 0.8,
+    "s": 0,
+    "i": 1
+   },
+   {
+    "text": "up",
+    "start": 0.8,
+    "end": 1.02,
+    "s": 0,
+    "i": 2
+   },
+   {
+    "text": "one",
+    "start": 1.02,
+    "end": 1.2,
+    "s": 0,
+    "i": 3
+   },
+   {
+    "text": "morning",
+    "start": 1.2,
+    "end": 1.44,
+    "s": 0,
+    "i": 4
+   },
+   {
+    "text": "and",
+    "start": 1.44,
+    "end": 1.62,
+    "s": 0,
+    "i": 5
+   },
+   {
+    "text": "decides",
+    "start": 1.62,
+    "end": 1.9,
+    "s": 0,
+    "i": 6
+   },
+   {
+    "text": "to",
+    "start": 1.9,
+    "end": 2.16,
+    "s": 0,
+    "i": 7
+   },
+   {
+    "text": "become",
+    "start": 2.16,
+    "end": 2.4,
+    "s": 0,
+    "i": 8
+   },
+   {
+    "text": "corrupt.",
+    "start": 2.4,
+    "end": 2.78,
+    "s": 0,
+    "i": 9
+   },
+   {
+    "text": "Meet",
+    "start": 3.14,
+    "end": 3.24,
+    "s": 1,
+    "i": 0
+   },
+   {
+    "text": "Sam.",
+    "start": 3.24,
+    "end": 3.66,
+    "s": 1,
+    "i": 1
+   },
+   {
+    "text": "He",
+    "start": 4,
+    "end": 4.2,
+    "s": 2,
+    "i": 0
+   },
+   {
+    "text": "started",
+    "start": 4.2,
+    "end": 4.48,
+    "s": 2,
+    "i": 1
+   },
+   {
+    "text": "his",
+    "start": 4.48,
+    "end": 4.76,
+    "s": 2,
+    "i": 2
+   },
+   {
+    "text": "government",
+    "start": 4.76,
+    "end": 5.04,
+    "s": 2,
+    "i": 3
+   },
+   {
+    "text": "job",
+    "start": 5.04,
+    "end": 5.4,
+    "s": 2,
+    "i": 4
+   },
+   {
+    "text": "with",
+    "start": 5.4,
+    "end": 5.58,
+    "s": 2,
+    "i": 5
+   },
+   {
+    "text": "one",
+    "start": 5.58,
+    "end": 5.84,
+    "s": 2,
+    "i": 6
+   },
+   {
+    "text": "goal:",
+    "start": 5.84,
+    "end": 6.16,
+    "s": 2,
+    "i": 7
+   },
+   {
+    "text": "to",
+    "start": 6.28,
+    "end": 6.42,
+    "s": 2,
+    "i": 8
+   },
+   {
+    "text": "help",
+    "start": 6.42,
+    "end": 6.64,
+    "s": 2,
+    "i": 9
+   },
+   {
+    "text": "people.",
+    "start": 6.64,
+    "end": 7.02,
+    "s": 2,
+    "i": 10
+   },
+   {
+    "text": "Then",
+    "start": 7.3,
+    "end": 7.48,
+    "s": 3,
+    "i": 0
+   },
+   {
+    "text": "someone",
+    "start": 7.48,
+    "end": 7.78,
+    "s": 3,
+    "i": 1
+   },
+   {
+    "text": "offered",
+    "start": 7.78,
+    "end": 8.04,
+    "s": 3,
+    "i": 2
+   },
+   {
+    "text": "him",
+    "start": 8.04,
+    "end": 8.2,
+    "s": 3,
+    "i": 3
+   },
+   {
+    "text": "an",
+    "start": 8.2,
+    "end": 8.3,
+    "s": 3,
+    "i": 4
+   },
+   {
+    "text": "envelope",
+    "start": 8.3,
+    "end": 8.66,
+    "s": 3,
+    "i": 5
+   },
+   {
+    "text": "full",
+    "start": 8.66,
+    "end": 8.9,
+    "s": 3,
+    "i": 6
+   },
+   {
+    "text": "of",
+    "start": 8.9,
+    "end": 9.1,
+    "s": 3,
+    "i": 7
+   },
+   {
+    "text": "money.",
+    "start": 9.1,
+    "end": 9.26,
+    "s": 3,
+    "i": 8
+   }
+  ],
+  "cast": [
+   {
+    "role": "noa",
+    "character": "noa",
+    "wardrobe": "approved default"
+   },
+   {
+    "role": "sam",
+    "character": "sam",
+    "wardrobe": "white barong, government ID lanyard"
+   },
+   {
+    "role": "citizen",
+    "character": "emma",
+    "wardrobe": "elderly visitor, cardigan"
+   },
+   {
+    "role": "contractor",
+    "character": "alex",
+    "wardrobe": "dark polo, gold watch"
+   },
+   {
+    "role": "colleague",
+    "character": "mia",
+    "wardrobe": "office uniform"
+   },
+   {
+    "role": "newcomer",
+    "character": "james",
+    "wardrobe": "new hire, crisp shirt"
+   }
+  ],
+  "shots": [
+   {
+    "id": "G01",
+    "anchor": {
+     "sentence": 0,
+     "word": 0
+    },
+    "purpose": "hook",
+    "beat": {
+     "emotion": "happy",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "summary": "An alarm rings; Sam springs out of bed eager for work",
+     "claim": "opinion",
+     "polarity": "contrast",
+     "negationHandling": "the 'nobody' line plays over an ordinary eager morning - no one here is choosing corruption"
+    },
+    "location": {
+     "id": "bedroom",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "an ordinary morning makes the later change visible"
+    },
+    "cast": [
+     {
+      "role": "sam",
+      "position": "center"
+     }
+    ],
+    "props": [
+     {
+      "id": "clock",
+      "holder": null,
+      "state": "ringing"
+     }
+    ],
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "wake-up",
+      "start": 0,
+      "end": 0.5
+     },
+     {
+      "actor": "sam",
+      "verb": "stand-up",
+      "start": 0.5,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "high",
+     "move": "push-in",
+     "subject": "sam",
+     "screenPos": "center"
+    },
+    "lighting": "warm",
+    "sound": [
+     {
+      "id": "sfx_alarm",
+      "type": "sfx"
+     }
+    ],
+    "transitionIn": "cut",
+    "hook": {
+     "event": "Alarm clock rings and Sam leaps up in the first second",
+     "why": "Instant motion and sound; the innocence sets up the twist"
+    },
+    "startFrame": 0,
+    "endFrame": 43
+   },
+   {
+    "id": "G02",
+    "anchor": {
+     "sentence": 0,
+     "word": 5
+    },
+    "purpose": "setup",
+    "beat": {
+     "emotion": "determined",
+     "intensity": 0.5
+    },
+    "meaning": {
+     "summary": "Sam straightens his ID lanyard in the mirror, proud",
+     "claim": "opinion",
+     "polarity": "contrast",
+     "negationHandling": "his proud reflection = not someone who 'decides to become corrupt'"
+    },
+    "location": {
+     "id": "bedroom",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "same morning"
+    },
+    "cast": [
+     {
+      "role": "sam",
+      "position": "right"
+     }
+    ],
+    "props": [
+     {
+      "id": "mirror",
+      "holder": null
+     }
+    ],
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "adjust-clothes",
+      "start": 0.1,
+      "end": 0.7
+     }
+    ],
+    "camera": {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "static",
+     "subject": "mirror",
+     "screenPos": "right-third"
+    },
+    "lighting": "warm",
+    "sound": [],
+    "transitionIn": "cut",
+    "startFrame": 43,
+    "endFrame": 94
+   },
+   {
+    "id": "G03",
+    "anchor": {
+     "sentence": 1,
+     "word": 0
+    },
+    "purpose": "setup",
+    "beat": {
+     "emotion": "happy",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "summary": "Sam pushes open the office door; name label appears",
+     "claim": "fiction",
+     "polarity": "neutral"
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "his workplace - where the whole slide happens"
+    },
+    "cast": [
+     {
+      "role": "sam",
+      "position": "center"
+     }
+    ],
+    "props": [],
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "walk",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "eye",
+     "move": "track",
+     "subject": "sam",
+     "screenPos": "center"
+    },
+    "lighting": "neutral",
+    "sound": [
+     {
+      "id": "amb_office",
+      "type": "ambience"
+     }
+    ],
+    "transitionIn": "cut",
+    "overlay": {
+     "text": "SAM (fictional)",
+     "style": "label"
+    },
+    "continuity": {
+     "timeJump": true,
+     "changes": [
+      "first day at work"
+     ]
+    },
+    "startFrame": 94,
+    "endFrame": 120
+   },
+   {
+    "id": "G04",
+    "anchor": {
+     "sentence": 2,
+     "word": 0
+    },
+    "purpose": "setup",
+    "beat": {
+     "emotion": "happy",
+     "intensity": 0.5
+    },
+    "meaning": {
+     "summary": "At the counter Sam helps an elderly visitor fill in a form and stamps it",
+     "claim": "fiction",
+     "polarity": "positive"
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "his goal shown in action"
+    },
+    "cast": [
+     {
+      "role": "sam",
+      "position": "right"
+     },
+     {
+      "role": "citizen",
+      "position": "left"
+     }
+    ],
+    "props": [
+     {
+      "id": "permit_form",
+      "holder": null,
+      "state": "on counter"
+     }
+    ],
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "stamp",
+      "target": "permit_form",
+      "start": 0.4,
+      "end": 0.6
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "eye",
+     "move": "static",
+     "subject": "counter",
+     "screenPos": "center"
+    },
+    "lighting": "neutral",
+    "sound": [
+     {
+      "id": "sfx_stamp",
+      "type": "sfx"
+     }
+    ],
+    "transitionIn": "cut",
+    "startFrame": 120,
+    "endFrame": 188
+   },
+   {
+    "id": "G05",
+    "anchor": {
+     "sentence": 2,
+     "word": 8
+    },
+    "purpose": "setup",
+    "beat": {
+     "emotion": "happy",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "summary": "He hands her the approved permit; she beams",
+     "claim": "fiction",
+     "polarity": "positive"
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "continuous"
+    },
+    "cast": [
+     {
+      "role": "sam",
+      "position": "right"
+     },
+     {
+      "role": "citizen",
+      "position": "left"
+     }
+    ],
+    "props": [
+     {
+      "id": "permit_form",
+      "holder": null,
+      "state": "stamped"
+     }
+    ],
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "hand-over",
+      "target": "permit_form",
+      "to": "citizen",
+      "start": 0,
+      "end": 0.5,
+      "effect": {
+       "prop": "permit_form",
+       "holder": "citizen"
+      }
+     }
+    ],
+    "camera": {
+     "size": "CU",
+     "angle": "eye",
+     "move": "push-in",
+     "subject": "citizen",
+     "screenPos": "left-third"
+    },
+    "lighting": "warm",
+    "sound": [],
+    "transitionIn": "cut",
+    "startFrame": 188,
+    "endFrame": 219
+   },
+   {
+    "id": "G06",
+    "anchor": {
+     "sentence": 3,
+     "word": 0
+    },
+    "purpose": "turn",
+    "beat": {
+     "emotion": "shocked",
+     "intensity": 0.7
+    },
+    "meaning": {
+     "summary": "A contractor slides a fat envelope across the counter",
+     "claim": "fiction",
+     "polarity": "negative"
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "same counter where he helped people"
+    },
+    "cast": [
+     {
+      "role": "contractor",
+      "position": "left"
+     },
+     {
+      "role": "sam",
+      "position": "right"
+     }
+    ],
+    "props": [
+     {
+      "id": "envelope",
+      "holder": "contractor",
+      "state": "thick with cash"
+     }
+    ],
+    "actions": [
+     {
+      "actor": "contractor",
+      "verb": "offer",
+      "target": "envelope",
+      "to": "sam",
+      "start": 0.1,
+      "end": 0.7
+     }
+    ],
+    "camera": {
+     "size": "INSERT",
+     "angle": "high",
+     "move": "push-in",
+     "subject": "envelope",
+     "screenPos": "center"
+    },
+    "lighting": "dramatic",
+    "sound": [
+     {
+      "id": "sfx_paper",
+      "type": "sfx"
+     }
+    ],
+    "transitionIn": "cut",
+    "startFrame": 219,
+    "endFrame": 308
+   }
+  ],
+  "runs": [
+   {
+    "key": "run0",
+    "location": "bedroom/default",
+    "set": "bedroom",
+    "lightingEnv": "street",
+    "timeOfDay": "day",
+    "from": 0,
+    "to": 94,
+    "scene": {
+     "fps": 30,
+     "frames": 94,
+     "actors": [
+      {
+       "id": "sam",
+       "character": "sam",
+       "scale": 0.8,
+       "height": 0.92,
+       "seed": 12551,
+       "path": [
+        {
+         "f": 0,
+         "x": -0.3,
+         "z": -0.1
+        }
+       ],
+       "emotions": [
+        {
+         "f": 0,
+         "e": "neutral"
+        },
+        {
+         "f": 0,
+         "e": "happy"
+        },
+        {
+         "f": 22,
+         "e": "happy"
+        },
+        {
+         "f": 22,
+         "e": "happy"
+        },
+        {
+         "f": 48,
+         "e": "determined"
+        }
+       ],
+       "actions": [
+        {
+         "start": 0,
+         "end": 26,
+         "type": "react",
+         "kind": "joy"
+        },
+        {
+         "type": "tap",
+         "target": [
+          -0.4,
+          0.6301440000000001,
+          -0.060000000000000005
+         ],
+         "hand": "L",
+         "count": 1,
+         "start": 48,
+         "end": 79
+        },
+        {
+         "type": "tap",
+         "target": [
+          -0.19999999999999998,
+          0.6301440000000001,
+          -0.060000000000000005
+         ],
+         "hand": "R",
+         "count": 1,
+         "start": 48,
+         "end": 79
+        }
+       ],
+       "surface": "wood",
+       "present": [
+        0,
+        94
+       ]
+      }
+     ],
+     "props": [
+      {
+       "id": "clock",
+       "kind": "generic",
+       "rest": [
+        -0.20999999999999996,
+        0.64,
+        -2.06
+       ],
+       "holdOffset": [
+        0,
+        0,
+        0.03
+       ],
+       "carry": "chest"
+      },
+      {
+       "id": "mirror",
+       "kind": "generic",
+       "rest": [
+        0.3,
+        0.05,
+        -0.25
+       ],
+       "holdOffset": [
+        0,
+        0,
+        0
+       ],
+       "carry": "none"
+      }
+     ]
+    },
+    "ambience": [
+     {
+      "id": "amb_room",
+      "gain": 0.3
+     }
+    ],
+    "subjects": {
+     "G01": "head:sam",
+     "G02": {
+      "mix": [
+       "head:sam",
+       "prop:mirror",
+       0.68
+      ]
+     }
+    },
+    "panFrom": {},
+    "visuals": [
+     {
+      "id": "clock",
+      "visual": "alarm_clock",
+      "state": "ringing"
+     },
+     {
+      "id": "mirror",
+      "visual": "standing_mirror"
+     }
+    ],
+    "visualEvents": []
+   },
+   {
+    "key": "run1",
+    "location": "gov_office/office_floor",
+    "set": "gov_office",
+    "lightingEnv": "street",
+    "timeOfDay": "day",
+    "from": 94,
+    "to": 308,
+    "scene": {
+     "fps": 30,
+     "frames": 308,
+     "actors": [
+      {
+       "id": "sam",
+       "character": "sam",
+       "scale": 0.8,
+       "height": 0.92,
+       "seed": 12551,
+       "path": [
+        {
+         "f": 94,
+         "x": -0.9460755240175555,
+         "z": -0.6819040435732319
+        },
+        {
+         "f": 94,
+         "x": -0.9460755240175555,
+         "z": -0.6819040435732319
+        },
+        {
+         "f": 120,
+         "x": 0,
+         "z": -0.25
+        }
+       ],
+       "emotions": [
+        {
+         "f": 94,
+         "e": "neutral"
+        },
+        {
+         "f": 94,
+         "e": "happy"
+        },
+        {
+         "f": 147,
+         "e": "happy"
+        },
+        {
+         "f": 188,
+         "e": "happy"
+        }
+       ],
+       "actions": [
+        {
+         "start": 147,
+         "end": 177,
+         "type": "tap",
+         "target": [
+          -0.22,
+          0.8200000000000001,
+          0.09999999999999998
+         ],
+         "hand": "L",
+         "count": 1
+        },
+        {
+         "type": "grab",
+         "prop": "permit_form",
+         "hand": "L",
+         "hold": "chest",
+         "start": 181,
+         "end": 207
+        },
+        {
+         "start": 207,
+         "end": 229,
+         "type": "give",
+         "prop": "permit_form",
+         "hand": "L",
+         "to": "citizen",
+         "toHand": "R"
+        }
+       ],
+       "surface": "floor",
+       "present": [
+        94,
+        308
+       ],
+       "yaw": [
+        {
+         "f": 94,
+         "v": 0
+        },
+        {
+         "f": 201,
+         "v": 0
+        },
+        {
+         "f": 211,
+         "v": -0.35
+        },
+        {
+         "f": 229,
+         "v": -0.35
+        },
+        {
+         "f": 239,
+         "v": 0
+        }
+       ]
+      },
+      {
+       "id": "citizen",
+       "character": "emma",
+       "scale": 0.8,
+       "height": 0.85,
+       "seed": 55959,
+       "path": [
+        {
+         "f": 94,
+         "x": -0.55,
+         "z": -0.25
+        }
+       ],
+       "emotions": [
+        {
+         "f": 94,
+         "e": "neutral"
+        }
+       ],
+       "actions": [
+        {
+         "type": "receive",
+         "from": "sam",
+         "hand": "R",
+         "start": 207,
+         "end": 229
+        }
+       ],
+       "surface": "floor",
+       "present": [
+        120,
+        219
+       ]
+      },
+      {
+       "id": "contractor",
+       "character": "alex",
+       "scale": 0.8,
+       "height": 1,
+       "seed": 99341,
+       "path": [
+        {
+         "f": 94,
+         "x": -0.55,
+         "z": -0.25
+        }
+       ],
+       "emotions": [
+        {
+         "f": 94,
+         "e": "neutral"
+        },
+        {
+         "f": 228,
+         "e": "shocked"
+        }
+       ],
+       "actions": [
+        {
+         "start": 228,
+         "end": 281,
+         "type": "offer",
+         "to": "sam",
+         "hand": "R"
+        }
+       ],
+       "surface": "floor",
+       "present": [
+        219,
+        308
+       ],
+       "yaw": [
+        {
+         "f": 94,
+         "v": 0
+        },
+        {
+         "f": 222,
+         "v": 0
+        },
+        {
+         "f": 232,
+         "v": 0.35
+        },
+        {
+         "f": 281,
+         "v": 0.35
+        },
+        {
+         "f": 291,
+         "v": 0
+        }
+       ]
+      }
+     ],
+     "props": [
+      {
+       "id": "permit_form",
+       "kind": "paper",
+       "rest": [
+        -0.22,
+        0.8,
+        0.09999999999999998
+       ],
+       "holdOffset": [
+        0,
+        0,
+        0.03
+       ],
+       "carry": "chest"
+      },
+      {
+       "id": "envelope",
+       "kind": "paper",
+       "rest": [
+        -0.55,
+        0.8,
+        0.04999999999999999
+       ],
+       "holdOffset": [
+        0,
+        0.02,
+        0.03
+       ],
+       "carry": "chest",
+       "heldBy": {
+        "actor": "contractor",
+        "hand": "R"
+       }
+      }
+     ]
+    },
+    "ambience": [
+     {
+      "id": "amb_office",
+      "gain": 0.3
+     }
+    ],
+    "subjects": {
+     "G03": "head:sam",
+     "G04": [
+      0,
+      0.95,
+      0.2
+     ],
+     "G05": "head:citizen",
+     "G06": {
+      "mix": [
+       "prop:envelope",
+       "head:sam",
+       0.3
+      ]
+     }
+    },
+    "panFrom": {},
+    "visuals": [
+     {
+      "id": "permit_form",
+      "visual": "paper_sheet",
+      "state": "on counter"
+     },
+     {
+      "id": "envelope",
+      "visual": "envelope",
+      "state": "thick with cash"
+     }
+    ],
+    "visualEvents": [
+     {
+      "prop": "permit_form",
+      "f": 161,
+      "key": "stamped",
+      "to": 1,
+      "ramp": 1
+     }
+    ]
+   }
+  ],
+  "report": {
+   "unsupported": [],
+   "unmappedVerbs": [],
+   "placeholders": [],
+   "adjustments": [
+    "G01: wake-up rendered as a stretch (no lying-down pose)",
+    "sam enters part-way (1.04 of 2.53 m) to keep a walking pace"
+   ]
+  },
+  "sentences": [
+   {
+    "id": 0,
+    "text": "Nobody wakes up one morning and decides to become corrupt.",
+    "words": [
+     "Nobody",
+     "wakes",
+     "up",
+     "one",
+     "morning",
+     "and",
+     "decides",
+     "to",
+     "become",
+     "corrupt."
+    ],
+    "claimHint": "statement",
+    "negations": [
+     {
+      "cue": "Nobody"
+     }
+    ],
+    "mustQualify": null
+   },
+   {
+    "id": 1,
+    "text": "Meet Sam.",
+    "words": [
+     "Meet",
+     "Sam."
+    ],
+    "claimHint": "fiction",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 2,
+    "text": "He started his government job with one goal: to help people.",
+    "words": [
+     "He",
+     "started",
+     "his",
+     "government",
+     "job",
+     "with",
+     "one",
+     "goal:",
+     "to",
+     "help",
+     "people."
+    ],
+    "claimHint": "fiction",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 3,
+    "text": "Then someone offered him an envelope full of money.",
+    "words": [
+     "Then",
+     "someone",
+     "offered",
+     "him",
+     "an",
+     "envelope",
+     "full",
+     "of",
+     "money."
+    ],
+    "claimHint": "fiction",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 4,
+    "text": "He refused at first.",
+    "words": [
+     "He",
+     "refused",
+     "at",
+     "first."
+    ],
+    "claimHint": "fiction",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 5,
+    "text": "But when everyone around him said it was normal, he began to question himself.",
+    "words": [
+     "But",
+     "when",
+     "everyone",
+     "around",
+     "him",
+     "said",
+     "it",
+     "was",
+     "normal,",
+     "he",
+     "began",
+     "to",
+     "question",
+     "himself."
+    ],
+    "claimHint": "fiction",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 6,
+    "text": "Just this once, he thought.",
+    "words": [
+     "Just",
+     "this",
+     "once,",
+     "he",
+     "thought."
+    ],
+    "claimHint": "fiction",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 7,
+    "text": "One small compromise became another.",
+    "words": [
+     "One",
+     "small",
+     "compromise",
+     "became",
+     "another."
+    ],
+    "claimHint": "statement",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 8,
+    "text": "Psychologists call this moral disengagement — finding excuses for behavior we know is wrong.",
+    "words": [
+     "Psychologists",
+     "call",
+     "this",
+     "moral",
+     "disengagement",
+     "—",
+     "finding",
+     "excuses",
+     "for",
+     "behavior",
+     "we",
+     "know",
+     "is",
+     "wrong."
+    ],
+    "claimHint": "concept",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 9,
+    "text": "Eventually, Sam stopped feeling guilty.",
+    "words": [
+     "Eventually,",
+     "Sam",
+     "stopped",
+     "feeling",
+     "guilty."
+    ],
+    "claimHint": "fiction",
+    "negations": [
+     {
+      "cue": "stopped"
+     }
+    ],
+    "mustQualify": null
+   },
+   {
+    "id": 10,
+    "text": "Corruption can begin when doing the wrong thing starts feeling normal.",
+    "words": [
+     "Corruption",
+     "can",
+     "begin",
+     "when",
+     "doing",
+     "the",
+     "wrong",
+     "thing",
+     "starts",
+     "feeling",
+     "normal."
+    ],
+    "claimHint": "statement",
+    "negations": [],
+    "mustQualify": null
+   },
+   {
+    "id": 11,
+    "text": "The real danger isn't losing your honesty overnight.",
+    "words": [
+     "The",
+     "real",
+     "danger",
+     "isn't",
+     "losing",
+     "your",
+     "honesty",
+     "overnight."
+    ],
+    "claimHint": "statement",
+    "negations": [
+     {
+      "cue": "isn't"
+     },
+     {
+      "cue": "losing"
+     }
+    ],
+    "mustQualify": null
+   },
+   {
+    "id": 12,
+    "text": "It's losing it so slowly that you never notice.",
+    "words": [
+     "It's",
+     "losing",
+     "it",
+     "so",
+     "slowly",
+     "that",
+     "you",
+     "never",
+     "notice."
+    ],
+    "claimHint": "statement",
+    "negations": [
+     {
+      "cue": "losing"
+     },
+     {
+      "cue": "never"
+     }
+    ],
+    "mustQualify": null
+   }
+  ],
+  "names": [
+   "Sam"
+  ],
+  "planShots": [
+   {
+    "id": "G01",
+    "beat": {
+     "emotion": "happy",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "bedroom",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "an ordinary morning makes the later change visible"
+    },
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "wake-up",
+      "start": 0,
+      "end": 0.5
+     },
+     {
+      "actor": "sam",
+      "verb": "stand-up",
+      "start": 0.5,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "high",
+     "move": "push-in",
+     "subject": "sam",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "G02",
+    "beat": {
+     "emotion": "determined",
+     "intensity": 0.5
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "bedroom",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "same morning"
+    },
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "adjust-clothes",
+      "start": 0.1,
+      "end": 0.7
+     }
+    ],
+    "camera": {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "static",
+     "subject": "mirror",
+     "screenPos": "right-third"
+    }
+   },
+   {
+    "id": "G03",
+    "beat": {
+     "emotion": "happy",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "overlay": {
+     "text": "SAM (fictional)"
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "his workplace - where the whole slide happens"
+    },
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "walk",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "eye",
+     "move": "track",
+     "subject": "sam",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "G04",
+    "beat": {
+     "emotion": "happy",
+     "intensity": 0.5
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "his goal shown in action"
+    },
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "stamp",
+      "target": "permit_form",
+      "start": 0.4,
+      "end": 0.6
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "eye",
+     "move": "static",
+     "subject": "counter",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "G05",
+    "beat": {
+     "emotion": "happy",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "continuous"
+    },
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "hand-over",
+      "target": "permit_form",
+      "to": "citizen",
+      "start": 0,
+      "end": 0.5,
+      "effect": {
+       "prop": "permit_form",
+       "holder": "citizen"
+      }
+     }
+    ],
+    "camera": {
+     "size": "CU",
+     "angle": "eye",
+     "move": "push-in",
+     "subject": "citizen",
+     "screenPos": "left-third"
+    }
+   },
+   {
+    "id": "G06",
+    "beat": {
+     "emotion": "shocked",
+     "intensity": 0.7
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "same counter where he helped people"
+    },
+    "actions": [
+     {
+      "actor": "contractor",
+      "verb": "offer",
+      "target": "envelope",
+      "to": "sam",
+      "start": 0.1,
+      "end": 0.7
+     }
+    ],
+    "camera": {
+     "size": "INSERT",
+     "angle": "high",
+     "move": "push-in",
+     "subject": "envelope",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "G07",
+    "beat": {
+     "emotion": "determined",
+     "intensity": 0.7
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "continuous"
+    },
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "refuse",
+      "target": "envelope",
+      "start": 0,
+      "end": 0.5
+     },
+     {
+      "actor": "sam",
+      "verb": "push",
+      "start": 0.1,
+      "end": 0.5
+     }
+    ],
+    "camera": {
+     "size": "MCU",
+     "angle": "low",
+     "move": "static",
+     "subject": "sam",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "G08",
+    "beat": {
+     "emotion": "curious",
+     "intensity": 0.5
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "the peer pressure lives in this room"
+    },
+    "actions": [
+     {
+      "actor": "colleague",
+      "verb": "shrug",
+      "start": 0,
+      "end": 0.4
+     },
+     {
+      "actor": "contractor",
+      "verb": "place-object",
+      "target": "envelope",
+      "start": 0.4,
+      "end": 0.8,
+      "effect": {
+       "prop": "envelope",
+       "holder": null,
+       "state": "on Sam's desk"
+      }
+     }
+    ],
+    "camera": {
+     "size": "WS",
+     "angle": "eye",
+     "move": "orbit",
+     "subject": "office",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "G09",
+    "beat": {
+     "emotion": "fear",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "dusk",
+     "weather": "clear",
+     "reason": "same desk, after hours"
+    },
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "inspect",
+      "target": "envelope",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "CU",
+     "angle": "eye",
+     "move": "push-in",
+     "subject": "sam",
+     "screenPos": "right-third"
+    }
+   },
+   {
+    "id": "G10",
+    "beat": {
+     "emotion": "fear",
+     "intensity": 0.8
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "overlay": {
+     "text": "Just this once."
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "dusk",
+     "weather": "clear",
+     "reason": "continuous"
+    },
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "pick-up",
+      "target": "envelope",
+      "start": 0.2,
+      "end": 0.9,
+      "effect": {
+       "prop": "envelope",
+       "holder": "sam"
+      }
+     }
+    ],
+    "camera": {
+     "size": "INSERT",
+     "angle": "high",
+     "move": "static",
+     "subject": "hand",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "G11",
+    "beat": {
+     "emotion": "sad",
+     "intensity": 0.5
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "same drawer over weeks"
+    },
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "open-drawer",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "INSERT",
+     "angle": "high",
+     "move": "static",
+     "subject": "drawer",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "G12",
+    "beat": {
+     "emotion": "curious",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "overlay": {
+     "text": "MORAL DISENGAGEMENT"
+    },
+    "location": {
+     "id": "mind_space",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "step outside the fiction to explain"
+    },
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "talk",
+      "start": 0,
+      "end": 1
+     },
+     {
+      "actor": "noa",
+      "verb": "point",
+      "start": 0.1,
+      "end": 0.5
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "eye",
+     "move": "pull-out",
+     "subject": "noa",
+     "screenPos": "left-third"
+    }
+   },
+   {
+    "id": "G13",
+    "beat": {
+     "emotion": "curious",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "mind_space",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "continuous explainer"
+    },
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "flip-cards",
+      "target": "excuse_cards",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "static",
+     "subject": "excuse_cards",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "G14",
+    "beat": {
+     "emotion": "neutral",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "same counter, months later"
+    },
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "pocket",
+      "target": "envelope",
+      "start": 0.1,
+      "end": 0.4,
+      "effect": {
+       "prop": "envelope",
+       "holder": "sam",
+       "state": "in pocket"
+      }
+     },
+     {
+      "actor": "sam",
+      "verb": "talk",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "eye",
+     "move": "track",
+     "subject": "sam",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "G15",
+    "beat": {
+     "emotion": "neutral",
+     "intensity": 0.7
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "the cycle repeats at the same counter"
+    },
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "offer",
+      "target": "envelope",
+      "to": "newcomer",
+      "start": 0.1,
+      "end": 0.6,
+      "effect": {
+       "prop": "envelope",
+       "holder": "newcomer"
+      }
+     }
+    ],
+    "camera": {
+     "size": "INSERT",
+     "angle": "high",
+     "move": "pull-out",
+     "subject": "envelope",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "G16",
+    "beat": {
+     "emotion": "sad",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "gov_office",
+     "layout": "office_floor",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "wrong becomes normal for the room"
+    },
+    "actions": [
+     {
+      "actor": "colleague",
+      "verb": "hand-over",
+      "start": 0,
+      "end": 0.5
+     },
+     {
+      "actor": "newcomer",
+      "verb": "pocket",
+      "target": "envelope",
+      "start": 0.4,
+      "end": 0.8,
+      "effect": {
+       "prop": "envelope",
+       "holder": "newcomer",
+       "state": "in pocket"
+      }
+     }
+    ],
+    "camera": {
+     "size": "EWS",
+     "angle": "high",
+     "move": "crane",
+     "subject": "office",
+     "screenPos": "center"
+    }
+   },
+   {
+    "id": "G17",
+    "beat": {
+     "emotion": "determined",
+     "intensity": 0.6
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "mind_space",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "return to the explainer for the moral"
+    },
+    "actions": [
+     {
+      "actor": "noa",
+      "verb": "inspect",
+      "target": "hourglass",
+      "start": 0,
+      "end": 1
+     }
+    ],
+    "camera": {
+     "size": "MS",
+     "angle": "low",
+     "move": "orbit",
+     "subject": "hourglass",
+     "screenPos": "left-third"
+    }
+   },
+   {
+    "id": "G18",
+    "beat": {
+     "emotion": "neutral",
+     "intensity": 0.8
+    },
+    "meaning": {
+     "sourceNeeded": false
+    },
+    "location": {
+     "id": "bedroom",
+     "layout": "default",
+     "timeOfDay": "day",
+     "weather": "clear",
+     "reason": "bookend: same mirror as G02"
+    },
+    "actions": [
+     {
+      "actor": "sam",
+      "verb": "adjust-clothes",
+      "start": 0.1,
+      "end": 0.7
+     }
+    ],
+    "camera": {
+     "size": "MCU",
+     "angle": "eye",
+     "move": "static",
+     "subject": "mirror",
+     "screenPos": "right-third"
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,63 @@
+{
+  "machine": {
+    "cpu": "AMD Ryzen 5 5500                               ",
+    "cores": 12,
+    "ramGB": 16
+  },
+  "story": "unpaid-fee",
+  "frames": 120,
+  "frameRange": [
+    18,
+    137
+  ],
+  "results": [
+    {
+      "gl": "default",
+      "concurrency": 1,
+      "seconds": 22,
+      "fps": 5.45
+    },
+    {
+      "gl": "default",
+      "concurrency": 2,
+      "seconds": 16.8,
+      "fps": 7.13
+    },
+    {
+      "gl": "default",
+      "concurrency": 3,
+      "seconds": 16.9,
+      "fps": 7.09
+    },
+    {
+      "gl": "default",
+      "concurrency": 4,
+      "seconds": 17.4,
+      "fps": 6.91
+    },
+    {
+      "gl": "angle",
+      "concurrency": 2,
+      "seconds": 16.7,
+      "fps": 7.2
+    },
+    {
+      "gl": "vulkan",
+      "concurrency": 2,
+      "seconds": 16.9,
+      "fps": 7.12
+    },
+    {
+      "gl": "swiftshader",
+      "concurrency": 2,
+      "seconds": 61.8,
+      "fps": 1.94
+    }
+  ],
+  "best": {
+    "gl": "angle",
+    "concurrency": 2,
+    "seconds": 16.7,
+    "fps": 7.2
+  }
+}

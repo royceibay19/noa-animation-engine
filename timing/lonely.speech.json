@@ -1,0 +1,301 @@
+{
+  "ready": true,
+  "duration": 18.74275,
+  "words": [
+    {
+      "text": "Have",
+      "start": 0,
+      "end": 0.14
+    },
+    {
+      "text": "you",
+      "start": 0.14,
+      "end": 0.28
+    },
+    {
+      "text": "ever",
+      "start": 0.28,
+      "end": 0.44
+    },
+    {
+      "text": "felt",
+      "start": 0.44,
+      "end": 0.68
+    },
+    {
+      "text": "lonely,",
+      "start": 0.68,
+      "end": 1.16
+    },
+    {
+      "text": "even",
+      "start": 1.34,
+      "end": 1.48
+    },
+    {
+      "text": "when",
+      "start": 1.48,
+      "end": 1.68
+    },
+    {
+      "text": "surrounded",
+      "start": 1.68,
+      "end": 2.02
+    },
+    {
+      "text": "by",
+      "start": 2.02,
+      "end": 2.24
+    },
+    {
+      "text": "people?",
+      "start": 2.24,
+      "end": 2.5
+    },
+    {
+      "text": "Sometimes",
+      "start": 2.94,
+      "end": 3.28
+    },
+    {
+      "text": "we",
+      "start": 3.28,
+      "end": 3.52
+    },
+    {
+      "text": "hide",
+      "start": 3.52,
+      "end": 3.8
+    },
+    {
+      "text": "our",
+      "start": 3.8,
+      "end": 4.02
+    },
+    {
+      "text": "feelings",
+      "start": 4.02,
+      "end": 4.3
+    },
+    {
+      "text": "because",
+      "start": 4.3,
+      "end": 4.6
+    },
+    {
+      "text": "we're",
+      "start": 4.6,
+      "end": 4.84
+    },
+    {
+      "text": "afraid",
+      "start": 4.84,
+      "end": 5.2
+    },
+    {
+      "text": "of",
+      "start": 5.2,
+      "end": 5.38
+    },
+    {
+      "text": "being",
+      "start": 5.38,
+      "end": 5.56
+    },
+    {
+      "text": "misunderstood.",
+      "start": 5.56,
+      "end": 6.18
+    },
+    {
+      "text": "We",
+      "start": 6.5,
+      "end": 6.6
+    },
+    {
+      "text": "smile,",
+      "start": 6.6,
+      "end": 7.06
+    },
+    {
+      "text": "pretend",
+      "start": 7.24,
+      "end": 7.54
+    },
+    {
+      "text": "everything",
+      "start": 7.54,
+      "end": 7.8
+    },
+    {
+      "text": "is",
+      "start": 7.8,
+      "end": 8.04
+    },
+    {
+      "text": "fine,",
+      "start": 8.04,
+      "end": 8.32
+    },
+    {
+      "text": "and",
+      "start": 8.42,
+      "end": 8.52
+    },
+    {
+      "text": "quietly",
+      "start": 8.52,
+      "end": 8.84
+    },
+    {
+      "text": "carry",
+      "start": 8.84,
+      "end": 9.24
+    },
+    {
+      "text": "our",
+      "start": 9.24,
+      "end": 9.5
+    },
+    {
+      "text": "worries.",
+      "start": 9.5,
+      "end": 9.84
+    },
+    {
+      "text": "But",
+      "start": 10.14,
+      "end": 10.24
+    },
+    {
+      "text": "meaningful",
+      "start": 10.24,
+      "end": 10.78
+    },
+    {
+      "text": "connections",
+      "start": 10.78,
+      "end": 11.26
+    },
+    {
+      "text": "begin",
+      "start": 11.26,
+      "end": 11.66
+    },
+    {
+      "text": "when",
+      "start": 11.66,
+      "end": 11.9
+    },
+    {
+      "text": "we",
+      "start": 11.9,
+      "end": 12.02
+    },
+    {
+      "text": "allow",
+      "start": 12.02,
+      "end": 12.26
+    },
+    {
+      "text": "ourselves",
+      "start": 12.26,
+      "end": 12.62
+    },
+    {
+      "text": "to",
+      "start": 12.62,
+      "end": 12.8
+    },
+    {
+      "text": "be",
+      "start": 12.8,
+      "end": 12.92
+    },
+    {
+      "text": "honest.",
+      "start": 12.92,
+      "end": 13.28
+    },
+    {
+      "text": "You",
+      "start": 13.62,
+      "end": 13.72
+    },
+    {
+      "text": "don't",
+      "start": 13.72,
+      "end": 14.02
+    },
+    {
+      "text": "have",
+      "start": 14.02,
+      "end": 14.16
+    },
+    {
+      "text": "to",
+      "start": 14.16,
+      "end": 14.32
+    },
+    {
+      "text": "pretend",
+      "start": 14.32,
+      "end": 14.58
+    },
+    {
+      "text": "all",
+      "start": 14.58,
+      "end": 14.82
+    },
+    {
+      "text": "the",
+      "start": 14.82,
+      "end": 14.96
+    },
+    {
+      "text": "time.",
+      "start": 14.96,
+      "end": 15.26
+    },
+    {
+      "text": "Sometimes,",
+      "start": 15.52,
+      "end": 15.94
+    },
+    {
+      "text": "one",
+      "start": 16.18,
+      "end": 16.5
+    },
+    {
+      "text": "genuine",
+      "start": 16.5,
+      "end": 16.96
+    },
+    {
+      "text": "conversation",
+      "start": 16.96,
+      "end": 17.48
+    },
+    {
+      "text": "can",
+      "start": 17.48,
+      "end": 17.84
+    },
+    {
+      "text": "make",
+      "start": 17.84,
+      "end": 18.02
+    },
+    {
+      "text": "a",
+      "start": 18.02,
+      "end": 18.14
+    },
+    {
+      "text": "difference.",
+      "start": 18.14,
+      "end": 18.4
+    }
+  ]
+}

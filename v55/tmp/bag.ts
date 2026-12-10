@@ -1,0 +1,5 @@
+import * as V from '../rig/performer55.ts';
+import {PATHS} from '../tools/gait-metrics.ts';
+const b = V.bake({fps: 30, frames: 180, props: [{id: 'bag', kind: 'bag', rest: [0, 0, 0], heldBy: {actor: 'a', hand: 'L'}, carry: 'side'}], actors: [{id: 'a', character: 'ben', scale: .8, height: 1, seed: 7, turn: true, path: PATHS['stop-start-turn'], emotions: [], actions: [], surface: 'ground'}]} as never);
+let prev: number[] | null = null;
+for (let f = 0; f <= 180; f++) {const p = V.poseAt(b, 'a', f), w = V.propWorld(b, 'bag', f, () => p).pos; const rel = [w[0] - p.root[0], w[1], w[2] - p.root[2]]; if (prev) {const d = Math.hypot(rel[0] - prev[0], rel[1] - prev[1]); if (d > .04) console.log(f, "dy", p.xf.dy.toFixed(0), "hand", p.arms.L.end.x.toFixed(0), p.arms.L.end.y.toFixed(0), "foot", p.legs.L.end.y.toFixed(0), p.legs.R.end.y.toFixed(0), "feetW", p.feet.L.world.map(v=>v.toFixed(2)).join(), p.feet.R.world.map(v=>v.toFixed(2)).join(), "root", b.roots.a[f].map(v=>v.toFixed(2)).join(), d.toFixed(3), rel.map(v => v.toFixed(2)).join(), 'view', p.view.theta.toFixed(2), p.view.near.L, 'spd', b.speed.a[f].toFixed(2));} prev = rel;}

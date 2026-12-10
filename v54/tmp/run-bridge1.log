@@ -1,0 +1,89 @@
+
+=== ENGLISH production ===
+V5.4 production [en] env=v54 quality=standard: D:\noa-animation-engine-28sec\noa-v5-storyboard\v52\input\unfinished-bridge.en.txt
+  107 words, 10 sentences -> D:\noa-animation-engine-28sec\noa-v5-storyboard\out\v54-unfinished-bridge-en-20261129-165601
+
+[1 voice (Chatterbox, approved Noa settings)]
+  re-used voice from D:\noa-animation-engine-28sec\noa-v5-storyboard\out\v53-unfinished-bridge-en-20261129-094340
+  (0 s)
+
+[2 transcription (faster-whisper small.en)]
+  re-used transcript
+  (0 s)
+
+[3 script analysis + word alignment]
+  10 sentences; 100.0% of script words matched the transcript; audio 34.98 s
+  (0 s)
+
+[4 automatic storyboard + M1 validation]
+  casting: casting pool (selection.json): dr-reyes, mang-tonyo, officer-dela-cruz
+  cast alex = Alex (alex v1) <- planner: M7 planner assignment (built-in V4 design)
+  cast noa = Noa (noa v1) <- planner: narrator
+  cast clerk = Sam (sam v1) <- planner: M7 planner assignment (built-in V4 design)
+  10 shots, locations flood_control_site, gov_office, family_kitchen, flooded_street, mind_space, cast alex=alex, noa=noa, clerk=sam
+  validator: ok, 2 warning(s)
+  (0 s)
+
+[5 full-length automatic staging (M4)]
+  5 scene run(s), 8 performed actions, 5 automatic adjustment(s)
+  world run0 (flood_control_site/bridge): extra1 (james): worker beside the unfinished wall at (2.2, -1.35)
+  world run0 (flood_control_site/bridge): vehicle1 jeepney on "embankment-road" f20-137
+  world run0 (flood_control_site/bridge): vehicle2 jeepney on "embankment-road" f193-342
+  world run1 (gov_office/office_floor): extra1 (james): clerk at a back desk at (-1.6, -1.55)
+  world run1 (gov_office/office_floor): extra2 (emma): clerk at a back desk at (2, -1.55)
+  world run3 (flooded_street/default): extra1 (emma): walks "wading-lane" at 1.18 m/s
+  environment: v54, quality standard, seed 1121760986; run0 flood_control_site/bridge (1 extras, 2 vehicles); run1 gov_office/office_floor (2 extras, 0 vehicles); run2 family_kitchen/table (0 extras, 0 vehicles); run3 flooded_street/default (1 extras, 0 vehicles); run4 mind_space/default [legacy set]
+  (0 s)
+
+[5b camera selection (V5.1, rule-based)]
+  mode auto
+  P01 3.9 s: dolly-in@1 dir 1 <- score 1.28: +0.70 hook: controlled dolly-in; +0.40 emotional beat: slow dolly-in; +0.10 storyboard asked for "push-in" | next: hold 0.3, dolly-out 0.23
+  P02 4.6 s: truck@0.6 dir 1 <- score 0.98: +0.80 walking: truck with the movement; +0.10 storyboard asked for "track" | next: hold 0.3, dolly-out 0.08
+  P03 3.8 s: tilt@0.6 dir 1 <- score 0.61: +0.50 object / sign reveal; +0.15 tall sign; -0.12 let the camera breathe after two moves | next: hold 0.45, pan 0.26
+  P04 3.1 s: hold <- score 0.55: +0.15 previous two shots moved; +0.10 storyboard asked for "static" | next: dolly-out -0.04, pan -0.04
+  P05 4.0 s: pan@0.6 dir -1 <- score 0.58: +0.50 establishing a new location | next: crane 0.48, hold 0.3
+  P06 2.6 s: hold <- score 0.3: base preference | next: truck 0.18, dolly-in 0.08
+  P07 3.8 s: dolly-out@0.69 dir 1 <- score 0.93: +0.75 loneliness: dolly-out isolates the character; +0.10 storyboard asked for "pull-out" | next: arc 0.53, dolly-in 0.48
+  P08 4.1 s: crane@0.6 dir -1 <- score 0.48: +0.40 establishing: crane | next: pan 0.43, hold 0.4
+  P09 3.0 s: tilt@0.6 dir 1 <- score 0.46: +0.50 object / sign reveal; -0.12 let the camera breathe after two moves | next: hold 0.45, pan 0.26
+  P10 2.1 s: hold <- score 0.85: +0.30 ending; +0.15 previous two shots moved; +0.10 storyboard asked for "static" | next: pan 0.46, dolly-out 0.11
+  (0 s)
+
+[6 hook selection + camera safety + framing/continuity/sign/occlusion QC]
+  camera P01: dolly-in@1 -> dolly-in@1 (accepted)
+  camera P02: truck@0.6 -> truck@0.6 (accepted)
+  camera P03: tilt@0.6 -> tilt@0.6 (accepted)
+  camera P04: hold@0.6 -> hold (hold)
+  camera P05: pan@0.6 -> pan@0.6 (accepted)
+  camera P06: hold@0.6 -> hold (hold)
+  camera P07: dolly-out@0.69 -> dolly-out@0.69 (accepted)
+  camera P08: crane@0.6 -> crane@0.6 (accepted)
+  camera P09: tilt@0.6 -> tilt@0.6 (accepted)
+  camera P10: hold@0.75 -> hold (hold)
+  hook: question_card (score -0.15), 4.17 s; narration starts at 0.6 s; music music_tense
+  why: opening question | template used 3 hook(s) ago (-0.25) | title 100% similar to a recent hook (-0.5) | mood "worried" -> music_suspense/music_tense; least recently used: music_tense | opening line is already a hook (question/number): 0.6 s pre-roll | auto: end of the opening idea (first sentence end inside 3-9 s) = 4.17 s
+  comment CTA 33.1-37.9 s of 38.0 s; TheQuietWhy end card at 35.6 s
+  4 automatic correction(s) / note(s)
+  (5.4 s)
+
+[7 render + pixel/post-render QC + audio sync]
+  bundle 2.4 s
+  repetition variant P10 MS -> MCU: nearest other-video shot 47/64 bits equal
+  pixel QC 104.4 s: 2 tone correction(s), 0 repetition warning(s)
+  music music_tense: start 0.0 s into the 19.2 s bed (bed position 0 is already safe; longest uncovered quiet 0.11 s)
+  render 10%
+  render 30%
+  render 50%
+  render 70%
+  render 90%
+  measured during render: CPU avg 23% / peak 52.69% (12 threads), RAM used 8.14 -> peak 9.88 GB of 15.9 (+1.74), min free 6.02 GB, concurrency 2
+  render 130.5 s (0.29x realtime), 1080x1920, 38.06 s, silences 0, peak -2.1 dB, audio sync error 0 ms (r=0.963), longest still 17 f
+  (243.2 s)
+
+  --no-history: hook / visual history not updated
+
+status: rendered; total 248.6 s; stages {"1 voice (Chatterbox, approved Noa settings)":0,"2 transcription (faster-whisper small.en)":0,"3 script analysis + word alignment":0,"4 automatic storyboard + M1 validation":0,"5 full-length automatic staging (M4)":0,"5b camera selection (V5.1, rule-based)":0,"6 hook selection + camera safety + framing/continuity/sign/occlusion QC":5.4,"7 render + pixel/post-render QC + audio sync":243.2}
+report: D:\noa-animation-engine-28sec\noa-v5-storyboard\out\v54-unfinished-bridge-en-20261129-165601\report.json
+
+=== summary ===
+en: OK

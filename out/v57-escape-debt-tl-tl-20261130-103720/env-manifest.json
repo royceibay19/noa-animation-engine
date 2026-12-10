@@ -1,0 +1,152 @@
+{
+ "version": "v5.4",
+ "mode": "v54",
+ "seed": 2869580607,
+ "preset": {
+  "name": "standard",
+  "extras": 3,
+  "vehicles": 2,
+  "rain": 400,
+  "anims": true,
+  "shadowMap": 2048
+ },
+ "runs": [
+  {
+   "run": "run0",
+   "location": "mind_space/default",
+   "renderer": "legacy set (no V5.4 family for this location)",
+   "timeOfDay": "day",
+   "weather": "clear"
+  },
+  {
+   "run": "run1",
+   "frames": [
+    145,
+    232
+   ],
+   "location": "family_kitchen/table",
+   "family": "family_kitchen",
+   "describe": "home kitchen with a dining table",
+   "seed": 3118883584,
+   "timeOfDay": "day",
+   "weather": "clear",
+   "modules": {
+    "room": 1,
+    "wall": 2,
+    "furniture": 2,
+    "chair": 3
+   },
+   "primitives": 181,
+   "signs": [],
+   "colliders": 4,
+   "extras": [],
+   "vehicles": [],
+   "worldLog": []
+  },
+  {
+   "run": "run2",
+   "frames": [
+    232,
+    400
+   ],
+   "location": "gov_office/office_floor",
+   "family": "gov_office",
+   "describe": "public service office with a front counter",
+   "seed": 3193738855,
+   "timeOfDay": "day",
+   "weather": "clear",
+   "modules": {
+    "room": 1,
+    "wall": 1,
+    "sign": 2,
+    "desk": 3,
+    "furniture": 7,
+    "chair": 6,
+    "cabinet": 2,
+    "plant": 2,
+    "fan": 1
+   },
+   "primitives": 277,
+   "signs": [
+    "PUBLIC SERVICE OFFICE",
+    "NOW SERVING / 07"
+   ],
+   "colliders": 8,
+   "extras": [
+    {
+     "id": "extra1",
+     "design": "james",
+     "seated": true,
+     "path": "stays"
+    },
+    {
+     "id": "extra2",
+     "design": "emma",
+     "seated": true,
+     "path": "stays"
+    }
+   ],
+   "vehicles": [],
+   "worldLog": [
+    "extra1 (james): clerk at a back desk at (-1.6, -1.55)",
+    "extra2 (emma): clerk at a back desk at (2, -1.55)"
+   ]
+  },
+  {
+   "run": "run3",
+   "frames": [
+    400,
+    1504
+   ],
+   "location": "sari_sari_store/default",
+   "family": "sari_sari_store",
+   "describe": "neighbourhood sari-sari store window with a counter",
+   "seed": 2144197983,
+   "timeOfDay": "day",
+   "weather": "clear",
+   "modules": {
+    "sidewalk": 1,
+    "drainage": 1,
+    "road": 1,
+    "sari-sari-store": 1,
+    "shelf": 1,
+    "sign": 1,
+    "wall": 5,
+    "structure": 1,
+    "furniture": 2,
+    "prop": 1,
+    "bench": 1,
+    "house": 2,
+    "aircon": 2,
+    "building": 2,
+    "tree-round": 1,
+    "tree": 2,
+    "pole": 2
+   },
+   "primitives": 325,
+   "signs": [
+    "SARI-SARI STORE"
+   ],
+   "colliders": 14,
+   "extras": [
+    {
+     "id": "extra1",
+     "design": "mia",
+     "seated": false,
+     "path": "stays"
+    }
+   ],
+   "vehicles": [],
+   "worldLog": [
+    "extra1 (mia): vendor behind the counter at (0, -1.28)"
+   ]
+  },
+  {
+   "run": "run4",
+   "location": "mind_space/default",
+   "renderer": "legacy set (no V5.4 family for this location)",
+   "timeOfDay": "day",
+   "weather": "clear"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+c22d6c90b83c72821a449dcd81af7279d4f981bd008b27e11ff98ea13e670bc5 *noa-permanent-profile.json
+82dd4f381a8c4f18f347b2d86dfa4ea87b9eabc1c5045711a087035acfc19c59 *noa-permanent-voice.py
+b8bc66e4e1744a9827b409199f964a3a67ef3f1e4ce9a43f8de50cbfef6933ab *public/noa-110-cfg040.wav

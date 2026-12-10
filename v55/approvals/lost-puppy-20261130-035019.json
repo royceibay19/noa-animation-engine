@@ -1,0 +1,17 @@
+{
+  "topic": "lost puppy",
+  "lang": "en",
+  "approvedAt": "2026-11-30T03:50:19.671Z",
+  "testOnly": true,
+  "approvedBy": "Claude Code - TEST-ONLY script approval for V5.5 testing (it is NOT an approval by the project owner)",
+  "scripts": {
+    "en": {
+      "file": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\v55\\input\\lost-puppy.en.txt",
+      "sha256": "dc652f50de5a64d8989b2259980daeb6588cde57b647d44f20c87fa203c0310c"
+    }
+  },
+  "tlStrings": {
+    "status": "needs-approval"
+  },
+  "parityWarnings": []
+}

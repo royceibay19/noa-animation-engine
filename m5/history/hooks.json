@@ -1,0 +1,64 @@
+[
+  {
+    "story": "vote-selling",
+    "at": "2026-11-26T18:29:19.460Z",
+    "template": "number_slam",
+    "title": "FIVE HUNDRED PESOS | WOULD YOU SELL YOUR FUTURE…?",
+    "titleTokens": [
+      "five",
+      "hundred",
+      "pesos",
+      "would",
+      "you",
+      "sell",
+      "your",
+      "future"
+    ],
+    "teaser": {
+      "location": "barangay_street",
+      "verb": "offer",
+      "size": "CU"
+    },
+    "music": "music_suspense",
+    "signature": "1df0b7u"
+  },
+  {
+    "story": "flood-story",
+    "at": "2026-11-26T18:29:19.460Z",
+    "template": "contrast_split",
+    "title": "PROJECT COMPLETED ✔ | ALLEGEDLY NEVER BUILT",
+    "titleTokens": [
+      "project",
+      "completed",
+      "allegedly",
+      "never",
+      "built"
+    ],
+    "teaser": {
+      "location": "riverbank",
+      "verb": "turn",
+      "size": "WS"
+    },
+    "music": "music_tense",
+    "signature": "12gp6th"
+  },
+  {
+    "story": "good-people-corrupt",
+    "at": "2026-11-26T18:29:19.460Z",
+    "template": "character_intro",
+    "title": "NOBODY WAKES UP… | SAM",
+    "titleTokens": [
+      "nobody",
+      "wakes",
+      "up",
+      "sam"
+    ],
+    "teaser": {
+      "location": "gov_office",
+      "verb": "walk",
+      "size": "WS"
+    },
+    "music": "music_pulse",
+    "signature": "1vuqt04"
+  }
+]

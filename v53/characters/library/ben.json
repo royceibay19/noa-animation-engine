@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "ben",
+  "name": "Ben",
+  "createdAt": "2026-11-27T13:20:34.077Z",
+  "versions": [
+    {
+      "version": 1,
+      "at": "2026-11-27T13:20:34.078Z",
+      "profile": {
+        "age": "child",
+        "build": "slim",
+        "stature": "short",
+        "head": "round",
+        "eyes": "round",
+        "outfit": {
+          "style": "school-uniform"
+        },
+        "accessories": [
+          "backpack"
+        ],
+        "role": "student",
+        "kind": "custom",
+        "presentation": "male",
+        "skin": "brown",
+        "hair": {
+          "style": "curly",
+          "color": "black"
+        }
+      },
+      "note": "created",
+      "approval": {
+        "at": "2026-11-29T10:15:42.519Z",
+        "by": "project owner (instructed in Claude Code, 2026-11-29)"
+      },
+      "previews": [
+        "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\out\\v53-characters-20261127-212043\\sheets\\ben-v1.png",
+        "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\out\\v53-characters-20261129-095210\\ben-v1.png"
+      ]
+    }
+  ]
+}

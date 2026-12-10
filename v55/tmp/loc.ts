@@ -1,0 +1,2 @@
+import {chooseLocation} from '../../v54/planner/context54.ts';
+for (const s of ['One morning, Lito walked along the barangay street.', 'Lito walked along the barangay street in the morning.', 'A small brown puppy named Bantay whimpered beside the road.', 'He stood on the barangay street near the houses.', 'Then he gave Bantay some food.', 'Lito walked down the street.']) {const t = s.toLowerCase().replace(/[^a-z ]/g, '').split(/\s+/); console.log(s, JSON.stringify(chooseLocation(t, null).scores), chooseLocation(t, null).why.join(';'));}

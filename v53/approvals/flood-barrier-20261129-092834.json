@@ -1,0 +1,15 @@
+{
+  "topic": "Flood barrier",
+  "lang": "en",
+  "approvedAt": "2026-11-29T09:28:34.209Z",
+  "scripts": {
+    "en": {
+      "file": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\v53\\input\\flood-barrier.en.txt",
+      "sha256": "a97cde0c892765ff5c771fe38bc3d7f5fa8b056e1fe125eedef551b3e91bb41c"
+    }
+  },
+  "tlStrings": {
+    "status": "needs-approval"
+  },
+  "parityWarnings": []
+}

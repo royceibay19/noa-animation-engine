@@ -1,0 +1,673 @@
+{
+  "version": "5.8-phase1",
+  "mode": "rule-based preview only",
+  "language": "tl",
+  "events": [
+    {
+      "id": "E1",
+      "cue": "sumahod,",
+      "start": 1.16,
+      "spokenEnd": 1.98,
+      "concept": "salary",
+      "visualIntent": "Show salary envelope or payment",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E2",
+      "cue": "nagtatrabaho,",
+      "start": 8.24,
+      "spokenEnd": 9.34,
+      "concept": "work",
+      "visualIntent": "Perform work appropriate to the established setting",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E3",
+      "cue": "sumasahod",
+      "start": 9.96,
+      "spokenEnd": 10.56,
+      "concept": "salary",
+      "visualIntent": "Show salary envelope or payment",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E4",
+      "cue": "utang",
+      "start": 11.48,
+      "spokenEnd": 11.88,
+      "concept": "debt",
+      "visualIntent": "Show outstanding debt or bills",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E5",
+      "cue": "binabayaran.",
+      "start": 12.02,
+      "spokenEnd": 12.82,
+      "concept": "pay",
+      "visualIntent": "Transfer money to settle a bill",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E6",
+      "cue": "naubos",
+      "start": 13.72,
+      "spokenEnd": 14.16,
+      "concept": "depleted",
+      "visualIntent": "Reveal depleted money or empty wallet",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E7",
+      "cue": "u -utang",
+      "start": 15.12,
+      "spokenEnd": 15.6,
+      "concept": "borrow",
+      "visualIntent": "Show borrowing transaction",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E8",
+      "cue": "Pauulit -ulit,",
+      "start": 17.84,
+      "spokenEnd": 19.2,
+      "concept": "cycle",
+      "visualIntent": "Illustrate recurring debt cycle",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E9",
+      "cue": "scarcity mindset.",
+      "start": 23.28,
+      "spokenEnd": 24.54,
+      "concept": "scarcity",
+      "visualIntent": "Visualize attention narrowing toward immediate needs",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E10",
+      "cue": "kinabukasan,",
+      "start": 31.7,
+      "spokenEnd": 32.7,
+      "concept": "future",
+      "visualIntent": "Contrast immediate needs with future plans",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E11",
+      "cue": "utang",
+      "start": 34.3,
+      "spokenEnd": 34.72,
+      "concept": "debt",
+      "visualIntent": "Show outstanding debt or bills",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E12",
+      "cue": "kinikita",
+      "start": 40.08,
+      "spokenEnd": 40.56,
+      "concept": "income",
+      "visualIntent": "Show available income relative to expenses",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E13",
+      "cue": "nagtatrabaho",
+      "start": 43.34,
+      "spokenEnd": 44.26,
+      "concept": "work",
+      "visualIntent": "Perform work appropriate to the established setting",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E14",
+      "cue": "magbayad",
+      "start": 48.06,
+      "spokenEnd": 48.68,
+      "concept": "pay",
+      "visualIntent": "Transfer money to settle a bill",
+      "status": "candidate_requires_context_and_asset_validation"
+    },
+    {
+      "id": "E15",
+      "cue": "utang.",
+      "start": 48.82,
+      "spokenEnd": 49.48,
+      "concept": "debt",
+      "visualIntent": "Show outstanding debt or bills",
+      "status": "candidate_requires_context_and_asset_validation"
+    }
+  ],
+  "coverage": [
+    {
+      "word": 0,
+      "event": null
+    },
+    {
+      "word": 1,
+      "event": null
+    },
+    {
+      "word": 2,
+      "event": null
+    },
+    {
+      "word": 3,
+      "event": null
+    },
+    {
+      "word": 4,
+      "event": "E1"
+    },
+    {
+      "word": 5,
+      "event": null
+    },
+    {
+      "word": 6,
+      "event": null
+    },
+    {
+      "word": 7,
+      "event": null
+    },
+    {
+      "word": 8,
+      "event": null
+    },
+    {
+      "word": 9,
+      "event": null
+    },
+    {
+      "word": 10,
+      "event": null
+    },
+    {
+      "word": 11,
+      "event": null
+    },
+    {
+      "word": 12,
+      "event": null
+    },
+    {
+      "word": 13,
+      "event": null
+    },
+    {
+      "word": 14,
+      "event": null
+    },
+    {
+      "word": 15,
+      "event": null
+    },
+    {
+      "word": 16,
+      "event": null
+    },
+    {
+      "word": 17,
+      "event": null
+    },
+    {
+      "word": 18,
+      "event": null
+    },
+    {
+      "word": 19,
+      "event": "E2"
+    },
+    {
+      "word": 20,
+      "event": null
+    },
+    {
+      "word": 21,
+      "event": null
+    },
+    {
+      "word": 22,
+      "event": "E3"
+    },
+    {
+      "word": 23,
+      "event": null
+    },
+    {
+      "word": 24,
+      "event": null
+    },
+    {
+      "word": 25,
+      "event": "E4"
+    },
+    {
+      "word": 26,
+      "event": null
+    },
+    {
+      "word": 27,
+      "event": "E5"
+    },
+    {
+      "word": 28,
+      "event": null
+    },
+    {
+      "word": 29,
+      "event": null
+    },
+    {
+      "word": 30,
+      "event": "E6"
+    },
+    {
+      "word": 31,
+      "event": null
+    },
+    {
+      "word": 32,
+      "event": null
+    },
+    {
+      "word": 33,
+      "event": "E7"
+    },
+    {
+      "word": 34,
+      "event": "E7"
+    },
+    {
+      "word": 35,
+      "event": null
+    },
+    {
+      "word": 36,
+      "event": null
+    },
+    {
+      "word": 37,
+      "event": null
+    },
+    {
+      "word": 38,
+      "event": "E8"
+    },
+    {
+      "word": 39,
+      "event": "E8"
+    },
+    {
+      "word": 40,
+      "event": null
+    },
+    {
+      "word": 41,
+      "event": null
+    },
+    {
+      "word": 42,
+      "event": null
+    },
+    {
+      "word": 43,
+      "event": null
+    },
+    {
+      "word": 44,
+      "event": null
+    },
+    {
+      "word": 45,
+      "event": null
+    },
+    {
+      "word": 46,
+      "event": null
+    },
+    {
+      "word": 47,
+      "event": null
+    },
+    {
+      "word": 48,
+      "event": "E9"
+    },
+    {
+      "word": 49,
+      "event": "E9"
+    },
+    {
+      "word": 50,
+      "event": null
+    },
+    {
+      "word": 51,
+      "event": null
+    },
+    {
+      "word": 52,
+      "event": null
+    },
+    {
+      "word": 53,
+      "event": null
+    },
+    {
+      "word": 54,
+      "event": null
+    },
+    {
+      "word": 55,
+      "event": null
+    },
+    {
+      "word": 56,
+      "event": null
+    },
+    {
+      "word": 57,
+      "event": null
+    },
+    {
+      "word": 58,
+      "event": null
+    },
+    {
+      "word": 59,
+      "event": null
+    },
+    {
+      "word": 60,
+      "event": null
+    },
+    {
+      "word": 61,
+      "event": null
+    },
+    {
+      "word": 62,
+      "event": null
+    },
+    {
+      "word": 63,
+      "event": null
+    },
+    {
+      "word": 64,
+      "event": null
+    },
+    {
+      "word": 65,
+      "event": null
+    },
+    {
+      "word": 66,
+      "event": null
+    },
+    {
+      "word": 67,
+      "event": null
+    },
+    {
+      "word": 68,
+      "event": null
+    },
+    {
+      "word": 69,
+      "event": null
+    },
+    {
+      "word": 70,
+      "event": "E10"
+    },
+    {
+      "word": 71,
+      "event": null
+    },
+    {
+      "word": 72,
+      "event": null
+    },
+    {
+      "word": 73,
+      "event": null
+    },
+    {
+      "word": 74,
+      "event": null
+    },
+    {
+      "word": 75,
+      "event": null
+    },
+    {
+      "word": 76,
+      "event": "E11"
+    },
+    {
+      "word": 77,
+      "event": null
+    },
+    {
+      "word": 78,
+      "event": null
+    },
+    {
+      "word": 79,
+      "event": null
+    },
+    {
+      "word": 80,
+      "event": null
+    },
+    {
+      "word": 81,
+      "event": null
+    },
+    {
+      "word": 82,
+      "event": null
+    },
+    {
+      "word": 83,
+      "event": null
+    },
+    {
+      "word": 84,
+      "event": null
+    },
+    {
+      "word": 85,
+      "event": null
+    },
+    {
+      "word": 86,
+      "event": null
+    },
+    {
+      "word": 87,
+      "event": null
+    },
+    {
+      "word": 88,
+      "event": "E12"
+    },
+    {
+      "word": 89,
+      "event": null
+    },
+    {
+      "word": 90,
+      "event": null
+    },
+    {
+      "word": 91,
+      "event": null
+    },
+    {
+      "word": 92,
+      "event": "E13"
+    },
+    {
+      "word": 93,
+      "event": null
+    },
+    {
+      "word": 94,
+      "event": null
+    },
+    {
+      "word": 95,
+      "event": null
+    },
+    {
+      "word": 96,
+      "event": null
+    },
+    {
+      "word": 97,
+      "event": null
+    },
+    {
+      "word": 98,
+      "event": null
+    },
+    {
+      "word": 99,
+      "event": null
+    },
+    {
+      "word": 100,
+      "event": null
+    },
+    {
+      "word": 101,
+      "event": null
+    },
+    {
+      "word": 102,
+      "event": "E14"
+    },
+    {
+      "word": 103,
+      "event": null
+    },
+    {
+      "word": 104,
+      "event": "E15"
+    },
+    {
+      "word": 105,
+      "event": null
+    },
+    {
+      "word": 106,
+      "event": null
+    },
+    {
+      "word": 107,
+      "event": null
+    },
+    {
+      "word": 108,
+      "event": null
+    },
+    {
+      "word": 109,
+      "event": null
+    },
+    {
+      "word": 110,
+      "event": null
+    },
+    {
+      "word": 111,
+      "event": null
+    },
+    {
+      "word": 112,
+      "event": null
+    },
+    {
+      "word": 113,
+      "event": null
+    },
+    {
+      "word": 114,
+      "event": null
+    },
+    {
+      "word": 115,
+      "event": null
+    },
+    {
+      "word": 116,
+      "event": null
+    },
+    {
+      "word": 117,
+      "event": null
+    },
+    {
+      "word": 118,
+      "event": null
+    },
+    {
+      "word": 119,
+      "event": null
+    },
+    {
+      "word": 120,
+      "event": null
+    },
+    {
+      "word": 121,
+      "event": null
+    },
+    {
+      "word": 122,
+      "event": null
+    },
+    {
+      "word": 123,
+      "event": null
+    },
+    {
+      "word": 124,
+      "event": null
+    },
+    {
+      "word": 125,
+      "event": null
+    },
+    {
+      "word": 126,
+      "event": null
+    },
+    {
+      "word": 127,
+      "event": null
+    },
+    {
+      "word": 128,
+      "event": null
+    },
+    {
+      "word": 129,
+      "event": null
+    },
+    {
+      "word": 130,
+      "event": null
+    }
+  ],
+  "limitations": [
+    "No semantic model or negation resolution yet",
+    "No renderer integration",
+    "Unmatched words require contextual review; no claim of complete visual coverage"
+  ]
+}

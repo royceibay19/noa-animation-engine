@@ -1,0 +1,507 @@
+{
+  "version": "5.8-phase2",
+  "mode": "planning only",
+  "language": "tl",
+  "duration": 58.749375,
+  "wordCount": 131,
+  "assignedWords": 131,
+  "reviewRequired": 5,
+  "events": [
+    {
+      "id": "B1",
+      "start": 0,
+      "end": 2.32,
+      "wordStart": 0,
+      "wordEnd": 4,
+      "phrase": "Naranasan mo na bang sumahod,",
+      "kind": "salary",
+      "visual": "Receive salary envelope",
+      "location": "gov_office",
+      "props": [
+        "envelope"
+      ],
+      "action": "receive",
+      "cues": [
+        {
+          "kind": "salary",
+          "action": "receive"
+        },
+        {
+          "kind": "question",
+          "action": "address"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "B2",
+      "start": 2.32,
+      "end": 4.84,
+      "wordStart": 5,
+      "wordEnd": 10,
+      "phrase": "pero parang wala agad na tira?",
+      "kind": "empty-wallet",
+      "visual": "Inspect depleted wallet",
+      "location": "family_kitchen",
+      "props": [
+        "wallet"
+      ],
+      "action": "inspect",
+      "cues": [
+        {
+          "kind": "empty-wallet",
+          "action": "inspect"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B3",
+      "start": 4.84,
+      "end": 7.48,
+      "wordStart": 11,
+      "wordEnd": 15,
+      "phrase": "Ito ang kwento ni Lito.",
+      "kind": "intro",
+      "visual": "Introduce story character",
+      "location": "family_kitchen",
+      "props": [],
+      "action": "introduce",
+      "cues": [
+        {
+          "kind": "intro",
+          "action": "introduce"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B4",
+      "start": 7.48,
+      "end": 9.54,
+      "wordStart": 16,
+      "wordEnd": 19,
+      "phrase": "Araw-araw siyang nagtatrabaho,",
+      "kind": "work",
+      "visual": "Perform desk work",
+      "location": "gov_office",
+      "props": [
+        "desk"
+      ],
+      "action": "work",
+      "cues": [
+        {
+          "kind": "work",
+          "action": "work"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B5",
+      "start": 9.54,
+      "end": 11.14,
+      "wordStart": 20,
+      "wordEnd": 23,
+      "phrase": "pero tuwing sumasahod siya,",
+      "kind": "salary",
+      "visual": "Receive salary envelope",
+      "location": "gov_office",
+      "props": [
+        "envelope"
+      ],
+      "action": "receive",
+      "cues": [
+        {
+          "kind": "salary",
+          "action": "receive"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B6",
+      "start": 11.14,
+      "end": 13.32,
+      "wordStart": 24,
+      "wordEnd": 27,
+      "phrase": "puro utang ang binabayaran.",
+      "kind": "payment",
+      "visual": "Transfer money toward outstanding bills",
+      "location": "family_kitchen",
+      "props": [
+        "money",
+        "bills"
+      ],
+      "action": "give",
+      "cues": [
+        {
+          "kind": "payment",
+          "action": "give"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B7",
+      "start": 13.32,
+      "end": 15.12,
+      "wordStart": 28,
+      "wordEnd": 32,
+      "phrase": "At kapag naubos ang pera,",
+      "kind": "empty-wallet",
+      "visual": "Inspect depleted wallet",
+      "location": "family_kitchen",
+      "props": [
+        "wallet"
+      ],
+      "action": "inspect",
+      "cues": [
+        {
+          "kind": "empty-wallet",
+          "action": "inspect"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B8",
+      "start": 15.12,
+      "end": 17.84,
+      "wordStart": 33,
+      "wordEnd": 37,
+      "phrase": "u-utang na naman siya.",
+      "kind": "borrow",
+      "visual": "Request credit from vendor",
+      "location": "sari_sari_store",
+      "props": [
+        "ledger"
+      ],
+      "action": "request",
+      "cues": [
+        {
+          "kind": "borrow",
+          "action": "request"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B9",
+      "start": 17.84,
+      "end": 21.14,
+      "wordStart": 38,
+      "wordEnd": 42,
+      "phrase": "Pauulit-ulit, parang walang katapusan.",
+      "kind": "cycle",
+      "visual": "Recall work, pay and borrowing in sequence",
+      "location": "montage",
+      "props": [],
+      "action": "reflect",
+      "cues": [
+        {
+          "kind": "cycle",
+          "action": "reflect"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B10",
+      "start": 21.14,
+      "end": 24.96,
+      "wordStart": 43,
+      "wordEnd": 49,
+      "phrase": "Sa psikolojia, may tinatawag na scarcity mindset.",
+      "kind": "scarcity",
+      "visual": "Focus attention on urgent necessities",
+      "location": "mind_space",
+      "props": [
+        "bills",
+        "food"
+      ],
+      "action": "worry",
+      "cues": [
+        {
+          "kind": "scarcity",
+          "action": "worry"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B11",
+      "start": 24.96,
+      "end": 26.54,
+      "wordStart": 50,
+      "wordEnd": 54,
+      "phrase": "Kapag kapos tayo sa pera,",
+      "kind": "scarcity",
+      "visual": "Focus attention on urgent necessities",
+      "location": "mind_space",
+      "props": [
+        "bills",
+        "food"
+      ],
+      "action": "worry",
+      "cues": [
+        {
+          "kind": "scarcity",
+          "action": "worry"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B12",
+      "start": 26.54,
+      "end": 29.58,
+      "wordStart": 55,
+      "wordEnd": 63,
+      "phrase": "mas nakatuon ang isip natin sa kung paano makakaraos",
+      "kind": "scarcity",
+      "visual": "Focus attention on urgent necessities",
+      "location": "mind_space",
+      "props": [
+        "bills",
+        "food"
+      ],
+      "action": "worry",
+      "cues": [
+        {
+          "kind": "scarcity",
+          "action": "worry"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B13",
+      "start": 29.58,
+      "end": 30,
+      "wordStart": 64,
+      "wordEnd": 64,
+      "phrase": "ngayon.",
+      "kind": "continuation",
+      "visual": "Continue previous visual; review phrase meaning",
+      "location": "mind_space",
+      "props": [
+        "bills",
+        "food"
+      ],
+      "action": "hold",
+      "cues": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "B14",
+      "start": 30,
+      "end": 33.1,
+      "wordStart": 65,
+      "wordEnd": 70,
+      "phrase": "Kaysa sa paghahanda para sa kinabukasan,",
+      "kind": "future-contrast",
+      "visual": "Contrast immediate needs with future goals",
+      "location": "mind_space",
+      "props": [
+        "savings",
+        "daily necessities"
+      ],
+      "action": "reflect",
+      "cues": [
+        {
+          "kind": "future-contrast",
+          "action": "reflect"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B15",
+      "start": 33.1,
+      "end": 36.46,
+      "wordStart": 71,
+      "wordEnd": 78,
+      "phrase": "hindi lahat ng taong may utang ay irresponsable.",
+      "kind": "nonjudgment",
+      "visual": "Show responsible budgeting without blaming the debtor",
+      "location": "family_kitchen",
+      "props": [
+        "bills",
+        "wallet"
+      ],
+      "action": "reflect",
+      "cues": [
+        {
+          "kind": "nonjudgment",
+          "action": "reflect"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B16",
+      "start": 36.46,
+      "end": 39.08,
+      "wordStart": 79,
+      "wordEnd": 83,
+      "phrase": "Minsan, kahit gaano ka kasipag,",
+      "kind": "work",
+      "visual": "Perform desk work",
+      "location": "gov_office",
+      "props": [
+        "desk"
+      ],
+      "action": "work",
+      "cues": [
+        {
+          "kind": "work",
+          "action": "work"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B17",
+      "start": 39.08,
+      "end": 42.2,
+      "wordStart": 84,
+      "wordEnd": 89,
+      "phrase": "hindi talaga sapat ang kinikita mo.",
+      "kind": "income-shortfall",
+      "visual": "Compare available income with expenses",
+      "location": "family_kitchen",
+      "props": [
+        "money",
+        "bills"
+      ],
+      "action": "worry",
+      "cues": [
+        {
+          "kind": "income-shortfall",
+          "action": "worry"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B18",
+      "start": 42.2,
+      "end": 45.84,
+      "wordStart": 90,
+      "wordEnd": 95,
+      "phrase": "Ang masakit, nagtatrabaho ka para mabuhay.",
+      "kind": "work",
+      "visual": "Perform desk work",
+      "location": "gov_office",
+      "props": [
+        "desk"
+      ],
+      "action": "work",
+      "cues": [
+        {
+          "kind": "work",
+          "action": "work"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B19",
+      "start": 45.84,
+      "end": 50.12,
+      "wordStart": 96,
+      "wordEnd": 104,
+      "phrase": "Pero parang nabubuhay ka nalang para magbayad ng utang.",
+      "kind": "payment",
+      "visual": "Transfer money toward outstanding bills",
+      "location": "family_kitchen",
+      "props": [
+        "money",
+        "bills"
+      ],
+      "action": "give",
+      "cues": [
+        {
+          "kind": "payment",
+          "action": "give"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B20",
+      "start": 50.12,
+      "end": 52.62,
+      "wordStart": 105,
+      "wordEnd": 111,
+      "phrase": "Ikaw, naranasan mo na rin ba ito?",
+      "kind": "question",
+      "visual": "Address viewer with questioning expression",
+      "location": "mind_space",
+      "props": [],
+      "action": "address",
+      "cues": [
+        {
+          "kind": "question",
+          "action": "address"
+        }
+      ],
+      "reviewRequired": false
+    },
+    {
+      "id": "B21",
+      "start": 52.62,
+      "end": 55.46,
+      "wordStart": 112,
+      "wordEnd": 120,
+      "phrase": "Ibahagi ang kwento mo sa comments at mag-subscribe",
+      "kind": "comment",
+      "visual": "Invite audience to share experience",
+      "location": "mind_space",
+      "props": [],
+      "action": "address",
+      "cues": [
+        {
+          "kind": "comment",
+          "action": "address"
+        },
+        {
+          "kind": "subscribe",
+          "action": "address"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "B22",
+      "start": 55.46,
+      "end": 58.18,
+      "wordStart": 121,
+      "wordEnd": 129,
+      "phrase": "para sa iba pang kwento tungkol sa psikologia ng",
+      "kind": "continuation",
+      "visual": "Continue previous visual; review phrase meaning",
+      "location": "mind_space",
+      "props": [],
+      "action": "hold",
+      "cues": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "B23",
+      "start": 58.18,
+      "end": 58.749375,
+      "wordStart": 130,
+      "wordEnd": 130,
+      "phrase": "buhay.",
+      "kind": "continuation",
+      "visual": "Continue previous visual; review phrase meaning",
+      "location": "mind_space",
+      "props": [],
+      "action": "hold",
+      "cues": [],
+      "reviewRequired": true
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "topic": "Bakit Ang Hirap Makawala sa Utang?",
+  "lang": "tl",
+  "approvedAt": "2026-11-30T09:48:52.299Z",
+  "scripts": {
+    "en": {
+      "file": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\escape-debt.txt",
+      "sha256": "b1f56707a6c3d02269bbe810fbb9d35227f5276564a9e8bc0763813d5b2d3462"
+    },
+    "tl": {
+      "file": "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\escape-debt-tl.txt",
+      "sha256": "a5137e4c5177f669a7b92c180bbec11a27e876d2695f81827376becc75df1270"
+    }
+  },
+  "tlStrings": {
+    "status": "approved",
+    "strings": {
+      "yesno1": "OO O HINDI?",
+      "yesno2": "I-COMMENT SA IBABA",
+      "why1": "BAKIT SA TINGIN MO?",
+      "what1": "ANO SA TINGIN MO?",
+      "open2": "SABIHIN SA COMMENTS",
+      "fictionalCharacter": "KATHANG-ISIP NA TAUHAN",
+      "fictionalLabel": "kathang-isip",
+      "sourceNote": "pinagmulan: idaragdag bago i-publish",
+      "sourceLabel": "pinagmulan",
+      "brandLine": "MARAMI PANG KUWENTONG GANITO",
+      "subscribe": "MAG-SUBSCRIBE",
+      "subscribed": "NAKA-SUBSCRIBE"
+    }
+  },
+  "parityWarnings": [
+    "sentence 2 names: \"Kilalanin\" is capitalised in Tagalog but not a name in English (place name or English loanword? check)",
+    "sentence 8 names: \"Minsan\" is capitalised in Tagalog but not a name in English (place name or English loanword? check)",
+    "sentence 9 names: \"Ikaw\" is capitalised in Tagalog but not a name in English (place name or English loanword? check)"
+  ]
+}

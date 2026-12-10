@@ -1,0 +1,11 @@
+# TEST SCRIPT - written by Claude for Noa V5 M1 planning tests only.
+# Not narrated, not fact-checked for publication, not approved content.
+# Lines starting with '#' are ignored by the analyzer.
+Why does losing one hundred pesos hurt more than finding one hundred pesos feels good?
+Meet Lia.
+On the jeepney home, she finds a hundred-peso bill on the floor and smiles.
+That evening at the market, she loses a hundred pesos, and she can't stop thinking about it.
+Psychologists call this loss aversion.
+Losses often feel about twice as strong as equal gains.
+It's why people keep bad deals and refuse fair changes.
+Next time a choice feels scary, ask yourself: am I avoiding a real loss, or just the feeling of one?

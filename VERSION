@@ -1,0 +1,6 @@
+5.8.0
+NOA Animation Engine V5.8 (Phase 7 production pipeline, source unchanged by the release packaging)
+packaged: 2026-12-03
+launcher: make-video-v58.cmd  (entry v58-phase7/make7.mjs)
+approval: PENDING - human visual + audio approval not given; V58B-04 work beat (-5 frames) not accepted yet
+notes: RELEASE-NOTES-V58.md | guide: README-V58.md | manifest: release-v58/MANIFEST-V58.json

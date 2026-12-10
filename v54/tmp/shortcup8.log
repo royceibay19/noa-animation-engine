@@ -1,0 +1,96 @@
+
+=== ENGLISH production ===
+V5.4 production [en] env=v54 quality=standard: D:\noa-animation-engine-28sec\noa-v5-storyboard\v54\input\short-cup.en.txt
+  104 words, 9 sentences -> D:\noa-animation-engine-28sec\noa-v5-storyboard\out\v54-short-cup-en-20261129-191354
+
+[1 voice (Chatterbox, approved Noa settings)]
+  re-used voice from D:\noa-animation-engine-28sec\noa-v5-storyboard\out\v54-short-cup-en-20261129-175144
+  (0 s)
+
+[2 transcription (faster-whisper small.en)]
+  re-used transcript
+  (0 s)
+
+[3 script analysis + word alignment]
+  9 sentences; 98.1% of script words matched the transcript; audio 31.76 s
+  (0 s)
+
+[4 automatic storyboard + M1 validation]
+  casting: casting pool (selection.json): dr-reyes, mang-tonyo, officer-dela-cruz
+  casting: role "teacher" (preset teacher): no matching character in the pool - using the planner's V4 design
+  cast lito = Sam (sam v1) <- planner: M7 planner assignment (built-in V4 design)
+  cast noa = Noa (noa v1) <- planner: narrator
+  cast vendor = Mia (mia v1) <- planner: M7 planner assignment (built-in V4 design)
+  cast teacher = Alex (alex v1) <- planner: M7 planner assignment (built-in V4 design)
+  9 shots, locations market, classroom, mind_space, cast lito=sam, noa=noa, vendor=mia, teacher=alex
+  validator: ok, 4 warning(s)
+  WARNING P01: rice_container cannot be placed in market - not shown
+  WARNING P02: rice_container cannot be placed in market - not shown
+  (0 s)
+
+[5 full-length automatic staging (M4)]
+  4 scene run(s), 13 performed actions, 5 automatic adjustment(s)
+  world run0 (market/default): extra1 (emma): vendor at a stall at (-2.3, -1.55)
+  world run0 (market/default): extra2 (james): vendor at a stall at (2.3, -1.45)
+  world run0 (market/default): vehicle1 car on "back-road" f8-100
+  world run0 (market/default): vehicle2 tricycle on "back-road" f143-327
+  world run1 (classroom/default): skip spot "student": in front of / beside the story marks
+  world run1 (classroom/default): skip spot "student": in front of / beside the story marks
+  world run1 (classroom/default): extra1 (james): student at (-2.8, 0.4)
+  world run1 (classroom/default): extra2 (emma): student at (2.8, 0.4)
+  world run2 (market/default): extra1 (emma): vendor at a stall at (-2.3, -1.55)
+  world run2 (market/default): extra2 (james): vendor at a stall at (2.3, -1.45)
+  world run2 (market/default): vehicle1 tricycle on "back-road" f572-734
+  world run2 (market/default): vehicle2 car on "back-road" f778-888
+  environment: v54, quality standard, seed 4002143569; run0 market/default (2 extras, 2 vehicles); run1 classroom/default (2 extras, 0 vehicles); run2 market/default (2 extras, 2 vehicles); run3 mind_space/default [legacy set]
+  (0 s)
+
+[5b camera selection (V5.1, rule-based)]
+  mode auto
+  P01 3.7 s: dolly-in@1 dir 1 <- score 0.98: +0.70 hook: controlled dolly-in; +0.10 draws attention to the subject; +0.10 storyboard asked for "push-in" | next: tilt 0.58, hold 0.3
+  P02 3.9 s: hold <- score 0.4: +0.10 storyboard asked for "static" | next: dolly-out 0.08, truck 0.08
+  P03 3.9 s: hold <- score 0.65: +0.35 protects a hand-object interaction | next: dolly-out -0.04, tilt -0.04
+  P04 3.7 s: pan@0.6 dir -1 <- score 0.58: +0.50 establishing a new location | next: crane 0.48, hold 0.3
+  P05 3.7 s: tilt@0.6 dir 1 <- score 0.58: +0.50 object / sign reveal | next: hold 0.4, dolly-out 0.23
+  P06 3.1 s: truck@0.6 dir 1 <- score 0.86: +0.80 walking: truck with the movement; +0.10 storyboard asked for "track"; -0.12 let the camera breathe after two moves | next: hold 0.45, crane 0.36
+  P07 2.9 s: hold <- score 0.9: +0.35 protects a hand-object interaction; +0.15 previous two shots moved; +0.10 storyboard asked for "static" | next: dolly-in -0.16, dolly-out -0.16
+  P08 4.2 s: hold <- score 0.4: +0.10 storyboard asked for "static" | next: dolly-in 0.08, dolly-out 0.08
+  P09 2.7 s: hold <- score 0.6: +0.30 ending | next: pan 0.58, dolly-out 0.38
+  (0 s)
+
+[6 hook selection + camera safety + framing/continuity/sign/occlusion QC]
+  camera P01: dolly-in@1 -> dolly-in@1 (accepted)
+  camera P02: hold@0.6 -> hold (hold)
+  camera P03: hold@0.36 -> hold (hold)
+  camera P04: pan@0.6 -> pan@0.6 (accepted)
+  camera P05: tilt@0.6 -> tilt@0.6 (accepted)
+  camera P06: truck@0.6 -> truck@0.6 (accepted)
+  camera P07: hold@0.36 -> hold (hold)
+  camera P08: hold@0.6 -> hold (hold)
+  camera P09: hold@0.66 -> hold (hold)
+  hook: question_card (score 0.1), 4.03 s; narration starts at 0.6 s; music music_pulse
+  why: opening question | title 100% similar to a recent hook (-0.5) | mood "curious" -> music_tense/music_pulse/music_suspense; least recently used: music_pulse | opening line is already a hook (question/number): 0.6 s pre-roll | auto: end of the opening idea (first sentence end inside 3-9 s) = 4.03 s
+  comment CTA 29.9-34.6 s of 34.8 s; TheQuietWhy end card at 32.4 s
+  6 automatic correction(s) / note(s)
+  (18.2 s)
+
+[7 render + pixel/post-render QC + audio sync]
+  bundle 2.4 s
+  pixel QC 86.4 s: 3 tone correction(s), 0 repetition warning(s)
+  music music_pulse: start 1.0 s into the 19.2 s bed (start 0 leaves 0.35 s of uncovered quiet bed at 32.02 s -> bed starts 1.0 s in; longest uncovered quiet 0.12 s)
+  render 10%
+  render 30%
+  render 50%
+  render 70%
+  render 90%
+  measured during render: CPU avg 21.3% / peak 46.17% (12 threads), RAM used 6.65 -> peak 8.3 GB of 15.9 (+1.65), min free 7.6 GB, concurrency 2
+  render 142 s (0.25x realtime), 1080x1920, 34.82 s, silences 0, peak -1.4 dB, audio sync error 0 ms (r=0.954), longest still 14 f
+  (235.4 s)
+
+  --no-history: hook / visual history not updated
+
+status: rendered; total 253.7 s; stages {"1 voice (Chatterbox, approved Noa settings)":0,"2 transcription (faster-whisper small.en)":0,"3 script analysis + word alignment":0,"4 automatic storyboard + M1 validation":0,"5 full-length automatic staging (M4)":0,"5b camera selection (V5.1, rule-based)":0,"6 hook selection + camera safety + framing/continuity/sign/occlusion QC":18.2,"7 render + pixel/post-render QC + audio sync":235.4}
+report: D:\noa-animation-engine-28sec\noa-v5-storyboard\out\v54-short-cup-en-20261129-191354\report.json
+
+=== summary ===
+en: OK

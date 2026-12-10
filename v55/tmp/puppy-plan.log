@@ -1,0 +1,41 @@
+approval recorded: D:\noa-animation-engine-28sec\noa-v5-storyboard\v55\approvals\lost-puppy-20261130-035019.json
+
+=== ENGLISH production ===
+V5.5 production [en] env=v54 quality=standard: D:\noa-animation-engine-28sec\noa-v5-storyboard\v55\input\lost-puppy.en.txt
+  83 words, 10 sentences -> D:\noa-animation-engine-28sec\noa-v5-storyboard\out\v55-lost-puppy-en-20261130-035019
+
+[1 voice (Chatterbox, approved Noa settings)]
+  settings {"exaggeration":1.1,"cfg_weight":0.4,"speed":0.75}; 4 generation chunk(s)
+  (142.5 s)
+
+[2 transcription (faster-whisper small.en)]
+  (6 s)
+
+[3 script analysis + word alignment]
+  10 sentences; 98.8% of script words matched the transcript; audio 27.38 s
+  (0 s)
+
+[4 automatic storyboard + M1 validation]
+  animals: SHOW puppy1 "Bantay": puppy-brown (sentences 4, 5, 6, 7, 8)
+  animals:   puppy1 "whimpered" (sentence 4) -> whimper
+  animals:   puppy1 "petted" (sentence 5) -> pet
+  animals:   puppy1 "fed" (sentence 6) -> feed
+  animals:   puppy1 "wagged" (sentence 7) -> wag
+  animals:   puppy1 "barked" (sentence 7) -> bark
+  animals:   puppy1 "followed" (sentence 8) -> follow
+  animals: not shown: "puppy" (sentence 1) - hypothetical: not present: "if you found a lost"
+  casting: casting pool (selection.json): dr-reyes, mang-tonyo, officer-dela-cruz
+  cast lito = Ben (ben v1) <- manual: --cast lito=ben
+  cast noa = Noa (noa v1) <- planner: narrator
+  cast neighbor = Mia (mia v1) <- planner: M7 planner assignment (built-in V4 design)
+  10 shots, locations mind_space, barangay_street, cast lito=ben, noa=noa, neighbor=mia
+  validator: ok, 3 warning(s)
+  (0 s)
+
+plan only: stopped before staging
+
+status: planned; total 148.6 s; stages {"1 voice (Chatterbox, approved Noa settings)":142.5,"2 transcription (faster-whisper small.en)":6,"3 script analysis + word alignment":0,"4 automatic storyboard + M1 validation":0}
+report: D:\noa-animation-engine-28sec\noa-v5-storyboard\out\v55-lost-puppy-en-20261130-035019\report.json
+
+=== summary ===
+en: OK

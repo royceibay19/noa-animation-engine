@@ -1,0 +1,10 @@
+Finalize Noa Animation Engine V5.8 Production Release in the existing project.
+
+1. Read the current project documentation and Phase 7 reports. Verify the reported 327 passing tests, production outputs and known limitations. Record human visual/audio approval only if explicitly given; otherwise mark it pending.
+2. Create a versioned source backup and a manifest of required dependencies, local models and assets. Preserve all previous versions, outputs, approved narration and character designs. Do not delete anything.
+3. Create VERSION and RELEASE-NOTES-V58.md. Record test results, warnings, known planner errors, approximate lip-sync, narrator inset limitations, and the distinction between test voices and approved narration.
+4. Verify make-video-v58.cmd works independently of Claude Code and paid APIs. Inspect its actual supported arguments; do not invent flags. Preserve voice approval, QA gates, FFmpeg timeouts, recovery, and single-render safety.
+5. Update README-V58.md with exact copy-paste Windows CMD commands for English and Tagalog script input, local voice preparation, narration approval, preview, Full HD export, resume, and opening output folders. Document any manual steps and missing voice-generation integration honestly.
+6. Verify the release manifest and launcher with non-destructive checks. Do not repeat expensive renders or all regression tests unnecessarily if the source is unchanged and existing evidence is valid. If a functional change is essential, explain it and run relevant regression tests.
+7. Provide the exact commands for producing a fresh story independently. Report the backup path, release files, verified results, unresolved issues and approval status.
+8. Do not begin V5.9 or introduce experimental features. Stop after release packaging and verification.

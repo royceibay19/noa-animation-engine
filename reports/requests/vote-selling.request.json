@@ -1,0 +1,1080 @@
+{
+  "task": "Write a Noa V5 storyboard plan as JSON matching the schema.",
+  "storyId": "vote-selling",
+  "rules": [
+    "Plan from the ORIGINAL script meaning; the transcript is only used for timing.",
+    "Anchor each shot to {sentence, word} of the script. Never write frame numbers.",
+    "Choose locations because the story needs them. Never use a placeholder/default location; reuse a location when the story stays there (continuity), change it when the story moves.",
+    "Every shot needs an action that serves the sentence. The first shot must show a meaningful visual event within its first 20%.",
+    "Respect negation: \"poorly equipped hospitals\" must never be shown as a thriving hospital. Explain the depiction in meaning.negationHandling.",
+    "Mark claims: factual (sourceNeeded:true), fiction (named illustrative characters), hypothetical (imagine/would/could), concept, opinion, question, cta. Keep hedges such as \"allegedly\" in meaning.qualifier or an overlay.",
+    "Use any asset the story needs - the validator reports what V4 cannot render yet. Do not downgrade the idea to fit the inventory silently.",
+    "Track prop holders and location state across shots; set continuity.timeJump or continuity.changes when they change.",
+    "Avoid repeating the same picture; an intentional visual callback must set continuity.callbackOf."
+  ],
+  "script": "Would you sell your future for five hundred pesos?\r\n\r\nFor some people, that money means food on the table.\r\n\r\nWhen survival becomes urgent, tomorrow can feel less important than today.\r\n\r\nPsychologists call this present bias.\r\n\r\nBut after the money runs out, the problems may remain.\r\n\r\nDamaged roads. Poorly equipped hospitals. Children without enough school supplies.\r\n\r\nPoverty can make people vulnerable to vote-buying.\r\n\r\nImagine a future where nobody has to choose between feeding their family and protecting their vote.\r\n\r\nA vote is more than a piece of paper. It's a voice.",
+  "sentences": [
+    {
+      "id": 0,
+      "text": "Would you sell your future for five hundred pesos?",
+      "words": 9,
+      "claimHint": "question",
+      "mustQualify": null,
+      "negations": [],
+      "seconds": 2.84
+    },
+    {
+      "id": 1,
+      "text": "For some people, that money means food on the table.",
+      "words": 10,
+      "claimHint": "statement",
+      "mustQualify": null,
+      "negations": [],
+      "seconds": 2.62
+    },
+    {
+      "id": 2,
+      "text": "When survival becomes urgent, tomorrow can feel less important than today.",
+      "words": 11,
+      "claimHint": "statement",
+      "mustQualify": null,
+      "negations": [
+        {
+          "cue": "less",
+          "kind": "deficit",
+          "scope": "important than today",
+          "places": []
+        }
+      ],
+      "seconds": 3.82
+    },
+    {
+      "id": 3,
+      "text": "Psychologists call this present bias.",
+      "words": 5,
+      "claimHint": "concept",
+      "mustQualify": null,
+      "negations": [],
+      "seconds": 2.16
+    },
+    {
+      "id": 4,
+      "text": "But after the money runs out, the problems may remain.",
+      "words": 10,
+      "claimHint": "statement",
+      "mustQualify": null,
+      "negations": [
+        {
+          "cue": "runs",
+          "kind": "deficit",
+          "scope": "the money",
+          "places": []
+        }
+      ],
+      "seconds": 3.02
+    },
+    {
+      "id": 5,
+      "text": "Damaged roads.",
+      "words": 2,
+      "claimHint": "statement",
+      "mustQualify": null,
+      "negations": [
+        {
+          "cue": "Damaged",
+          "kind": "deficit",
+          "scope": "roads",
+          "places": [
+            "roads"
+          ]
+        }
+      ],
+      "seconds": 0.96
+    },
+    {
+      "id": 6,
+      "text": "Poorly equipped hospitals.",
+      "words": 3,
+      "claimHint": "statement",
+      "mustQualify": null,
+      "negations": [
+        {
+          "cue": "Poorly",
+          "kind": "deficit",
+          "scope": "equipped hospitals",
+          "places": [
+            "hospitals"
+          ]
+        }
+      ],
+      "seconds": 1.6
+    },
+    {
+      "id": 7,
+      "text": "Children without enough school supplies.",
+      "words": 5,
+      "claimHint": "statement",
+      "mustQualify": null,
+      "negations": [
+        {
+          "cue": "without",
+          "kind": "negation",
+          "scope": "enough school supplies",
+          "places": [
+            "school",
+            "supplies"
+          ]
+        }
+      ],
+      "seconds": 1.94
+    },
+    {
+      "id": 8,
+      "text": "Poverty can make people vulnerable to vote-buying.",
+      "words": 7,
+      "claimHint": "statement",
+      "mustQualify": null,
+      "negations": [],
+      "seconds": 2.74
+    },
+    {
+      "id": 9,
+      "text": "Imagine a future where nobody has to choose between feeding their family and protecting their vote.",
+      "words": 16,
+      "claimHint": "hypothetical",
+      "mustQualify": null,
+      "negations": [
+        {
+          "cue": "nobody",
+          "kind": "negation",
+          "scope": "has to choose between feeding",
+          "places": []
+        }
+      ],
+      "seconds": 4.62
+    },
+    {
+      "id": 10,
+      "text": "A vote is more than a piece of paper.",
+      "words": 9,
+      "claimHint": "hypothetical?",
+      "mustQualify": null,
+      "negations": [],
+      "seconds": 2.44
+    },
+    {
+      "id": 11,
+      "text": "It's a voice.",
+      "words": 3,
+      "claimHint": "hypothetical?",
+      "mustQualify": null,
+      "negations": [],
+      "seconds": 0.92
+    }
+  ],
+  "narration": {
+    "source": "narration",
+    "duration": 29.68
+  },
+  "capabilities": {
+    "about": "What the frozen V4 engine (noa-engine @ v4.2.1) can actually render today. Read from V4 source; V4 is never modified. 'fidelity' is an honest rating of how well the asset delivers the idea on screen. Anything a plan needs that is not listed here is reported as UNSUPPORTED - never replaced by a default.",
+    "v4Ref": "noa-engine tag v4.2.1 (f43bcb5)",
+    "locations": {
+      "flooded_street": {
+        "fidelity": "full-set",
+        "source": "src/environments/sets/FloodedStreetSet.tsx",
+        "weather": [
+          "rain",
+          "flood"
+        ],
+        "layouts": [
+          "default"
+        ]
+      },
+      "riverbank": {
+        "fidelity": "full-set",
+        "source": "src/environments/sets/RiverbankSet.tsx",
+        "weather": [
+          "clear",
+          "rain"
+        ],
+        "layouts": [
+          "default"
+        ],
+        "notes": "includes one blank signboard"
+      },
+      "classroom": {
+        "fidelity": "full-set",
+        "source": "src/environments/sets/ClassroomSet.tsx",
+        "layouts": [
+          "default"
+        ]
+      },
+      "bedroom": {
+        "fidelity": "full-set",
+        "source": "src/environments/sets/BedroomSet.tsx",
+        "layouts": [
+          "default"
+        ]
+      },
+      "living_room": {
+        "fidelity": "full-set",
+        "source": "src/environments/sets/LivingRoomSet.tsx",
+        "layouts": [
+          "default"
+        ],
+        "notes": "V4 silent fallback location"
+      },
+      "park": {
+        "fidelity": "placeholder",
+        "source": "src/Environment.tsx:17-24 + GlobalGraphics LandscapeDetails",
+        "layouts": [
+          "default"
+        ]
+      },
+      "desk_room": {
+        "fidelity": "placeholder",
+        "source": "src/Environment.tsx:19-22 (floor, wall, one desk)",
+        "layouts": [
+          "default"
+        ]
+      },
+      "mind_space": {
+        "fidelity": "placeholder",
+        "source": "src/Environment.tsx:19,23 (dark wall, two rings)",
+        "layouts": [
+          "default"
+        ]
+      },
+      "street_world": {
+        "fidelity": "blockout",
+        "source": "src/ConnectedNarrationWorld.tsx (hospital/school delivery, river build, aid station, community)",
+        "layouts": [
+          "hospital_delivery",
+          "school_delivery",
+          "river_construction",
+          "aid_station",
+          "community_road"
+        ]
+      },
+      "apartment": {
+        "fidelity": "full-set",
+        "source": "src/world/locations/ApartmentWorld.tsx",
+        "layouts": [
+          "default"
+        ]
+      }
+    },
+    "characters": {
+      "noa": {
+        "approved": true,
+        "source": "src/characters/noa/Noa2D.tsx",
+        "views": [
+          "front"
+        ],
+        "notes": "2D SVG billboard; side view only via yaw squash"
+      },
+      "sam": {
+        "approved": true,
+        "source": "src/characters/noa/Noa2D.tsx (SAM)",
+        "views": [
+          "front"
+        ]
+      },
+      "mia": {
+        "approved": true,
+        "source": "src/characters/core/CharacterRegistry.ts",
+        "views": [
+          "front"
+        ]
+      },
+      "alex": {
+        "approved": true,
+        "source": "src/characters/core/CharacterRegistry.ts",
+        "views": [
+          "front"
+        ]
+      },
+      "emma": {
+        "approved": true,
+        "source": "src/characters/core/CharacterRegistry.ts",
+        "views": [
+          "front"
+        ]
+      },
+      "james": {
+        "approved": true,
+        "source": "src/characters/core/CharacterRegistry.ts",
+        "views": [
+          "front"
+        ]
+      }
+    },
+    "actions": {
+      "idle": {
+        "fidelity": "good",
+        "source": "Noa2D autoBody + BodyExpression"
+      },
+      "talk": {
+        "fidelity": "ok",
+        "source": "LipSync.ts (letter-based visemes)"
+      },
+      "walk": {
+        "fidelity": "good",
+        "source": "Noa2D.tsx:70-84"
+      },
+      "run": {
+        "fidelity": "good",
+        "source": "Noa2D.tsx:70-84"
+      },
+      "wade": {
+        "fidelity": "good",
+        "source": "Noa2D.tsx + WaterInteraction.tsx"
+      },
+      "point": {
+        "fidelity": "static-pose",
+        "source": "ActionEngine.ts:5"
+      },
+      "inspect": {
+        "fidelity": "static-pose",
+        "source": "ActionEngine.ts:5"
+      },
+      "push": {
+        "fidelity": "static-pose",
+        "source": "ActionEngine.ts:5"
+      },
+      "shock": {
+        "fidelity": "static-pose",
+        "source": "ActionEngine.ts:5"
+      },
+      "slump": {
+        "fidelity": "static-pose",
+        "source": "ActionEngine.ts:5"
+      },
+      "stand-up": {
+        "fidelity": "static-pose",
+        "source": "ActionEngine.ts:5 (standUp)"
+      },
+      "look-up": {
+        "fidelity": "static-pose",
+        "source": "ActionEngine.ts:5 (lookUp)"
+      },
+      "turn": {
+        "fidelity": "ok",
+        "source": "CharacterViewContext yaw (ActionPreview.tsx:22)"
+      },
+      "hold": {
+        "fidelity": "ok",
+        "source": "Props.tsx StoryProp (wallet, bag, phone, money only)"
+      },
+      "carry": {
+        "fidelity": "blockout",
+        "source": "NarrationActivities.tsx Worker carry box"
+      },
+      "deliver": {
+        "fidelity": "blockout",
+        "source": "NarrationActivities.tsx Delivery"
+      },
+      "build": {
+        "fidelity": "blockout",
+        "source": "NarrationActivities.tsx Build (excavator + blocks)"
+      },
+      "hand-over": {
+        "fidelity": "blockout",
+        "source": "NarrationStations.tsx Station (box moves between actors; no hand contact)"
+      },
+      "drive": {
+        "fidelity": "blockout",
+        "source": "TrafficWorldPreview.tsx Vehicle"
+      }
+    },
+    "props": {
+      "wallet": {
+        "holdable": true,
+        "source": "Props.tsx"
+      },
+      "bag": {
+        "holdable": true,
+        "source": "Props.tsx"
+      },
+      "phone": {
+        "holdable": true,
+        "source": "Props.tsx"
+      },
+      "money": {
+        "holdable": true,
+        "source": "Props.tsx / ObjectLibrary.tsx",
+        "notes": "generic bills, not peso design"
+      },
+      "coin": {
+        "holdable": false,
+        "source": "ObjectLibrary.tsx"
+      },
+      "receipt": {
+        "holdable": false,
+        "source": "ObjectLibrary.tsx"
+      },
+      "clock": {
+        "holdable": false,
+        "source": "ObjectLibrary.tsx"
+      },
+      "book": {
+        "holdable": false,
+        "source": "ObjectLibrary.tsx"
+      },
+      "laptop": {
+        "holdable": false,
+        "source": "ObjectLibrary.tsx"
+      },
+      "shopping_bag": {
+        "holdable": false,
+        "source": "ObjectLibrary.tsx"
+      },
+      "gift": {
+        "holdable": false,
+        "source": "ObjectLibrary.tsx"
+      },
+      "coffee": {
+        "holdable": false,
+        "source": "ObjectLibrary.tsx"
+      },
+      "plant": {
+        "holdable": false,
+        "source": "ObjectLibrary.tsx"
+      },
+      "question_mark": {
+        "holdable": false,
+        "source": "ObjectLibrary.tsx"
+      },
+      "box": {
+        "holdable": false,
+        "source": "NarrationActivities.tsx"
+      },
+      "signboard_blank": {
+        "holdable": false,
+        "source": "RiverbankSet.tsx:3"
+      },
+      "crowd": {
+        "holdable": false,
+        "source": "SceneEffects.tsx"
+      },
+      "barrier": {
+        "holdable": false,
+        "source": "SceneEffects.tsx"
+      },
+      "vehicle_ambulance": {
+        "holdable": false,
+        "source": "TrafficWorldPreview.tsx:10"
+      },
+      "vehicle_delivery": {
+        "holdable": false,
+        "source": "TrafficWorldPreview.tsx:10"
+      },
+      "vehicle_bus": {
+        "holdable": false,
+        "source": "TrafficWorldPreview.tsx:10"
+      },
+      "vehicle_car": {
+        "holdable": false,
+        "source": "TrafficWorldPreview.tsx:10"
+      },
+      "vehicle_dump_truck": {
+        "holdable": false,
+        "source": "TrafficWorldPreview.tsx:10"
+      },
+      "vehicle_jeepney": {
+        "holdable": false,
+        "source": "TrafficWorldPreview.tsx:10"
+      },
+      "vehicle_police": {
+        "holdable": false,
+        "source": "TrafficWorldPreview.tsx:10"
+      },
+      "excavator": {
+        "holdable": false,
+        "source": "NarrationActivities.tsx Build"
+      }
+    },
+    "camera": {
+      "sizes": [
+        "EWS",
+        "WS",
+        "MS",
+        "MCU",
+        "CU",
+        "INSERT"
+      ],
+      "angles": [
+        "eye",
+        "high",
+        "low"
+      ],
+      "moves": [
+        "static",
+        "push-in",
+        "pull-out",
+        "orbit",
+        "track",
+        "reveal"
+      ],
+      "notes": "ShotLibrary.ts (tracking, orbit, closeup, medium, wide, reveal, dollyIn, dollyOut) + DynamicCameraRig.ts. No camera roll (dutch), no whip-pan, no handheld shake, no overhead. Characters are flat billboards: orbits beyond ~35 deg expose flatness; INSERT only reliable on 3D props."
+    },
+    "lighting": [
+      "storm",
+      "warm",
+      "cool",
+      "memory",
+      "neutral",
+      "dramatic",
+      "hopeful"
+    ],
+    "timesOfDay": [
+      "day",
+      "dusk",
+      "night"
+    ],
+    "weather": [
+      "clear",
+      "rain",
+      "flood"
+    ],
+    "sounds": {
+      "narration": {
+        "file": "public/noa-permanent-preview/narration.wav",
+        "type": "voice"
+      },
+      "rain": {
+        "file": "public/rain.mp3",
+        "type": "ambience"
+      },
+      "thunder": {
+        "file": "public/thunder.mp3",
+        "type": "sfx"
+      },
+      "music_bed": {
+        "file": "public/music.mp3",
+        "type": "music",
+        "notes": "single track, mood and license unverified"
+      }
+    },
+    "transitions": [
+      "cut",
+      "fade",
+      "flash",
+      "flashback",
+      "fade-black"
+    ],
+    "overlays": {
+      "subtitle": {
+        "source": "SubtitleEngine.tsx",
+        "notes": "one fixed style"
+      }
+    }
+  },
+  "schema": {
+    "$id": "noa-v5/storyboard.schema.json",
+    "title": "Noa V5 storyboard plan",
+    "description": "Produced by a semantic planner (Claude JSON now; optional local LLM later). Shots anchor to words of the ORIGINAL script; frames are computed from the real narration timing at validation time, so plans never hard-code frames.",
+    "type": "object",
+    "required": [
+      "schemaVersion",
+      "storyId",
+      "planner",
+      "logline",
+      "cast",
+      "locations",
+      "shots"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "schemaVersion": {
+        "enum": [
+          "5.0-m1"
+        ]
+      },
+      "storyId": {
+        "type": "string",
+        "minLength": 1
+      },
+      "planner": {
+        "type": "object",
+        "required": [
+          "provider",
+          "model"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "enum": [
+              "claude-json",
+              "local-llm",
+              "human"
+            ]
+          },
+          "model": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      },
+      "logline": {
+        "type": "string",
+        "minLength": 10
+      },
+      "cast": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "role",
+            "character",
+            "wardrobe"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "role": {
+              "type": "string",
+              "minLength": 1
+            },
+            "character": {
+              "type": "string",
+              "minLength": 1
+            },
+            "wardrobe": {
+              "type": "string"
+            },
+            "standIn": {
+              "type": "boolean"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "locations": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "layout",
+            "description"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "layout": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 5
+            },
+            "dressing": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "shots": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "$ref": "#/$defs/shot"
+        }
+      }
+    },
+    "$defs": {
+      "shot": {
+        "type": "object",
+        "required": [
+          "id",
+          "anchor",
+          "purpose",
+          "beat",
+          "meaning",
+          "location",
+          "cast",
+          "props",
+          "actions",
+          "camera",
+          "lighting",
+          "sound",
+          "transitionIn"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "anchor": {
+            "type": "object",
+            "required": [
+              "sentence",
+              "word"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "sentence": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "word": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "purpose": {
+            "enum": [
+              "hook",
+              "setup",
+              "explain",
+              "evidence",
+              "consequence",
+              "turn",
+              "reflection",
+              "resolution",
+              "cta"
+            ]
+          },
+          "beat": {
+            "type": "object",
+            "required": [
+              "emotion",
+              "intensity"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "emotion": {
+                "type": "string"
+              },
+              "intensity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "meaning": {
+            "type": "object",
+            "required": [
+              "summary",
+              "claim",
+              "polarity"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "summary": {
+                "type": "string",
+                "minLength": 5
+              },
+              "claim": {
+                "enum": [
+                  "factual",
+                  "fiction",
+                  "hypothetical",
+                  "concept",
+                  "opinion",
+                  "question",
+                  "cta",
+                  "statement"
+                ]
+              },
+              "polarity": {
+                "enum": [
+                  "positive",
+                  "negative",
+                  "contrast",
+                  "neutral",
+                  "question"
+                ]
+              },
+              "negationHandling": {
+                "type": "string"
+              },
+              "qualifier": {
+                "type": "string"
+              },
+              "sourceNeeded": {
+                "type": "boolean"
+              }
+            }
+          },
+          "location": {
+            "type": "object",
+            "required": [
+              "id",
+              "layout",
+              "timeOfDay",
+              "weather",
+              "reason"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "layout": {
+                "type": "string"
+              },
+              "timeOfDay": {
+                "type": "string"
+              },
+              "weather": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 5
+              }
+            }
+          },
+          "cast": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "role",
+                "position"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "role": {
+                  "type": "string"
+                },
+                "position": {
+                  "enum": [
+                    "left",
+                    "center",
+                    "right",
+                    "background",
+                    "offscreen"
+                  ]
+                },
+                "facing": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "props": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "holder"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "holder": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "state": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "actions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "actor",
+                "verb",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "actor": {
+                  "type": "string"
+                },
+                "verb": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "end": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "effect": {
+                  "type": "object",
+                  "required": [
+                    "prop",
+                    "holder"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "prop": {
+                      "type": "string"
+                    },
+                    "holder": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "state": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "camera": {
+            "type": "object",
+            "required": [
+              "size",
+              "angle",
+              "move",
+              "subject",
+              "screenPos"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "type": "string"
+              },
+              "angle": {
+                "type": "string"
+              },
+              "move": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "screenPos": {
+                "enum": [
+                  "center",
+                  "left-third",
+                  "right-third"
+                ]
+              }
+            }
+          },
+          "lighting": {
+            "type": "string"
+          },
+          "sound": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "type"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "enum": [
+                    "ambience",
+                    "sfx",
+                    "music"
+                  ]
+                },
+                "cue": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "transitionIn": {
+            "type": "string"
+          },
+          "overlay": {
+            "type": "object",
+            "required": [
+              "text",
+              "style"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string"
+              }
+            }
+          },
+          "continuity": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "timeJump": {
+                "type": "boolean"
+              },
+              "changes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "callbackOf": {
+                "type": "string"
+              }
+            }
+          },
+          "hook": {
+            "type": "object",
+            "required": [
+              "event",
+              "why"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "event": {
+                "type": "string",
+                "minLength": 5
+              },
+              "why": {
+                "type": "string",
+                "minLength": 5
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

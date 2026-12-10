@@ -1,0 +1,226 @@
+[
+  {
+    "story": "vote-selling",
+    "at": "2026-11-26T18:29:19.460Z",
+    "template": "number_slam",
+    "title": "FIVE HUNDRED PESOS | WOULD YOU SELL YOUR FUTURE…?",
+    "titleTokens": [
+      "five",
+      "hundred",
+      "pesos",
+      "would",
+      "you",
+      "sell",
+      "your",
+      "future"
+    ],
+    "teaser": {
+      "location": "barangay_street",
+      "verb": "offer",
+      "size": "CU"
+    },
+    "music": "music_suspense",
+    "signature": "1df0b7u"
+  },
+  {
+    "story": "flood-story",
+    "at": "2026-11-26T18:29:19.460Z",
+    "template": "contrast_split",
+    "title": "PROJECT COMPLETED ✔ | ALLEGEDLY NEVER BUILT",
+    "titleTokens": [
+      "project",
+      "completed",
+      "allegedly",
+      "never",
+      "built"
+    ],
+    "teaser": {
+      "location": "riverbank",
+      "verb": "turn",
+      "size": "WS"
+    },
+    "music": "music_tense",
+    "signature": "12gp6th"
+  },
+  {
+    "story": "good-people-corrupt",
+    "at": "2026-11-26T18:29:19.460Z",
+    "template": "character_intro",
+    "title": "NOBODY WAKES UP… | SAM",
+    "titleTokens": [
+      "nobody",
+      "wakes",
+      "up",
+      "sam"
+    ],
+    "teaser": {
+      "location": "gov_office",
+      "verb": "walk",
+      "size": "WS"
+    },
+    "music": "music_pulse",
+    "signature": "1vuqt04"
+  },
+  {
+    "story": "vote-selling",
+    "at": "2026-11-26T19:25:21.395Z",
+    "template": "flashforward",
+    "title": "₱500? | WOULD YOU SELL YOUR FUTURE…?",
+    "titleTokens": [
+      "₱500",
+      "would",
+      "you",
+      "sell",
+      "your",
+      "future"
+    ],
+    "teaser": {
+      "location": "barangay_street",
+      "verb": "hesitate",
+      "size": "MCU"
+    },
+    "music": "music_suspense",
+    "signature": "1mv0qfs"
+  },
+  {
+    "story": "flood-story",
+    "at": "2026-11-26T19:25:21.395Z",
+    "template": "number_slam",
+    "title": "BILLIONS | WHY IS NOA STILL WADING…?",
+    "titleTokens": [
+      "billions",
+      "why",
+      "is",
+      "noa",
+      "still",
+      "wading"
+    ],
+    "teaser": {
+      "location": "flooded_street",
+      "verb": "wade",
+      "size": "WS"
+    },
+    "music": "music_tense",
+    "signature": "qf9i3g"
+  },
+  {
+    "story": "good-people-corrupt",
+    "at": "2026-11-26T19:25:21.395Z",
+    "template": "flashforward",
+    "title": "NOBODY WAKES UP…",
+    "titleTokens": [
+      "nobody",
+      "wakes",
+      "up"
+    ],
+    "teaser": {
+      "location": "gov_office",
+      "verb": "offer",
+      "size": "INSERT"
+    },
+    "music": "music_pulse",
+    "signature": "1bfoil5"
+  },
+  {
+    "story": "unpaid-fee",
+    "at": "2026-11-26T20:07:45.204Z",
+    "template": "character_intro",
+    "title": "WHY DID MIAS STREET FLOOD… | MIA",
+    "titleTokens": [
+      "why",
+      "did",
+      "mias",
+      "street",
+      "flood",
+      "mia"
+    ],
+    "teaser": {
+      "location": "family_kitchen",
+      "verb": "inspect",
+      "size": "WS"
+    },
+    "music": "music_suspense",
+    "signature": "wfowmr"
+  },
+  {
+    "story": "unfinished-bridge",
+    "at": "2026-11-27T03:57:03.163Z",
+    "template": "question_card",
+    "title": "WHY DOES ALEX STILL WALK PAST…?",
+    "titleTokens": [
+      "why",
+      "does",
+      "alex",
+      "still",
+      "walk",
+      "past"
+    ],
+    "teaser": {
+      "location": "riverbank",
+      "verb": "hesitate",
+      "size": "MS"
+    },
+    "music": "music_tense",
+    "signature": "1hf19dx"
+  },
+  {
+    "story": "unfinished-bridge",
+    "at": "2026-11-27T04:59:34.907Z",
+    "template": "flashforward",
+    "title": "WHY DOES ALEX STILL WALK…?",
+    "titleTokens": [
+      "why",
+      "does",
+      "alex",
+      "still",
+      "walk"
+    ],
+    "teaser": {
+      "location": "mind_space",
+      "verb": "point",
+      "size": "MS"
+    },
+    "music": "music_pulse",
+    "signature": "1kydyyt"
+  },
+  {
+    "story": "flood-barrier",
+    "at": "2026-11-27T13:32:46.484Z",
+    "template": "character_intro",
+    "title": "WHY DID THE FLOOD BARRIER… | MARIA",
+    "titleTokens": [
+      "why",
+      "did",
+      "the",
+      "flood",
+      "barrier",
+      "maria"
+    ],
+    "teaser": {
+      "location": "gov_office",
+      "verb": "walk",
+      "size": "MS"
+    },
+    "music": "music_suspense",
+    "signature": "8u7wic"
+  },
+  {
+    "story": "short-cup",
+    "at": "2026-11-29T17:59:17.347Z",
+    "template": "flashforward",
+    "title": "WHY DID LITOS RICE…?",
+    "titleTokens": [
+      "why",
+      "did",
+      "litos",
+      "rice"
+    ],
+    "teaser": {
+      "location": "mind_space",
+      "verb": "shrug",
+      "size": "CU"
+    },
+    "music": "music_tense",
+    "signature": "90cu1h"
+  }
+]

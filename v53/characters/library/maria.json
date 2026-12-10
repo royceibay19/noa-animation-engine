@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "maria",
+  "name": "Maria",
+  "createdAt": "2026-11-27T13:20:33.548Z",
+  "versions": [
+    {
+      "version": 1,
+      "at": "2026-11-27T13:20:33.549Z",
+      "profile": {
+        "age": "adult",
+        "build": "average",
+        "stature": "average",
+        "head": "round",
+        "eyes": "round",
+        "outfit": {
+          "style": "polo",
+          "color": "mustard"
+        },
+        "accessories": [
+          "earrings"
+        ],
+        "role": null,
+        "kind": "custom",
+        "presentation": "female",
+        "skin": "morena",
+        "hair": {
+          "style": "long",
+          "color": "black"
+        }
+      },
+      "note": "created",
+      "approval": {
+        "at": "2026-11-29T10:15:41.982Z",
+        "by": "project owner (instructed in Claude Code, 2026-11-29)"
+      },
+      "previews": [
+        "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\out\\v53-characters-20261127-212043\\sheets\\maria-v1.png",
+        "D:\\noa-animation-engine-28sec\\noa-v5-storyboard\\out\\v53-characters-20261129-095210\\maria-v1.png"
+      ]
+    }
+  ]
+}

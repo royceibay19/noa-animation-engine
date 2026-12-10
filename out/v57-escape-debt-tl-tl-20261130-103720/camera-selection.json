@@ -1,0 +1,1777 @@
+[
+ {
+  "shot": "P01",
+  "features": {
+   "hook": true,
+   "establishing": false,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": false,
+   "tallSign": false,
+   "emotional": false,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 4.833333333333333,
+   "size": "MS",
+   "explainer": true,
+   "actors": 1,
+   "emotion": "curious",
+   "intensity": 0.9,
+   "hopeful": false,
+   "sad": false,
+   "planMove": "push-in"
+  },
+  "candidates": [
+   {
+    "family": "dolly-in",
+    "score": 0.88,
+    "why": [
+     "+0.70 hook: controlled dolly-in",
+     "+0.10 storyboard asked for \"push-in\""
+    ]
+   },
+   {
+    "family": "hold",
+    "score": 0.3,
+    "why": []
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pan",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "tilt",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pedestal",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "truck",
+    "score": -0.12,
+    "why": [
+     "-0.20 explainer shot"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.12,
+    "why": [
+     "-0.20 explainer shot"
+    ]
+   },
+   {
+    "family": "crane",
+    "score": -0.12,
+    "why": [
+     "-0.20 explainer shot"
+    ]
+   }
+  ],
+  "move": {
+   "family": "dolly-in",
+   "dir": 1,
+   "intensity": 1,
+   "window": [
+    0,
+    0.9
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.88: +0.70 hook: controlled dolly-in; +0.10 storyboard asked for \"push-in\""
+   ],
+   "requested": {
+    "family": "dolly-in",
+    "intensity": 1
+   }
+  }
+ },
+ {
+  "shot": "P02",
+  "features": {
+   "hook": false,
+   "establishing": true,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": true,
+   "tallSign": false,
+   "emotional": false,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 2.9,
+   "size": "WS",
+   "explainer": false,
+   "actors": 1,
+   "emotion": "neutral",
+   "intensity": 0.5,
+   "hopeful": false,
+   "sad": false,
+   "planMove": "pull-out"
+  },
+  "candidates": [
+   {
+    "family": "pan",
+    "score": 0.58,
+    "why": [
+     "+0.50 establishing a new location"
+    ]
+   },
+   {
+    "family": "crane",
+    "score": 0.48,
+    "why": [
+     "+0.40 establishing: crane"
+    ]
+   },
+   {
+    "family": "hold",
+    "score": 0.4,
+    "why": [
+     "+0.10 readable text on screen"
+    ]
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.18,
+    "why": [
+     "+0.10 storyboard asked for \"pull-out\""
+    ]
+   },
+   {
+    "family": "truck",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "tilt",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pedestal",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "arc",
+    "score": -0.17,
+    "why": [
+     "-0.25 readable sign: arc foreshortens it"
+    ]
+   },
+   {
+    "family": "dolly-in",
+    "score": -0.32,
+    "why": [
+     "-0.40 same move as the previous shot"
+    ]
+   }
+  ],
+  "move": {
+   "family": "pan",
+   "dir": -1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    0.8
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.58: +0.50 establishing a new location"
+   ],
+   "requested": {
+    "family": "pan",
+    "intensity": 0.6
+   }
+  }
+ },
+ {
+  "shot": "P03",
+  "features": {
+   "hook": false,
+   "establishing": true,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": false,
+   "tallSign": false,
+   "emotional": false,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 1.8666666666666667,
+   "size": "MS",
+   "explainer": false,
+   "actors": 3,
+   "emotion": "neutral",
+   "intensity": 0.5,
+   "hopeful": false,
+   "sad": false,
+   "planMove": "track"
+  },
+  "candidates": [
+   {
+    "family": "hold",
+    "score": 0.65,
+    "why": [
+     "+0.20 short shot",
+     "+0.15 previous two shots moved"
+    ]
+   },
+   {
+    "family": "crane",
+    "score": 0.36,
+    "why": [
+     "+0.40 establishing: crane",
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "truck",
+    "score": 0.06,
+    "why": [
+     "+0.10 storyboard asked for \"track\"",
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "pan",
+    "score": 0.06,
+    "why": [
+     "+0.50 establishing a new location",
+     "-0.40 same move as the previous shot",
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "dolly-out",
+    "score": -0.04,
+    "why": [
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "tilt",
+    "score": -0.04,
+    "why": [
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "pedestal",
+    "score": -0.04,
+    "why": [
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "dolly-in",
+    "score": -0.19,
+    "why": [
+     "-0.15 used in the last 3 shots",
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.24,
+    "why": [
+     "-0.12 let the camera breathe after two moves",
+     "-0.20 several characters: screen-direction risk"
+    ]
+   }
+  ],
+  "move": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.45,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.65: +0.20 short shot; +0.15 previous two shots moved"
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.45
+   }
+  }
+ },
+ {
+  "shot": "P04",
+  "features": {
+   "hook": false,
+   "establishing": false,
+   "walking": true,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": false,
+   "tallSign": false,
+   "emotional": false,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 3.7333333333333334,
+   "size": "WS",
+   "explainer": false,
+   "actors": 3,
+   "emotion": "neutral",
+   "intensity": 0.5,
+   "hopeful": false,
+   "sad": false,
+   "prevSubject": "head:lito",
+   "planMove": "track"
+  },
+  "candidates": [
+   {
+    "family": "truck",
+    "score": 0.98,
+    "why": [
+     "+0.80 walking: truck with the movement",
+     "+0.10 storyboard asked for \"track\""
+    ]
+   },
+   {
+    "family": "hold",
+    "score": 0.3,
+    "why": []
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "tilt",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pedestal",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "crane",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "dolly-in",
+    "score": -0.07,
+    "why": [
+     "-0.15 used in the last 3 shots"
+    ]
+   },
+   {
+    "family": "pan",
+    "score": -0.07,
+    "why": [
+     "-0.15 used in the last 3 shots"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.12,
+    "why": [
+     "-0.20 several characters: screen-direction risk"
+    ]
+   }
+  ],
+  "move": {
+   "family": "truck",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.98: +0.80 walking: truck with the movement; +0.10 storyboard asked for \"track\""
+   ],
+   "requested": {
+    "family": "truck",
+    "intensity": 0.6
+   }
+  }
+ },
+ {
+  "shot": "P05",
+  "features": {
+   "hook": false,
+   "establishing": true,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": false,
+   "tallSign": false,
+   "emotional": true,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 5.2,
+   "size": "MS",
+   "explainer": false,
+   "actors": 2,
+   "emotion": "worried",
+   "intensity": 0.65,
+   "hopeful": false,
+   "sad": true,
+   "planMove": "static"
+  },
+  "candidates": [
+   {
+    "family": "dolly-in",
+    "score": 0.48,
+    "why": [
+     "+0.40 emotional beat: slow dolly-in"
+    ]
+   },
+   {
+    "family": "crane",
+    "score": 0.48,
+    "why": [
+     "+0.40 establishing: crane"
+    ]
+   },
+   {
+    "family": "pan",
+    "score": 0.43,
+    "why": [
+     "+0.50 establishing a new location",
+     "-0.15 used in the last 3 shots"
+    ]
+   },
+   {
+    "family": "hold",
+    "score": 0.4,
+    "why": [
+     "+0.10 storyboard asked for \"static\""
+    ]
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.23,
+    "why": [
+     "+0.15 sad beat"
+    ]
+   },
+   {
+    "family": "tilt",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pedestal",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "arc",
+    "score": -0.12,
+    "why": [
+     "-0.20 several characters: screen-direction risk"
+    ]
+   },
+   {
+    "family": "truck",
+    "score": -0.32,
+    "why": [
+     "-0.40 same move as the previous shot"
+    ]
+   }
+  ],
+  "move": {
+   "family": "dolly-in",
+   "dir": 1,
+   "intensity": 0.69,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.48: +0.40 emotional beat: slow dolly-in"
+   ],
+   "requested": {
+    "family": "dolly-in",
+    "intensity": 0.69
+   }
+  }
+ },
+ {
+  "shot": "P06",
+  "features": {
+   "hook": false,
+   "establishing": false,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": false,
+   "tallSign": false,
+   "emotional": true,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 2.6,
+   "size": "MCU",
+   "explainer": false,
+   "actors": 2,
+   "emotion": "worried",
+   "intensity": 0.65,
+   "hopeful": false,
+   "sad": true,
+   "prevSubject": "head:lito",
+   "planMove": "track"
+  },
+  "candidates": [
+   {
+    "family": "hold",
+    "score": 0.45,
+    "why": [
+     "+0.15 previous two shots moved"
+    ]
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.11,
+    "why": [
+     "+0.15 sad beat",
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "dolly-in",
+    "score": -0.04,
+    "why": [
+     "+0.40 emotional beat: slow dolly-in",
+     "-0.40 same move as the previous shot",
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "pan",
+    "score": -0.04,
+    "why": [
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "tilt",
+    "score": -0.04,
+    "why": [
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "pedestal",
+    "score": -0.04,
+    "why": [
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "crane",
+    "score": -0.04,
+    "why": [
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "truck",
+    "score": -0.09,
+    "why": [
+     "+0.10 storyboard asked for \"track\"",
+     "-0.15 used in the last 3 shots",
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.24,
+    "why": [
+     "-0.12 let the camera breathe after two moves",
+     "-0.20 several characters: screen-direction risk"
+    ]
+   }
+  ],
+  "move": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.69,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.45: +0.15 previous two shots moved"
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.69
+   }
+  }
+ },
+ {
+  "shot": "P07",
+  "features": {
+   "hook": false,
+   "establishing": false,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": false,
+   "tallSign": false,
+   "emotional": false,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 3.8333333333333335,
+   "size": "CU",
+   "explainer": false,
+   "actors": 2,
+   "emotion": "neutral",
+   "intensity": 0.5,
+   "hopeful": false,
+   "sad": false,
+   "prevSubject": "head:lito",
+   "planMove": "push-in"
+  },
+  "candidates": [
+   {
+    "family": "hold",
+    "score": 0.3,
+    "why": []
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pan",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "tilt",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "dolly-in",
+    "score": 0.03,
+    "why": [
+     "+0.10 storyboard asked for \"push-in\"",
+     "-0.15 used in the last 3 shots"
+    ]
+   },
+   {
+    "family": "pedestal",
+    "score": -0.22,
+    "why": [
+     "-0.30 tight CU framing"
+    ]
+   },
+   {
+    "family": "crane",
+    "score": -0.22,
+    "why": [
+     "-0.30 tight CU framing"
+    ]
+   },
+   {
+    "family": "truck",
+    "score": -0.37,
+    "why": [
+     "-0.15 used in the last 3 shots",
+     "-0.30 tight CU framing"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.42,
+    "why": [
+     "-0.30 tight CU framing",
+     "-0.20 several characters: screen-direction risk"
+    ]
+   }
+  ],
+  "move": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.3: base preference"
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.6
+   }
+  }
+ },
+ {
+  "shot": "P08",
+  "features": {
+   "hook": false,
+   "establishing": false,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": false,
+   "tallSign": false,
+   "emotional": false,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 1.9333333333333333,
+   "size": "MCU",
+   "explainer": false,
+   "actors": 2,
+   "emotion": "neutral",
+   "intensity": 0.5,
+   "hopeful": false,
+   "sad": false,
+   "prevSubject": "head:lito",
+   "planMove": "static"
+  },
+  "candidates": [
+   {
+    "family": "hold",
+    "score": 0.6,
+    "why": [
+     "+0.20 short shot",
+     "+0.10 storyboard asked for \"static\""
+    ]
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "truck",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pan",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "tilt",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pedestal",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "crane",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "dolly-in",
+    "score": -0.07,
+    "why": [
+     "-0.15 used in the last 3 shots"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.12,
+    "why": [
+     "-0.20 several characters: screen-direction risk"
+    ]
+   }
+  ],
+  "move": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.45,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.6: +0.20 short shot; +0.10 storyboard asked for \"static\""
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.45
+   }
+  }
+ },
+ {
+  "shot": "P09",
+  "features": {
+   "hook": false,
+   "establishing": false,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": true,
+   "signText": false,
+   "tallSign": false,
+   "emotional": false,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 6.2,
+   "size": "CU",
+   "explainer": false,
+   "actors": 2,
+   "emotion": "neutral",
+   "intensity": 0.5,
+   "hopeful": false,
+   "sad": false,
+   "prevSubject": "head:lito",
+   "planMove": "push-in"
+  },
+  "candidates": [
+   {
+    "family": "tilt",
+    "score": 0.58,
+    "why": [
+     "+0.50 object / sign reveal"
+    ]
+   },
+   {
+    "family": "pan",
+    "score": 0.38,
+    "why": [
+     "+0.30 reveal from the previous subject"
+    ]
+   },
+   {
+    "family": "hold",
+    "score": 0.3,
+    "why": []
+   },
+   {
+    "family": "dolly-in",
+    "score": 0.28,
+    "why": [
+     "+0.10 draws attention to the subject",
+     "+0.10 storyboard asked for \"push-in\""
+    ]
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "truck",
+    "score": -0.22,
+    "why": [
+     "-0.30 tight CU framing"
+    ]
+   },
+   {
+    "family": "pedestal",
+    "score": -0.22,
+    "why": [
+     "-0.30 tight CU framing"
+    ]
+   },
+   {
+    "family": "crane",
+    "score": -0.22,
+    "why": [
+     "-0.30 tight CU framing"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.42,
+    "why": [
+     "-0.30 tight CU framing",
+     "-0.20 several characters: screen-direction risk"
+    ]
+   }
+  ],
+  "move": {
+   "family": "tilt",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    0.8
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.58: +0.50 object / sign reveal"
+   ],
+   "requested": {
+    "family": "tilt",
+    "intensity": 0.6
+   }
+  }
+ },
+ {
+  "shot": "P10",
+  "features": {
+   "hook": false,
+   "establishing": false,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": false,
+   "tallSign": false,
+   "emotional": false,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 3.3666666666666667,
+   "size": "MCU",
+   "explainer": false,
+   "actors": 2,
+   "emotion": "worried",
+   "intensity": 0.5,
+   "hopeful": false,
+   "sad": true,
+   "prevSubject": "head:lito",
+   "planMove": "static"
+  },
+  "candidates": [
+   {
+    "family": "hold",
+    "score": 0.4,
+    "why": [
+     "+0.10 storyboard asked for \"static\""
+    ]
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.23,
+    "why": [
+     "+0.15 sad beat"
+    ]
+   },
+   {
+    "family": "dolly-in",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "truck",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pan",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pedestal",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "crane",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "arc",
+    "score": -0.12,
+    "why": [
+     "-0.20 several characters: screen-direction risk"
+    ]
+   },
+   {
+    "family": "tilt",
+    "score": -0.32,
+    "why": [
+     "-0.40 same move as the previous shot"
+    ]
+   }
+  ],
+  "move": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.4: +0.10 storyboard asked for \"static\""
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.6
+   }
+  }
+ },
+ {
+  "shot": "P11",
+  "features": {
+   "hook": false,
+   "establishing": false,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": false,
+   "tallSign": false,
+   "emotional": true,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 2.3666666666666667,
+   "size": "CU",
+   "explainer": false,
+   "actors": 2,
+   "emotion": "worried",
+   "intensity": 0.65,
+   "hopeful": false,
+   "sad": true,
+   "prevSubject": "head:lito",
+   "planMove": "push-in"
+  },
+  "candidates": [
+   {
+    "family": "dolly-in",
+    "score": 0.58,
+    "why": [
+     "+0.40 emotional beat: slow dolly-in",
+     "+0.10 storyboard asked for \"push-in\""
+    ]
+   },
+   {
+    "family": "hold",
+    "score": 0.3,
+    "why": []
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.23,
+    "why": [
+     "+0.15 sad beat"
+    ]
+   },
+   {
+    "family": "pan",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "tilt",
+    "score": -0.07,
+    "why": [
+     "-0.15 used in the last 3 shots"
+    ]
+   },
+   {
+    "family": "truck",
+    "score": -0.22,
+    "why": [
+     "-0.30 tight CU framing"
+    ]
+   },
+   {
+    "family": "pedestal",
+    "score": -0.22,
+    "why": [
+     "-0.30 tight CU framing"
+    ]
+   },
+   {
+    "family": "crane",
+    "score": -0.22,
+    "why": [
+     "-0.30 tight CU framing"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.42,
+    "why": [
+     "-0.30 tight CU framing",
+     "-0.20 several characters: screen-direction risk"
+    ]
+   }
+  ],
+  "move": {
+   "family": "dolly-in",
+   "dir": 1,
+   "intensity": 0.69,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.58: +0.40 emotional beat: slow dolly-in; +0.10 storyboard asked for \"push-in\""
+   ],
+   "requested": {
+    "family": "dolly-in",
+    "intensity": 0.69
+   }
+  }
+ },
+ {
+  "shot": "P12",
+  "features": {
+   "hook": false,
+   "establishing": false,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": false,
+   "tallSign": false,
+   "emotional": true,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 3.3666666666666667,
+   "size": "MCU",
+   "explainer": false,
+   "actors": 2,
+   "emotion": "worried",
+   "intensity": 0.65,
+   "hopeful": false,
+   "sad": true,
+   "prevSubject": "head:lito",
+   "planMove": "track"
+  },
+  "candidates": [
+   {
+    "family": "hold",
+    "score": 0.3,
+    "why": []
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.23,
+    "why": [
+     "+0.15 sad beat"
+    ]
+   },
+   {
+    "family": "truck",
+    "score": 0.18,
+    "why": [
+     "+0.10 storyboard asked for \"track\""
+    ]
+   },
+   {
+    "family": "dolly-in",
+    "score": 0.08,
+    "why": [
+     "+0.40 emotional beat: slow dolly-in",
+     "-0.40 same move as the previous shot"
+    ]
+   },
+   {
+    "family": "pan",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pedestal",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "crane",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "tilt",
+    "score": -0.07,
+    "why": [
+     "-0.15 used in the last 3 shots"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.12,
+    "why": [
+     "-0.20 several characters: screen-direction risk"
+    ]
+   }
+  ],
+  "move": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.69,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.3: base preference"
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.69
+   }
+  }
+ },
+ {
+  "shot": "P13",
+  "features": {
+   "hook": false,
+   "establishing": false,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": true,
+   "signText": false,
+   "tallSign": false,
+   "emotional": false,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 3.6333333333333333,
+   "size": "CU",
+   "explainer": false,
+   "actors": 2,
+   "emotion": "neutral",
+   "intensity": 0.5,
+   "hopeful": false,
+   "sad": false,
+   "prevSubject": "head:lito",
+   "planMove": "push-in"
+  },
+  "candidates": [
+   {
+    "family": "tilt",
+    "score": 0.58,
+    "why": [
+     "+0.50 object / sign reveal"
+    ]
+   },
+   {
+    "family": "pan",
+    "score": 0.38,
+    "why": [
+     "+0.30 reveal from the previous subject"
+    ]
+   },
+   {
+    "family": "hold",
+    "score": 0.3,
+    "why": []
+   },
+   {
+    "family": "dolly-in",
+    "score": 0.13,
+    "why": [
+     "+0.10 draws attention to the subject",
+     "+0.10 storyboard asked for \"push-in\"",
+     "-0.15 used in the last 3 shots"
+    ]
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "truck",
+    "score": -0.22,
+    "why": [
+     "-0.30 tight CU framing"
+    ]
+   },
+   {
+    "family": "pedestal",
+    "score": -0.22,
+    "why": [
+     "-0.30 tight CU framing"
+    ]
+   },
+   {
+    "family": "crane",
+    "score": -0.22,
+    "why": [
+     "-0.30 tight CU framing"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.42,
+    "why": [
+     "-0.30 tight CU framing",
+     "-0.20 several characters: screen-direction risk"
+    ]
+   }
+  ],
+  "move": {
+   "family": "tilt",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    0.8
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.58: +0.50 object / sign reveal"
+   ],
+   "requested": {
+    "family": "tilt",
+    "intensity": 0.6
+   }
+  }
+ },
+ {
+  "shot": "P14",
+  "features": {
+   "hook": false,
+   "establishing": false,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": false,
+   "tallSign": false,
+   "emotional": false,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 4.3,
+   "size": "MCU",
+   "explainer": false,
+   "actors": 2,
+   "emotion": "neutral",
+   "intensity": 0.5,
+   "hopeful": false,
+   "sad": false,
+   "prevSubject": "head:lito",
+   "planMove": "static"
+  },
+  "candidates": [
+   {
+    "family": "hold",
+    "score": 0.4,
+    "why": [
+     "+0.10 storyboard asked for \"static\""
+    ]
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "truck",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pan",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pedestal",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "crane",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "dolly-in",
+    "score": -0.07,
+    "why": [
+     "-0.15 used in the last 3 shots"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.12,
+    "why": [
+     "-0.20 several characters: screen-direction risk"
+    ]
+   },
+   {
+    "family": "tilt",
+    "score": -0.32,
+    "why": [
+     "-0.40 same move as the previous shot"
+    ]
+   }
+  ],
+  "move": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.4: +0.10 storyboard asked for \"static\""
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.6
+   }
+  }
+ },
+ {
+  "shot": "P15",
+  "features": {
+   "hook": false,
+   "establishing": true,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": false,
+   "tallSign": false,
+   "emotional": false,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 2.5,
+   "size": "CU",
+   "explainer": true,
+   "actors": 1,
+   "emotion": "curious",
+   "intensity": 0.6,
+   "hopeful": false,
+   "sad": false,
+   "planMove": "push-in"
+  },
+  "candidates": [
+   {
+    "family": "pan",
+    "score": 0.58,
+    "why": [
+     "+0.50 establishing a new location"
+    ]
+   },
+   {
+    "family": "hold",
+    "score": 0.3,
+    "why": []
+   },
+   {
+    "family": "dolly-in",
+    "score": 0.18,
+    "why": [
+     "+0.10 storyboard asked for \"push-in\""
+    ]
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "tilt",
+    "score": -0.07,
+    "why": [
+     "-0.15 used in the last 3 shots"
+    ]
+   },
+   {
+    "family": "pedestal",
+    "score": -0.22,
+    "why": [
+     "-0.30 tight CU framing"
+    ]
+   },
+   {
+    "family": "truck",
+    "score": -0.42,
+    "why": [
+     "-0.30 tight CU framing",
+     "-0.20 explainer shot"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.42,
+    "why": [
+     "-0.30 tight CU framing",
+     "-0.20 explainer shot"
+    ]
+   },
+   {
+    "family": "crane",
+    "score": -0.42,
+    "why": [
+     "-0.30 tight CU framing",
+     "-0.20 explainer shot"
+    ]
+   }
+  ],
+  "move": {
+   "family": "pan",
+   "dir": -1,
+   "intensity": 0.66,
+   "window": [
+    0,
+    0.8
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.58: +0.50 establishing a new location"
+   ],
+   "requested": {
+    "family": "pan",
+    "intensity": 0.66
+   }
+  }
+ },
+ {
+  "shot": "P16",
+  "features": {
+   "hook": false,
+   "establishing": false,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": true,
+   "signText": false,
+   "tallSign": false,
+   "emotional": false,
+   "lonely": false,
+   "ending": false,
+   "handObject": false,
+   "seconds": 2.2333333333333334,
+   "size": "MS",
+   "explainer": true,
+   "actors": 1,
+   "emotion": "neutral",
+   "intensity": 0.5,
+   "hopeful": false,
+   "sad": false,
+   "prevSubject": "head:noa",
+   "planMove": "static"
+  },
+  "candidates": [
+   {
+    "family": "tilt",
+    "score": 0.43,
+    "why": [
+     "+0.50 object / sign reveal",
+     "-0.15 used in the last 3 shots"
+    ]
+   },
+   {
+    "family": "hold",
+    "score": 0.4,
+    "why": [
+     "+0.10 storyboard asked for \"static\""
+    ]
+   },
+   {
+    "family": "dolly-in",
+    "score": 0.18,
+    "why": [
+     "+0.10 draws attention to the subject"
+    ]
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pedestal",
+    "score": 0.08,
+    "why": []
+   },
+   {
+    "family": "pan",
+    "score": -0.02,
+    "why": [
+     "+0.30 reveal from the previous subject",
+     "-0.40 same move as the previous shot"
+    ]
+   },
+   {
+    "family": "truck",
+    "score": -0.12,
+    "why": [
+     "-0.20 explainer shot"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.12,
+    "why": [
+     "-0.20 explainer shot"
+    ]
+   },
+   {
+    "family": "crane",
+    "score": -0.12,
+    "why": [
+     "-0.20 explainer shot"
+    ]
+   }
+  ],
+  "move": {
+   "family": "tilt",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    0.8
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.43: +0.50 object / sign reveal; -0.15 used in the last 3 shots"
+   ],
+   "requested": {
+    "family": "tilt",
+    "intensity": 0.6
+   }
+  }
+ },
+ {
+  "shot": "P17",
+  "features": {
+   "hook": false,
+   "establishing": false,
+   "walking": false,
+   "walkDir": 1,
+   "reveal": false,
+   "signText": false,
+   "tallSign": false,
+   "emotional": false,
+   "lonely": false,
+   "ending": true,
+   "handObject": false,
+   "seconds": 3.9,
+   "size": "MCU",
+   "explainer": true,
+   "actors": 1,
+   "emotion": "neutral",
+   "intensity": 0.5,
+   "hopeful": false,
+   "sad": false,
+   "prevSubject": "head:noa",
+   "planMove": "static"
+  },
+  "candidates": [
+   {
+    "family": "hold",
+    "score": 0.85,
+    "why": [
+     "+0.30 ending",
+     "+0.15 previous two shots moved",
+     "+0.10 storyboard asked for \"static\""
+    ]
+   },
+   {
+    "family": "dolly-out",
+    "score": 0.26,
+    "why": [
+     "+0.30 ending: pull away",
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "crane",
+    "score": 0.26,
+    "why": [
+     "+0.50 ending: crane up",
+     "-0.12 let the camera breathe after two moves",
+     "-0.20 explainer shot"
+    ]
+   },
+   {
+    "family": "dolly-in",
+    "score": -0.04,
+    "why": [
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "pedestal",
+    "score": -0.04,
+    "why": [
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "pan",
+    "score": -0.19,
+    "why": [
+     "-0.15 used in the last 3 shots",
+     "-0.12 let the camera breathe after two moves"
+    ]
+   },
+   {
+    "family": "truck",
+    "score": -0.24,
+    "why": [
+     "-0.12 let the camera breathe after two moves",
+     "-0.20 explainer shot"
+    ]
+   },
+   {
+    "family": "arc",
+    "score": -0.24,
+    "why": [
+     "-0.12 let the camera breathe after two moves",
+     "-0.20 explainer shot"
+    ]
+   },
+   {
+    "family": "tilt",
+    "score": -0.44,
+    "why": [
+     "-0.40 same move as the previous shot",
+     "-0.12 let the camera breathe after two moves"
+    ]
+   }
+  ],
+  "move": {
+   "family": "hold",
+   "dir": 1,
+   "intensity": 0.6,
+   "window": [
+    0,
+    1
+   ],
+   "source": "auto",
+   "reasons": [
+    "score 0.85: +0.30 ending; +0.15 previous two shots moved; +0.10 storyboard asked for \"static\""
+   ],
+   "requested": {
+    "family": "hold",
+    "intensity": 0.6
+   }
+  }
+ }
+]
