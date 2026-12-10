@@ -136,6 +136,12 @@ function cameraFor(s: Scene, i: number, t: number): Cam {
   return {pos: mix(before.pos, now.pos), look: mix(before.look, now.look)};
 }
 
+/** Who the camera is zoomed in on at time t, if it is on one person. */
+function zoomedOn(s: Scene, t: number): Who | null {
+  const shot = s.beats.filter(b => b.cam && b.start <= Math.max(t, s.from)).pop()?.cam;
+  return typeof shot === 'object' && 'on' in shot ? shot.on : null;
+}
+
 // ---------------------------------------------------------------- one moment
 export type Moment = {place: string; placeX: number; time: Scene['time']; actors: Player[]; caption: Caption | null; card: Card | null; cardAge: number; camera: Cam; blur: number};
 
@@ -145,6 +151,7 @@ export function storyAt(story: Story, t: number): Moment {
   while (i + 1 < s.beats.length && t >= s.beats[i + 1].start) i++;
   const speaking = story.words.some(w => t >= w.start && t < w.end);
   const people = peopleAt(s, t), voice = s.beats[i].voice ?? (people.some(p => p.who === 'noa') ? 'noa' : null);
+  const zoomed = zoomedOn(s, t - CUT / 2);   // they turn as the camera is half way there, and half way back
   const actors = people.map((p): Player => {
     const mouthOpen = speaking && voice === p.who ? .2 + .65 * Math.abs(Math.sin(t * 17)) : 0;
     if (p.from && t < p.arrive) {
@@ -153,7 +160,7 @@ export function storyAt(story: Story, t: number): Moment {
       return {who: p.who, x, z, view: 'side', facing, face: p.face, prop: p.prop, mouthOpen, pose: gaitPose(facing * x / (CYCLE * .004 * NOA_SCALE * sizeOf(p.who)), facing, 1)};
     }
     const other = p.who === 'noa' ? undefined : people.find(o => o.who === p.to);
-    const facing: 1 | -1 = other && other.at[0] < p.at[0] ? -1 : 1, view: View = other ? 'side' : 'front';
+    const facing: 1 | -1 = other && other.at[0] < p.at[0] ? -1 : 1, view: View = other && p.who !== zoomed ? 'side' : 'front';
     // Noa's hands move while she talks; others hold up whatever they have
     const gesture: Gesture = p.do !== 'idle' ? p.do : p.prop ? 'show' : p.who === 'noa' && speaking ? 'talk' : 'idle';
     return {who: p.who, x: p.at[0], z: p.at[1], view, facing, face: p.face, prop: p.prop, mouthOpen, pose: poseFor(gesture, view, facing, t + p.who.length)};

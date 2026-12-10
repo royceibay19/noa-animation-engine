@@ -113,3 +113,24 @@ test('when two people are talking it stays wider, so the partner is still partly
   const liza = speech.words.find(w => w.start > 11 && /Liza/.test(w.text)), rico = speech.words.find(w => /Rico/.test(w.text));
   for (const w of [liza, rico]) {const c = storyAt(story, w.start + .6).camera; assert.ok(c.pos[2] - c.look[2] > 3.8, `too close at ${w.start.toFixed(1)}s`);}
 });
+
+const viewOf = (t, who) => storyAt(story, t).actors.find(p => p.who === who)?.view;
+
+test('when the camera zooms in on someone they face the front, and go back to side view after', () => {
+  const liza = speech.words.find(w => w.start > 11 && /Liza/.test(w.text));
+  assert.equal(viewOf(liza.start - .4, 'liza'), 'side', 'before the zoom');
+  assert.equal(viewOf(liza.start + .5, 'liza'), 'front', 'while zoomed in on her');
+  assert.equal(viewOf(liza.start + .5, 'jun'), 'side', 'the one not zoomed on stays sideways');
+  const after = beats.find(b => b.start > liza.start && b.cam?.two);
+  assert.equal(viewOf(after.start + .5, 'liza'), 'side', 'after the camera pulls back');
+});
+
+test('nobody walks facing the front', () => {
+  for (const t of times) {
+    const a = storyAt(story, t), b = storyAt(story, t + 1 / 30);
+    for (const p of a.actors) {
+      const q = b.actors.find(q => q.who === p.who);
+      if (q && a.place === b.place && Math.abs(q.x - p.x) > .01) assert.equal(p.view, 'side', `${p.who} slides along facing front at ${t.toFixed(2)}s`);
+    }
+  }
+});
