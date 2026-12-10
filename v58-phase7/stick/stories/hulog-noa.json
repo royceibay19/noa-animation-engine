@@ -1,0 +1,24 @@
+{
+  "title": "hulog-noa",
+  "scenes": [
+    {"say": "Maliit lang naman ang hulog.", "place": "store", "face": "happy", "action": "shrug", "camera": "push-in"},
+    {"say": "'Yan ang sabi ni Noa, bago naubos ang buong sahod niya.", "place": "home", "time": "evening", "action": "hold", "prop": "wallet", "face": "shocked", "effects": ["exclaim"], "camera": "drift-left", "transition": "whip"},
+    {"say": "Si Noa ay kumikita ng labinlimang libong piso kada buwan.", "place": "work", "action": "walk-in", "view": "side", "camera": "push-in", "transition": "whip", "card": {"type": "money", "label": "Sahod", "from": 0, "to": 15000, "tone": "gain"}},
+    {"say": "Isang araw, kumuha siya ng bagong cellphone.", "place": "store", "action": "give", "prop": "bill", "face": "happy", "camera": "drift-right", "transition": "whip"},
+    {"say": "Isang libo't limandaan lang kada buwan.", "place": "store", "action": "shrug", "face": "happy", "camera": "push-in", "card": {"type": "ledger", "rows": [{"label": "Cellphone", "amount": -1500}]}},
+    {"say": "Sinundan niya ng sapatos. Anim na raan lang.", "place": "store", "action": "jump", "face": "happy", "camera": "drift-left", "card": {"type": "ledger", "rows": [{"label": "Cellphone", "amount": -1500}, {"label": "Sapatos", "amount": -600}]}},
+    {"say": "Tapos TV. Isang libo't dalawandaan lang.", "place": "home", "action": "point", "face": "happy", "camera": "push-in", "transition": "whip", "card": {"type": "ledger", "rows": [{"label": "Cellphone", "amount": -1500}, {"label": "Sapatos", "amount": -600}, {"label": "TV", "amount": -1200}]}},
+    {"say": "At isang online loan. Dalawang libo lang.", "place": "home", "time": "evening", "action": "hold", "prop": "paper", "camera": "drift-right", "card": {"type": "ledger", "rows": [{"label": "Cellphone", "amount": -1500}, {"label": "Sapatos", "amount": -600}, {"label": "TV", "amount": -1200}, {"label": "Online loan", "amount": -2000}]}},
+    {"say": "Pagdating ng sahod, kinuwenta niya lahat.", "place": "home", "time": "evening", "action": "count", "prop": "bill", "camera": "push-in", "transition": "whip"},
+    {"say": "Limang libo't tatlong daan pala ang hulog niya buwan-buwan.", "place": "home", "time": "evening", "face": "shocked", "effects": ["exclaim"], "camera": "push-in", "card": {"type": "money", "label": "Hulog kada buwan", "from": 0, "to": 5300, "tone": "loss"}},
+    {"say": "May upa pa, pagkain, at kuryente. Kulang siya ng walong daan.", "place": "home", "time": "night", "action": "slump", "face": "worried", "effects": ["sweat"], "camera": "drift-left", "card": {"type": "money", "label": "Kulang", "from": 0, "to": -800, "tone": "loss"}},
+    {"say": "Kaya umutang ulit siya, para mabayaran ang utang.", "place": "mind", "action": "walk-across", "view": "side", "face": "sad", "effects": ["coins"], "camera": "drift-right", "transition": "dissolve"},
+    {"say": "Isang gabi, isinulat niya ang lahat sa papel.", "place": "home", "time": "night", "action": "sit", "prop": "paper", "camera": "push-in", "transition": "dissolve"},
+    {"say": "Wala munang bagong hulog. Inuna niyang tapusin ang pinakamaliit.", "place": "home", "time": "night", "action": "point", "effects": ["bulb"], "camera": "drift-left"},
+    {"say": "Tuwing may natatapos, idinadagdag niya ang perang 'yon sa susunod.", "place": "work", "action": "walk-across", "view": "side", "effects": ["calendar"], "camera": "drift-right", "transition": "dissolve"},
+    {"say": "Nang maubos ang utang, bumalik sa kanya ang limang libo't tatlong daan kada buwan.", "place": "street", "action": "jump", "face": "happy", "camera": "push-in", "transition": "whip", "card": {"type": "money", "label": "Balik sa bulsa", "from": 0, "to": 5300, "tone": "gain"}},
+    {"say": "Sa isang taon, mahigit animnapu't tatlong libong piso 'yon.", "place": "mind", "face": "happy", "effects": ["coins"], "camera": "push-in", "card": {"type": "compare", "before": {"label": "Isang buwan", "amount": 5300}, "after": {"label": "Isang taon", "amount": 63600}}},
+    {"say": "Kaya nang may mag-alok ulit sa kanya, \"Boss, maliit lang ang hulog!\"", "place": "store", "camera": "drift-left", "transition": "whip"},
+    {"say": "Ngumiti si Noa. \"Maliit lang din ang sagot ko. Hindi.\"", "place": "store", "action": "shrug", "face": "happy", "camera": "pull-out"}
+  ]
+}
