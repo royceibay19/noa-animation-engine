@@ -69,12 +69,12 @@ function shape(seed: number) {
 }
 
 /** One fried saba, 1 unit long. `coat` 0..1 fades from plain peeled fruit to fully glazed. */
-export function Saba({at = [0, 0, 0], turn = [0, 0, 0], scale = 1, seed = 1, coat = 1}: {at?: V; turn?: V; scale?: number; seed?: number; coat?: number}) {
+export function Saba({at = [0, 0, 0], turn = [0, 0, 0], scale = 1, seed = 1, coat = 1, plain = '#F6DC8C'}: {at?: V; turn?: V; scale?: number; seed?: number; coat?: number; plain?: string}) {
   const g = shape(seed % 6), s = skin(seed % 6);
   return <group position={at} rotation={turn} scale={scale}>
     <mesh scale={[1.04, .86, .86]} geometry={g} castShadow receiveShadow>
       {/* the key makes a new material when the skin appears: adding a texture to a drawn material leaves it plain white */}
-      <meshPhysicalMaterial key={coat > .05 ? 'glazed' : 'plain'} map={coat > .05 ? s.map : null}color={coat > .05 ? '#ffffff' : '#F6DC8C'} bumpMap={s.bump} bumpScale={3.2}
+      <meshPhysicalMaterial key={coat > .05 ? 'glazed' : 'plain'} map={coat > .05 ? s.map : null}color={coat > .05 ? '#ffffff' : plain} bumpMap={s.bump} bumpScale={3.2}
         roughness={.62 - .2 * coat} clearcoat={.85 * coat} clearcoatRoughness={.24} envMapIntensity={.42} specularIntensity={.5} />
     </mesh>
   </group>;

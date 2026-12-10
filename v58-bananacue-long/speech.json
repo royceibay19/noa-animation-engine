@@ -1,0 +1,985 @@
+{
+ "ready": true,
+ "duration": 88.607375,
+ "words": [
+  {
+   "text": "Bakit",
+   "start": 0,
+   "end": 0.44
+  },
+  {
+   "text": "nga",
+   "start": 0.44,
+   "end": 0.68
+  },
+  {
+   "text": "ba",
+   "start": 0.68,
+   "end": 0.8
+  },
+  {
+   "text": "brown",
+   "start": 0.8,
+   "end": 1.18
+  },
+  {
+   "text": "sugar",
+   "start": 1.18,
+   "end": 1.54
+  },
+  {
+   "text": "ang",
+   "start": 1.54,
+   "end": 1.74
+  },
+  {
+   "text": "ginagamit",
+   "start": 1.74,
+   "end": 2.2
+  },
+  {
+   "text": "sa",
+   "start": 2.2,
+   "end": 2.36
+  },
+  {
+   "text": "banana",
+   "start": 2.36,
+   "end": 2.76
+  },
+  {
+   "text": "cue?",
+   "start": 2.872,
+   "end": 3.04
+  },
+  {
+   "text": "At",
+   "start": 3.5,
+   "end": 3.66
+  },
+  {
+   "text": "paano",
+   "start": 3.66,
+   "end": 3.88
+  },
+  {
+   "text": "ba",
+   "start": 3.88,
+   "end": 4.04
+  },
+  {
+   "text": "ito",
+   "start": 4.04,
+   "end": 4.22
+  },
+  {
+   "text": "niluluto?",
+   "start": 4.22,
+   "end": 4.8
+  },
+  {
+   "text": "Tara,",
+   "start": 5.36,
+   "end": 5.6
+  },
+  {
+   "text": "panoorin",
+   "start": 5.96,
+   "end": 6.36
+  },
+  {
+   "text": "natin",
+   "start": 6.36,
+   "end": 6.56
+  },
+  {
+   "text": "si",
+   "start": 6.56,
+   "end": 6.74
+  },
+  {
+   "text": "Aling",
+   "start": 6.74,
+   "end": 7
+  },
+  {
+   "text": "Nena!",
+   "start": 7,
+   "end": 7.32
+  },
+  {
+   "text": "Una,",
+   "start": 8.1,
+   "end": 8.46
+  },
+  {
+   "text": "ang",
+   "start": 8.46,
+   "end": 8.96
+  },
+  {
+   "text": "saging.",
+   "start": 8.96,
+   "end": 9.9
+  },
+  {
+   "text": "Saba",
+   "start": 10.2,
+   "end": 10.44
+  },
+  {
+   "text": "ang",
+   "start": 10.44,
+   "end": 10.62
+  },
+  {
+   "text": "gamit,",
+   "start": 10.62,
+   "end": 11.18
+  },
+  {
+   "text": "'yung",
+   "start": 11.36,
+   "end": 11.54
+  },
+  {
+   "text": "hinog",
+   "start": 11.54,
+   "end": 12.02
+  },
+  {
+   "text": "pero",
+   "start": 12.02,
+   "end": 12.26
+  },
+  {
+   "text": "matigas",
+   "start": 12.26,
+   "end": 12.8
+  },
+  {
+   "text": "pa,",
+   "start": 12.8,
+   "end": 13.14
+  },
+  {
+   "text": "para",
+   "start": 13.14,
+   "end": 13.52
+  },
+  {
+   "text": "hindi",
+   "start": 13.52,
+   "end": 13.82
+  },
+  {
+   "text": "madurog",
+   "start": 13.82,
+   "end": 14.28
+  },
+  {
+   "text": "sa",
+   "start": 14.28,
+   "end": 14.46
+  },
+  {
+   "text": "kawali.",
+   "start": 14.46,
+   "end": 15
+  },
+  {
+   "text": "Babalatan",
+   "start": 15.58,
+   "end": 16.06
+  },
+  {
+   "text": "ito,",
+   "start": 16.06,
+   "end": 16.74
+  },
+  {
+   "text": "tapos",
+   "start": 16.96,
+   "end": 17.12
+  },
+  {
+   "text": "ipiprito",
+   "start": 17.12,
+   "end": 17.7
+  },
+  {
+   "text": "sa",
+   "start": 17.7,
+   "end": 17.9
+  },
+  {
+   "text": "mainit",
+   "start": 17.9,
+   "end": 18.34
+  },
+  {
+   "text": "na",
+   "start": 18.34,
+   "end": 18.5
+  },
+  {
+   "text": "mantika",
+   "start": 18.5,
+   "end": 19.16
+  },
+  {
+   "text": "hanggang",
+   "start": 19.16,
+   "end": 19.6
+  },
+  {
+   "text": "medyo",
+   "start": 19.6,
+   "end": 19.98
+  },
+  {
+   "text": "mag-kulay",
+   "start": 19.98,
+   "end": 20.54
+  },
+  {
+   "text": "ginto.",
+   "start": 20.54,
+   "end": 21.22
+  },
+  {
+   "text": "Saka",
+   "start": 21.5,
+   "end": 21.7
+  },
+  {
+   "text": "ibubudbod",
+   "start": 21.7,
+   "end": 22.52
+  },
+  {
+   "text": "ang",
+   "start": 22.52,
+   "end": 22.72
+  },
+  {
+   "text": "brown",
+   "start": 22.72,
+   "end": 23.08
+  },
+  {
+   "text": "sugar.",
+   "start": 23.08,
+   "end": 23.54
+  },
+  {
+   "text": "Matutunaw",
+   "start": 24.06,
+   "end": 24.62
+  },
+  {
+   "text": "ito",
+   "start": 24.62,
+   "end": 24.8
+  },
+  {
+   "text": "sa",
+   "start": 24.8,
+   "end": 24.96
+  },
+  {
+   "text": "mantika,",
+   "start": 24.96,
+   "end": 25.7
+  },
+  {
+   "text": "kaya",
+   "start": 25.82,
+   "end": 26.08
+  },
+  {
+   "text": "dahan-dahang",
+   "start": 26.08,
+   "end": 26.94
+  },
+  {
+   "text": "hahaluin",
+   "start": 26.94,
+   "end": 27.64
+  },
+  {
+   "text": "hanggang",
+   "start": 27.64,
+   "end": 28.06
+  },
+  {
+   "text": "mabalot",
+   "start": 28.06,
+   "end": 28.68
+  },
+  {
+   "text": "ang",
+   "start": 28.68,
+   "end": 28.94
+  },
+  {
+   "text": "bawat",
+   "start": 28.94,
+   "end": 29.26
+  },
+  {
+   "text": "saging.",
+   "start": 29.26,
+   "end": 29.74
+  },
+  {
+   "text": "Kapag",
+   "start": 30,
+   "end": 30.56
+  },
+  {
+   "text": "makintab",
+   "start": 30.56,
+   "end": 31.04
+  },
+  {
+   "text": "na",
+   "start": 31.04,
+   "end": 31.18
+  },
+  {
+   "text": "ang",
+   "start": 31.18,
+   "end": 31.32
+  },
+  {
+   "text": "balot,",
+   "start": 31.32,
+   "end": 31.92
+  },
+  {
+   "text": "hahanguin",
+   "start": 32.12,
+   "end": 32.74
+  },
+  {
+   "text": "at",
+   "start": 32.74,
+   "end": 33.06
+  },
+  {
+   "text": "tutuhugin",
+   "start": 33.06,
+   "end": 33.68
+  },
+  {
+   "text": "sa",
+   "start": 33.68,
+   "end": 33.88
+  },
+  {
+   "text": "stick.",
+   "start": 33.88,
+   "end": 34.28
+  },
+  {
+   "text": "Ingat,",
+   "start": 34.78,
+   "end": 35.16
+  },
+  {
+   "text": "sobrang",
+   "start": 35.42,
+   "end": 35.92
+  },
+  {
+   "text": "init",
+   "start": 35.92,
+   "end": 36.1
+  },
+  {
+   "text": "ng",
+   "start": 36.1,
+   "end": 36.26
+  },
+  {
+   "text": "karamel!",
+   "start": 36.26,
+   "end": 36.88
+  },
+  {
+   "text": "Pero",
+   "start": 37.42,
+   "end": 37.72
+  },
+  {
+   "text": "bakit",
+   "start": 37.72,
+   "end": 38.26
+  },
+  {
+   "text": "hindi",
+   "start": 38.26,
+   "end": 38.54
+  },
+  {
+   "text": "puting",
+   "start": 38.54,
+   "end": 38.82
+  },
+  {
+   "text": "asukal?",
+   "start": 38.82,
+   "end": 39.44
+  },
+  {
+   "text": "Nagka-caramel",
+   "start": 39.8,
+   "end": 40.48
+  },
+  {
+   "text": "din",
+   "start": 40.48,
+   "end": 40.64
+  },
+  {
+   "text": "naman",
+   "start": 40.64,
+   "end": 40.82
+  },
+  {
+   "text": "ang",
+   "start": 40.82,
+   "end": 40.94
+  },
+  {
+   "text": "puti.",
+   "start": 40.94,
+   "end": 41.58
+  },
+  {
+   "text": "Ang",
+   "start": 41.78,
+   "end": 41.9
+  },
+  {
+   "text": "kaibahan,",
+   "start": 41.9,
+   "end": 42.68
+  },
+  {
+   "text": "may",
+   "start": 42.82,
+   "end": 43.02
+  },
+  {
+   "text": "molasses",
+   "start": 43.02,
+   "end": 43.7
+  },
+  {
+   "text": "ang",
+   "start": 43.7,
+   "end": 43.9
+  },
+  {
+   "text": "brown",
+   "start": 43.9,
+   "end": 44.2
+  },
+  {
+   "text": "sugar.",
+   "start": 44.2,
+   "end": 44.74
+  },
+  {
+   "text": "Ito",
+   "start": 45.22,
+   "end": 45.38
+  },
+  {
+   "text": "'yung",
+   "start": 45.38,
+   "end": 45.54
+  },
+  {
+   "text": "malapot",
+   "start": 45.54,
+   "end": 46.1
+  },
+  {
+   "text": "na",
+   "start": 46.1,
+   "end": 46.26
+  },
+  {
+   "text": "pulot",
+   "start": 46.26,
+   "end": 46.66
+  },
+  {
+   "text": "mula",
+   "start": 46.66,
+   "end": 46.92
+  },
+  {
+   "text": "sa",
+   "start": 46.92,
+   "end": 47.1
+  },
+  {
+   "text": "tubo,",
+   "start": 47.1,
+   "end": 47.72
+  },
+  {
+   "text": "na",
+   "start": 47.86,
+   "end": 47.94
+  },
+  {
+   "text": "nagbibigay",
+   "start": 47.94,
+   "end": 48.66
+  },
+  {
+   "text": "ng",
+   "start": 48.66,
+   "end": 48.86
+  },
+  {
+   "text": "mas",
+   "start": 48.86,
+   "end": 49.14
+  },
+  {
+   "text": "matingkad",
+   "start": 49.14,
+   "end": 49.6
+  },
+  {
+   "text": "na",
+   "start": 49.6,
+   "end": 49.74
+  },
+  {
+   "text": "kulay,",
+   "start": 49.74,
+   "end": 50.48
+  },
+  {
+   "text": "mas",
+   "start": 50.64,
+   "end": 50.82
+  },
+  {
+   "text": "malalim",
+   "start": 50.82,
+   "end": 51.34
+  },
+  {
+   "text": "na",
+   "start": 51.34,
+   "end": 51.54
+  },
+  {
+   "text": "lasa,",
+   "start": 51.54,
+   "end": 52.24
+  },
+  {
+   "text": "at",
+   "start": 52.42,
+   "end": 52.5
+  },
+  {
+   "text": "mas",
+   "start": 52.5,
+   "end": 52.8
+  },
+  {
+   "text": "mabangong",
+   "start": 52.8,
+   "end": 53.24
+  },
+  {
+   "text": "amoy.",
+   "start": 53.24,
+   "end": 54.04
+  },
+  {
+   "text": "Matagal",
+   "start": 54.28,
+   "end": 54.62
+  },
+  {
+   "text": "na",
+   "start": 54.62,
+   "end": 54.74
+  },
+  {
+   "text": "nating",
+   "start": 54.74,
+   "end": 55.04
+  },
+  {
+   "text": "kilala",
+   "start": 55.04,
+   "end": 55.4
+  },
+  {
+   "text": "ang",
+   "start": 55.4,
+   "end": 55.54
+  },
+  {
+   "text": "tubo.",
+   "start": 55.54,
+   "end": 56.26
+  },
+  {
+   "text": "Bago",
+   "start": 56.54,
+   "end": 56.76
+  },
+  {
+   "text": "pa",
+   "start": 56.76,
+   "end": 56.92
+  },
+  {
+   "text": "dumating",
+   "start": 56.92,
+   "end": 57.26
+  },
+  {
+   "text": "ang",
+   "start": 57.26,
+   "end": 57.5
+  },
+  {
+   "text": "mga",
+   "start": 57.5,
+   "end": 57.66
+  },
+  {
+   "text": "Espanyol,",
+   "start": 57.66,
+   "end": 58.3
+  },
+  {
+   "text": "may",
+   "start": 58.3,
+   "end": 58.78
+  },
+  {
+   "text": "tubo",
+   "start": 58.78,
+   "end": 59.16
+  },
+  {
+   "text": "na",
+   "start": 59.16,
+   "end": 59.28
+  },
+  {
+   "text": "sa",
+   "start": 59.28,
+   "end": 59.42
+  },
+  {
+   "text": "Pilipinas,",
+   "start": 59.42,
+   "end": 60.18
+  },
+  {
+   "text": "at",
+   "start": 60.58,
+   "end": 60.68
+  },
+  {
+   "text": "kalaunan,",
+   "start": 60.68,
+   "end": 61.58
+  },
+  {
+   "text": "lumaganap",
+   "start": 61.58,
+   "end": 62.26
+  },
+  {
+   "text": "ang",
+   "start": 62.26,
+   "end": 62.44
+  },
+  {
+   "text": "paggawa",
+   "start": 62.44,
+   "end": 62.9
+  },
+  {
+   "text": "ng",
+   "start": 62.9,
+   "end": 63.06
+  },
+  {
+   "text": "muscovado.",
+   "start": 63.06,
+   "end": 64.14
+  },
+  {
+   "text": "Ngayon,",
+   "start": 64.34,
+   "end": 64.9
+  },
+  {
+   "text": "nasa",
+   "start": 65.04,
+   "end": 65.44
+  },
+  {
+   "text": "kanto,",
+   "start": 65.44,
+   "end": 65.88
+  },
+  {
+   "text": "sa",
+   "start": 66.18,
+   "end": 66.26
+  },
+  {
+   "text": "tapat",
+   "start": 66.26,
+   "end": 66.56
+  },
+  {
+   "text": "ng",
+   "start": 66.56,
+   "end": 66.72
+  },
+  {
+   "text": "paaralan,",
+   "start": 66.72,
+   "end": 67.34
+  },
+  {
+   "text": "at",
+   "start": 67.34,
+   "end": 67.66
+  },
+  {
+   "text": "sa",
+   "start": 67.66,
+   "end": 67.88
+  },
+  {
+   "text": "palengke",
+   "start": 67.88,
+   "end": 68.36
+  },
+  {
+   "text": "ang",
+   "start": 68.36,
+   "end": 68.52
+  },
+  {
+   "text": "banana",
+   "start": 68.52,
+   "end": 68.92
+  },
+  {
+   "text": "cue.",
+   "start": 68.92,
+   "end": 69.22
+  },
+  {
+   "text": "Abot-kaya,",
+   "start": 69.76,
+   "end": 70.58
+  },
+  {
+   "text": "nakakabusog,",
+   "start": 70.9,
+   "end": 71.92
+  },
+  {
+   "text": "at",
+   "start": 71.92,
+   "end": 72.18
+  },
+  {
+   "text": "paboritong",
+   "start": 72.18,
+   "end": 72.92
+  },
+  {
+   "text": "merienda.",
+   "start": 72.92,
+   "end": 73.52
+  },
+  {
+   "text": "May",
+   "start": 74.08,
+   "end": 74.18
+  },
+  {
+   "text": "nagsasabing",
+   "start": 74.18,
+   "end": 75.04
+  },
+  {
+   "text": "sa",
+   "start": 75.04,
+   "end": 75.28
+  },
+  {
+   "text": "ilang",
+   "start": 75.28,
+   "end": 75.54
+  },
+  {
+   "text": "bahagi",
+   "start": 75.54,
+   "end": 75.9
+  },
+  {
+   "text": "ng",
+   "start": 75.9,
+   "end": 76.04
+  },
+  {
+   "text": "Batangas",
+   "start": 76.04,
+   "end": 76.66
+  },
+  {
+   "text": "noong",
+   "start": 76.66,
+   "end": 76.88
+  },
+  {
+   "text": "dekada",
+   "start": 76.88,
+   "end": 77.28
+  },
+  {
+   "text": "sitenta,",
+   "start": 77.28,
+   "end": 77.88
+  },
+  {
+   "text": "tinawag",
+   "start": 78.34,
+   "end": 78.76
+  },
+  {
+   "text": "itong",
+   "start": 78.76,
+   "end": 79.16
+  },
+  {
+   "text": "sundot-saging.",
+   "start": 79.16,
+   "end": 80.24
+  },
+  {
+   "text": "Pero",
+   "start": 80.64,
+   "end": 80.84
+  },
+  {
+   "text": "kung",
+   "start": 80.84,
+   "end": 81.12
+  },
+  {
+   "text": "sino",
+   "start": 81.12,
+   "end": 81.34
+  },
+  {
+   "text": "talaga",
+   "start": 81.34,
+   "end": 81.74
+  },
+  {
+   "text": "ang",
+   "start": 81.74,
+   "end": 81.94
+  },
+  {
+   "text": "unang",
+   "start": 81.94,
+   "end": 82.18
+  },
+  {
+   "text": "gumawa",
+   "start": 82.18,
+   "end": 82.58
+  },
+  {
+   "text": "nito,",
+   "start": 82.58,
+   "end": 83.06
+  },
+  {
+   "text": "walang",
+   "start": 83.4,
+   "end": 83.62
+  },
+  {
+   "text": "nakakaalam.",
+   "start": 83.62,
+   "end": 84.38
+  },
+  {
+   "text": "Ikaw,",
+   "start": 84.86,
+   "end": 85.54
+  },
+  {
+   "text": "ano",
+   "start": 85.74,
+   "end": 85.86
+  },
+  {
+   "text": "ang",
+   "start": 85.86,
+   "end": 85.98
+  },
+  {
+   "text": "paborito",
+   "start": 85.98,
+   "end": 86.48
+  },
+  {
+   "text": "mong",
+   "start": 86.48,
+   "end": 86.54
+  },
+  {
+   "text": "merienda?",
+   "start": 86.54,
+   "end": 87.04
+  },
+  {
+   "text": "I-comment",
+   "start": 87.04,
+   "end": 88.04
+  },
+  {
+   "text": "mo",
+   "start": 88.04,
+   "end": 88.16
+  },
+  {
+   "text": "na!",
+   "start": 88.16,
+   "end": 88.28
+  }
+ ],
+ "language": "tl",
+ "alignment": {
+  "charMatch": 0.978
+ }
+}
