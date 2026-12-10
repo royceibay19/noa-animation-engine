@@ -15,7 +15,7 @@ export const NOA_DESIGN: DesignId = 'b';
 /** The people of a story. All are the same stick figure; they differ in size, hair and clothes. */
 export const WHO = ['noa', 'baby', 'child', 'teen', 'woman', 'man', 'lola'] as const;
 export type Who = typeof WHO[number];
-export type NoaOpts = {design: DesignId; view: View; face: Face; pose?: Pose; mouthOpen?: number; facing?: 1 | -1; prop?: string | null; who?: Who};
+export type NoaOpts = {design: DesignId; view: View; face: Face; pose?: Pose; mouthOpen?: number; facing?: 1 | -1; prop?: string | null; who?: Who; shirt?: string};
 
 const SKIN = '#BA7A4E', SKIN_LIGHT = '#D39A6C', SKIN_DARK = '#975D38';   // Filipino moreno
 const INK = '#1C1818', HAIR = '#2E2420', HAIR_LIGHT = '#5A463C', SHIRT = '#4B6587', TRIM = '#8CB4D0', STAR = '#FFE5AA';
@@ -39,13 +39,14 @@ function kneeOf(l: Bone): Pt {
   const k = Math.max(0, Math.min(1, (Math.hypot(dx, dy) - SLACK) / SLACK));
   return {x: mid.x + dx * k, y: mid.y + dy * k};
 }
-function legs(pose?: Pose) {
-  const ls = pose?.legs ?? REST_LEGS;
+/** `toe`: which way the shoes point. From the side both point the same way; from the front they point outward. */
+function legs(pose: Pose | undefined, toe: 0 | 1 | -1) {
+  const ls = pose?.legs ?? REST_LEGS, exact = (pose as {exact?: boolean} | undefined)?.exact;
   return SIDES.map(s => {
-    const l = ls[s], knee = kneeOf(l);
+    const l = ls[s], knee = exact ? l.joint : kneeOf(l), point = toe || (s === 'L' ? -1 : 1);
     return `<path data-leg="${s}" d="M${f(l.root.x)} ${f(l.root.y)} L${f(knee.x)} ${f(knee.y)} L${f(l.end.x)} ${f(l.end.y)}" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`
       + `<circle data-knee="${s}" cx="${f(knee.x)}" cy="${f(knee.y)}" r="7.5" fill="${INK}"/>`
-      + `<ellipse cx="${f(l.end.x + (s === 'L' ? -8 : 8))}" cy="${f(l.end.y + 3)}" rx="18" ry="8" fill="${INK}"/>`;
+      + `<ellipse data-shoe="${s}" cx="${f(l.end.x + point * (toe ? 11 : 8))}" cy="${f(l.end.y + 3)}" rx="18" ry="8" fill="${INK}"/>`;
   }).join('');
 }
 const hand = (p: Pt) => `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="14" fill="${SKIN}" stroke="${INK}" stroke-width="6"/>`;
@@ -242,7 +243,7 @@ const defs = (d: DesignId) => `<defs><radialGradient id="face-${d}" cx="38%" cy=
 
 export function noaSvg(o: NoaOpts): string {
   const outfit = OUTFIT[o.design], p = o.pose;
-  const other = o.who && o.who !== 'noa' ? PEOPLE[o.who] : null;
+  const other = o.who && o.who !== 'noa' ? {...PEOPLE[o.who], shirt: o.shirt ?? PEOPLE[o.who].shirt} : null;
   const xf = p ? `translate(${f(p.xf.dx)},${f(p.xf.dy)}) rotate(${f(p.xf.lean)},200,550)` : '';
   const squash = p ? `translate(200,0) scale(${f(p.xf.bs)},1) translate(-200,0)` : '';
   const narrow = (inner: string) => `<g transform="translate(200,0) scale(.76,1) translate(-200,0)">${inner}</g>`;
@@ -252,9 +253,10 @@ export function noaSvg(o: NoaOpts): string {
   const body = o.view === 'back' ? plain + hood : o.view === 'side' ? narrow(outfit.body) : outfit.body;
   const behind = o.view === 'back' ? '' : o.view === 'side' ? narrow(outfit.behind) : outfit.behind;
   const head3 = o.view === 'back' ? headBack(o) : o.view === 'side' ? headSide(o) : head(o);
+  const feet = legs(p, o.view === 'side' ? o.facing ?? 1 : 0);
   const torso = other
-    ? legs(p) + arms(p, other.shirt, false) + bodyOther(o.view, other)
-    : legs(p) + behind + arms(p, outfit.sleeve, outfit.long) + body;
+    ? feet + arms(p, other.shirt, false) + bodyOther(o.view, other)
+    : feet + behind + arms(p, outfit.sleeve, outfit.long) + body;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="800" height="1200">${defs(o.design)}`
     + `<g transform="${xf}"><g transform="${squash}">${torso}${frontHands(p)}${held(o)}</g>${other ? headOther(o, other) : head3}</g></svg>`;
 }

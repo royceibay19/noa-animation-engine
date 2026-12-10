@@ -31,13 +31,37 @@ test('the street is busy with people of several ages, all behind the storyteller
 });
 
 test('people walk, and their legs move', () => {
-  const walkers = crowdAt('kalsada', 1).map((p, i) => [p, crowdAt('kalsada', 1.4)[i]]).filter(([a]) => a.pose);
+  const later = new Map(crowdAt('kalsada', 1.4).map(p => [p.id, p]));
+  const walkers = crowdAt('kalsada', 1).filter(p => p.pose && later.has(p.id));
   assert.ok(walkers.length >= 4);
-  for (const [a, b] of walkers) {
-    assert.notEqual(a.x, b.x);
+  for (const a of walkers) {
+    const b = later.get(a.id);
     assert.notDeepEqual(a.pose.legs, b.pose.legs);
     assert.equal(Math.sign(b.x - a.x), a.facing, 'walks the way it faces');
   }
+});
+
+test('whoever walks out of the picture never comes back', () => {
+  const seen = new Set(), gone = new Set();
+  let here = new Set();
+  for (let t = 0; t < 120; t += .25) {
+    const now = new Set(crowdAt('kalsada', t).map(p => p.id));
+    for (const id of now) assert.ok(!gone.has(id), `${id} came back at ${t}s`);
+    for (const id of here) if (!now.has(id)) gone.add(id);
+    for (const id of now) seen.add(id);
+    here = now;
+  }
+  assert.ok(gone.size >= 15, String(gone.size));
+});
+
+test('no two walkers look the same, and the street stays busy for a minute', () => {
+  const looks = new Map();
+  for (let t = 0; t < 60; t += .25) {
+    const people = crowdAt('kalsada', t);
+    assert.ok(people.filter(p => p.pose).length >= 2, `empty street at ${t}s`);
+    for (const p of people) if (p.pose) looks.set(p.id, `${p.who} ${p.shirt}`);
+  }
+  assert.equal(new Set(looks.values()).size, looks.size);
 });
 
 test('no crowd at home, and kalsada can be used in a story', () => {
@@ -49,5 +73,5 @@ test('the crowd carries on across a cut', () => {
   const base = {say: '', time: 'day', action: 'idle', view: 'front', face: 'neutral', prop: null, camera: 'push-in', transition: 'cut', effects: [], card: null, split: null, words: [], place: 'kalsada'};
   const video = {frames: 60, scenes: [{...base, from: 0, to: 30}, {...base, from: 30, to: 60}]};
   const a = stateAt(video, 29).crowd, b = stateAt(video, 30).crowd;
-  a.forEach((p, i) => assert.ok(Math.abs(p.x - b[i].x) < .1 || Math.abs(p.x - b[i].x) > 4, p.who));
+  for (const p of a) {const q = b.find(o => o.id === p.id); if (q) assert.ok(Math.abs(p.x - q.x) < .1, p.id);}
 });

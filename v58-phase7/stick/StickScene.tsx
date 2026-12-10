@@ -8,6 +8,8 @@ import {EnvSet} from '../../v54/env/EnvSet';
 import {register4e} from '../env/envdefs4e.ts';
 import {noaSvg, NOA_DESIGN, PEOPLE} from './noa.ts';
 import {PhStreet} from './PhStreet';
+import {LogoSign} from './LogoSign';
+import {layoutFor} from '../../v54/env/layoutCache.ts';
 import type {Passerby} from './crowd.ts';
 import {NOA_SCALE} from './motion.ts';
 import {stateAt} from './state.ts';
@@ -103,8 +105,8 @@ function Stool({x, z}: {x: number; z: number}) {
 
 /** One of the other people, on the same kind of flat panel as Noa, sized for their age. */
 function Other({p}: {p: Passerby}) {
-  const size = p.who === 'noa' ? 1 : PEOPLE[p.who].size;
-  const svg = noaSvg({design: NOA_DESIGN, who: p.who, view: p.view, face: p.face, facing: p.facing, pose: p.pose});
+  const size = PEOPLE[p.who].size;
+  const svg = noaSvg({design: NOA_DESIGN, who: p.who, shirt: p.shirt, view: p.view, face: p.face, facing: p.facing, pose: p.pose});
   return <group position={[p.x, 0, p.z]} scale={NOA_SCALE * size}><NoaPanel svg={svg} /></group>;
 }
 
@@ -118,7 +120,10 @@ function World({s}: {s: FrameState}) {
     {place.key === 'ph-street'
       ? <PhStreet t={s.time} />
       : <EnvSet locKey={place.key} seed={11} ctx={{timeOfDay: s.scene.time, weather: 'clear'}} t={s.local / 30} quality={{rain: 0, anims: true}} target={[sx, .95, sz]} />}
-    {s.crowd.map((p, i) => <Other key={i} p={p} />)}
+    {/* the older places have plain text signs: cover each with one that has its logo */}
+    {place.key !== 'ph-street' && layoutFor(place.key, 11, {timeOfDay: s.scene.time, weather: 'clear'}).signs.map((g, i) =>
+      <LogoSign key={i} p={[g.p[0], g.p[1], g.p[2] + .02]} w={g.w} h={g.h} bg={g.bg} fg={g.fg} text={g.lines.join(' ')} />)}
+    {s.crowd.map(p => <Other key={p.id} p={p} />)}
     {place.outdoor && s.scene.time !== 'night' && <group position={[0, floor, 0]}><LeafShade x={sx} z={sz} t={s.local / 30} /></group>}
     {s.scene.place === 'mind' && <Glow x={sx} z={sz} />}
     {s.scene.action === 'sit' && <group position={[0, floor, 0]}><Stool x={sx} z={sz - .28} /></group>}

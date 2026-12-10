@@ -2,7 +2,8 @@
 // scene shows what its line in the scene list says.
 import {bake, poseAt} from '../../v55/rig/performer55.ts';
 import type {Baked, Pose} from '../../v55/rig/performer55.ts';
-import {performerScene} from './motion.ts';
+import {performerScene, NOA_SCALE} from './motion.ts';
+import {gaitPose, CYCLE} from './gait.ts';
 import type {Timed} from './motion.ts';
 import {cameraAt, transitionAt} from './camera.ts';
 import type {Cam, Transition} from './camera.ts';
@@ -33,10 +34,24 @@ function secondPanel(s: Timed): Timed {
   return h;
 }
 
+/** metres of floor covered by one walking cycle of Noa's drawing (600 units = 2.4 m before scaling) */
+const CYCLE_M = CYCLE * .004 * NOA_SCALE;
+/** While Noa is moving across the floor, the walk comes from gait.ts (side view, feet planted). */
+function walking(scene: Timed, local: number, pose: Pose): {pose: Pose; facing: 1 | -1} | null {
+  if (!scene.action.startsWith('walk')) return null;
+  const b = bakedFor(scene), len = scene.to - scene.from;
+  const x = (f: number) => poseAt(b, 'noa', Math.max(0, Math.min(len - 1, f))).root[0];
+  const speed = (x(local + 2) - x(local - 2)) / 4 * 30;   // m per second
+  const stride = Math.min(1, Math.abs(speed) / .3);
+  if (stride < .05) return null;
+  const facing = speed < 0 ? -1 : 1, gait = gaitPose(facing * x(local) / CYCLE_M, facing, stride);
+  return {facing, pose: {...pose, ...gait, root: [pose.root[0], 0, pose.root[2]], blink: pose.blink}};
+}
+
 function look(scene: Timed, index: number, local: number, t: number): FrameState {
-  const pose = poseAt(bakedFor(scene), 'noa', local), speaking = scene.words.some(w => t >= w.start && t < w.end);
+  const base = poseAt(bakedFor(scene), 'noa', local), walk = walking(scene, local, base), pose = walk?.pose ?? base, speaking = scene.words.some(w => t >= w.start && t < w.end);
   return {
-    index, local, scene, pose, view: scene.view, facing: 1, face: scene.face as Face,
+    index, local, scene, pose, view: walk ? 'side' : scene.view, facing: walk?.facing ?? 1, face: scene.face as Face,
     mouthOpen: speaking ? .2 + .65 * Math.abs(Math.sin(t * 17)) : 0, prop: scene.prop,
     camera: cameraAt(scene, local, pose.root[0]), transition: {kind: 'none', u: 1}, blur: 0, caption: null, previous: null, split: null,
     crowd: crowdAt(scene.place, (scene.from + local) / 30), time: (scene.from + local) / 30,
