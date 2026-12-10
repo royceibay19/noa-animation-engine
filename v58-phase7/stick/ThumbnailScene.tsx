@@ -1,4 +1,4 @@
-// Cover picture taken from the loan shop scene: sky, shop and ground, 3D peso money, a white-and-yellow title
+// Cover picture taken from the loan shop scene: sky, shop and ground, large 3D peso money, a white and yellow title
 // with a thin black edge, and a small arrow from the title to the money.
 import React, {useMemo} from 'react';
 import {AbsoluteFill, useVideoConfig} from 'remotion';
@@ -12,12 +12,12 @@ import type {Standing} from './Thumbnail';
 import {SPOTS} from './barangay.ts';
 
 const CAST: Standing[] = [
-  {who: 'nena', x: 78, feet: 850, tall: 300, face: 'happy', does: 'idle'},
-  {who: 'liza', x: 270, feet: 838, tall: 290, face: 'worried', does: 'think'},
-  {who: 'rico', x: 450, feet: 850, tall: 295, face: 'happy', does: 'point'},
-  {who: 'jun', x: 138, feet: 945, tall: 330, face: 'shocked', does: 'shrug'},
-  {who: 'noa', x: 300, feet: 955, tall: 330, face: 'shocked', does: 'talk'},
-  {who: 'bea', x: 448, feet: 942, tall: 340, face: 'happy', does: 'jump'},
+  {who: 'nena', x: 70, feet: 885, tall: 275, face: 'happy', does: 'idle'},
+  {who: 'liza', x: 250, feet: 840, tall: 265, face: 'worried', does: 'think'},
+  {who: 'rico', x: 458, feet: 885, tall: 270, face: 'happy', does: 'point'},
+  {who: 'jun', x: 140, feet: 955, tall: 300, face: 'shocked', does: 'shrug'},
+  {who: 'noa', x: 300, feet: 962, tall: 300, face: 'shocked', does: 'talk'},
+  {who: 'bea', x: 448, feet: 952, tall: 305, face: 'happy', does: 'jump'},
 ];
 
 /** The face of a bill or coin, painted on a canvas. */
@@ -79,8 +79,8 @@ function Money() {
     camera={{fov: 30, near: 10, far: 6000, position: [0, 0, 480 / Math.tan(15 * Math.PI / 180)]}}>
     <ambientLight intensity={1.9} />
     <directionalLight position={[-400, 600, 700]} intensity={1.8} />
-    {/* a little smaller and lower than drawn, so the shop sign stays readable above it */}
-    <group position={[-5, -50, 0]} scale={.84}>
+    {/* enlarged so it reads on a small phone screen */}
+    <group position={[52, -24, 0]} scale={1.38}>
     <Bundle at={p(150, 462, -30)} turn={[-.45, .5, .26]} color="#2f8fd0" dark="#0d3d63" value="1000" />
     <Bundle at={p(325, 458, -40)} turn={[-.4, -.55, -.24]} color="#d9534a" dark="#6e1712" value="50" />
     <Bundle at={p(238, 428, 30)} turn={[-.6, .25, -.06]} color="#e6a823" dark="#6b4700" value="500" />
@@ -94,15 +94,11 @@ function Money() {
   </ThreeCanvas>;
 }
 
-/** One line of the title: white on top, yellow along the bottom, thin black edge. */
-function Line({text, y, size}: {text: string; y: number; size: number}) {
-  const id = `ink-${y}`;
+/** One line of the title in one colour, with a thin black edge. */
+function Line({text, y, size, color}: {text: string; y: number; size: number; color: string}) {
   return <>
-    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={y - size * .73} y2={y}>
-      <stop offset=".70" stopColor="#ffffff" /><stop offset=".76" stopColor="#FFE100" />
-    </linearGradient>
     <text x={270} y={y + 7} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={size} fill="#000" opacity={.4}>{text}</text>
-    <text x={270} y={y} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={size} fill={`url(#${id})`}
+    <text x={270} y={y} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={size} fill={color}
       stroke="#000" strokeWidth={size * .1} strokeLinejoin="round" paintOrder="stroke fill">{text}</text>
   </>;
 }
@@ -112,7 +108,7 @@ export function ThumbnailScene() {
   const layer: React.CSSProperties = {position: 'absolute', left: 0, top: 0};
   return <AbsoluteFill style={{background: '#000'}}>
     <Stage time="sunny" width={width} height={height}>
-      <Camera pos={[0, 2.1, 7.8]} look={[0, 1.93, -1.2]} fov={38} />
+      <Camera pos={[0, 2.1, 7.8]} look={[0, 1.55, -1.2]} fov={38} />
       <BlueSky />
       <SkyThings t={4} />
       <Light time="sunny" x={0} z={0} />
@@ -125,10 +121,10 @@ export function ThumbnailScene() {
     <Money />
     {CAST.map(p => <Person key={p.who} p={p} k={k} />)}
     <svg viewBox="0 0 540 960" width={width} height={height} style={layer}>
-      <Line text="MALIIT" y={128} size={112} />
-      <Line text="LANG?" y={240} size={112} />
+      <Line text="MALIIT" y={128} size={112} color="#ffffff" />
+      <Line text="LANG?" y={240} size={112} color="#FFE100" />
       {/* small arrow: starts under the title and points at the money */}
-      <path d="M 470 250 C 491 325 476 385 427 426 L 417 413 L 398 462 L 449 453 L 439 441 C 495 396 510 320 488 245 Z"
+      <path d="M 484 246 C 500 285 494 312 468 334 L 457 322 L 438 372 L 489 363 L 479 351 C 515 322 521 280 503 240 Z"
         fill="#FFE100" stroke="#000" strokeWidth={5} strokeLinejoin="round" />
     </svg>
   </AbsoluteFill>;
