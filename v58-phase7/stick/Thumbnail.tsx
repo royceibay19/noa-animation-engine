@@ -10,7 +10,7 @@ import {poseFor} from './acting.ts';
 import type {Gesture} from './acting.ts';
 import {SPOTS} from './barangay.ts';
 
-const FONT = "Montserrat, 'Arial Black', Arial, sans-serif";
+export const FONT = "Montserrat, 'Arial Black', Arial, sans-serif";
 /** Where each person stands: middle of their feet on the 540 x 960 picture, and how tall their drawing is. Back row first. */
 const CAST: {who: Who; x: number; feet: number; tall: number; face: Face; does: Gesture}[] = [
   {who: 'nena', x: 92, feet: 790, tall: 390, face: 'happy', does: 'idle'},
@@ -21,22 +21,23 @@ const CAST: {who: Who; x: number; feet: number; tall: number; face: Face; does: 
   {who: 'noa', x: 292, feet: 975, tall: 440, face: 'shocked', does: 'talk'},
 ];
 
-function Person({p, k}: {p: typeof CAST[number]; k: number}) {
+export type Standing = {who: Who; x: number; feet: number; tall: number; face: Face; does: Gesture; prop?: string};
+export function Person({p, k}: {p: Standing; k: number}) {
   const size = p.who === 'noa' ? 1 : PEOPLE[p.who].size;
   const tall = p.tall * size, wide = tall * 2 / 3;
-  const svg = noaSvg({design: NOA_DESIGN, who: p.who, view: 'front', face: p.face, facing: 1, pose: poseFor(p.does, 'front', 1, .4), mouthOpen: p.face === 'shocked' ? .7 : 0});
+  const svg = noaSvg({design: NOA_DESIGN, who: p.who, view: 'front', face: p.face, facing: 1, pose: poseFor(p.does, 'front', 1, .4), mouthOpen: p.face === 'shocked' ? .7 : 0, prop: p.prop});
   return <Img src={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)}
     style={{position: 'absolute', left: (p.x - wide / 2) * k, top: (p.feet - tall * .937) * k, width: wide * k, height: tall * k, filter: `drop-shadow(0 0 ${3 * k}px #fff) drop-shadow(0 ${6 * k}px ${8 * k}px rgba(0,0,0,.45))`}} />;
 }
 
 /** A cartoon bundle of bills. */
-const Bills = ({x, y, turn, color}: {x: number; y: number; turn: number; color: string}) => <g transform={`translate(${x} ${y}) rotate(${turn})`}>
+export const Bills = ({x, y, turn, color}: {x: number; y: number; turn: number; color: string}) => <g transform={`translate(${x} ${y}) rotate(${turn})`}>
   {[14, 7, 0].map(d => <rect key={d} x={-80} y={-38 + d} width={160} height={76} rx={8} fill={color} stroke="#10240f" strokeWidth={5} />)}
   <rect x={-66} y={-26} width={132} height={52} rx={6} fill="none" stroke="#fff" strokeWidth={3} opacity={.8} />
   <circle r={22} fill="#fff" />
   <text y={11} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={32} fill="#10240f">₱</text>
 </g>;
-const Coin = ({x, y}: {x: number; y: number}) => <g transform={`translate(${x} ${y})`}>
+export const Coin = ({x, y}: {x: number; y: number}) => <g transform={`translate(${x} ${y})`}>
   <circle r={26} fill="#FFC933" stroke="#6b4a00" strokeWidth={5} />
   <text y={10} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={28} fill="#6b4a00">₱</text>
 </g>;
