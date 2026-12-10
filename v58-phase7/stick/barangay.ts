@@ -42,7 +42,7 @@ export const TOUR_SECONDS = ORDER.length * EACH - TRAVEL;
 
 type View = {pos: V; look: V};
 // The wide shot stands back and a little high: the road in front, the place, and sky above it.
-const wide = (k: string): View => ({pos: [SPOTS[k].x, 2.2, 7.4], look: [SPOTS[k].x, 1.85, -1.5]});
+const wide = (k: string): View => ({pos: [SPOTS[k].x, 3.45, 8.5], look: [SPOTS[k].x, 1.55, -1.5]});
 function close(k: string, drift = 0): View {
   const x = SPOTS[k].x + SPOTS[k].subject[0], [, y, z] = SPOTS[k].subject;
   return {pos: [x, y + .08, z + 2.45 - drift], look: [x, y, z]};   // drift: creeps in, so the picture is never frozen

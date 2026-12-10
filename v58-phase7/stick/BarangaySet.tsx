@@ -5,7 +5,8 @@ import {Box, Ball, Wheel, PhStreet} from './PhStreet';
 import {LogoSign} from './LogoSign';
 import {Surface, TinRoof, Window, Laundry, Plant, UpperFloor, Wires} from './Filipino';
 import {NEW_PLACES} from './NewPlaces';
-import {Trees} from './SceneryView';
+import {Trees} from './TreesView';
+import {LAND, ROAD_Z} from './scenery.ts';
 import {Other, NoaPanel} from './StickScene';
 import {noaSvg, NOA_DESIGN, PEOPLE} from './noa.ts';
 import {NOA_SCALE} from './motion.ts';
@@ -28,10 +29,12 @@ function Ground() {
     <Box p={[MID, -.015, -1.62]} s={[LONG, .05, .09]} c="#e3d9c0" />
     <Surface p={[MID, -.09, -2.85]} s={[LONG, .12, 2.5]} c="#6d6864" kind="plaster" tile={1.6} />
     <Surface p={[MID, -.06, -4.75]} s={[LONG, .12, 1.3]} c="#b8ab90" kind="tile" tile={1.4} />
+    {/* grass behind everything, so the far trees stand on the ground */}
+    <Surface p={[MID, -.08, (LAND.back - 5.35) / 2]} s={[LONG, .12, -5.35 - LAND.back]} c="#6fa64a" kind="plaster" tile={1.8} />
     {/* the road nearest the camera */}
-    <Surface p={[MID, -.045, 1.2]} s={[LONG, .1, 1.15]} c="#5f6368" kind="plaster" tile={1.6} />
-    {[.58, 1.82].map(z => <Box key={z} p={[MID, .01, z]} s={[LONG, .02, .07]} c="#f4d03f" />)}
-    {Array.from({length: Math.floor(LONG / .9)}, (_, i) => <Box key={i} p={[-8 + i * .9, .01, 1.2]} s={[.45, .01, .05]} c="#f4f4ee" />)}
+    <Surface p={[MID, -.045, ROAD_Z]} s={[LONG, .1, 1.15]} c="#5f6368" kind="plaster" tile={1.6} />
+    {[ROAD_Z - .62, ROAD_Z + .62].map(z => <Box key={z} p={[MID, .01, z]} s={[LONG, .02, .07]} c="#f4d03f" />)}
+    {Array.from({length: Math.floor(LONG / .9)}, (_, i) => <Box key={i} p={[-8 + i * .9, .01, ROAD_Z]} s={[.45, .01, .05]} c="#f4f4ee" />)}
     {/* cracks and a drain along Noa's side of the street */}
     {Array.from({length: Math.floor(LONG / 1.7)}, (_, i) => <group key={i} position={[-8 + i * 1.7, 0, 0]}>
       <Box p={[0, .004, -1.1 + (i % 3) * .35]} s={[.5, .004, .012]} rot={[0, (i % 5) * .6, 0]} c="#8a7d66" />

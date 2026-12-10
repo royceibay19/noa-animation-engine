@@ -39,27 +39,61 @@ function kneeOf(l: Bone): Pt {
   const k = Math.max(0, Math.min(1, (Math.hypot(dx, dy) - SLACK) / SLACK));
   return {x: mid.x + dx * k, y: mid.y + dy * k};
 }
-/** `toe`: which way the shoes point. From the side both point the same way; from the front they point outward. */
-function legs(pose: Pose | undefined, toe: 0 | 1 | -1) {
-  const ls = pose?.legs ?? REST_LEGS, exact = (pose as {exact?: boolean} | undefined)?.exact;
-  return SIDES.map(s => {
-    const l = ls[s], knee = exact ? l.joint : kneeOf(l), point = toe || (s === 'L' ? -1 : 1);
-    return `<path data-leg="${s}" d="M${f(l.root.x)} ${f(l.root.y)} L${f(knee.x)} ${f(knee.y)} L${f(l.end.x)} ${f(l.end.y)}" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`
-      + `<circle data-knee="${s}" cx="${f(knee.x)}" cy="${f(knee.y)}" r="7.5" fill="${INK}"/>`
-      + `<ellipse data-shoe="${s}" cx="${f(l.end.x + point * (toe ? 11 : 8))}" cy="${f(l.end.y + 3)}" rx="18" ry="8" fill="${INK}"/>`;
-  }).join('');
+type Bottom = 'shorts' | 'pants' | 'skirt' | 'diaper';
+type Feet = 'tsinelas' | 'sneakers' | 'shoes' | 'bare';
+type Wear = {bottom: Bottom; color: string; feet: Feet; shoe: string};
+/** A rounded piece of cloth around a bone: dark outline, colour, then a light stripe so it looks round. */
+const tube = (d: string, w: number, color: string) =>
+  `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 10}" stroke-linecap="round" stroke-linejoin="round"/>`
+  + `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
+  + `<path d="${d}" fill="none" stroke="#fff" stroke-width="${f(w * .22)}" stroke-linecap="round" stroke-linejoin="round" opacity=".22" transform="translate(${f(-w * .2)},0)"/>`;
+const toward = (a: Pt, b: Pt, k: number): Pt => ({x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k});
+function shoe(s: string, end: Pt, point: number, side: boolean, w: Wear) {
+  const cx = end.x + point * (side ? 11 : 8), cy = end.y + 3;
+  const fill = w.feet === 'bare' ? SKIN : w.shoe;
+  let extra = '';
+  if (w.feet === 'tsinelas') extra = `<ellipse cx="${f(cx)}" cy="${f(cy - 5)}" rx="14" ry="6" fill="${SKIN}" stroke="${INK}" stroke-width="3"/>`
+    + `<path d="M${f(cx - 8)} ${f(cy - 3)} L${f(cx + point * 4)} ${f(cy - 11)} L${f(cx + 8)} ${f(cy - 3)}" fill="none" stroke="${w.shoe}" stroke-width="4" stroke-linecap="round"/>`;
+  if (w.feet === 'sneakers') extra = `<path d="M${f(cx - 17)} ${f(cy + 4)} H${f(cx + 17)}" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`
+    + `<path d="M${f(cx - 5)} ${f(cy - 6)} l7 6 M${f(cx + 2)} ${f(cy - 7)} l7 6" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`;
+  if (w.feet === 'shoes') extra = `<path d="M${f(cx - 10)} ${f(cy - 4)} Q${f(cx)} ${f(cy - 8)} ${f(cx + 10)} ${f(cy - 4)}" fill="none" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/>`;
+  return `<ellipse data-shoe="${s}" cx="${f(cx)}" cy="${f(cy)}" rx="19" ry="9.5" fill="${fill}" stroke="${INK}" stroke-width="4"/>${extra}`;
 }
-const hand = (p: Pt) => `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="14" fill="${SKIN}" stroke="${INK}" stroke-width="6"/>`;
-function arms(pose: Pose | undefined, sleeve: string, long: boolean) {
+/** `toe`: which way the shoes point. From the side both point the same way; from the front they point outward. */
+function legs(pose: Pose | undefined, toe: 0 | 1 | -1, w: Wear) {
+  const ls = pose?.legs ?? REST_LEGS, exact = (pose as {exact?: boolean} | undefined)?.exact;
+  const drawn = SIDES.map(s => {
+    const l = ls[s], knee = exact ? l.joint : kneeOf(l), point = toe || (s === 'L' ? -1 : 1);
+    let cloth = '';
+    if (w.bottom === 'shorts') cloth = tube(`M${f(l.root.x)} ${f(l.root.y - 4)} L${f(toward(l.root, knee, .72).x)} ${f(toward(l.root, knee, .72).y)}`, 25, w.color);
+    if (w.bottom === 'pants') cloth = tube(`M${f(l.root.x)} ${f(l.root.y - 4)} L${f(knee.x)} ${f(knee.y)} L${f(toward(knee, l.end, .82).x)} ${f(toward(knee, l.end, .82).y)}`, 21, w.color);
+    return `<path data-leg="${s}" d="M${f(l.root.x)} ${f(l.root.y)} L${f(knee.x)} ${f(knee.y)} L${f(l.end.x)} ${f(l.end.y)}" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`
+      + `<circle data-knee="${s}" cx="${f(knee.x)}" cy="${f(knee.y)}" r="8.5" fill="${INK}"/>`
+      + cloth + shoe(s, l.end, point, !!toe, w);
+  }).join('');
+  return `<g data-bottom="${w.bottom}" data-feet="${w.feet}">${drawn}</g>`;
+}
+/** Skirt or diaper, drawn over the bottom of the shirt. It follows the hips. */
+function hips(pose: Pose | undefined, w: Wear) {
+  if (w.bottom !== 'skirt' && w.bottom !== 'diaper') return '';
+  const ls = pose?.legs ?? REST_LEGS, x = (ls.L.root.x + ls.R.root.x) / 2, y = (ls.L.root.y + ls.R.root.y) / 2;
+  const d = w.bottom === 'skirt'
+    ? `M${f(x - 62)} ${f(y - 16)} Q${f(x)} ${f(y - 2)} ${f(x + 62)} ${f(y - 16)} L${f(x + 86)} ${f(y + 58)} Q${f(x)} ${f(y + 80)} ${f(x - 86)} ${f(y + 58)} Z`
+    : `M${f(x - 55)} ${f(y - 14)} Q${f(x)} ${f(y - 4)} ${f(x + 55)} ${f(y - 14)} Q${f(x + 44)} ${f(y + 30)} ${f(x)} ${f(y + 34)} Q${f(x - 44)} ${f(y + 30)} ${f(x - 55)} ${f(y - 14)} Z`;
+  const folds = w.bottom === 'skirt' ? `<path d="M${f(x - 22)} ${f(y + 2)} L${f(x - 34)} ${f(y + 58)} M${f(x + 24)} ${f(y + 2)} L${f(x + 38)} ${f(y + 56)}" stroke="#000" stroke-width="5" opacity=".18" stroke-linecap="round"/>` : '';
+  return `<path d="${d}" fill="${w.color}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="${d}" fill="url(#vol)"/>${folds}`;
+}
+const hand = (p: Pt, thumb = 1) => `<ellipse data-thumb="1" cx="${f(p.x - thumb * 12)}" cy="${f(p.y - 7)}" rx="6" ry="9" fill="${SKIN}" stroke="${INK}" stroke-width="5" transform="rotate(${-thumb * 35},${f(p.x - thumb * 12)},${f(p.y - 7)})"/>`
+  + `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="14" fill="${SKIN}" stroke="${INK}" stroke-width="6"/>`
+  + `<circle cx="${f(p.x - 4)}" cy="${f(p.y - 5)}" r="5" fill="${SKIN_LIGHT}"/>`;
+function arms(pose: Pose | undefined, sleeve: string, long: boolean, bare = false) {
   const as = pose?.arms ?? REST_ARMS;
   return SIDES.map(s => {
-    const a = as[s], k = long ? .85 : .45;
+    const a = as[s], k = bare ? .12 : long ? .85 : .45;
     const c = {x: a.root.x + (a.ctrl.x - a.root.x) * k, y: a.root.y + (a.ctrl.y - a.root.y) * k};
     const q = {x: (1 - k) * (1 - k) * a.root.x + 2 * k * (1 - k) * a.ctrl.x + k * k * a.end.x, y: (1 - k) * (1 - k) * a.root.y + 2 * k * (1 - k) * a.ctrl.y + k * k * a.end.y};
-    const d = `M${f(a.root.x)} ${f(a.root.y)} Q${f(c.x)} ${f(c.y)} ${f(q.x)} ${f(q.y)}`;
-    return `<path d="${curve(a)}" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>`
-      + `<path d="${d}" fill="none" stroke="${INK}" stroke-width="30" stroke-linecap="round"/>`
-      + `<path d="${d}" fill="none" stroke="${sleeve}" stroke-width="19" stroke-linecap="round"/>` + hand(a.end);
+    return `<path d="${curve(a)}" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/>`
+      + tube(`M${f(a.root.x)} ${f(a.root.y)} Q${f(c.x)} ${f(c.y)} ${f(q.x)} ${f(q.y)}`, 21, sleeve) + hand(a.end, s === 'L' ? -1 : 1);
   }).join('');
 }
 /** Forearm and hand redrawn over the shirt when the hand is in front of the body. */
@@ -67,7 +101,7 @@ function frontHands(pose?: Pose) {
   if (!pose) return '';
   return SIDES.filter(s => pose.handFront[s]).map(s => {
     const a = pose.arms[s];
-    return `<path d="M${f(a.joint.x)} ${f(a.joint.y)} L${f(a.end.x)} ${f(a.end.y)}" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>` + hand(a.end);
+    return `<path d="M${f(a.joint.x)} ${f(a.joint.y)} L${f(a.end.x)} ${f(a.end.y)}" stroke="${INK}" stroke-width="13" stroke-linecap="round"/>` + hand(a.end, s === 'L' ? -1 : 1);
   }).join('');
 }
 
@@ -109,9 +143,17 @@ const HAIRDO: Record<DesignId, string> = {
 };
 
 const line = (d: string, w = 8) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const eyes = (rx: number, ry: number, blink: number) => [168, 232].map(x =>
-  `<ellipse cx="${x}" cy="146" rx="${rx}" ry="${f(Math.max(1.5, ry * blink))}" fill="${INK}"/>`
-  + (blink > .5 ? `<circle cx="${x - 3}" cy="${f(146 - ry * .4)}" r="3" fill="#fff"/>` : '')).join('');
+const eyes = (rx: number, ry: number, blink: number) => [168, 232].map(x => {
+  if (blink <= .5) return `<ellipse cx="${x}" cy="146" rx="${rx + 4}" ry="${f(Math.max(2, ry * blink))}" fill="${INK}"/>`;
+  const h = ry * blink;
+  return `<ellipse cx="${x}" cy="146" rx="${f(rx * 1.7)}" ry="${f(h * 1.35)}" fill="#fff" stroke="${INK}" stroke-width="4"/>`
+    + `<ellipse cx="${x}" cy="${f(147 + h * .12)}" rx="${rx}" ry="${f(h)}" fill="#3B1F0E"/><ellipse cx="${x}" cy="${f(148 + h * .12)}" rx="${f(rx * .55)}" ry="${f(h * .6)}" fill="#0F0805"/>`
+    + `<circle cx="${x - 3}" cy="${f(146 - h * .4)}" r="4" fill="#fff"/><circle cx="${x + 4}" cy="${f(146 + h * .45)}" r="2" fill="#fff"/>`;
+}).join('');
+const NOSE = `<path data-nose="1" d="M193 167 Q199 176 210 169" fill="none" stroke="#6E3C1F" stroke-width="5" stroke-linecap="round"/><ellipse cx="199" cy="162" rx="5" ry="7" fill="${SKIN_LIGHT}" opacity=".8"/>`;
+const ears = [104, 296].map(x => `<ellipse cx="${x}" cy="152" rx="15" ry="21" fill="${SKIN}" stroke="${INK}" stroke-width="7"/><path d="M${x - 3} 144 Q${x + 5} 152 ${x - 2} 162" fill="none" stroke="${SKIN_DARK}" stroke-width="4" stroke-linecap="round"/>`).join('');
+/** Light from the upper left, shade lower right: laid over a shape so it looks round. */
+const round = (shapeTag: string) => `${shapeTag} fill="url(#vol)"/>`;
 const FEATURES: Record<Face, (blink: number) => {eyes: string; brows: string; mouth: string}> = {
   neutral: b => ({eyes: eyes(9, 13, b), brows: line('M150 119 Q166 111 182 117') + line('M218 117 Q234 111 250 119'), mouth: line('M187 187 Q200 194 213 187', 6)}),
   happy: () => ({eyes: line('M156 150 Q168 134 180 150') + line('M220 150 Q232 134 244 150'), brows: line('M150 112 Q166 100 182 110') + line('M218 110 Q234 100 250 112'),
@@ -131,11 +173,11 @@ function head(o: NoaOpts) {
     ? `<ellipse cx="200" cy="190" rx="${f(10 + 5 * open)}" ry="${f(3 + 13 * open)}" fill="#702626" stroke="${INK}" stroke-width="5"/>`
     : x.mouth;
   return `<g transform="rotate(${f(pose?.headTilt ?? 0)},200,215)">`
-    + `${HEAD} fill="url(#face-${d})" stroke="${INK}" stroke-width="9"/>`
+    + ears + `${HEAD} fill="url(#face-${d})" stroke="${INK}" stroke-width="9"/>` + round(HEAD)
     + `<path d="M116 168 Q136 220 214 220 Q140 232 116 168 Z" fill="#5E341C" opacity=".22"/>`
     + `<path d="M278 104 Q294 140 280 182" fill="none" stroke="#FFC978" stroke-width="7" stroke-linecap="round" opacity=".85"/>`
-    + HAIRDO[d]
-    + `<g transform="translate(${f((pose?.yaw ?? 0) * 24)},0)">${x.brows}${x.eyes}${mouth}`
+    + `<g data-hair="swept">${HAIRDO[d]}</g>`
+    + `<g transform="translate(${f((pose?.yaw ?? 0) * 24)},0)">${x.brows}${x.eyes}${NOSE}${mouth}`
     + `<ellipse cx="143" cy="174" rx="13" ry="7" fill="#C9503F" opacity=".32"/><ellipse cx="257" cy="174" rx="13" ry="7" fill="#C9503F" opacity=".32"/></g></g>`;
 }
 
@@ -143,7 +185,7 @@ function head(o: NoaOpts) {
 const BACK_HAIR = 'M104 140 Q96 56 200 52 Q304 56 296 140 Q298 186 270 200 Q240 182 222 204 Q200 186 178 204 Q160 182 130 200 Q102 186 104 140 Z';
 function headBack(o: NoaOpts) {
   const d = o.design;
-  return `<g transform="rotate(${f(o.pose?.headTilt ?? 0)},200,215)">${HEAD} fill="url(#face-${d})" stroke="${INK}" stroke-width="9"/>`
+  return `<g data-hair="swept" transform="rotate(${f(o.pose?.headTilt ?? 0)},200,215)">${ears}${HEAD} fill="url(#face-${d})" stroke="${INK}" stroke-width="9"/>` + round(HEAD)
     + `<path d="${BACK_HAIR}" fill="url(#hair-${d})" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`
     + `<path d="M190 56 Q204 24 246 28 Q230 38 228 56" fill="url(#hair-${d})" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`
     + `<path d="M138 92 Q178 66 236 74" fill="none" stroke="${HAIR_LIGHT}" stroke-width="7" stroke-linecap="round"/></g>`;
@@ -169,7 +211,9 @@ function headSide(o: NoaOpts) {
   const flip = o.facing === -1 ? 'translate(400,0) scale(-1,1)' : '';
   return `<g transform="rotate(${f(o.pose?.headTilt ?? 0)},200,215)"><g transform="${flip}">`
     + `<path d="${SIDE_SKULL}" fill="url(#face-${d})" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>`
-    + `<path d="${SIDE_HAIR}" fill="url(#hair-${d})" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`
+    + round(`<path d="${SIDE_SKULL}"`)
+    + `<path data-hair="swept" d="${SIDE_HAIR}" fill="url(#hair-${d})" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`
+    + `<path data-nose="1" d="M286 156 Q296 164 286 170" fill="none" stroke="#6E3C1F" stroke-width="4" stroke-linecap="round"/>`
     + `<path d="M178 150 Q160 142 162 164 Q166 178 182 172" fill="${SKIN}" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`
     + line(x.brow) + eye + mouth + `<ellipse cx="232" cy="176" rx="12" ry="7" fill="#C9503F" opacity=".32"/></g></g>`;
 }
@@ -189,36 +233,58 @@ function held(o: NoaOpts) {
 }
 
 // ---------------------------------------------------------------- the other people
-type Other = {size: number; head: number; shirt: string; hair: 'tuft' | 'short' | 'pony' | 'long' | 'cap' | 'bun'; hairColor: string; glasses?: boolean; apron?: boolean; towel?: boolean; tie?: boolean};
+type Hair = 'tuft' | 'bowl' | 'spiky' | 'sidepart' | 'cap' | 'long' | 'pony' | 'pigtails' | 'bun' | 'curly';
+type Top = 'tee' | 'sando' | 'jersey' | 'daster' | 'polo';
+type Other = {size: number; head: number; build: number; shirt: string; top: Top; bottom: Bottom; bottomColor: string; feet: Feet; shoe: string;
+  hair: Hair; hairColor: string; glasses?: boolean; apron?: boolean; towel?: boolean; tie?: boolean; lashes?: boolean; mustache?: boolean; wrinkles?: boolean; bag?: boolean};
 export const PEOPLE: Record<Exclude<Who, 'noa'>, Other> = {
-  baby: {size: .48, head: 1.18, shirt: '#8FD0E0', hair: 'tuft', hairColor: '#2A1B12'},
-  child: {size: .68, head: 1.08, shirt: '#F2B134', hair: 'short', hairColor: '#1F140E'},
-  teen: {size: .9, head: .98, shirt: '#F4F4EE', hair: 'pony', hairColor: '#1F140E'},
-  woman: {size: .97, head: .95, shirt: '#D9534F', hair: 'long', hairColor: '#1F140E', apron: true},
-  man: {size: 1.02, head: .95, shirt: '#4E9A6B', hair: 'cap', hairColor: '#1F140E', towel: true},
-  lola: {size: .86, head: .97, shirt: '#9B6FB0', hair: 'bun', hairColor: '#CFCBC3', glasses: true},
+  baby: {size: .48, head: 1.18, build: .92, shirt: '#8FD0E0', top: 'tee', bottom: 'diaper', bottomColor: '#FDFDF8', feet: 'bare', shoe: SKIN, hair: 'tuft', hairColor: '#2A1B12'},
+  child: {size: .68, head: 1.08, build: .94, shirt: '#F2B134', top: 'sando', bottom: 'shorts', bottomColor: '#2D4A8A', feet: 'tsinelas', shoe: '#1D70D6', hair: 'bowl', hairColor: '#1F140E'},
+  teen: {size: .9, head: .98, build: .92, shirt: '#E4572E', top: 'jersey', bottom: 'shorts', bottomColor: '#22262E', feet: 'sneakers', shoe: '#D62828', hair: 'pony', hairColor: '#1F140E', lashes: true},
+  woman: {size: .97, head: .95, build: 1.0, shirt: '#D9534F', top: 'daster', bottom: 'skirt', bottomColor: '#D9534F', feet: 'tsinelas', shoe: '#2A9D4B', hair: 'curly', hairColor: '#1F140E', apron: true, lashes: true},
+  man: {size: 1.02, head: .95, build: 1.14, shirt: '#4E9A6B', top: 'sando', bottom: 'shorts', bottomColor: '#A88B5C', feet: 'tsinelas', shoe: '#33415C', hair: 'cap', hairColor: '#1F140E', towel: true, mustache: true},
+  lola: {size: .86, head: .97, build: 1.06, shirt: '#9B6FB0', top: 'daster', bottom: 'skirt', bottomColor: '#9B6FB0', feet: 'tsinelas', shoe: '#6B3F2A', hair: 'bun', hairColor: '#CFCBC3', glasses: true, wrinkles: true},
   // the story cast
-  jun: {size: 1.03, head: .96, shirt: '#2F6DB0', hair: 'short', hairColor: '#171009', towel: true},
-  liza: {size: .96, head: .95, shirt: '#E76F7A', hair: 'long', hairColor: '#241308'},
-  bea: {size: .66, head: 1.1, shirt: '#F58FB8', hair: 'pony', hairColor: '#171009'},
-  nena: {size: .93, head: .98, shirt: '#2E9E8F', hair: 'bun', hairColor: '#2B1A12', apron: true},
-  rico: {size: 1.0, head: .94, shirt: '#F7F7F2', hair: 'short', hairColor: '#171009', glasses: true, tie: true},
+  jun: {size: 1.03, head: .96, build: 1.1, shirt: '#2F6DB0', top: 'tee', bottom: 'pants', bottomColor: '#4A4E57', feet: 'shoes', shoe: '#6B4226', hair: 'spiky', hairColor: '#171009', towel: true},
+  liza: {size: .96, head: .95, build: .94, shirt: '#E76F7A', top: 'tee', bottom: 'skirt', bottomColor: '#3D6FA8', feet: 'tsinelas', shoe: '#E83E8C', hair: 'long', hairColor: '#241308', lashes: true},
+  bea: {size: .66, head: 1.1, build: .9, shirt: '#F58FB8', top: 'tee', bottom: 'skirt', bottomColor: '#6A4C93', feet: 'sneakers', shoe: '#8E44AD', hair: 'pigtails', hairColor: '#171009', lashes: true, bag: true},
+  nena: {size: .93, head: .98, build: 1.14, shirt: '#2E9E8F', top: 'daster', bottom: 'skirt', bottomColor: '#2E9E8F', feet: 'tsinelas', shoe: '#C0392B', hair: 'curly', hairColor: '#2B1A12', apron: true, lashes: true, glasses: true},
+  rico: {size: 1.0, head: .94, build: .96, shirt: '#F7F7F2', top: 'polo', bottom: 'pants', bottomColor: '#232936', feet: 'shoes', shoe: '#17171B', hair: 'sidepart', hairColor: '#171009', glasses: true, tie: true},
 };
+const NOA_WEAR: Wear = {bottom: 'shorts', color: '#22304A', feet: 'sneakers', shoe: '#E9A52F'};
 const shape = (d: string, fill: string) => `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
 const blob = (x: number, y: number, rx: number, ry: number, fill: string) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="7"/>`;
 const CAP = '#B33A2C', FRINGE = 'M104 132 Q96 52 200 52 Q304 52 296 132 Q276 82 224 80 Q170 108 104 132 Z';
+const TOPS: Partial<Record<Hair, string>> = {
+  bowl: 'M99 150 Q88 44 200 46 Q312 44 301 150 L278 140 Q274 98 250 94 Q200 110 150 94 Q126 98 122 140 Z',
+  spiky: 'M104 130 Q96 74 130 68 L124 32 L158 52 L174 16 L196 48 L224 14 L232 50 L274 32 L266 68 Q304 78 296 130 Q280 92 250 84 L230 100 L206 82 L180 98 L156 82 Q116 90 104 130 Z',
+  sidepart: 'M103 138 Q90 46 190 46 Q246 30 280 66 Q300 90 297 134 Q282 88 244 76 Q214 104 150 104 Q118 110 103 138 Z',
+};
+const curls = (c: string, spots: number[][]) => spots.map(([x, y, r]) => blob(x, y, r, r, c)).join('');
+function behindHead(p: Other, side: boolean) {
+  const c = p.hairColor;
+  if (p.hair === 'long') return shape(side ? 'M118 120 Q80 190 108 266 L176 252 Q150 190 168 120 Z' : 'M106 110 Q74 200 96 266 Q130 250 150 262 L250 262 Q270 250 304 266 Q326 200 294 110 Z', c);
+  if (p.hair === 'pony') return blob(side ? 106 : 308, 150, 25, 56, c) + blob(side ? 118 : 296, 106, 11, 11, '#FFB703');
+  if (p.hair === 'pigtails') return (side ? [104] : [86, 314]).map(x => blob(x, 168, 27, 46, c) + blob(x, 122, 13, 11, '#FF4D8D')).join('');
+  if (p.hair === 'bun') return blob(side ? 134 : 200, 52, 38, 31, c) + `<path d="M${side ? 96 : 162} 40 L${side ? 172 : 238} 62" stroke="#E9A52F" stroke-width="6" stroke-linecap="round"/>`;
+  if (p.hair === 'curly') return curls(c, side ? [[118, 110, 34], [108, 160, 34], [130, 205, 30]] : [[106, 112, 33], [96, 164, 34], [108, 214, 28], [294, 112, 33], [304, 164, 34], [292, 214, 28]]);
+  return '';
+}
 /** Head of one of the other people. Drawn facing the camera, in profile (facing right, mirrored for left) or from behind. */
 function headOther(o: NoaOpts, p: Other) {
   const c = p.hairColor, tilt = `rotate(${f(o.pose?.headTilt ?? 0)},200,215)`, grow = `translate(200,215) scale(${p.head}) translate(-200,-215)`;
   const side = o.view === 'side', back = o.view === 'back';
-  const skull = side ? `<path d="${SIDE_SKULL}" fill="url(#face-${o.design})" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>` : `${HEAD} fill="url(#face-${o.design})" stroke="${INK}" stroke-width="9"/>`;
-  const behind = p.hair === 'long' ? shape(side ? 'M118 120 Q80 190 108 262 L176 250 Q150 190 168 120 Z' : 'M106 110 Q78 200 100 262 L300 262 Q322 200 294 110 Z', c)
-    : p.hair === 'pony' ? blob(side ? 108 : 306, 150, 24, 52, c) : p.hair === 'bun' ? blob(side ? 134 : 200, 54, 36, 30, c) : '';
+  const outline = side ? `<path d="${SIDE_SKULL}"` : HEAD;
+  const skull = (side ? '' : ears) + `${outline} fill="url(#face-${o.design})" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/>` + round(outline);
+  const behind = behindHead(p, side);
   let top = '';
   if (back) top = p.hair === 'tuft' ? '' : shape(BACK_HAIR, c);
   else if (p.hair === 'tuft') top = line('M196 60 Q190 30 218 34') + line('M204 60 Q222 42 240 52');
   else if (side) top = shape(SIDE_HAIR, c);
-  else top = shape(FRINGE, c);
+  else top = shape(TOPS[p.hair] ?? FRINGE, c);
+  if (!back && !side && p.hair === 'curly') top += curls(c, [[134, 74, 25], [176, 58, 27], [224, 58, 27], [266, 74, 25]]);
+  if (!back && !side && p.hair === 'long') top += blob(262, 84, 13, 13, '#FFD23F') + `<circle cx="262" cy="84" r="4" fill="#E4572E"/>`;
+  if (!back && p.hair !== 'tuft') top += `<path d="M${side ? '150 72 Q192 52 236 62' : '146 74 Q190 56 232 64'}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".2"/>`;
   if (p.hair === 'cap') top += side ? shape('M118 100 Q130 42 206 44 Q276 46 280 96 Z', CAP) + shape('M266 80 Q322 72 340 100 Q300 108 262 98 Z', CAP)
     : shape('M108 98 Q112 40 200 40 Q288 40 292 98 Z', CAP) + shape(back ? 'M160 92 H240 V106 H160 Z' : 'M138 90 Q200 76 262 90 Q200 108 138 90 Z', CAP);
   let face = '';
@@ -226,27 +292,46 @@ function headOther(o: NoaOpts, p: Other) {
     const open = o.mouthOpen ?? 0;
     if (side) {
       const x = SIDE_FACE[o.face];
-      face = line(x.brow) + `<ellipse cx="250" cy="146" rx="8" ry="11" fill="${INK}"/>` + x.mouth;
-      if (p.glasses) face += `<circle cx="250" cy="146" r="22" fill="none" stroke="#5B5148" stroke-width="5"/>`;
+      face = line(x.brow) + `<ellipse cx="250" cy="146" rx="9" ry="12" fill="#3B1F0E"/><circle cx="247" cy="141" r="3.5" fill="#fff"/>`
+        + `<path data-nose="1" d="M286 156 Q296 164 286 170" fill="none" stroke="#6E3C1F" stroke-width="4" stroke-linecap="round"/>` + x.mouth;
+      if (p.mustache) face += line('M254 182 Q270 174 284 182', 7);
+      if (p.glasses) face += `<circle cx="250" cy="146" r="24" fill="#BFE6F7" fill-opacity=".25" stroke="#3E352E" stroke-width="5"/>`;
     } else {
       const x = FEATURES[o.face](o.pose?.blink ?? 1);
-      face = x.brows + x.eyes + (open > .05 ? `<ellipse cx="200" cy="190" rx="${f(10 + 5 * open)}" ry="${f(3 + 13 * open)}" fill="#702626" stroke="${INK}" stroke-width="5"/>` : x.mouth);
-      if (p.glasses) face += [168, 232].map(cx => `<circle cx="${cx}" cy="146" r="24" fill="none" stroke="#5B5148" stroke-width="5"/>`).join('') + `<path d="M192 146 H208" stroke="#5B5148" stroke-width="5"/>`;
+      face = x.brows + x.eyes + NOSE + (open > .05 ? `<ellipse cx="200" cy="190" rx="${f(10 + 5 * open)}" ry="${f(3 + 13 * open)}" fill="#702626" stroke="${INK}" stroke-width="5"/>` : x.mouth)
+        + [145, 255].map(cx => `<ellipse cx="${cx}" cy="175" rx="14" ry="8" fill="#D9483B" opacity=".3"/>`).join('');
+      if (p.lashes) face += line('M150 138 L138 130', 5) + line('M250 138 L262 130', 5);
+      if (p.mustache) face += `<path d="M178 180 Q190 168 200 178 Q210 168 222 180 Q210 182 200 180 Q190 182 178 180 Z" fill="${c}" stroke="${INK}" stroke-width="3"/>`;
+      if (p.wrinkles) face += `<path d="M135 166 L146 169 M265 166 L254 169 M178 98 Q200 92 222 98" stroke="#6E3C1F" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".7"/>`;
+      if (p.glasses) face += [168, 232].map(cx => `<circle cx="${cx}" cy="146" r="27" fill="#BFE6F7" fill-opacity=".22" stroke="#3E352E" stroke-width="5"/>`).join('') + `<path d="M195 142 H205" stroke="#3E352E" stroke-width="5"/>`;
     }
   }
   const flip = side && o.facing === -1 ? 'translate(400,0) scale(-1,1)' : '';
-  return `<g transform="${tilt}"><g transform="${grow}"><g transform="${flip}">${back ? '' : behind}${skull}${face}${top}${back ? behind : ''}</g></g></g>`;
+  return `<g data-hair="${p.hair}" transform="${tilt}"><g transform="${grow}"><g transform="${flip}">${back ? '' : behind}${skull}${face}${top}${back ? behind : ''}</g></g></g>`;
 }
 function bodyOther(view: View, p: Other) {
-  let b = `<path d="${BELL}" fill="${p.shirt}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="${SHADE}" fill="#000" opacity=".15"/>`;
-  if (p.apron && view !== 'back') b += shape('M166 282 H234 L250 386 H150 Z', '#F3E2B3');
-  if (p.tie && view !== 'back') b += shape('M190 222 H210 L216 316 L200 336 L184 316 Z', '#B8262F');
-  if (p.towel) b += shape('M158 224 L182 220 L176 312 L154 308 Z', '#F4F1EA');
-  return view === 'side' ? `<g transform="translate(200,0) scale(.76,1) translate(-200,0)">${b}</g>` : b;
+  const front = view !== 'back';
+  let b = `<path d="${BELL}" fill="${p.shirt}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>`;
+  if (p.top === 'tee') b += `<path d="M174 221 Q200 246 226 221" fill="none" stroke="${INK}" stroke-width="12"/><path d="M174 221 Q200 246 226 221" fill="none" stroke="#fff" stroke-width="5" opacity=".75"/>`;
+  if (p.top === 'sando') b += `<path d="M172 218 Q200 274 228 218 Z" fill="${SKIN}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`;
+  if (p.top === 'jersey') b += `<path d="M176 220 L200 250 L224 220" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>`
+    + `<path d="M145 272 L136 370 M255 272 L264 370" stroke="#FFD23F" stroke-width="10"/><text x="200" y="338" text-anchor="middle" font-family="Arial" font-weight="900" font-size="62" fill="#fff" stroke="${INK}" stroke-width="3">23</text>`;
+  if (p.top === 'daster') b += [[158, 262], [196, 252], [238, 270], [150, 322], [230, 330], [186, 356], [252, 362], [150, 368], [214, 296]].map(([x, y]) =>
+    `<circle cx="${x}" cy="${y}" r="7" fill="#fff" opacity=".7"/><circle cx="${x}" cy="${y}" r="3" fill="#FFD23F"/>`).join('');
+  if (p.top === 'polo') b += shape('M174 218 L200 244 L184 262 L162 232 Z', '#fff') + shape('M226 218 L200 244 L216 262 L238 232 Z', '#fff')
+    + `<path d="M200 262 V388" stroke="${INK}" stroke-width="3" opacity=".5"/>` + shape('M222 290 H248 V312 H222 Z', '#E8E8E0');
+  if (p.apron && front) b += shape('M166 286 H234 L250 386 H150 Z', '#F3E2B3') + shape('M178 332 H222 V358 H178 Z', '#E4CD8F');
+  if (p.tie && front) b += shape('M190 238 H210 L216 320 L200 340 L184 320 Z', '#B8262F');
+  if (p.bag) b += front ? line('M168 226 L156 320', 10) + line('M232 226 L244 320', 10) : shape('M160 244 H240 Q254 340 236 366 H164 Q146 340 160 244 Z', '#FFB703');
+  if (p.towel) b += shape('M154 224 L184 218 L176 318 L150 312 Z', '#F4F1EA') + `<path d="M154 292 L176 296" stroke="#D62828" stroke-width="7"/>`;
+  b += `<path d="${BELL}" fill="url(#vol)"/><ellipse cx="200" cy="230" rx="46" ry="13" fill="#000" opacity=".2"/>`;
+  const w = view === 'side' ? .76 * p.build : p.build;
+  return `<g transform="translate(200,0) scale(${f(w)},1) translate(-200,0)">${b}</g>`;
 }
 
 const defs = (d: DesignId) => `<defs><radialGradient id="face-${d}" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="${SKIN_LIGHT}"/><stop offset=".62" stop-color="${SKIN}"/><stop offset="1" stop-color="${SKIN_DARK}"/></radialGradient>`
-  + `<linearGradient id="hair-${d}" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${HAIR_LIGHT}"/><stop offset=".5" stop-color="${HAIR}"/><stop offset="1" stop-color="#171110"/></linearGradient></defs>`;
+  + `<linearGradient id="hair-${d}" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${HAIR_LIGHT}"/><stop offset=".5" stop-color="${HAIR}"/><stop offset="1" stop-color="#171110"/></linearGradient>`
+  + `<radialGradient id="vol" cx="34%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".72" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></radialGradient></defs>`;
 
 export function noaSvg(o: NoaOpts): string {
   const outfit = OUTFIT[o.design], p = o.pose;
@@ -260,10 +345,15 @@ export function noaSvg(o: NoaOpts): string {
   const body = o.view === 'back' ? plain + hood : o.view === 'side' ? narrow(outfit.body) : outfit.body;
   const behind = o.view === 'back' ? '' : o.view === 'side' ? narrow(outfit.behind) : outfit.behind;
   const head3 = o.view === 'back' ? headBack(o) : o.view === 'side' ? headSide(o) : head(o);
-  const feet = legs(p, o.view === 'side' ? o.facing ?? 1 : 0);
+  const wear: Wear = other ? {bottom: other.bottom, color: other.bottomColor, feet: other.feet, shoe: other.shoe} : NOA_WEAR;
+  const feet = legs(p, o.view === 'side' ? o.facing ?? 1 : 0, wear);
+  const shaded = body + `<g transform="${o.view === 'side' ? 'translate(200,0) scale(.76,1) translate(-200,0)' : ''}"><path d="${BELL}" fill="url(#vol)"/></g>`;
   const torso = other
-    ? feet + arms(p, other.shirt, false) + bodyOther(o.view, other)
-    : feet + behind + arms(p, outfit.sleeve, outfit.long) + body;
+    ? feet + arms(p, other.shirt, false, other.top === 'sando') + bodyOther(o.view, other) + hips(p, wear)
+    : feet + behind + arms(p, outfit.sleeve, outfit.long) + shaded;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="800" height="1200">${defs(o.design)}`
     + `<g transform="${xf}"><g transform="${squash}">${torso}${frontHands(p)}${held(o)}</g>${other ? headOther(o, other) : head3}</g></svg>`;
 }
+
+/** Head and shoulders only: the people you see through the windows of vehicles. */
+export const bustSvg = (o: NoaOpts): string => noaSvg(o).replace('viewBox="0 0 400 600" width="800" height="1200"', 'viewBox="70 0 260 390" width="520" height="780"');
