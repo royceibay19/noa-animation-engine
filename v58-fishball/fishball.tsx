@@ -114,7 +114,7 @@ export function Cart({y = .94}: {y?: number}) {
     <Box at={[0, y - .06, .42]} size={[2.16, .08, 1.35]} color="#8A5A24" />
     <mesh position={[0, y - .017, .42]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[2.14, 1.33]} /><meshStandardMaterial map={check} roughness={.85} /></mesh>
     {/* the painted panels */}
-    <Box at={[0, .67, 1.08]} size={[2.14, .4, .04]} color="#1f1a17" />
+    <Box at={[0, .67, 1.105]} size={[2.14, .4, .04]} color="#1f1a17" />
     <Sign at={[-.24, .67, 1.14]} w={.82} h={.34} lines={['FISHBALL!']} back="#F5F0E3" color="#C4201A" size={96} />
     <Sign at={[.4, .67, 1.14]} w={.38} h={.34} lines={['MASARAP!', 'WALANG HEPA!']} back="#F5F0E3" color="#1E4F8F" size={56} />
     {/* posts and roof */}
