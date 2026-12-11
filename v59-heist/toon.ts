@@ -5,7 +5,9 @@ import {pose as poseAt} from '../v58-balut/rig.ts';
 import type {Pose, Face, ArmsName} from '../v58-balut/rig.ts';
 export type {Face};
 export type Arms = ArmsName;
-export type Who = 'noa' | 'hacker' | 'empleyado' | 'guwardiya';
+export type Who = 'noa' | 'hacker' | 'empleyado' | 'guwardiya' | 'dealer' | 'amo';
+/** Extra things a character can have on. */
+export type Wear = 'shades' | 'chain' | 'mustache' | 'headphones';
 /** Skin colour on the lit side and the shaded side, so the character belongs to the scene he stands in. */
 export type Light = {lit: string; shade: string};
 export const DAY: Light = {lit: '#FFFCF4', shade: '#E2D9CF'};
@@ -96,6 +98,30 @@ const OUTFIT: Record<Who, Outfit> = {
     over: line('M200 292 V398', 5) + [316, 346, 374].map(y => oval(200, y, 5.5, 5.5, '#F2C14E', 3)).join('') + pocket(148, '#5E6E8E') + pocket(214, '#5E6E8E') + belt
       + sparkle(240, 322, 15),
     hat: shape('M96 106 Q104 34 200 32 Q296 34 304 106 Q200 88 96 106 Z', '#2C3A5A', 9) + shape('M104 106 Q200 86 296 106 Q282 130 200 126 Q118 130 104 106 Z', '#161C2C', 8) + oval(200, 66, 16, 16, '#F2C14E', 5)},
+  // a casino dealer: white shirt, red vest, black bow tie, slicked hair
+  dealer: {shorts: '#17171C', slipper: '#101014',
+    torso: '#F4F1E8',
+    over: shape('M136 330 L182 292 L196 424 L134 418 Z', '#A8202A', 6) + shape('M264 330 L218 292 L204 424 L266 418 Z', '#A8202A', 6) + [352, 380].map(y => oval(200, y, 5, 5, '#F2C14E', 3)).join('')
+      + shape('M200 292 L170 278 L170 308 Z', '#17171C', 5) + shape('M200 292 L230 278 L230 308 Z', '#17171C', 5) + oval(200, 293, 8, 8, '#17171C', 4),
+    hat: shape('M96 138 Q86 50 200 46 Q322 50 306 144 Q286 86 214 88 Q150 70 96 138 Z', '#17120F', 9) + line('M140 72 Q196 48 262 70', 7, '#6A5A50')},
+  // the big boss of the bank: dark suit, gold tie, thin grey hair
+  amo: {shorts: '#262A36', slipper: '#16161C',
+    torso: '#2F3546',
+    over: shape('M170 276 L200 340 L230 276 L214 272 L186 272 Z', '#F7F4EC', 6) + shape('M192 290 L208 290 L214 360 L200 380 L186 360 Z', '#E0A830', 5) + line('M168 278 L196 352 L172 332 M232 278 L204 352 L228 332', 6) + [378, 404].map(y => oval(200, y, 5, 5, '#C8CCD8', 3)).join(''),
+    hat: shape('M96 150 Q82 96 122 74 Q128 108 114 156 Z', '#B8BCC4', 8) + shape('M304 150 Q318 96 278 74 Q272 108 286 156 Z', '#B8BCC4', 8) + line('M160 80 Q200 62 244 82', 6, '#8A8E96')},
+};
+
+/** Things drawn on the face (they move with the head) and on the body. */
+const ON_FACE: Partial<Record<Wear, string>> = {
+  shades: shape('M108 156 Q150 142 190 158 Q188 208 148 210 Q110 206 108 156 Z', '#15151C', 7) + shape('M212 158 Q252 142 294 156 Q292 206 254 210 Q214 208 212 158 Z', '#15151C', 7)
+    + line('M190 162 Q201 150 212 162', 9) + line('M124 170 L150 160 M228 170 L254 160', 7, '#BFE6FF'),
+  mustache: shape('M200 220 Q176 204 146 224 Q132 236 124 224 Q134 252 164 246 Q188 242 200 232 Q212 242 236 246 Q266 252 276 224 Q268 236 254 224 Q224 204 200 220 Z', '#3A2418', 6),
+  headphones: line('M92 176 Q90 38 200 34 Q310 38 308 176', 20) + line('M92 176 Q90 38 200 34 Q310 38 308 176', 8, '#E8463A')
+    + [92, 308].map(x => oval(x, 190, 25, 36, '#E8463A', 8) + oval(x, 190, 10, 18, '#23232B')).join(''),
+};
+const ON_BODY: Partial<Record<Wear, string>> = {
+  chain: line('M164 282 Q168 356 200 364 Q232 356 236 282', 15) + line('M164 282 Q168 356 200 364 Q232 356 236 282', 8, '#FFD23E') + oval(200, 382, 25, 25, '#FFD23E', 7)
+    + `<text x="200" y="396" text-anchor="middle" font-family="Arial Black, Arial" font-size="36" fill="${INK}">$</text>` + sparkle(232, 356, 17),
 };
 
 /** Half-closed eyes and a mouth that opens `open` (0 to 1): used while a character says their own line. */
@@ -105,9 +131,9 @@ function talking(open: number): string {
     + (open < .12 ? line('M170 250 Q201 238 234 250', 11) : oval(201, 250, 30 - open * 4, 6 + open * 26, '#4A130F', 8) + (open > .5 ? oval(201, 262 + open * 6, 15, 7, '#E8736A') : ''));
 }
 
-export type ToonProps = {who?: Who; face?: Face; arms?: Arms; light?: Light; bob?: number; pose?: Pose; talk?: number};
+export type ToonProps = {who?: Who; face?: Face; arms?: Arms; light?: Light; bob?: number; pose?: Pose; talk?: number; wear?: Wear[]};
 /** The inside of the drawing (no <svg> tag), so it can also be placed inside a bigger picture. */
-export function toonShapes({who = 'noa', face: f = 'happy', arms = 'rest', light = DAY, bob = 0, pose, talk}: ToonProps): string {
+export function toonShapes({who = 'noa', face: f = 'happy', arms = 'rest', light = DAY, bob = 0, pose, talk, wear = []}: ToonProps): string {
   const p = pose ?? {...poseAt([{at: 0, face: f, arms}], 9), bob, blink: false, tilt: 0};
   const c = OUTFIT[who], id = `h-${light.lit.slice(1)}${light.shade.slice(1)}`;
   const mid = (a: number[], b: number[], k: number) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
@@ -127,9 +153,11 @@ export function toonShapes({who = 'noa', face: f = 'happy', arms = 'rest', light
   const soft = `<defs>${cloth}</defs><path d="${BODY}" fill="url(#${id}b)"/>` + line('M258 322 Q264 360 262 404', 5, '#FFF4D866');
   const head = `<g transform="rotate(${p.tilt.toFixed(1)} 200 280) translate(200 280) scale(${(1 / p.stretch).toFixed(3)} ${p.stretch.toFixed(3)}) translate(-200 -280)">`
     + `<ellipse cx="200" cy="178" rx="108" ry="102" fill="url(#${id})" stroke="${INK}" stroke-width="10"/>` + line('M112 150 Q118 122 138 106', 8, '#FFF0D888')
-    + `<g transform="translate(${(p.look * 26).toFixed(1)} 6) translate(200 196) scale(.84) translate(-200 -196)">${talk === undefined ? face(p.face, p.blink) : talking(talk)}</g>`
-    + `<g transform="translate(200 100) scale(.93) translate(-200 -100)">${c.hat}</g></g>`;
-  return `${defs}<g transform="rotate(${p.lean.toFixed(1)} 200 562)">${leg(0)}${leg(1)}<g transform="translate(0 ${p.bob.toFixed(1)})">${shorts}${shape(BODY, c.torso, 9)}${SHADE}${LIT}${c.over}${soft}`
+    // a glossy shine on the lit side of the head
+    + line('M116 172 Q114 140 128 122', 15, '#FFFFFFCC') + oval(121, 198, 7, 8, '#FFFFFFCC') + line('M264 258 Q292 232 298 196', 7, '#FFFFFF66')
+    + `<g transform="translate(${(p.look * 26).toFixed(1)} 6) translate(200 196) scale(.84) translate(-200 -196)">${talk === undefined ? face(p.face, p.blink) : talking(talk)}${wear.map(w => ON_FACE[w] && w !== 'headphones' ? ON_FACE[w] : '').join('')}</g>`
+    + `<g transform="translate(200 100) scale(.93) translate(-200 -100)">${c.hat}</g>${wear.includes('headphones') ? ON_FACE.headphones : ''}</g>`;
+  return `${defs}<g transform="rotate(${p.lean.toFixed(1)} 200 562)">${leg(0)}${leg(1)}<g transform="translate(0 ${p.bob.toFixed(1)})">${shorts}${shape(BODY, c.torso, 9)}${SHADE}${LIT}${c.over}${soft}${wear.map(w => ON_BODY[w] ?? '').join('')}`
     + `${arm([150, 312], p.le, p.lh, -1)}${head}${arm([250, 312], p.re, p.rh, 1)}</g></g>`;
 }
 export const toonSvg = (p: ToonProps) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 400 600">${toonShapes(p)}</svg>`;

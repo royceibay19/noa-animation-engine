@@ -22,10 +22,10 @@ const raw = path.join(dir, 'voice.pcm');
 safeExec('ffmpeg', ['-v', 'error', '-i', path.resolve(voiceFile), '-ar', String(RATE), '-ac', '1', '-f', 's16le', raw]);
 const b = fs.readFileSync(raw);
 const sound = path.join(dir, 'sound.pcm'), picture = path.join(dir, 'picture.mp4'), out = path.join(dir, 'heist.mp4');
-fs.writeFileSync(sound, Buffer.from(buildSound(tl, new Int16Array(b.buffer, b.byteOffset, b.length / 2), RATE).buffer));
+fs.writeFileSync(sound, Buffer.from(buildSound(tl, new Int16Array(b.buffer, b.byteOffset, b.length / 2), RATE, speech.words).buffer));
 let shown = -1;
 await (await openRenderer()).video('Heist-Video', picture, {inputProps: {speech}, scale: hd ? 2 : 1,
   onProgress: ({progress}) => {const p = Math.floor(progress * 10) * 10; if (p > shown) {shown = p; console.log(`${p}%`);}}});
 // 128k: this FFmpeg's AAC encoder can hang on mono audio at 192k (see CLAUDE.md)
-safeExec('ffmpeg', ['-v', 'error', '-i', picture, '-f', 's16le', '-ar', String(RATE), '-ac', '1', '-i', sound, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-shortest', out]);
+safeExec('ffmpeg', ['-v', 'error', '-i', picture, '-f', 's16le', '-ar', String(RATE), '-ac', '1', '-i', sound, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'volume=6dB,alimiter=limit=0.87:level=false', '-c:a', 'aac', '-b:a', '128k', '-shortest', out]);
 console.log('done: ' + out);

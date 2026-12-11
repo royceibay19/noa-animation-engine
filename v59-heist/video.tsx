@@ -3,6 +3,7 @@ import React, {useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Stage} from '../v58-phase7/stick/StickScene';
 import {captions} from '../v58-balut/captions.ts';
+import {isKey, keyTimes} from './keywords.ts';
 import {buildTimeline} from './timeline.ts';
 import type {Speech, SceneId, Timeline, Scene} from './timeline.ts';
 import {Vault, Mapa, Paano, Hacker, Send, Imprenta, Kape, Araw} from './scenes1.tsx';
@@ -29,6 +30,10 @@ export function Video({speech}: {speech: Speech}) {
   const {width, height, fps} = useVideoConfig(), now = useCurrentFrame() / fps, k = width / 540;
   const tl = useMemo(() => buildTimeline(speech), [speech]);
   const list = useMemo(() => captions(speech.words), [speech]);
+  const accents = useMemo(() => keyTimes(speech.words), [speech]);
+  const hit = accents.find(at => now >= at && now < at + .35);
+  // a small punch-in on each key word
+  const punch = hit === undefined ? 1 : 1 + .045 * Math.sin(Math.min(1, (now - hit) / .08) * Math.PI / 2) * (1 - (now - hit) / .35);
   const found = tl.scenes.findIndex(s => now < s.to), n = found < 0 ? tl.scenes.length - 1 : found, s = tl.scenes[n];
   const into = n && !HARD.includes(s.id) ? Math.min(1, (now - s.from) / FADE) : 1;
   const word = speech.words.find(w => now >= w.start && now < w.end);
@@ -39,12 +44,14 @@ export function Video({speech}: {speech: Speech}) {
   const hits: [number, string][] = [[tl.cues.printer.printer, '#fff'], [tl.cues.jupiter.jupiter, '#ff1a0a'], [tl.cues.email.click + .15, '#ff1a0a']];
   const flash = hits.find(([at]) => now >= at && now < at + .22);
   const layer = {position: 'absolute', left: 0, top: 0, width, height} as const;
-  return <AbsoluteFill style={{background: '#000'}}>
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `scale(${punch})`}}>
     {/* the scene before stays underneath while the new one dissolves in over it */}
     {into < 1 && <div key={tl.scenes[n - 1].id} style={layer}><Shot tl={tl} s={tl.scenes[n - 1]} now={now} say={say} width={width} height={height} /></div>}
     <div key={s.id} style={{...layer, opacity: into, transform: `scale(${1 + (1 - into) * .08})`}}><Shot tl={tl} s={s} now={now} say={say} width={width} height={height} /></div>
+    </AbsoluteFill>
     {flash && <AbsoluteFill style={{background: flash[1], opacity: .7 * (1 - (now - flash[0]) / .22)}} />}
     {said && <div style={{position: 'absolute', left: 14 * k, right: 14 * k, top: '71%', textAlign: 'center', transform: `scale(${pop})`, fontFamily: "Montserrat, 'Arial Black', Arial, sans-serif",
-      fontWeight: 900, fontSize: 40 * k, color: '#fff', WebkitTextStroke: `${9 * k}px #000`, paintOrder: 'stroke fill'}}>{said.text.replace(/"/g, '')}</div>}
+      fontWeight: 900, fontSize: 40 * k, color: '#fff', WebkitTextStroke: `${9 * k}px #000`, paintOrder: 'stroke fill'}}>{said.text.replace(/"/g, '').split(' ').map((w, i) => <span key={i} style={{color: isKey(w) ? '#FFD92E' : '#fff'}}>{i ? ' ' : ''}{w}</span>)}</div>}
   </AbsoluteFill>;
 }

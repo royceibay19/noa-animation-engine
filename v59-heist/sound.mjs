@@ -1,12 +1,20 @@
 // Sound effects made from maths, placed on the recording's own timing, under music that ducks for the voice.
 import {addMusic} from '../v58-phase7/stick/music.mjs';
+import {keyTimes} from './keywords.ts';
 
 const TAU = Math.PI * 2;
 const MOOD = {vault: 'worried', map: 'hopeful', paano: 'happy', hacker: 'worried', send: 'worried', printer: 'happy', kape: 'happy', araw: 'hopeful', jupiter: 'worried',
   barko: 'happy', harang: 'worried', lusot: 'hopeful', casino: 'happy', nabawi: 'worried', paanopumasok: 'worried', email: 'worried', ending: 'hopeful'};
 function dice(seed) {let s = seed >>> 0; return () => {s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296;};}
 
-export function effects(tl, rate) {
+/** The stretches of low, pulsing suspense that lead into the three big reveals. */
+export const drones = tl => [
+  [tl.cues.jupiter.pero, tl.cues.jupiter.jupiter - .2],
+  [tl.cues.harang.naharang - 1.6, tl.cues.harang.naharang - .1],
+  [tl.cues.email.click - 2.4, tl.cues.email.click],
+];
+
+export function effects(tl, rate, words = []) {
   const out = new Float32Array(Math.round(tl.seconds * rate)), rnd = dice(59);
   const at = (from, length, wave) => {
     const a = Math.round(from * rate), n = Math.round(length * rate);
@@ -61,12 +69,14 @@ export function effects(tl, rate) {
   const press = q.email.click + .15;
   click(press); boom(press); buzz(press + .15); rise(press + .2, press + 1.1);
   pop(q.ending.bago); buzz(q.ending.isip); boom(q.ending.bilyon); coins(q.ending.bilyon, 14); chime(q.ending.kapalit + .35);
+  for (const [a, b] of drones(tl)) at(a, b - a, (x, u) => (Math.sin(TAU * 55 * x) + .6 * Math.sin(TAU * 82.5 * x)) * (.65 + .35 * Math.sin(TAU * (2 + 5 * u) * x)) * u * 2400 * Math.min(1, (1 - u) * 12));
+  for (const t of keyTimes(words)) {knock(t, 95, 2600, 22); burst(t, .05, 8000, 3000, 2600);}   // a soft hit on each key word
   return Int16Array.from(out, v => Math.max(-30000, Math.min(30000, Math.round(v * .55))));
 }
 
-export function buildSound(tl, voice, rate) {
+export function buildSound(tl, voice, rate, words = []) {
   const length = Math.round(tl.seconds * rate), base = new Int16Array(length);
   base.set(voice.subarray(0, length));
-  const withMusic = addMusic(base, tl.scenes.map(s => ({from: s.from, to: s.to, mood: MOOD[s.id]})), rate), fx = effects(tl, rate);
+  const withMusic = addMusic(base, tl.scenes.map(s => ({from: s.from, to: s.to, mood: MOOD[s.id]})), rate), fx = effects(tl, rate, words);
   return Int16Array.from(withMusic, (v, i) => Math.max(-31900, Math.min(31900, Math.round(v + fx[i] * .6))));
 }

@@ -3,7 +3,8 @@ import React, {useMemo} from 'react';
 import {useThree} from '@react-three/fiber';
 import {CanvasTexture, Color, SRGBColorSpace, RepeatWrapping, AdditiveBlending, DoubleSide} from 'three';
 import {Card, Glow, Cloud} from '../v58-balut/world.tsx';
-import {Block, Pole} from '../v58-balut/props.tsx';
+import {Pole} from '../v58-balut/props.tsx';
+import {RB, Shine} from './props/base.tsx';
 import {toonSvg} from './toon.ts';
 import type {ToonProps} from './toon.ts';
 import {pose} from '../v58-balut/rig.ts';
@@ -12,7 +13,11 @@ import type {V} from '../v58-bananacue/kit.tsx';
 import {dice} from '../v58-balut/noise.ts';
 import {bill} from './art.ts';
 
-export {Card, Glow, Cloud, Block, Pole};
+export {Card, Glow, Cloud, Pole};
+export {Cash, Pile} from './props/vault.tsx';
+/** A box with soft edges and an ink outline. */
+export const Block = ({at, size, color, turn, glow, metal, rough}: {at: V; size: V; color: string; turn?: V; glow?: string; metal?: number; rough?: number}) =>
+  <RB at={at} size={size} color={color} turn={turn} glow={glow} metal={metal} rough={rough} r={Math.min(.025, Math.min(...size) * .3)} line={Math.max(...size) > 4 ? 0 : .006} />;
 
 /** One of the characters, standing on the floor at `at`, with a soft shadow under the feet. */
 export function Person({at, size = 1, t, hop = 0, tilt = 0, keys, walk, sit, shake, seed, face, arms, ...p}:
@@ -26,10 +31,11 @@ export function Person({at, size = 1, t, hop = 0, tilt = 0, keys, walk, sit, sha
 
 export type Lighting = {back: string; fill: [string, string, number]; sun: [string, number, V]; rim?: [string, number]; haze?: [number, number]};
 /** Background colour, soft light from all around, one hard light that casts shadows, and a light from behind. */
-export function Light({back, fill, sun, rim = ['#cfe0ff', .8], haze = [9, 30]}: Lighting) {
+export function Light({back, fill, sun, rim = ['#cfe0ff', .8], haze = [9, 30], shine = .3}: Lighting & {shine?: number}) {
   const {scene} = useThree();
   scene.background = new Color(back);
   return <>
+    <Shine amount={shine} />
     <fog attach="fog" args={[back, ...haze]} />
     <hemisphereLight args={fill} />
     <directionalLight color={sun[0]} intensity={sun[1]} position={sun[2]} castShadow shadow-mapSize={[2048, 2048]}
@@ -83,6 +89,7 @@ export function Room({floor, wall, low, z = -2.4, wide = 5, smooth = false}: {fl
     <Wall at={[0, 3, z]} size={[wide, 6]} color={wall} smooth={smooth} />
     <Wall at={[0, .5, z + .05]} size={[wide, 1]} color={low} smooth={smooth} />
     <Block at={[0, 1.02, z + .13]} size={[wide, .05, .03]} color="#20242c" />
+    <Block at={[0, .05, z + .14]} size={[wide, .1, .04]} color="#2a2420" />
     {[-1, 1].map(s => <Wall key={s} at={[s * wide / 2, 3, z + 3]} size={[6, 6]} color={wall} smooth={smooth} turn={[0, Math.PI / 2, 0]} />)}
   </>;
 }
@@ -98,20 +105,6 @@ export function Shaft({at, tilt = .45, w = .6, h = 4, color = '#ffffff', strengt
     <meshBasicMaterial map={fadeTex()} color={color} transparent opacity={strength} depthWrite={false} blending={AdditiveBlending} side={DoubleSide} /></mesh>;
 }
 
-/** A bundle of banknotes with a paper band. */
-export function Cash({at, s = 1, turn = 0}: {at: V; s?: number; turn?: number}) {
-  return <group position={at} scale={s} rotation={[0, turn, 0]}>
-    <Block at={[0, 0, 0]} size={[.28, .09, .15]} color="#5FB35A" glow="#0C2A0C" />
-    <Block at={[0, .047, 0]} size={[.22, .006, .11]} color="#BFE8AE" glow="#1A3014" />
-    <Block at={[0, 0, 0]} size={[.07, .096, .156]} color="#F4E9C8" />
-  </group>;
-}
-/** A heap of bundles, stacked like a pyramid. `k` (0 to 1) is how much of it is still there. */
-export function Pile({at, w = 4, high = 4, k = 1, s = 1}: {at: V; w?: number; high?: number; k?: number; s?: number}) {
-  const spots: V[] = [];
-  for (let y = 0; y < high; y++) for (let i = 0; i < w - y; i++) for (let z = 0; z < 2; z++) spots.push([(i - (w - y - 1) / 2) * .3, .05 + y * .095, z * .17 - .08]);
-  return <group position={at} scale={s}>{spots.slice(0, Math.round(spots.length * k)).map((p, i) => <Cash key={i} at={p} turn={Math.sin(i * 9) * .14} />)}</group>;
-}
 /** Loose bills drifting down (or flying up) through the picture. */
 export function Bills({t, n = 14, at, spread = [1.6, 2.4, .8], speed = .5, up = false, s = .26}: {t: number; n?: number; at: V; spread?: V; speed?: number; up?: boolean; s?: number}) {
   return <>{Array.from({length: n}, (_, i) => {
@@ -120,74 +113,6 @@ export function Bills({t, n = 14, at, spread = [1.6, 2.4, .8], speed = .5, up = 
   })}</>;
 }
 
-/** The round steel door of a vault. `open` swings it aside. */
-export function VaultDoor({at, s = 1, open = 0, spin = 0}: {at: V; s?: number; open?: number; spin?: number}) {
-  const steel = {metalness: .55, roughness: .35};
-  return <group position={at} scale={s}>
-    <mesh><torusGeometry args={[1.08, .16, 16, 64]} /><meshStandardMaterial color="#B9C0CC" {...steel} /></mesh>
-    <mesh position={[0, 0, -.12]}><circleGeometry args={[1.05, 64]} /><meshStandardMaterial color="#120D06" /></mesh>
-    <group position={[-1.05, 0, .06]} rotation={[0, -open * 2.1, 0]}><group position={[1.05, 0, 0]}>
-      <mesh rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[.98, .98, .2, 64]} /><meshStandardMaterial color="#D8A83E" {...steel} /></mesh>
-      <mesh position={[0, 0, .11]}><torusGeometry args={[.76, .04, 12, 64]} /><meshStandardMaterial color="#F4D27A" {...steel} /></mesh>
-      {Array.from({length: 16}, (_, i) => <mesh key={i} position={[Math.cos(i / 16 * 6.283) * .88, Math.sin(i / 16 * 6.283) * .88, .13]}><sphereGeometry args={[.045, 12, 10]} /><meshStandardMaterial color="#F8E3A8" {...steel} /></mesh>)}
-      <group position={[0, 0, .2]} rotation={[0, 0, spin]}>
-        <mesh><torusGeometry args={[.36, .045, 12, 40]} /><meshStandardMaterial color="#E4E8EE" {...steel} /></mesh>
-        {[0, 1.047, 2.094].map(a => <mesh key={a} rotation={[0, 0, a]}><boxGeometry args={[.86, .06, .06]} /><meshStandardMaterial color="#E4E8EE" {...steel} /></mesh>)}
-      </group>
-    </group></group>
-  </group>;
-}
-
-export function Tower({at, w, h, seed, wall = '#2A3354', lit = '#FFD478', dark = '#141A30', share = .45, glow = .9}: {at: V; w: number; h: number; seed: number; wall?: string; lit?: string; dark?: string; share?: number; glow?: number}) {
-  const map = useMemo(() => windows(seed, wall, lit, dark, share), [seed, wall, lit, dark, share]);
-  return <mesh position={[at[0], at[1] + h / 2, at[2]]} castShadow receiveShadow><boxGeometry args={[w, h, w * .7]} /><meshStandardMaterial map={map} emissiveMap={map} emissive="#ffffff" emissiveIntensity={glow * .5} roughness={.7} /></mesh>;
-}
-
-export function Desk({at, w = 1.6, color = '#7A5232'}: {at: V; w?: number; color?: string}) {
-  return <group position={at}>
-    <Block at={[0, .74, 0]} size={[w, .07, .6]} color={color} />
-    {[-1, 1].map(s => <Block key={s} at={[s * (w / 2 - .06), .36, 0]} size={[.08, .72, .54]} color={color} />)}
-    <Block at={[0, .5, .26]} size={[w - .2, .4, .03]} color={color} />
-  </group>;
-}
-/** A monitor on a stand showing a drawing. */
-export function Monitor({at, svg, s = 1, glow = '#5CFFA0'}: {at: V; svg: string; s?: number; glow?: string}) {
-  return <group position={at} scale={s}>
-    <Pole at={[0, .06, -.05]} r={.03} h={.14} color="#22252e" />
-    <Block at={[0, .01, -.02]} size={[.3, .025, .18]} color="#22252e" />
-    <Block at={[0, .35, -.04]} size={[.86, .6, .05]} color="#14161d" />
-    <Card svg={svg} at={[0, .35, .01]} s={1.28} />
-    <Glow at={[0, .35, .15]} size={1.5} color={glow} strength={.28} />
-  </group>;
-}
-export function Printer({at, shake = 0, t = 0}: {at: V; shake?: number; t?: number}) {
-  return <group position={[at[0] + Math.sin(t * 55) * shake * .025, at[1] + Math.abs(Math.sin(t * 41)) * shake * .02, at[2]]} rotation={[0, 0, Math.sin(t * 47) * shake * .05]}>
-    <Block at={[0, .17, 0]} size={[.72, .32, .46]} color="#D9D6CC" />
-    <Block at={[0, .35, -.04]} size={[.62, .06, .36]} color="#8A8A92" />
-    <Block at={[0, .47, -.2]} size={[.5, .28, .03]} color="#F4F4F4" turn={[-.25, 0, 0]} />
-    <Block at={[0, .1, .235]} size={[.5, .04, .02]} color="#33353c" />
-    <mesh position={[.24, .26, .235]}><sphereGeometry args={[.028, 12, 10]} /><meshBasicMaterial color={shake > 0 ? '#FF2A1E' : '#3DFF6A'} toneMapped={false} /></mesh>
-  </group>;
-}
-export function Mug({at, t}: {at: V; t: number}) {
-  return <group position={at}>
-    <Pole at={[0, .08, 0]} r={.07} top={.08} h={.16} color="#E8503A" />
-    <mesh position={[.09, .08, 0]}><torusGeometry args={[.045, .015, 8, 20]} /><meshStandardMaterial color="#E8503A" /></mesh>
-    {[0, 1, 2].map(i => {const u = (t * .55 + i / 3) % 1; return <Cloud key={i} at={[Math.sin(t * 2 + i * 2) * .04, .2 + u * .38, .02]} size={.05 + u * .1} strength={.65 * (1 - u)} />;})}
-  </group>;
-}
-/** A round table for a casino, with a wheel that turns and stacks of chips. */
-export function Wheel({at, t, s = 1}: {at: V; t: number; s?: number}) {
-  return <group position={at} scale={s} rotation={[0, t * 2.4, 0]}>
-    <Pole at={[0, 0, 0]} r={.46} h={.07} color="#6A3A1A" sides={48} />
-    {Array.from({length: 18}, (_, i) => <mesh key={i} position={[0, .042, 0]} rotation={[-Math.PI / 2, 0, i / 18 * 6.283]}><circleGeometry args={[.4, 3, 0, 6.283 / 18]} /><meshStandardMaterial color={i % 2 ? '#C8201C' : '#17171C'} /></mesh>)}
-    <Pole at={[0, .08, 0]} r={.12} top={.04} h={.1} color="#F2C14E" metal={.7} rough={.3} />
-    <mesh position={[.33, .08, 0]}><sphereGeometry args={[.035, 16, 12]} /><meshStandardMaterial color="#ffffff" /></mesh>
-  </group>;
-}
-export function Chips({at, n, color}: {at: V; n: number; color: string}) {
-  return <group position={at}>{Array.from({length: n}, (_, i) => <Pole key={i} at={[Math.sin(i * 5) * .006, .018 + i * .028, 0]} r={.075} h={.022} color={i % 3 === 2 ? '#F4F1E8' : color} sides={24} />)}</group>;
-}
 /** A paper lantern that sways. */
 export function Lantern({at, t, seed = 0}: {at: V; t: number; seed?: number}) {
   return <group position={at} rotation={[0, 0, Math.sin(t * 2 + seed) * .12]}>
