@@ -11,6 +11,7 @@ import type {ToonProps} from './toon.ts';
 import {pose} from './rig.ts';
 import type {Key, How} from './rig.ts';
 import {sky, tiled} from './tex.ts';
+import {FOV} from './frame.ts';
 import {Hut, Palm, Basket, Lamp, Room, Ground} from './props.tsx';
 
 /** A flat drawing standing in the 3D world. `s` = its height; the picture is two thirds as wide. */
@@ -62,13 +63,16 @@ export function Cloud({at, size, color = '#ffffff', strength = .9}: {at: V; size
 
 /** The camera travels smoothly through [time, position, look-at] stops, and never quite stands still. */
 export type Stop = [number, V, V];
-export function Fly({t, stops}: {t: number; stops: Stop[]}) {
+export function flyAt(t: number, stops: Stop[]) {
   let i = 0;
   while (i + 2 < stops.length && t >= stops[i + 1][0]) i++;
   const a = stops[i], b = stops[i + 1] ?? a, k = ease((t - a[0]) / Math.max(.001, b[0] - a[0]));
   const between = (p: V, q: V) => p.map((v, j) => mix(v, q[j], k)) as V;
   const pos = between(a[1], b[1]);
-  return <Camera pos={[pos[0] + Math.sin(t * .7) * .035, pos[1] + Math.sin(t * .9) * .025, pos[2]]} look={between(a[2], b[2])} fov={38} />;
+  return {pos: [pos[0] + Math.sin(t * .7) * .035, pos[1] + Math.sin(t * .9) * .025, pos[2]] as V, look: between(a[2], b[2])};
+}
+export function Fly({t, stops}: {t: number; stops: Stop[]}) {
+  return <Camera {...flyAt(t, stops)} fov={FOV} />;
 }
 
 export type Mood = 'morning' | 'gold' | 'grey' | 'warm' | 'night';

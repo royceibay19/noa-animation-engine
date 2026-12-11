@@ -1,6 +1,6 @@
 // The ten scenes of the balut video. `t` is the time inside the scene, `c(name)` the time a word is said.
 import React from 'react';
-import {Box, Rod, Card, Person, Glow, Cloud, Fly, Air, Ground, Ball, Basket, Hut, Palm, Lamp, Room} from './world.tsx';
+import {Box, Rod, Card, Person, Glow, Cloud, Fly, flyAt, Air, Ground, Ball, Basket, Hut, Palm, Lamp, Room} from './world.tsx';
 import {ramp, mix} from '../v58-bananacue/kit.tsx';
 import {Counter, Water, Banana, Grass, Rocks, Jar, Sack, Crate, Fence, Washing, Horizon, Egg, Motes, DuckEgg, Hammer, Husk} from './props.tsx';
 import {weave, thatch, tiled} from './tex.ts';
@@ -8,6 +8,8 @@ import type {V} from '../v58-bananacue/kit.tsx';
 import {NIGHT} from './toon.ts';
 import {candled, egg, broken, duck, cross, check, question, glass, snow, ball, sign, shout, feather, swoosh, zing} from './art.ts';
 import {pose, handWorld} from './rig.ts';
+import {onScreen} from './frame.ts';
+import type {Stop} from './world.tsx';
 import type {Key, How as Moves} from './rig.ts';
 
 export type P = {t: number; d: number; c: (name: string) => number};
@@ -19,6 +21,11 @@ const Pop = ({t, at, until = 999, where, children}: {t: number; at: number; unti
   return <group position={where} scale={Math.max(.05, s)}>{children}</group>;
 };
 const here: V = [0, 0, 0];
+/** A big sign held in front of the camera, so no camera move can cut it off. */
+const Banner = ({t, at, until, stops, svg, y = .66, share = .7}: {t: number; at: number; until?: number; stops: Stop[]; svg: string; y?: number; share?: number}) => {
+  const cam = flyAt(t, stops), spot = onScreen(cam.pos, cam.look, 0, y, share);
+  return <group position={spot.at} rotation={spot.turn}><Pop t={t} at={at} until={until} where={here}><Card svg={svg} at={here} s={spot.width / .627} /></Pop></group>;
+};
 const jump = (t: number, at: number, high = .18) => Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - at) / .4)) * Math.PI)) * high;
 /** 0 to 1, evenly, between two times. */
 const go = (t: number, a: number, b: number) => Math.min(1, Math.max(0, (t - a) / Math.max(.001, b - a)));
@@ -93,9 +100,10 @@ export function Pateros({t, c, d}: P) {
   const keys: Key[] = [{at: 0, face: 'happy'}, {at: c('pateros'), arms: 'reach', look: -.7, lean: -6}, {at: c('balut'), arms: 'cheer', face: 'laugh', look: 0, lean: 0},
     {at: c('dati') - .1, arms: 'hips', face: 'smug'}, {at: c('noong'), arms: 'chin', face: 'think', look: .5}, {at: c('dalawa'), arms: 'rest', face: 'sweat', look: 0, tilt: 8},
     {at: c('natira'), arms: 'cheer', face: 'shocked', tilt: 0}];
+  const stops: Stop[] = [[0, [0, 1.55, 4.3], [0, 1.15, 0]], [c('pateros') - .2, [0, 1.8, 5.2], [0, 1.2, -.5]], [c('dati') + .3, [0, 11, 9.5], [0, .2, -6]],
+    [c('noong'), [1.2, 12, 10], [0, .2, -6.5]], [c('dalawa') + .5, [-.2, 7.5, 4.8], [-.2, .5, -6]], [d, [-.2, 5.8, 2.6], [-.2, .8, -5.6]]];
   return <>
-    <Fly t={t} stops={[[0, [0, 1.55, 4.3], [0, 1.15, 0]], [c('pateros') - .2, [0, 1.8, 5.2], [0, 1.2, -.5]], [c('dati') + .3, [0, 11, 9.5], [0, .2, -6]],
-      [c('noong'), [1.2, 12, 10], [0, .2, -6.5]], [c('dalawa') + .5, [-.2, 7.5, 4.8], [-.2, .5, -6]], [d, [-.2, 5.8, 2.6], [-.2, .8, -5.6]]]} />
+    <Fly t={t} stops={stops} />
     <Air mood="morning" to="grey" k={dim} wide={14} />
     <Ground color="#8FBE52" grass />
     <Water at={[0, .008, -1.55]} size={[60, 1.5]} mood={dim > .5 ? 'grey' : 'morning'} />
@@ -119,9 +127,9 @@ export function Pateros({t, c, d}: P) {
     <Person who="suki" face={t > c('dalawa') ? 'sweat' : 'happy'} at={[-2.9 + t * .42, 0, -.5]} size={.62} walk={t * 3.4} t={t} seed={2} />
     <Person who="bata" face={t > c('dalawa') ? 'shocked' : 'laugh'} at={[4.2 - t * .55, 0, -.75]} size={.5} walk={t * 4.4} t={t} seed={5} />
     <Basket at={[-.55, t < stop ? Math.abs(Math.sin(t * 11)) * .04 : 0, .45]} s={.95} />
-    <Pop t={t} at={c('pateros')} until={c('dati') + .2} where={[0, 2.75, -.2]}><Card svg={sign('PATEROS')} at={here} s={2.3} /></Pop>
-    <Pop t={t} at={c('noong')} until={c('dalawa')} where={[.6, 7.4, 1.8]}><Card svg={sign('2019')} at={here} s={3.2} /></Pop>
-    <Pop t={t} at={c('natira') - .1} where={[-.2, 3.1, -5.2]}><Card svg={sign('2 NA LANG', '#E3271C', '#fff')} at={here} s={2.3} /></Pop>
+    <Banner t={t} at={c('pateros')} until={c('dati') + .2} stops={stops} svg={sign('PATEROS')} y={.7} />
+    <Banner t={t} at={c('noong')} until={c('dalawa')} stops={stops} svg={sign('2019')} share={.55} />
+    <Banner t={t} at={c('natira') - .1} stops={stops} svg={sign('2 NA LANG', '#E3271C', '#fff')} y={.42} />
     <Cloud at={[-7, 9, -20]} size={6} strength={.8 - dim * .4} /><Cloud at={[7, 10.5, -22]} size={7} strength={.8 - dim * .4} />
   </>;
 }
@@ -201,8 +209,9 @@ export function Watch({t, c, d}: P) {
   const keys: Key[] = [{at: 0, face: 'happy', arms: 'hips'}, {at: c('gabi'), arms: 'chin', face: 'think', look: -.7}, {at: c('bantay') - .1, arms: 'lap', face: 'smug', look: .6},
     {at: c('isa') - .2, face: 'think', look: -.5, tilt: 4}, {at: doze, face: 'sleep', tilt: 17, look: 0, lean: 5}, {at: wake, arms: 'cheer', face: 'shocked', tilt: 0, lean: 0},
     {at: wake + .7, arms: 'chin', face: 'sweat', look: .5}];
+  const stops: Stop[] = [[0, [-1.2, 1.9, 5], [0, 1.15, 0]], [c('isa'), [0, 1.65, 4.3], [0, 1.1, 0]], [d, [.7, 1.6, 4.2], [.05, 1.35, 0]]];
   return <>
-    <Fly t={t} stops={[[0, [-1.2, 1.9, 5], [0, 1.15, 0]], [c('isa'), [0, 1.65, 4.3], [0, 1.1, 0]], [d, [.7, 1.6, 4.2], [.05, 1.35, 0]]]} />
+    <Fly t={t} stops={stops} />
     <Air mood="morning" to="night" k={night} wide={7} />
     <Ground color="#9C6C45" />
     <Hut at={[-1.7, 0, -2.6]} wall="#E8C170" roof="#B5523B" s={1.7} lit={dark} /><Palm at={[1.9, 0, -2.2]} s={1.5} />
@@ -222,8 +231,8 @@ export function Watch({t, c, d}: P) {
     <Person who="magbabalut" light={dark ? NIGHT : undefined} keys={keys} sit={sits} at={[.18, 0, 0]} t={t} hop={jump(t, wake, .35)} />
     {t >= wake && t < wake + .5 && <Card svg={zing} at={[.18, 1.55, -.2]} s={2.2} opacity={.75} />}
     <Basket at={[.82, 0, .45]} s={.9} /><Basket at={[-.42, 0, .75]} s={.8} />
-    <Pop t={t} at={c('isa')} until={c('dalawa')} where={[-.08, 2.38, .1]}><Card svg={sign('1 LINGGO')} at={here} s={1.05} /></Pop>
-    <Pop t={t} at={c('dalawa')} where={[-.08, 2.38, .1]}><Card svg={sign('2 LINGGO')} at={here} s={1.05} /></Pop>
+    <Banner t={t} at={c('isa')} until={c('dalawa')} stops={stops} svg={sign('1 LINGGO')} y={.74} share={.55} />
+    <Banner t={t} at={c('dalawa')} stops={stops} svg={sign('2 LINGGO')} y={.74} share={.55} />
   </>;
 }
 

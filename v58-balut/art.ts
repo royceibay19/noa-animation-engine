@@ -56,7 +56,7 @@ export const ball = wrap(`<circle cx="200" cy="300" r="140" fill="#B9A2FF" strok
 
 /** Words on a wooden sign or a burst, for the few places the picture needs them. */
 export function sign(text: string, fill = '#F4E3BC', color = INK) {
-  const size = Math.min(110, 560 / Math.max(3, text.length));
+  const size = Math.floor(Math.min(110, 340 / .74 / Math.max(3, text.length)));
   return wrap(`<rect x="12" y="215" width="376" height="170" rx="26" fill="${fill}" stroke="${INK}" stroke-width="14"/><text x="200" y="${300 + size * .36}" text-anchor="middle" font-family="Arial Black, Arial" font-size="${size.toFixed(0)}" fill="${color}">${text}</text>`);
 }
 export function shout(text: string) {
