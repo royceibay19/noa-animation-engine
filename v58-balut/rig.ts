@@ -42,10 +42,13 @@ export function pose(keys: Key[], t: number, how: How = {}): Pose {
     start = k.at;
   }
   const v = mix((t - start) / TAKES), seed = how.seed ?? 0;
+  // after each new move the head and body wobble and settle, like something with weight
+  const after = t - start, wobble = after >= 0 && after < .7 ? Math.sin(after * 15) * (1 - after / .7) ** 2 : 0;
   const at = (i: number): Point => [v[i], v[i + 1]];
   let le = at(0), lh = at(2), re = at(4), rh = at(6), lean = v[8], tilt = v[9];
   const look = v[10];
-  let bob = Math.sin(t * 5.2 + seed) * 4;
+  let bob = Math.sin(t * 5.2 + seed) * 4 + wobble * 9;
+  tilt += wobble * 6; lean += Math.sin(t * 1.4 + seed) * 1.4;
   tilt += Math.sin(t * 1.9 + seed * 2) * 2.2;
   // breathing arms
   const sway = Math.sin(t * 3.1 + seed) * 5;

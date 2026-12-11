@@ -2,6 +2,8 @@
 import React from 'react';
 import {Box, Rod, Card, Person, Glow, Cloud, Fly, Air, Ground, Ball, Basket, Hut, Palm, Lamp, Room} from './world.tsx';
 import {ramp, mix} from '../v58-bananacue/kit.tsx';
+import {Counter, Water, Banana, Grass, Rocks, Jar, Sack, Crate, Fence, Washing, Horizon, Egg, Motes, DuckEgg, Hammer, Husk} from './props.tsx';
+import {weave, thatch, tiled} from './tex.ts';
 import type {V} from '../v58-bananacue/kit.tsx';
 import {NIGHT} from './toon.ts';
 import {candled, egg, broken, duck, cross, check, question, glass, snow, ball, sign, shout, feather, swoosh, zing} from './art.ts';
@@ -49,20 +51,29 @@ export function Hook({t, c, d}: P) {
       [c('huwag') - .35, [0, 1.65, 4.9], [-.05, 1.05, 0]], [c('huwag') + .25, [.05, 1.55, 4], [.05, 1.35, 0]], [d, [.07, 1.55, 3.6], [.07, 1.37, 0]]]} />
     <Air mood="morning" />
     <Ground color="#A56E42" />
-    <mesh position={[0, .006, -5.5]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[60, 5]} /><meshStandardMaterial color="#4FA3C9" roughness={.15} metalness={.2} /></mesh>
-    {Array.from({length: 15}, (_, i) => <Rod key={i} at={[-3.5 + i * .5, .3, -2.4]} r={.04} h={.6} color="#8A6234" />)}
-    <Box at={[0, .45, -2.4]} size={[7.2, .06, .05]} color="#9A7240" />
+    <Water at={[0, .008, -5.5]} size={[60, 5]} mood="morning" />
+    <Water at={[1.15, .008, .55]} size={[1.1, .5]} mood="morning" round />
+    <Fence from={-3.6} to={3.6} z={-2.4} h={.62} />
+    <Banana at={[-1.35, 0, -1.7]} s={1.15} /><Banana at={[1.75, 0, -2.0]} s={1.3} /><Banana at={[-2.5, 0, -1.2]} />
+    <Washing at={[1.05, 0, -2.9]} t={t} />
+    <Grass n={90} seed={4} spread={6} clear={1.1} /><Rocks n={28} seed={12} />
+    <Jar at={[1.05, 0, -1.2]} s={1.2} /><Jar at={[1.38, 0, -1.0]} s={.85} color="#8A6A4A" /><Sack at={[-1.25, 0, -.8]} turn={.4} />
+    <Egg at={[-.78, .2, .62]} scale={[.07, .095, .07]} /><Egg at={[-.62, .19, .72]} scale={[.065, .088, .065]} color="#D3E0CE" turn={[0, 0, .5]} />
+    <Horizon t={t} />
+    <Glow at={[-3.6, 3.4, -10]} size={7} color="#FFE2A8" strength={.65} />
+    <Motes t={t} n={22} />
     <Palm at={[-2.2, 0, -3]} s={1.4} /><Palm at={[1.9, 0, -3.4]} s={1.7} />
     <Hut at={[2.5, 0, -9.5]} wall="#E8C170" roof="#B5523B" s={1.6} /><Hut at={[-3, 0, -10]} wall="#7FB7B0" roof="#7A4A2C" s={1.4} />
     <Cloud at={[-3, 5.4, -12]} size={3} /><Cloud at={[3.5, 6.6, -14]} size={3.6} />
     {/* the nest */}
-    <Rod at={[-.55, .07, .35]} r={.48} top={.55} h={.14} color="#D9B45A" />
+    <mesh position={[-.55, .07, .35]} castShadow receiveShadow><cylinderGeometry args={[.55, .48, .14, 36]} /><meshStandardMaterial color="#F0C868" map={tiled(thatch(), 5, 1)} bumpMap={tiled(thatch(), 5, 1)} bumpScale={5} /></mesh>
+    <mesh position={[-.55, .15, .35]} rotation={[Math.PI / 2, 0, 0]} castShadow><torusGeometry args={[.47, .07, 10, 40]} /><meshStandardMaterial color="#D8AC4C" map={tiled(thatch(), 8, 1)} bumpMap={tiled(thatch(), 8, 1)} bumpScale={6} /></mesh>
     {Array.from({length: 26}, (_, i) => <Box key={i} at={[-.55 + Math.cos(i * 2.4) * (.3 + (i % 3) * .1), .15, .35 + Math.sin(i * 2.4) * (.3 + (i % 3) * .1)]} size={[.28, .018, .025]} color={i % 2 ? '#E8C874' : '#BC9440'} turn={[0, i * 1.7, 0]} />)}
     <Card svg={duck(t >= c('itlog') + .1)} at={[-.78, .62 + jump(t, c('itlog') + .1, .3), .2]} s={1.15} turn={t > c('itlog') ? Math.sin(t * 22) * .05 : 0} shadow />
     <Person who="magbabalut" keys={keys} walk={walking} at={[x, 0, 0]} t={t} />
     {walking !== undefined && <Dust t={t} at={[x, 0, 0]} />}
     <Burst t={t} at={c('itlog') + .1} from={[-.7, .65, .5]} svg={feather} n={11} />
-    <Card svg={egg()} at={eggAt} s={.4} />
+    <DuckEgg at={eggAt} w={.22} />
     <Pop t={t} at={c('itlog') + .15} until={c('sinadya')} where={[-.52, 1.45, .35]}><Card svg={shout('KWAK!')} at={here} s={.72} turn={-.12} /></Pop>
     {/* what will not happen: the egg hatching */}
     <Pop t={t} at={c('huwag')} where={[-.28, 1.9, .3]}><Card svg={egg({inside: 'chick'})} at={here} s={.55} /></Pop>
@@ -86,9 +97,13 @@ export function Pateros({t, c, d}: P) {
     <Fly t={t} stops={[[0, [0, 1.55, 4.3], [0, 1.15, 0]], [c('pateros') - .2, [0, 1.8, 5.2], [0, 1.2, -.5]], [c('dati') + .3, [0, 11, 9.5], [0, .2, -6]],
       [c('noong'), [1.2, 12, 10], [0, .2, -6.5]], [c('dalawa') + .5, [-.2, 7.5, 4.8], [-.2, .5, -6]], [d, [-.2, 5.8, 2.6], [-.2, .8, -5.6]]]} />
     <Air mood="morning" to="grey" k={dim} wide={14} />
-    <Ground color="#7FA64E" />
-    <mesh position={[0, .008, -1.55]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[60, 1.5]} /><meshStandardMaterial color="#3F94C2" roughness={.15} metalness={.25} /></mesh>
-    <Box at={[0, .01, .6]} size={[40, .02, 2.2]} color="#B9855A" />
+    <Ground color="#8FBE52" grass />
+    <Water at={[0, .008, -1.55]} size={[60, 1.5]} mood={dim > .5 ? 'grey' : 'morning'} />
+    <Box at={[0, .005, .6]} size={[40, .02, 2.2]} color="#B9855A" />
+    <Rocks n={50} seed={21} spread={7} /><Grass n={110} seed={8} spread={11} clear={1.4} color="#6C9A34" />
+    <Fence from={-7} to={-1.4} z={-.55} h={.4} /><Fence from={1.5} to={7} z={-.55} h={.4} />
+    {Array.from({length: 12}, (_, i) => <Banana key={i} at={[(i % 2 ? 1 : -1) * (2.2 + (i % 4) * 1.1), 0, -2.9 - i * 1.05]} s={.9 + (i % 3) * .2} />)}
+    <Jar at={[1.35, 0, -.2]} s={1.1} /><Sack at={[-1.4, 0, 0]} turn={.3} /><Crate at={[1.7, 0, .3]} turn={-.4} />
     {HUTS.map((h, i) => {
       const keep = KEPT.includes(i);
       const up = keep ? 1 : ramp(t, many + h.order * .045, .3) * (1 - ramp(t, gone + (h.order % 9) * .06, .35));
@@ -112,10 +127,6 @@ export function Pateros({t, c, d}: P) {
 }
 
 // ---------------------------------------------------------------- 3. choosing the eggs
-const Counter = ({y = .86}: {y?: number}) => <>
-  <Box at={[0, y - .05, .55]} size={[2.5, .1, .9]} color="#A8703C" />
-  {[-1.1, 1.1].map(x => <Box key={x} at={[x, (y - .1) / 2, .55]} size={[.12, y - .1, .7]} color="#6B4121" />)}
-</>;
 export function Pick({t, c, d}: P) {
   const bad = c('bitak'), fly = ramp(t, bad + .55, .5);
   const look = ramp(t, c('pinipili'), c('bitak') - c('pinipili'));
@@ -128,6 +139,8 @@ export function Pick({t, c, d}: P) {
       [bad + .2, [.18, 1.65, 3.1], [.16, 1.2, .4]], [d, [.18, 1.62, 2.9], [.16, 1.22, .4]]]} />
     <Air mood="warm" />
     <Room window="#8FD0FF" />
+    <Motes t={t} />
+    <Glow at={[.9, 2.2, -1.4]} size={2.6} color="#FFE0A8" strength={.35} />
     <Person who="magbabalut" keys={keys} at={[0, 0, -.25]} t={t} hop={jump(t, bad, .16)} />
     {t >= bad && t < bad + .55 && <Card svg={zing} at={[0, 1.65, -.5]} s={2.2} opacity={.7} />}
     <Counter />
@@ -135,7 +148,7 @@ export function Pick({t, c, d}: P) {
       const cracked = i === 3;
       const at: V = cracked ? [x + fly * 1.4, 1.03 + Math.sin(fly * Math.PI) * .6 - fly * .3, .75] : [x, 1.03, .75];
       return <group key={i}>
-        <Card svg={egg({crack: cracked && t >= bad})} at={at} s={.36} turn={cracked ? -fly * 5 : 0} />
+        <DuckEgg at={at} w={.2} turn={cracked ? -fly * 5 : 0} crack={cracked && t >= bad} />
         {!cracked && <Pop t={t} at={c('bago') + i * .12} where={[x, 1.3, .8]}><Card svg={check} at={here} s={.24} /></Pop>}
       </group>;
     })}
@@ -160,20 +173,15 @@ export function Nest({t, c, d}: P) {
     <Person who="magbabalut" keys={keys} at={[.5, .1, -.45]} size={.95} t={t} hop={jump(t, c('mainit'), .14)} shake={t >= cold - .2 && t < cold + .3 ? .4 : 0} />
     <group scale={.76} position={[-.08, 0, .1]}>
     {/* the basket, with the front cut away so you can see inside */}
-    <mesh position={[-.05, .65, .05]}><cylinderGeometry args={[.82, .62, 1.3, 40, 1, true, Math.PI / 2, Math.PI]} /><meshStandardMaterial color="#9A6A2E" side={2} roughness={.9} /></mesh>
-    {[.08, .36, .64, .92, 1.2, 1.3].map(y => <mesh key={y} position={[-.05, y, .05]} rotation={[Math.PI / 2, 0, Math.PI]}><torusGeometry args={[.625 + y * .152, .03, 8, 40, Math.PI]} /><meshStandardMaterial color="#C9A15A" /></mesh>)}
+    <mesh position={[-.05, .65, .05]}><cylinderGeometry args={[.82, .62, 1.3, 40, 1, true, Math.PI / 2, Math.PI]} /><meshStandardMaterial color="#D2923E" map={tiled(weave(), 8, 6)} bumpMap={tiled(weave(), 8, 6)} bumpScale={4} side={2} roughness={.85} /></mesh>
+    {[.08, .36, .64, .92, 1.2, 1.3].map(y => <mesh key={y} position={[-.05, y, .05]} rotation={[Math.PI / 2, 0, Math.PI]}><torusGeometry args={[.625 + y * .152, .03, 8, 40, Math.PI]} /><meshStandardMaterial color="#E0B060" map={thatch()} /></mesh>)}
     {[-.67, .57].map((x, i) => <Rod key={x} at={[x + (i ? .09 : -.09), .65, .05]} r={.035} h={1.33} color="#C9A15A" turn={[0, 0, i ? -.15 : .15]} />)}
     <Box at={[-.05, .06, .05]} size={[1.2, .12, .3]} color="#7A5020" />
     {/* rice husk */}
-    {Array.from({length: 190}, (_, i) => {
-      const u = ((i * 37) % 190) / 190, y = .12 + u * 1.02, w = .6 + y * .15;
-      const x = -.05 + (((i * 73) % 101) / 101 * 2 - 1) * w, z = -.1 + ((i * 29) % 17) / 90;
-      const k = ramp(husk, u * .7, .3);
-      return k <= 0 ? null : <Box key={i} at={[x, y + (1 - k) * 1.2, z]} size={[.11, .035, .05]} color={['#E3B964', '#C9973F', '#F0CF86'][i % 3]} turn={[i, i * 2, i * 3]} />;
-    })}
+    <Husk k={husk} />
     {places.map(([x, y, z], i) => {
       const fall = ramp(t, c('inilalagay') + i * .18, .35), shiver = t >= cold - .25 && t < cold + .45 ? Math.sin(t * 60 + i) * .018 : 0;
-      return fall <= 0 ? null : <Card key={i} svg={egg()} at={[x - .05 + shiver, mix(2.1, y, fall), z + .1]} s={.34} turn={Math.sin(i * 3) * .25} />;
+      return fall <= 0 ? null : <DuckEgg key={i} at={[x - .05 + shiver, mix(2.1, y, fall), z + .14]} w={.22} turn={Math.sin(i * 3) * .25} />;
     })}
     </group>
     <Glow at={[-.12, .5, .45]} size={2.4 + Math.sin(t * 5) * .12} color="#FF8A1E" strength={.55 * warm} />
@@ -199,12 +207,18 @@ export function Watch({t, c, d}: P) {
     <Ground color="#9C6C45" />
     <Hut at={[-1.7, 0, -2.6]} wall="#E8C170" roof="#B5523B" s={1.7} lit={dark} /><Palm at={[1.9, 0, -2.2]} s={1.5} />
     <Hut at={[3.8, 0, -7]} wall="#7FB7B0" roof="#46688A" s={1.5} lit={dark} />
+    <Fence from={-3.6} to={3.6} z={-1.75} h={.5} />
+    <Banana at={[.85, 0, -2.3]} s={1.25} /><Banana at={[-3, 0, -1.6]} s={1.1} />
+    <Grass n={70} seed={15} spread={6} color={dark ? '#4A6A3A' : '#7FA83A'} /><Rocks n={26} seed={31} />
+    <Jar at={[1.35, 0, -.6]} s={1.2} /><Sack at={[-1.35, 0, -.75]} s={1.2} turn={.5} /><Crate at={[-1.7, 0, -.2]} turn={.3} />
+    <Water at={[-.3, .008, 1.3]} size={[1.5, .55]} mood={dark ? 'night' : 'morning'} round />
+    <Horizon t={t} smoke={dark ? '#7A86A8' : '#E8E4E0'} />
     {/* sun and moon take turns */}
     <mesh position={[.9, mix(4.4, 1, night), -6]}><circleGeometry args={[.5, 40]} /><meshBasicMaterial color="#FFE27A" toneMapped={false} transparent opacity={1 - night} /></mesh>
     <mesh position={[.9, mix(1, 4.4, night), -5.9]}><circleGeometry args={[.42, 40]} /><meshBasicMaterial color="#F4F7FF" toneMapped={false} transparent opacity={night} /></mesh>
     <Glow at={[.9, mix(1, 4.4, night), -5.8]} size={2.6} color="#9DB6FF" strength={.7 * night} />
     <Lamp at={[-.75, 0, .25]} on={night} />
-    {sits && <Box at={[.18, .17, -.12]} size={[.5, .36, .34]} color="#7A5030" />}
+    {sits && <Crate at={[.18, 0, -.12]} s={1.05} />}
     <Person who="magbabalut" light={dark ? NIGHT : undefined} keys={keys} sit={sits} at={[.18, 0, 0]} t={t} hop={jump(t, wake, .35)} />
     {t >= wake && t < wake + .5 && <Card svg={zing} at={[.18, 1.55, -.2]} s={2.2} opacity={.75} />}
     <Basket at={[.82, 0, .45]} s={.9} /><Basket at={[-.42, 0, .75]} s={.8} />
@@ -241,14 +255,14 @@ export function Problem({t, c, d}: P) {
       const lifted = inside ? ramp(t, i === 1 ? chick : empty, .3) * .18 : 0;
       if (i === 2 && smashed) return <Card key={i} svg={broken} at={[x, 1.07, .8]} s={.55} />;
       return <group key={i}>
-        <Card svg={egg({inside})} at={[x, 1.03 + lifted + jump(t, c('pare') + i * .12, .1), .75]} s={inside ? .46 : .36} />
+        {inside ? <Card svg={egg({inside})} at={[x, 1.03 + lifted, .75]} s={.46} /> : <DuckEgg at={[x, 1.03 + jump(t, c('pare') + i * .12, .1), .75]} w={.2} />}
         {inside && <Glow at={[x, 1.2, .7]} size={.7} color="#8FD0FF" strength={.5} />}
         <Pop t={t} at={c('pare') + .3 + i * .1} until={chick} where={[x, 1.28, .85]}><Card svg={question} at={here} s={.24} /></Pop>
       </group>;
     })}
     {/* the hammer */}
     {t >= lift && t < smash + .12 && <group position={hammerAt} rotation={[0, 0, mix(-1.35, .35, swing)]}>
-      <Rod at={[-.17, 0, 0]} r={.028} h={.42} color="#8A5A28" turn={[0, 0, Math.PI / 2]} /><Box at={[-.4, 0, 0]} size={[.14, .28, .14]} color="#9AA3AD" /></group>}
+      <Hammer /></group>}
     {t >= smash - .08 && t < smash + .1 && <Card svg={swoosh} at={[.2, 1.45, .95]} s={.8} />}
     {smashed && t < smash + .5 && <>
       <Glow at={[0, 1.12, .95]} size={1.2} color="#FFF0A0" strength={1 - (t - smash) * 2} />
@@ -277,10 +291,20 @@ export function How({t, c, d}: P) {
     <Ground color="#B0703F" />
     {[-3.6, -1.8, 2.2, 3.9].map((x, i) => <Palm key={x} at={[x, 0, -4 - (i % 2) * 2]} s={1.6} />)}
     <Hut at={[.4, 0, -8]} wall="#E8C170" roof="#B5523B" s={2} />
+    <Hut at={[-3.4, 0, -6]} wall="#7FB7B0" roof="#7A4A2C" s={1.5} turn={.35} /><Hut at={[3.6, 0, -6.5]} wall="#E08A6A" roof="#8A5A32" s={1.5} turn={-.35} />
+    <Fence from={-4} to={4} z={-3} h={.55} />
+    <Banana at={[-1.35, 0, -2.4]} s={1.2} /><Banana at={[1.55, 0, -2.2]} s={1.1} />
+    <Grass n={80} seed={19} spread={7} color="#B89A3A" /><Rocks n={34} seed={44} color="#B0845A" />
+    <Jar at={[1.2, 0, -.9]} s={1.2} /><Sack at={[-1.3, 0, -1]} s={1.2} turn={.4} /><Crate at={[1.55, 0, -1.5]} s={1.2} turn={-.3} />
+    <Water at={[.95, .008, .8]} size={[1.3, .55]} mood="gold" round /><Water at={[-1.4, .008, -.2]} size={[.9, .5]} mood="gold" round />
+    <Horizon t={t} leafy="#6A6A34" smoke="#F2CBA0" />
+    <Glow at={[-2.6, 1.9, -10]} size={9} color="#FF9A3C" strength={.9} />
+    <Glow at={[-2.6, 1.9, -9.8]} size={2.4} color="#FFF0C0" strength={1} />
+    <Motes t={t} />
     <Cloud at={[-3.5, 5, -12]} size={3.4} color="#FFE4C0" /><Cloud at={[4, 6.2, -14]} size={4} color="#FFE4C0" />
     <Person who="magbabalut" keys={keys} shake={shaking ? 1 : 0} at={[.18, 0, 0]} t={t} hop={phase === 3 ? jump(t, no, .22) + jump(t, no + .45, .18) : 0} />
     {phase === 3 && <><Dust t={t} at={[-.15, 0, .2]} dir={-1} /><Dust t={t} at={[.5, 0, .2]} /></>}
-    {(phase === 0 || phase === 1) && <Card svg={egg()} at={eggAt} s={.4} turn={shaking ? Math.sin(t * 37) * .5 : 0} />}
+    {(phase === 0 || phase === 1) && <DuckEgg at={eggAt} w={.22} turn={shaking ? Math.sin(t * 37) * .5 : 0} />}
     {shaking && [-1, 1].map(s => <Box key={s} at={[-.42 + s * .24, 1.2, .2]} size={[.025, .2, .01]} color="#ffffff" turn={[0, 0, s * .35]} />)}
     {phase === 1 && t < c('rin') && Array.from({length: 4}, (_, i) => {const u = (t * 2 + i / 4) % 1; return <Cloud key={i} at={[.18 + Math.sin(i * 3) * .1, 1.38 + u * .2, .4]} size={.12 + u * .12} strength={.8 * (1 - u)} />;})}
     {phase === 2 && <><Card svg={ball} at={[-.55, .86, .5]} s={.85} /><Glow at={[-.55, .88, .55]} size={1.2} color="#B9A2FF" strength={.6 + Math.sin(t * 9) * .2} /></>}
@@ -316,7 +340,7 @@ export function Dark({t, c, d}: P) {
     <Lamp at={[-.5, 0, .35]} on={1 + shine * .4} />
     <Basket at={[.85, 0, .05]} /><Basket at={[-1.05, 0, -.1]} s={.9} />
     <Person who="magbabalut" light={dim > .5 ? NIGHT : undefined} keys={keys} at={[.22, 0, 0]} t={t} hop={jump(t, c('lumitaw'), .13)} />
-    {seen > 0 ? <Card svg={candled({veins: seen, shadow: seen})} at={eggAt} s={.66} /> : <Card svg={shine > .3 ? candled({veins: 0, shadow: 0}) : egg()} at={eggAt} s={mix(.4, .66, raise)} />}
+    {seen > 0 ? <Card svg={candled({veins: seen, shadow: seen})} at={eggAt} s={.66} /> : shine > .3 ? <Card svg={candled({veins: 0, shadow: 0})} at={eggAt} s={mix(.4, .66, raise)} /> : <DuckEgg at={eggAt} w={mix(.22, .36, raise)} />}
     <Glow at={[eggAt[0], eggAt[1], .2]} size={1.1 + shine * .9} color="#FF9A2E" strength={.85 * shine} />
   </>;
 }
@@ -369,6 +393,14 @@ export function Ending({t, c, d}: P) {
     <Box at={[0, .012, .2]} size={[30, .024, 1.9]} color="#5A4E5E" />
     <Hut at={[-1.9, 0, -2.3]} wall="#8A6A8A" roof="#4A2A3A" s={1.6} lit /><Hut at={[.4, 0, -3]} wall="#6A7A9A" roof="#2A3A5A" s={1.8} lit /><Hut at={[2.5, 0, -2.2]} wall="#9A7A5A" roof="#4A3020" s={1.5} lit />
     <Palm at={[-.85, 0, -3.6]} s={1.7} /><Palm at={[3.7, 0, -4]} s={1.8} />
+    <Fence from={-4} to={-.9} z={-1.25} h={.45} /><Fence from={1.6} to={4} z={-1.25} h={.45} />
+    <Banana at={[-1.5, 0, -1.7]} s={1.2} /><Banana at={[1.75, 0, -1.65]} />
+    <Grass n={60} seed={27} spread={6} color="#3E5A48" /><Rocks n={30} seed={52} color="#6A6A8A" />
+    <Jar at={[1.5, 0, -.65]} s={1.2} /><Sack at={[-1.55, 0, -.75]} turn={.4} /><Crate at={[-1.9, 0, -.35]} turn={.2} />
+    <Water at={[-.55, .028, .75]} size={[1.5, .5]} mood="night" round /><Water at={[1.0, .028, .2]} size={[.9, .45]} mood="night" round />
+    <Lamp at={[-1.7, 0, -1.1]} on={1} light={false} />
+    <Horizon t={t} leafy="#1E3040" roofs="#3A2A40" smoke="#6A769A" />
+    <Motes t={t} n={26} color="#D8FF8A" strength={.75} />
     <mesh position={[-1.3, 5.1, -7]}><circleGeometry args={[.5, 40]} /><meshBasicMaterial color="#F4F7FF" toneMapped={false} /></mesh>
     <Glow at={[-1.3, 5.1, -6.9]} size={3.2} color="#9DB6FF" strength={.7} />
     {Array.from({length: 44}, (_, i) => <mesh key={i} position={[Math.sin(i * 5.1) * 9, 3 + ((i * 29) % 44) / 7, -11]}><circleGeometry args={[.025 + (i % 3) * .012, 8]} /><meshBasicMaterial color="#FFF4D8" toneMapped={false} /></mesh>)}
