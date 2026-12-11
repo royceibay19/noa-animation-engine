@@ -1,15 +1,17 @@
-// The new character style for the balut video: a big moreno head with a thick dark outline and cel shading,
-// thin stick limbs, a bean-shaped body in detailed clothes, and a very exaggerated face that does the acting.
-// Drawing space is 400 x 600.
-export type Face = 'happy' | 'smug' | 'shocked' | 'sweat' | 'angry' | 'think' | 'laugh';
-export type Arms = 'rest' | 'holdUp' | 'chin' | 'hips' | 'cheer';
+// The character style for the balut video: a big round white head with a hand-drawn outline, a tall
+// pill-shaped body in detailed clothes, long thin limbs, and a face that does the acting.
+// Drawing space is 400 x 600. How he moves is in rig.ts.
+import {pose as poseAt} from './rig.ts';
+import type {Pose, Face, ArmsName} from './rig.ts';
+export type {Face};
+export type Arms = ArmsName;
 export type Who = 'magbabalut' | 'suki' | 'bata';
 /** Skin colour on the lit side and the shaded side, so the character belongs to the scene he stands in. */
 export type Light = {lit: string; shade: string};
-export const DAY: Light = {lit: '#E9BB8E', shade: '#CF9866'};
-export const NIGHT: Light = {lit: '#F7CC96', shade: '#C28A66'};
+export const DAY: Light = {lit: '#FFFCF4', shade: '#E2D9CF'};
+export const NIGHT: Light = {lit: '#FFEBCB', shade: '#ACAEC9'};
 
-const INK = '#241612';
+const INK = '#33190F';
 const line = (d: string, w = 9, color = INK) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const shape = (d: string, fill: string, w = 8) => `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${w}" stroke-linejoin="round"/>`;
 const flat = (d: string, fill: string, opacity = 1) => `<path d="${d}" fill="${fill}" opacity="${opacity}"/>`;
@@ -20,11 +22,15 @@ const sparkle = (x: number, y: number, r: number) => shape(`M${x} ${y - r} Q${x 
 const blush = oval(124, 226, 19, 11, '#E0604A') .replace('/>', ' opacity=".55"/>') + oval(278, 226, 19, 11, '#E0604A').replace('/>', ' opacity=".55"/>');
 
 /** Eyes, brows and mouth, centred on x = 200. Everything is drawn big so it reads on a phone. */
-function face(f: Face): string {
+function face(f: Face, blink = false): string {
+  const shut = (x: number, y: number, r: number) => line(`M${x - r} ${y} Q${x} ${y + r * .7} ${x + r} ${y}`, 11);
   switch (f) {
+    case 'sleep': return line('M120 142 Q150 132 180 144', 10) + line('M222 144 Q252 132 282 142', 10) + shut(154, 180, 28) + shut(248, 180, 28)
+      + oval(202, 250, 17, 22, '#4A130F', 7)
+      + [[300, 96, 40], [338, 56, 54], [368, 6, 66]].map(([x, y, n]) => `<text x="${x}" y="${y}" font-family="Arial Black, Arial" font-size="${n}" fill="#fff" stroke="${INK}" stroke-width="7" paint-order="stroke">z</text>`).join('');
     case 'smug': return line('M118 146 L186 168', 17) + line('M220 150 Q256 104 296 136', 17)
-      + oval(156, 188, 25, 17, '#fff', 7) + oval(248, 184, 27, 20, '#fff', 7) + oval(166, 192, 10) + oval(262, 188, 11)
-      + line('M130 178 H184', 11) + line('M220 171 H278', 11)
+      + (blink ? shut(156, 184, 26) + shut(248, 180, 28) : oval(156, 188, 25, 17, '#fff', 7) + oval(248, 184, 27, 20, '#fff', 7) + oval(166, 192, 10) + oval(262, 188, 11)
+        + line('M130 178 H184', 11) + line('M220 171 H278', 11))
       + shape('M152 232 Q214 252 276 212 Q254 276 200 272 Q164 268 152 232 Z', '#fff') + line('M178 244 V266 M206 244 V270 M234 234 V262', 4)
       + sparkle(296, 218, 24);
     case 'shocked': return line('M112 118 Q146 78 184 106', 14) + line('M218 106 Q256 78 292 118', 14)
@@ -49,22 +55,13 @@ function face(f: Face): string {
       + shape('M128 204 Q201 218 274 204 Q268 292 201 292 Q134 292 128 204 Z', '#4A130F') + flat('M140 212 Q201 224 262 212 L258 228 Q201 238 144 228 Z', '#fff') + flat('M160 272 Q202 242 244 272 Q226 288 202 288 Q178 288 160 272 Z', '#E8736A')
       + drop(92, 150, 1.1).replace('translate(92,150)', 'translate(92,150) rotate(55)') + drop(310, 150, 1.1).replace('translate(310,150)', 'translate(310,150) rotate(-55)') + blush;
     default: return line('M122 136 Q152 112 182 132', 12) + line('M220 132 Q250 112 280 136', 12)
-      + eye(154, 178, 30, 17) + eye(248, 178, 30, 17)
+      + (blink ? shut(154, 178, 28) + shut(248, 178, 28) : eye(154, 178, 28, 16) + eye(248, 178, 28, 16))
       + shape('M148 224 Q201 238 254 224 Q244 278 201 278 Q158 278 148 224 Z', '#4A130F') + flat('M158 230 Q201 240 244 230 L240 244 Q201 252 162 244 Z', '#fff') + blush;
   }
 }
 
-/** Where each hand ends up: [elbow, hand] for the left and right arm. */
-const ARMS: Record<Arms, [number[], number[], number[], number[]]> = {
-  rest: [[100, 366], [104, 426], [300, 366], [296, 426]],
-  holdUp: [[84, 336], [50, 262], [300, 366], [280, 418]],
-  chin: [[100, 380], [168, 300], [300, 366], [296, 426]],
-  hips: [[84, 350], [142, 396], [316, 350], [258, 396]],
-  cheer: [[78, 286], [58, 206], [322, 286], [342, 206]],
-};
-
-const BODY = 'M154 284 Q200 262 246 284 Q290 352 270 426 Q200 456 130 426 Q110 352 154 284 Z';
-const SHADE = flat('M236 292 Q282 354 266 422 Q240 436 214 440 Q256 372 236 292 Z', '#000', .24);
+const BODY = 'M200 268 C250 268 266 298 268 348 L268 410 C266 442 240 452 200 452 C160 452 134 442 132 410 L132 348 C134 298 150 268 200 268 Z';
+const SHADE = flat('M232 276 Q268 296 267 350 L267 410 Q262 440 224 449 Q254 380 232 276 Z', '#000', .24);
 const LIT = line('M146 306 Q128 350 138 398', 7, '#FFFFFF55');
 const pocket = (x: number, color: string) => shape(`M${x} 338 h40 v32 q-20 10 -40 0 Z`, color, 5) + shape(`M${x - 3} 330 h46 v13 q-23 8 -46 0 Z`, color, 5) + oval(x + 20, 340, 4);
 const belt = shape('M126 394 Q200 414 274 394 L272 416 Q200 438 128 416 Z', '#5A3A1E', 6) + shape('M186 402 h28 v26 h-28 Z', '#F2C14E', 5)
@@ -99,21 +96,28 @@ const OUTFIT: Record<Who, Outfit> = {
       + flat('M240 48 Q290 66 296 106 Q272 100 252 98 Z', '#000', .2) + oval(200, 40, 11, 8, '#C98A12', 6) + oval(190, 76, 17, 14, '#fff', 5)},
 };
 
-export type ToonProps = {who?: Who; face?: Face; arms?: Arms; light?: Light; bob?: number};
+export type ToonProps = {who?: Who; face?: Face; arms?: Arms; light?: Light; bob?: number; pose?: Pose};
 /** The inside of the drawing (no <svg> tag), so it can also be placed inside a bigger picture. */
-export function toonShapes({who = 'magbabalut', face: f = 'happy', arms = 'rest', light = DAY, bob = 0}: ToonProps): string {
-  const c = OUTFIT[who], [le, lh, re, rh] = ARMS[arms], id = `h-${light.lit.slice(1)}${light.shade.slice(1)}`;
-  // an arm: sleeve, thin stick arm, and a round hand with a thumb
-  const arm = (from: number[], elbow: number[], hand: number[], side: number) => line(`M${from} Q${elbow} ${hand}`, 17)
-    + line(`M${from} L${[from[0] + (elbow[0] - from[0]) * .4, from[1] + (elbow[1] - from[1]) * .4]}`, 34) + line(`M${from} L${[from[0] + (elbow[0] - from[0]) * .4, from[1] + (elbow[1] - from[1]) * .4]}`, 21, c.torso)
-    + oval(hand[0] - side * 13, hand[1] - 11, 9, 9, light.lit, 6) + oval(hand[0], hand[1], 19, 19, light.lit, 7);
-  const leg = (hip: number, knee: number, foot: number, side: number) => line(`M${hip} 440 Q${knee} 500 ${foot} 560`, 17)
-    + shape(`M${foot - 16} 556 Q${foot + side * 38} 548 ${foot + side * 40} 566 Q${foot + side * 8} 580 ${foot - 18} 570 Z`, c.slipper, 7) + line(`M${foot + side * 14} 553 L${foot} 563 L${foot - side * 4} 553`, 5);
-  const shorts = shape('M138 418 Q200 440 262 418 L258 470 L214 472 L200 448 L186 472 L142 470 Z', c.shorts);
-  const head = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="${light.lit}"/><stop offset=".62" stop-color="${light.lit}"/><stop offset=".63" stop-color="${light.shade}"/><stop offset="1" stop-color="${light.shade}"/></linearGradient></defs>`
-    + `<ellipse cx="200" cy="180" rx="118" ry="112" fill="url(#${id})" stroke="${INK}" stroke-width="13"/>` + line('M104 148 Q110 120 130 102', 9, '#FFE2BC88')
-    + `<g transform="translate(0,6)">${face(f)}</g>` + c.hat;
-  return `${leg(174, 160, 158, -1)}${leg(226, 240, 242, 1)}<g transform="translate(0,${bob})">${shorts}${shape(BODY, c.torso, 11)}${SHADE}${LIT}${c.over}`
-    + `${arm([142, 316], le, lh, -1)}${arm([258, 316], re, rh, 1)}${head}</g>`;
+export function toonShapes({who = 'magbabalut', face: f = 'happy', arms = 'rest', light = DAY, bob = 0, pose}: ToonProps): string {
+  const p = pose ?? {...poseAt([{at: 0, face: f, arms}], 9), bob, blink: false, tilt: 0};
+  const c = OUTFIT[who], id = `h-${light.lit.slice(1)}${light.shade.slice(1)}`;
+  const mid = (a: number[], b: number[], k: number) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+  // an arm: a thin line with a short sleeve, ending in a small round hand with a thumb
+  const arm = (from: number[], elbow: number[], hand: number[], side: number) => line(`M${from} Q${elbow} ${hand}`, 13)
+    + line(`M${from} L${mid(from, elbow, .34)}`, 30) + line(`M${from} L${mid(from, elbow, .34)}`, 18, c.torso)
+    + oval(hand[0] - side * 11, hand[1] - 10, 7, 7, light.lit, 5) + oval(hand[0], hand[1], 15, 15, light.lit, 6);
+  const leg = (i: number) => {
+    const side = i ? 1 : -1, hip = [200 + side * 28, 438 + p.bob], knee = p.knees[i], [x, y] = p.feet[i];
+    return line(`M${hip} Q${knee} ${[x, y - 4]}`, 13)
+      + shape(`M${x - 13} ${y - 7} Q${x + side * 36} ${y - 15} ${x + side * 40} ${y + 3} Q${x + side * 8} ${y + 15} ${x - 15} ${y + 6} Z`, c.slipper, 6) + line(`M${x + side * 13} ${y - 9} L${x} ${y} L${x - side * 4} ${y - 9}`, 4);
+  };
+  const shorts = shape('M138 424 Q200 446 262 424 L256 474 L214 476 L200 454 L186 476 L144 474 Z', c.shorts, 7);
+  const defs = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="${light.lit}"/><stop offset=".52" stop-color="${light.lit}"/><stop offset="1" stop-color="${light.shade}"/></linearGradient></defs>`;
+  const head = `<g transform="rotate(${p.tilt.toFixed(1)} 200 280) translate(200 280) scale(${(1 / p.stretch).toFixed(3)} ${p.stretch.toFixed(3)}) translate(-200 -280)">`
+    + `<ellipse cx="200" cy="178" rx="108" ry="102" fill="url(#${id})" stroke="${INK}" stroke-width="10"/>` + line('M112 150 Q118 122 138 106', 8, '#FFF0D888')
+    + `<g transform="translate(${(p.look * 26).toFixed(1)} 6) translate(200 196) scale(.84) translate(-200 -196)">${face(p.face, p.blink)}</g>`
+    + `<g transform="translate(200 100) scale(.93) translate(-200 -100)">${c.hat}</g></g>`;
+  return `${defs}<g transform="rotate(${p.lean.toFixed(1)} 200 562)">${leg(0)}${leg(1)}<g transform="translate(0 ${p.bob.toFixed(1)})">${shorts}${shape(BODY, c.torso, 9)}${SHADE}${LIT}${c.over}`
+    + `${arm([150, 312], p.le, p.lh, -1)}${head}${arm([250, 312], p.re, p.rh, 1)}</g></g>`;
 }
 export const toonSvg = (p: ToonProps) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 400 600">${toonShapes(p)}</svg>`;

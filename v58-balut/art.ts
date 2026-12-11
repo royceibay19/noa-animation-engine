@@ -62,3 +62,11 @@ export function sign(text: string, fill = '#F4E3BC', color = INK) {
 export function shout(text: string) {
   return wrap(`<path d="M200 170 L238 220 L305 185 L305 248 L388 250 L335 300 L392 355 L308 358 L312 428 L240 388 L200 440 L160 388 L88 428 L92 358 L8 355 L65 300 L12 250 L95 248 L95 185 L162 220 Z" fill="#FFE14D" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/><text x="200" y="325" text-anchor="middle" font-family="Arial Black, Arial" font-size="${Math.min(76, 440 / text.length).toFixed(0)}" fill="#D7261E" stroke="${INK}" stroke-width="9" paint-order="stroke">${text}</text>`);
 }
+
+/** A loose duck feather. */
+export const feather = wrap(`<path d="M200 150 C290 210 280 370 205 440 C120 370 115 215 200 150 Z" fill="#D9AE7C" stroke="${INK}" stroke-width="18"/><path d="M200 190 L205 500" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>`);
+/** The white smear behind something swung fast. */
+export const swoosh = wrap(`<path d="M360 140 C90 170 20 330 60 480 C100 340 190 250 360 230 Z" fill="#fff" opacity=".85"/><path d="M370 260 C220 270 140 340 125 440" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity=".7"/>`);
+/** Lines bursting outward, put behind a face for a shock. */
+export const zing = wrap(Array.from({length: 18}, (_, i) => {const a = i / 18 * Math.PI * 2, r = i % 2 ? 120 : 140;
+  return `<path d="M${200 + Math.cos(a) * r} ${300 + Math.sin(a) * r * 1.2} L${200 + Math.cos(a) * 196} ${300 + Math.sin(a) * 250}" stroke="#fff" stroke-width="${i % 2 ? 9 : 15}" stroke-linecap="round"/>`;}).join(''));

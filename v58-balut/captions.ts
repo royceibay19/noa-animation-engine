@@ -1,4 +1,4 @@
-// Small captions, one to three words at a time.
+// Captions, one or two words at a time.
 import type {Word} from './timeline.ts';
 export type Caption = {text: string; from: number; to: number};
 
@@ -11,7 +11,7 @@ export function captions(words: Word[]): Caption[] {
     part = [];
   };
   for (const w of words) {
-    if (part.length && (part.length === 3 || part.map(x => x.text).join(' ').length + 1 + w.text.length > 18)) close();
+    if (part.length && (part.length === 2 || part.map(x => x.text).join(' ').length + 1 + w.text.length > 14)) close();
     part.push(w);
     if (ends(w.text)) close();
   }

@@ -8,6 +8,8 @@ import {Box, Rod, ease, mix} from '../v58-bananacue/kit.tsx';
 import type {V} from '../v58-bananacue/kit.tsx';
 import {toonSvg, DAY} from './toon.ts';
 import type {ToonProps} from './toon.ts';
+import {pose} from './rig.ts';
+import type {Key, How} from './rig.ts';
 
 /** A flat drawing standing in the 3D world. `s` = its height; the picture is two thirds as wide. */
 export function Card({svg, at, s, turn = 0, shadow = false, opacity = 1}: {svg: string; at: V; s: number; turn?: number; shadow?: boolean; opacity?: number}) {
@@ -27,12 +29,13 @@ export function Card({svg, at, s, turn = 0, shadow = false, opacity = 1}: {svg: 
     <meshBasicMaterial map={map} transparent alphaTest={opacity < 1 ? .02 : .4} opacity={opacity} side={DoubleSide} toneMapped={false} /></mesh>;
 }
 
-/** One of the characters, standing on the ground at `at`, breathing a little. */
-export function Person({at, size = 1, t, hop = 0, tilt = 0, ...p}: ToonProps & {at: V; size?: number; t: number; hop?: number; tilt?: number}) {
-  const bob = Math.round(Math.sin(t * 7) * 4);
+/** One of the characters, standing on the ground at `at`. `keys` say what he does when; `walk`, `sit` and `shake` add to it. */
+export function Person({at, size = 1, t, hop = 0, tilt = 0, keys, walk, sit, shake, seed, face, arms, ...p}:
+  ToonProps & How & {at: V; size?: number; t: number; hop?: number; tilt?: number; keys?: Key[]}) {
+  const now = pose(keys ?? [{at: 0, face, arms}], t, {walk, sit, shake, seed});
   return <group position={at}>
     <mesh position={[0, .012, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[size, size * .45, 1]}><circleGeometry args={[.42, 32]} /><meshBasicMaterial color="#000" transparent opacity={.35} depthWrite={false} /></mesh>
-    <Card svg={toonSvg({...p, bob})} at={[0, 1.02 * size + hop, 0]} s={2.13 * size} turn={tilt} shadow />
+    <Card svg={toonSvg({...p, pose: now})} at={[0, 1.02 * size + hop, 0]} s={2.13 * size} turn={tilt} shadow />
   </group>;
 }
 

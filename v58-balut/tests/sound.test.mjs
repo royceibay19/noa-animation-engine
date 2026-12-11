@@ -13,6 +13,12 @@ test('the soundtrack is as long as the video and never clips', () => {
   assert.equal(out.length, Math.round(tl.seconds * rate));
   assert.ok(out.every(v => Math.abs(v) < 32000));
 });
+test('his footsteps are heard while he tiptoes in, and a snore while he dozes', () => {
+  const fx = effects(tl, rate);
+  assert.ok(loud(fx, .02, .2) > 900);
+  const doze = tl.cues.watch.isa + .35;
+  assert.ok(loud(fx, doze, doze + .45) > 900);
+});
 test('the egg breaking and the lamps going out are heard', () => {
   const fx = effects(tl, rate);
   const smash = tl.cues.problem.binasag + .15;

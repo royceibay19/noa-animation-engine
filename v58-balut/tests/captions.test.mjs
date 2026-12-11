@@ -6,11 +6,11 @@ import {captions, captionAt} from '../captions.ts';
 const speech = JSON.parse(fs.readFileSync(new URL('../speech.json', import.meta.url), 'utf8'));
 const all = captions(speech.words);
 
-test('captions are one to three words and short enough to read at a glance', () => {
+test('captions are one or two words, like in the video he copied from', () => {
   for (const c of all) {
     const n = c.text.split(' ').length;
-    assert.ok(n >= 1 && n <= 3, c.text);
-    assert.ok(n === 1 || c.text.length <= 18, c.text);
+    assert.ok(n >= 1 && n <= 2, c.text);
+    assert.ok(n === 1 || c.text.length <= 14, c.text);
   }
 });
 test('every word is shown once, in order', () => {

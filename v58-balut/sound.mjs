@@ -27,9 +27,17 @@ export function effects(tl, rate) {
   const cricket = (from, to) => {for (let t = from; t < to; t += .9 + rnd() * .5) for (let i = 0; i < 4; i++) at(t + i * .07, .04, (x, u) => Math.sin(TAU * 4300 * x) * Math.sin(Math.PI * u) * 500);};
   const birds = (from, to) => {for (let t = from + .3; t < to; t += .8 + rnd() * 1.1) at(t, .13, (x, u) => Math.sin(TAU * (2300 + 900 * Math.sin(u * 9)) * x) * Math.sin(Math.PI * u) * 600);};
   const scene = id => tl.scenes.find(s => s.id === id), q = tl.cues;
+  const steps = (from, to, every = .24, level = 2600) => {for (let t = from + .03; t < to; t += every) {knock(t, 105, level, 38); burst(t, .05, 2500, 500, level * .8);}};
+  const snore = from => at(from, .8, (x, u) => Math.sin(TAU * 85 * x) * (.65 + .35 * Math.sign(Math.sin(TAU * 27 * x))) * Math.sin(Math.PI * u) * 3600);
   const outdoors = s => bed(s.from, s.to, 900, 180, 900, t => .7 + .3 * Math.sin(t * .9));
 
   tl.scenes.slice(1).forEach(s => whoosh(s.from - .25));
+  steps(0, q.hook.itlog - .35);                                        // tiptoeing to the nest
+  steps(scene('pateros').from, q.pateros.pateros - .15, .28, 1900);
+  snore(q.watch.isa + .35); whoosh(q.watch.dalawa - .1); boom(q.watch.dalawa);   // dozing, then wide awake
+  steps(q.how.lalong, q.how.lalong + .55, .14, 1800); boom(q.how.lalong + .45);  // the kid runs in, he stamps
+  steps(q.ending.sigaw + .35, q.ending.sigaw + .95, .13, 1800);               // the customer runs up
+  for (let i = 0; i < 7; i++) burst(q.hook.itlog + .12 + i * .09, .08, 5000, 1800, 3200);   // feathers
   const hook = scene('hook');
   outdoors(hook); birds(hook.from, hook.to); pop(q.hook.itlog - .15); quack(q.hook.itlog + .15); quack(q.hook.itlog + .45); pop(q.hook.huwag); buzz(q.hook.mapisa);
   const town = scene('pateros');

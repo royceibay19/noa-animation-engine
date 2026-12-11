@@ -4,7 +4,9 @@ import {Box, Rod, Card, Person, Glow, Cloud, Fly, Air, Ground, Ball, Basket, Hut
 import {ramp, mix} from '../v58-bananacue/kit.tsx';
 import type {V} from '../v58-bananacue/kit.tsx';
 import {NIGHT} from './toon.ts';
-import {candled, egg, broken, duck, cross, check, question, glass, snow, ball, sign, shout} from './art.ts';
+import {candled, egg, broken, duck, cross, check, question, glass, snow, ball, sign, shout, feather, swoosh, zing} from './art.ts';
+import {pose, handWorld} from './rig.ts';
+import type {Key, How as Moves} from './rig.ts';
 
 export type P = {t: number; d: number; c: (name: string) => number};
 
@@ -16,12 +18,32 @@ const Pop = ({t, at, until = 999, where, children}: {t: number; at: number; unti
 };
 const here: V = [0, 0, 0];
 const jump = (t: number, at: number, high = .18) => Math.max(0, Math.sin(Math.min(1, Math.max(0, (t - at) / .4)) * Math.PI)) * high;
+/** 0 to 1, evenly, between two times. */
+const go = (t: number, a: number, b: number) => Math.min(1, Math.max(0, (t - a) / Math.max(.001, b - a)));
+/** Where one of his hands is right now, so a thing can be put in it. */
+const grip = (keys: Key[], t: number, at: V, size = 1, hand: 'l' | 'r' = 'l', how: Moves = {}): V => handWorld(at, size, pose(keys, t, how), hand);
+/** Little clouds kicked up behind walking feet. */
+const Dust = ({t, at, dir = 1, color = '#EAD2AE'}: {t: number; at: V; dir?: number; color?: string}) =>
+  <>{[0, 1, 2].map(i => {const u = (t * 2.2 + i / 3) % 1; return <Cloud key={i} at={[at[0] + dir * (.2 + u * .45), at[1] + .05 + u * .12, at[2] + .1]} size={.1 + u * .2} color={color} strength={.75 * (1 - u)} />;})}</>;
+/** Something bursting out from a point and falling. */
+const Burst = ({t, at, from, svg, n = 9, s = .2}: {t: number; at: number; from: V; svg: string; n?: number; s?: number}) => {
+  const u = t - at;
+  if (u < 0 || u > 1) return null;
+  return <>{Array.from({length: n}, (_, i) => {const a = i * 2.4, v = .5 + (i % 3) * .3;
+    return <Card key={i} svg={svg} at={[from[0] + Math.cos(a) * v * u, from[1] + Math.abs(Math.sin(a)) * v * 1.9 * u - u * u * 1.3, from[2] + i * .005]} s={s} turn={i + u * 7} opacity={1 - u * u} />;})}</>;
+};
 
 // ---------------------------------------------------------------- 1. he takes the egg from under the duck's nose
 export function Hook({t, c, d}: P) {
-  const grab = ramp(t, c('itlog') - .15, .45), taken = t >= c('itlog') - .15;
-  const from: V = [-.55, .3, .45], hand: V = [-.04, 1.18, .12];
-  const eggAt = from.map((v, i) => mix(v, hand[i], grab) + (i === 1 ? Math.sin(Math.PI * grab) * .35 : 0)) as V;
+  const grab = ramp(t, c('itlog') - .05, .35), arrive = c('itlog') - .35;
+  const x = mix(1.15, .34, go(t, 0, arrive));
+  const keys: Key[] = [{at: 0, face: 'smug', arms: 'chin', lean: -9, look: -.9}, {at: arrive, arms: 'reach', lean: -19, face: 'think'},
+    {at: c('itlog') - .05, arms: 'holdUp', lean: 0, face: 'laugh', look: 0}, {at: c('sinadya'), face: 'think', tilt: -9, look: -.7},
+    {at: c('huwag'), face: 'smug', tilt: 7, lean: 6, look: 0}, {at: c('mapisa'), face: 'laugh', tilt: -6, lean: -4}];
+  const walking = t < arrive ? t * 4.2 : undefined;
+  const hand = grip(keys, t, [x, 0, 0]);
+  const from: V = [-.3, .3, .62];
+  const eggAt = from.map((v, i) => mix(v, hand[i] + (i === 1 ? .1 : 0), grab) + (i === 1 ? Math.sin(Math.PI * grab) * .25 : 0)) as V;
   return <>
     <Fly t={t} stops={[[0, [-.55, .75, 2.2], [-.55, .4, .4]], [.35, [-.55, .75, 2.2], [-.55, .4, .4]], [c('itik'), [0, 1.65, 4.9], [-.05, 1.05, 0]],
       [c('huwag') - .35, [0, 1.65, 4.9], [-.05, 1.05, 0]], [c('huwag') + .25, [.05, 1.55, 4], [.05, 1.35, 0]], [d, [.07, 1.55, 3.6], [.07, 1.37, 0]]]} />
@@ -37,8 +59,9 @@ export function Hook({t, c, d}: P) {
     <Rod at={[-.55, .07, .35]} r={.48} top={.55} h={.14} color="#D9B45A" />
     {Array.from({length: 26}, (_, i) => <Box key={i} at={[-.55 + Math.cos(i * 2.4) * (.3 + (i % 3) * .1), .15, .35 + Math.sin(i * 2.4) * (.3 + (i % 3) * .1)]} size={[.28, .018, .025]} color={i % 2 ? '#E8C874' : '#BC9440'} turn={[0, i * 1.7, 0]} />)}
     <Card svg={duck(t >= c('itlog') + .1)} at={[-.78, .62 + jump(t, c('itlog') + .1, .3), .2]} s={1.15} turn={t > c('itlog') ? Math.sin(t * 22) * .05 : 0} shadow />
-    <Card svg={egg()} at={[-.3, .3, .62]} s={.34} />
-    <Person who="magbabalut" face={t >= c('huwag') ? 'smug' : t >= c('sinadya') ? 'think' : taken ? 'laugh' : 'happy'} arms={taken ? 'holdUp' : 'rest'} at={[.34, 0, 0]} t={t} />
+    <Person who="magbabalut" keys={keys} walk={walking} at={[x, 0, 0]} t={t} />
+    {walking !== undefined && <Dust t={t} at={[x, 0, 0]} />}
+    <Burst t={t} at={c('itlog') + .1} from={[-.7, .65, .5]} svg={feather} n={11} />
     <Card svg={egg()} at={eggAt} s={.4} />
     <Pop t={t} at={c('itlog') + .15} until={c('sinadya')} where={[-.52, 1.45, .35]}><Card svg={shout('KWAK!')} at={here} s={.72} turn={-.12} /></Pop>
     {/* what will not happen: the egg hatching */}
@@ -55,6 +78,10 @@ const HUTS = Array.from({length: 34}, (_, i) => {
 const KEPT = [8, 9];
 export function Pateros({t, c, d}: P) {
   const many = c('isandaan') - .6, gone = c('dalawa') - .1, dim = ramp(t, c('noong'), 1.6);
+  const stop = c('pateros') - .15, x = mix(1.5, .35, go(t, 0, stop));
+  const keys: Key[] = [{at: 0, face: 'happy'}, {at: c('pateros'), arms: 'reach', look: -.7, lean: -6}, {at: c('balut'), arms: 'cheer', face: 'laugh', look: 0, lean: 0},
+    {at: c('dati') - .1, arms: 'hips', face: 'smug'}, {at: c('noong'), arms: 'chin', face: 'think', look: .5}, {at: c('dalawa'), arms: 'rest', face: 'sweat', look: 0, tilt: 8},
+    {at: c('natira'), arms: 'cheer', face: 'shocked', tilt: 0}];
   return <>
     <Fly t={t} stops={[[0, [0, 1.55, 4.3], [0, 1.15, 0]], [c('pateros') - .2, [0, 1.8, 5.2], [0, 1.2, -.5]], [c('dati') + .3, [0, 11, 9.5], [0, .2, -6]],
       [c('noong'), [1.2, 12, 10], [0, .2, -6.5]], [c('dalawa') + .5, [-.2, 7.5, 4.8], [-.2, .5, -6]], [d, [-.2, 5.8, 2.6], [-.2, .8, -5.6]]]} />
@@ -72,9 +99,12 @@ export function Pateros({t, c, d}: P) {
       </group>;
     })}
     {Array.from({length: 16}, (_, i) => <Palm key={i} at={[(i % 2 ? 1 : -1) * (3.4 + (i % 5) * 1.3), 0, -2.6 - (i % 8) * 1.7]} s={.8 + (i % 3) * .15} />)}
-    <Person who="magbabalut" face={t >= c('dalawa') ? 'sweat' : 'happy'} arms={t >= c('balut') && t < c('dati') ? 'cheer' : 'hips'} at={[.35, 0, .2]} t={t} />
-    <Basket at={[-.55, 0, .45]} s={.95} />
-    <Pop t={t} at={c('pateros')} until={c('dati') + .2} where={[0, 2.75, -.2]}><Card svg={sign('PATEROS')} at={here} s={1.7} /></Pop>
+    <Person who="magbabalut" keys={keys} walk={t < stop ? t * 3.6 : undefined} at={[x, 0, .2]} t={t} hop={jump(t, c('balut'), .25)} />
+    {t < stop && <Dust t={t} at={[x, 0, .2]} />}
+    <Person who="suki" face={t > c('dalawa') ? 'sweat' : 'happy'} at={[-2.9 + t * .42, 0, -.5]} size={.62} walk={t * 3.4} t={t} seed={2} />
+    <Person who="bata" face={t > c('dalawa') ? 'shocked' : 'laugh'} at={[4.2 - t * .55, 0, -.75]} size={.5} walk={t * 4.4} t={t} seed={5} />
+    <Basket at={[-.55, t < stop ? Math.abs(Math.sin(t * 11)) * .04 : 0, .45]} s={.95} />
+    <Pop t={t} at={c('pateros')} until={c('dati') + .2} where={[0, 2.75, -.2]}><Card svg={sign('PATEROS')} at={here} s={2.3} /></Pop>
     <Pop t={t} at={c('noong')} until={c('dalawa')} where={[.6, 7.4, 1.8]}><Card svg={sign('2019')} at={here} s={3.2} /></Pop>
     <Pop t={t} at={c('natira') - .1} where={[-.2, 3.1, -5.2]}><Card svg={sign('2 NA LANG', '#E3271C', '#fff')} at={here} s={2.3} /></Pop>
     <Cloud at={[-7, 9, -20]} size={6} strength={.8 - dim * .4} /><Cloud at={[7, 10.5, -22]} size={7} strength={.8 - dim * .4} />
@@ -90,12 +120,16 @@ export function Pick({t, c, d}: P) {
   const bad = c('bitak'), fly = ramp(t, bad + .55, .5);
   const look = ramp(t, c('pinipili'), c('bitak') - c('pinipili'));
   const spots = [-.52, -.26, 0, .26, .52];
+  const keys: Key[] = [{at: 0, face: 'happy', arms: 'hips'}, {at: c('pinipili'), arms: 'reach', face: 'think', lean: -10, look: -.9},
+    {at: c('bago') - .1, face: 'happy', lean: -3, look: -.3, arms: 'chin'}, {at: c('walang'), arms: 'reach', face: 'think', lean: 8, look: .8},
+    {at: bad, arms: 'cheer', face: 'shocked', lean: 0, look: .6}, {at: bad + .5, arms: 'hammerUp', face: 'angry', lean: 10}, {at: bad + .8, arms: 'hips', face: 'smug', lean: 0, look: 0}];
   return <>
     <Fly t={t} stops={[[0, [0, 2.05, 4.8], [0, 1.2, 0]], [c('pinipili') + .2, [-.2, 1.75, 3.4], [-.05, 1.12, .3]], [c('walang'), [.1, 1.7, 3.2], [.05, 1.1, .3]],
       [bad + .2, [.18, 1.65, 3.1], [.16, 1.2, .4]], [d, [.18, 1.62, 2.9], [.16, 1.22, .4]]]} />
     <Air mood="warm" />
     <Room window="#8FD0FF" />
-    <Person who="magbabalut" face={t >= bad + .5 ? 'smug' : t >= bad ? 'shocked' : 'think'} arms={t >= c('bago') && t < bad ? 'chin' : 'rest'} at={[0, 0, -.25]} t={t} />
+    <Person who="magbabalut" keys={keys} at={[0, 0, -.25]} t={t} hop={jump(t, bad, .16)} />
+    {t >= bad && t < bad + .55 && <Card svg={zing} at={[0, 1.65, -.5]} s={2.2} opacity={.7} />}
     <Counter />
     {spots.map((x, i) => {
       const cracked = i === 3;
@@ -113,13 +147,17 @@ export function Pick({t, c, d}: P) {
 // ---------------------------------------------------------------- 4. into the basket of warm rice husk (cut open)
 export function Nest({t, c, d}: P) {
   const warm = ramp(t, c('mainit') - .2, .6), husk = ramp(t, c('ipa') - .5, .9), cold = c('lamigin');
+  const put = c('inilalagay');
+  const keys: Key[] = [{at: 0, face: 'happy', arms: 'holdUp', look: -.7}, {at: put, arms: 'reach', lean: -12}, {at: put + .36, arms: 'holdUp', lean: -3},
+    {at: put + .72, arms: 'reach', lean: -12}, {at: put + 1.08, arms: 'holdUp', lean: -3}, {at: c('mainit'), arms: 'cheer', face: 'smug', lean: 0, look: 0},
+    {at: c('ipa'), arms: 'hips', face: 'laugh', tilt: 8}, {at: cold - .25, arms: 'cup', face: 'sweat', tilt: -6}, {at: cold + .35, arms: 'cheer', face: 'happy', tilt: 0}];
   const places: V[] = [[-.42, .38, .1], [0, .34, .12], [.42, .39, .1], [-.22, .72, .14], [.22, .7, .12], [0, 1.02, .15]];
   return <>
     <Fly t={t} stops={[[0, [0, 2.3, 5.6], [0, 1.15, 0]], [c('inilalagay'), [0, 2.1, 5], [0, 1, 0]], [c('basket') + .2, [0, 1.25, 3.6], [0, .85, .2]],
       [cold - .3, [.15, 1.2, 3.4], [0, .9, .2]], [d, [0, 1.55, 4.3], [0, 1.1, 0]]]} />
     <Air mood="warm" />
     <Room />
-    <Person who="magbabalut" face={t >= cold ? 'happy' : t >= c('mainit') ? 'smug' : 'happy'} arms={t < c('basket') + .5 ? 'holdUp' : 'hips'} at={[.5, .1, -.45]} size={.95} t={t} />
+    <Person who="magbabalut" keys={keys} at={[.5, .1, -.45]} size={.95} t={t} hop={jump(t, c('mainit'), .14)} shake={t >= cold - .2 && t < cold + .3 ? .4 : 0} />
     <group scale={.76} position={[-.08, 0, .1]}>
     {/* the basket, with the front cut away so you can see inside */}
     <mesh position={[-.05, .65, .05]}><cylinderGeometry args={[.82, .62, 1.3, 40, 1, true, Math.PI / 2, Math.PI]} /><meshStandardMaterial color="#9A6A2E" side={2} roughness={.9} /></mesh>
@@ -151,6 +189,10 @@ export function Watch({t, c, d}: P) {
   // the sky goes day, night, day, night
   const night = ramp(t, c('gabi') - .25, .45) - ramp(t, c('bantay') + .2, .5) + ramp(t, c('isa') + .2, .5) - ramp(t, c('dalawa') - .5, .4) + ramp(t, c('dalawa') + .35, .5);
   const dark = night > .5;
+  const sits = t >= c('bantay') - .1 && t < c('dalawa') - .05, wake = c('dalawa') - .05, doze = c('isa') + .25;
+  const keys: Key[] = [{at: 0, face: 'happy', arms: 'hips'}, {at: c('gabi'), arms: 'chin', face: 'think', look: -.7}, {at: c('bantay') - .1, arms: 'lap', face: 'smug', look: .6},
+    {at: c('isa') - .2, face: 'think', look: -.5, tilt: 4}, {at: doze, face: 'sleep', tilt: 17, look: 0, lean: 5}, {at: wake, arms: 'cheer', face: 'shocked', tilt: 0, lean: 0},
+    {at: wake + .7, arms: 'chin', face: 'sweat', look: .5}];
   return <>
     <Fly t={t} stops={[[0, [-1.2, 1.9, 5], [0, 1.15, 0]], [c('isa'), [0, 1.65, 4.3], [0, 1.1, 0]], [d, [.7, 1.6, 4.2], [.05, 1.35, 0]]]} />
     <Air mood="morning" to="night" k={night} wide={7} />
@@ -162,7 +204,9 @@ export function Watch({t, c, d}: P) {
     <mesh position={[.9, mix(1, 4.4, night), -5.9]}><circleGeometry args={[.42, 40]} /><meshBasicMaterial color="#F4F7FF" toneMapped={false} transparent opacity={night} /></mesh>
     <Glow at={[.9, mix(1, 4.4, night), -5.8]} size={2.6} color="#9DB6FF" strength={.7 * night} />
     <Lamp at={[-.75, 0, .25]} on={night} />
-    <Person who="magbabalut" light={dark ? NIGHT : undefined} face={t >= c('dalawa') + .3 ? 'sweat' : t >= c('isa') ? 'think' : t >= c('bantay') ? 'smug' : 'happy'} arms={t >= c('isa') ? 'chin' : 'hips'} at={[.18, 0, 0]} t={t} />
+    {sits && <Box at={[.18, .17, -.12]} size={[.5, .36, .34]} color="#7A5030" />}
+    <Person who="magbabalut" light={dark ? NIGHT : undefined} keys={keys} sit={sits} at={[.18, 0, 0]} t={t} hop={jump(t, wake, .35)} />
+    {t >= wake && t < wake + .5 && <Card svg={zing} at={[.18, 1.55, -.2]} s={2.2} opacity={.75} />}
     <Basket at={[.82, 0, .45]} s={.9} /><Basket at={[-.42, 0, .75]} s={.8} />
     <Pop t={t} at={c('isa')} until={c('dalawa')} where={[-.08, 2.38, .1]}><Card svg={sign('1 LINGGO')} at={here} s={1.05} /></Pop>
     <Pop t={t} at={c('dalawa')} where={[-.08, 2.38, .1]}><Card svg={sign('2 LINGGO')} at={here} s={1.05} /></Pop>
@@ -174,7 +218,14 @@ const ROW = [-.62, -.31, 0, .31, .62];
 export function Problem({t, c, d}: P) {
   const smash = c('binasag') + .15, chick = c('sisiw') - .1, empty = c('wala') - .1;
   const smashed = t >= smash;
-  const swing = ramp(t, c('binasag') - .35, .4);
+  const lift = c('binasag') - .5;
+  const keys: Key[] = [{at: 0, face: 'sweat', arms: 'chin'}, {at: c('labas'), face: 'think', arms: 'reach', look: -.9, lean: -7}, {at: c('pare') + .6, look: .8, lean: 7, arms: 'hips'},
+    {at: chick, face: 'happy', look: -.9, lean: -9, arms: 'reach'}, {at: empty, face: 'think', look: .9, lean: 9, arms: 'chin'},
+    {at: lift, arms: 'hammerUp', face: 'angry', look: -.3, lean: 8}, {at: smash - .12, arms: 'hammerDown', lean: -12}, {at: smash + .12, face: 'shocked', arms: 'cheer', lean: 0, look: 0},
+    {at: c('sayang'), face: 'laugh', arms: 'cup', tilt: 10}];
+  const swing = ramp(t, smash - .12, .2);
+  const inHand = grip(keys, t, [0, 0, -.25], 1, 'r');
+  const hammerAt: V = [mix(inHand[0], .2, swing), mix(inHand[1] + .08, 1.3, swing), .9];
   return <>
     <Fly t={t} stops={[[0, [0, 1.9, 4.3], [0, 1.25, 0]], [c('labas') - .3, [0, 1.9, 4.3], [0, 1.25, 0]], [c('labas') + .5, [-.65, 1.45, 2.6], [-.5, 1.1, .6]],
       [c('pare') + 1, [.4, 1.45, 2.6], [.3, 1.1, .6]], [chick, [-.31, 1.5, 2.35], [-.31, 1.18, .6]], [empty - .1, [-.31, 1.5, 2.35], [-.31, 1.18, .6]], [empty + .35, [.31, 1.5, 2.35], [.31, 1.18, .6]],
@@ -182,7 +233,8 @@ export function Problem({t, c, d}: P) {
     <Air mood="grey" />
     <Room />
     <Lamp at={[-1.05, 0, .2]} on={1} />
-    <Person who="magbabalut" light={NIGHT} face={t >= c('sayang') ? 'laugh' : smashed ? 'shocked' : t >= c('labas') ? 'think' : 'sweat'} arms={t >= c('binasag') - .35 && t < smash + .3 ? 'cheer' : smashed ? 'cheer' : 'chin'} at={[0, 0, -.25]} t={t} />
+    <Person who="magbabalut" light={NIGHT} keys={keys} at={[0, 0, -.25]} t={t} hop={jump(t, smash + .1, .2)} />
+    {t >= smash && t < smash + .45 && <Card svg={zing} at={[0, 1.65, -.5]} s={2.3} opacity={.8} />}
     <Counter />
     {ROW.map((x, i) => {
       const inside = i === 1 && t >= chick ? 'chick' : i === 3 && t >= empty ? 'empty' : '';
@@ -195,8 +247,9 @@ export function Problem({t, c, d}: P) {
       </group>;
     })}
     {/* the hammer */}
-    {t >= c('binasag') - .5 && t < smash + .3 && <group position={[.38, 1.62, .85]} rotation={[0, 0, mix(-.7, 1, swing)]}>
+    {t >= lift && t < smash + .12 && <group position={hammerAt} rotation={[0, 0, mix(-1.35, .35, swing)]}>
       <Rod at={[-.17, 0, 0]} r={.028} h={.42} color="#8A5A28" turn={[0, 0, Math.PI / 2]} /><Box at={[-.4, 0, 0]} size={[.14, .28, .14]} color="#9AA3AD" /></group>}
+    {t >= smash - .08 && t < smash + .1 && <Card svg={swoosh} at={[.2, 1.45, .95]} s={.8} />}
     {smashed && t < smash + .5 && <>
       <Glow at={[0, 1.12, .95]} size={1.2} color="#FFF0A0" strength={1 - (t - smash) * 2} />
       {Array.from({length: 18}, (_, i) => {const u = t - smash, a = i * 2.4; return <Box key={i} at={[Math.cos(a) * u * 1.3, 1.1 + Math.abs(Math.sin(a)) * u * 1.7 - u * u * 2.2, .9]} size={[.05, .04, .02]} color={i % 3 ? '#E8EFDF' : '#F9C623'} turn={[i, i, u * 9]} />;})}
@@ -210,7 +263,12 @@ export function How({t, c, d}: P) {
   const shake = c('inalog'), sniff = c('inamoy'), guess = c('hula'), no = c('lalong');
   const phase = t >= no ? 3 : t >= guess ? 2 : t >= sniff ? 1 : t >= shake ? 0 : -1;
   const shaking = phase === 0 && t < c('hindi');
-  const eggAt: V = phase === 1 ? [.12, 1.42, .25] : phase === 2 ? [-.75, 1.1, .3] : [-.42 + (shaking ? Math.sin(t * 40) * .1 : 0), 1.2 + (shaking ? Math.cos(t * 33) * .05 : 0), .2];
+  const keys: Key[] = [{at: 0, face: 'think', arms: 'chin', look: -.5}, {at: shake - .15, arms: 'holdUp', face: 'sweat', look: -.8, lean: -5},
+    {at: c('hindi'), face: 'angry', lean: 6, look: 0, tilt: -8}, {at: sniff - .1, arms: 'cup', face: 'think', lean: -7, tilt: -10}, {at: c('rin') - .1, face: 'angry', tilt: 10, lean: 5},
+    {at: guess - .1, arms: 'cheer', face: 'smug', lean: 0, tilt: 0, look: -.8}, {at: guess + .35, arms: 'reach', lean: -9}, {at: guess + .7, face: 'think', arms: 'cheer', lean: 4},
+    {at: no, arms: 'hips', face: 'angry', lean: 0, look: 0}];
+  const held = grip(keys, t, [.18, 0, 0], 1, 'l', {shake: shaking ? 1 : 0});
+  const eggAt: V = phase === 1 ? [.12, 1.4 + Math.sin(t * 14) * .015, .3] : [held[0], held[1] + .1, .25];
   return <>
     <Fly t={t} stops={[[0, [0, 1.8, 5], [0, 1.2, 0]], [shake - .15, [0, 1.65, 4.3], [0, 1.2, 0]], [shake + .15, [-.25, 1.5, 3], [-.12, 1.25, 0]],
       [sniff - .1, [-.25, 1.5, 3], [-.12, 1.25, 0]], [sniff + .2, [.25, 1.55, 2.5], [.14, 1.4, 0]], [guess - .1, [.25, 1.55, 2.5], [.14, 1.4, 0]],
@@ -220,9 +278,9 @@ export function How({t, c, d}: P) {
     {[-3.6, -1.8, 2.2, 3.9].map((x, i) => <Palm key={x} at={[x, 0, -4 - (i % 2) * 2]} s={1.6} />)}
     <Hut at={[.4, 0, -8]} wall="#E8C170" roof="#B5523B" s={2} />
     <Cloud at={[-3.5, 5, -12]} size={3.4} color="#FFE4C0" /><Cloud at={[4, 6.2, -14]} size={4} color="#FFE4C0" />
-    <Person who="magbabalut" face={phase === 3 ? 'angry' : phase === 2 ? (t >= guess + .7 ? 'think' : 'smug') : phase === 1 ? 'think' : phase === 0 ? (shaking ? 'sweat' : 'angry') : 'think'}
-      arms={phase === 3 ? 'hips' : phase === -1 ? 'chin' : 'holdUp'} at={[.18, 0, 0]} t={t} />
-    {phase < 3 && phase !== -1 && <Card svg={egg()} at={eggAt} s={.4} turn={shaking ? Math.sin(t * 37) * .5 : 0} />}
+    <Person who="magbabalut" keys={keys} shake={shaking ? 1 : 0} at={[.18, 0, 0]} t={t} hop={phase === 3 ? jump(t, no, .22) + jump(t, no + .45, .18) : 0} />
+    {phase === 3 && <><Dust t={t} at={[-.15, 0, .2]} dir={-1} /><Dust t={t} at={[.5, 0, .2]} /></>}
+    {(phase === 0 || phase === 1) && <Card svg={egg()} at={eggAt} s={.4} turn={shaking ? Math.sin(t * 37) * .5 : 0} />}
     {shaking && [-1, 1].map(s => <Box key={s} at={[-.42 + s * .24, 1.2, .2]} size={[.025, .2, .01]} color="#ffffff" turn={[0, 0, s * .35]} />)}
     {phase === 1 && t < c('rin') && Array.from({length: 4}, (_, i) => {const u = (t * 2 + i / 4) % 1; return <Cloud key={i} at={[.18 + Math.sin(i * 3) * .1, 1.38 + u * .2, .4]} size={.12 + u * .12} strength={.8 * (1 - u)} />;})}
     {phase === 2 && <><Card svg={ball} at={[-.55, .86, .5]} s={.85} /><Glow at={[-.55, .88, .55]} size={1.2} color="#B9A2FF" strength={.6 + Math.sin(t * 9) * .2} /></>}
@@ -232,7 +290,7 @@ export function How({t, c, d}: P) {
     <Pop t={t} at={no} where={here}>
       {[[-.75, 2.35, no], [.1, 2.75, no + .15], [.78, 2.25, no + .3]].map(([x, y, at]) => <Pop key={x} t={t} at={at} where={[x, y, .2]}><Card svg={cross} at={here} s={.8} /></Pop>)}
     </Pop>
-    <Pop t={t} at={no + .2} where={here}><Person who="bata" face="laugh" arms="cheer" at={[-.72, 0, .4]} size={.7} t={t} hop={Math.abs(Math.sin(t * 9)) * .08} /></Pop>
+    {t >= no && <Person who="bata" keys={[{at: 0, face: 'laugh', arms: 'rest'}, {at: no + .55, arms: 'cheer'}]} walk={t < no + .55 ? t * 6 : undefined} at={[mix(-1.8, -.68, go(t, no, no + .55)), 0, .4]} size={.7} t={t} hop={t >= no + .55 ? Math.abs(Math.sin(t * 9)) * .1 : 0} />}
   </>;
 }
 
@@ -242,7 +300,11 @@ export function Dark({t, c, d}: P) {
   const lit = off.map(at => 1 - ramp(t, at, .12));
   const dim = (3 - lit[0] - lit[1] - lit[2]) / 3;
   const raise = ramp(t, c('itinapat'), .6), shine = ramp(t, c('liwanag'), .7), seen = ramp(t, c('lumitaw') - .1, .5);
-  const eggAt: V = [mix(.62, -.5, raise), mix(1.05, 1.52, raise), mix(.2, .42, raise)];
+  const keys: Key[] = [{at: 0, face: 'think', arms: 'rest'}, {at: off[0] - .3, arms: 'reach', face: 'smug', lean: 11, look: .9}, {at: off[1] - .3, lean: -13, look: -.9},
+    {at: off[2] - .2, lean: 9, look: .8, arms: 'hammerUp'}, {at: c('isa'), arms: 'chin', face: 'smug', lean: 0, look: -.6},
+    {at: c('itinapat'), arms: 'holdUp', lean: -6, look: -.9}, {at: c('lumitaw'), face: 'shocked', lean: 7, tilt: 9}];
+  const held = grip(keys, t, [.22, 0, 0]);
+  const eggAt: V = [mix(held[0], -.5, raise), mix(held[1] + .08, 1.52, raise), mix(.2, .42, raise)];
   return <>
     <Fly t={t} stops={[[0, [0, 2.1, 5.6], [0, 1.3, 0]], [c('pinatay'), [0, 2, 5.3], [0, 1.3, 0]], [c('isa'), [-.2, 1.8, 4.4], [-.1, 1.25, 0]],
       [c('itinapat') + .4, [-.3, 1.7, 3.6], [-.2, 1.35, .2]], [c('lumitaw') - .2, [-.45, 1.6, 2.5], [-.46, 1.48, .4]], [d, [-.5, 1.53, 1.65], [-.5, 1.52, .4]]]} />
@@ -253,7 +315,7 @@ export function Dark({t, c, d}: P) {
     <Lamp at={[.95, 0, -.8]} on={lit[0]} /><Lamp at={[-1.15, 0, -.7]} on={lit[1]} /><Lamp at={[1.05, 0, .5]} on={lit[2]} />
     <Lamp at={[-.5, 0, .35]} on={1 + shine * .4} />
     <Basket at={[.85, 0, .05]} /><Basket at={[-1.05, 0, -.1]} s={.9} />
-    <Person who="magbabalut" light={dim > .5 ? NIGHT : undefined} face={t >= c('lumitaw') ? 'shocked' : t >= c('itinapat') ? 'smug' : t >= c('isa') ? 'smug' : 'think'} arms={t >= c('itinapat') ? 'holdUp' : 'rest'} at={[.22, 0, 0]} t={t} />
+    <Person who="magbabalut" light={dim > .5 ? NIGHT : undefined} keys={keys} at={[.22, 0, 0]} t={t} hop={jump(t, c('lumitaw'), .13)} />
     {seen > 0 ? <Card svg={candled({veins: seen, shadow: seen})} at={eggAt} s={.66} /> : <Card svg={shine > .3 ? candled({veins: 0, shadow: 0}) : egg()} at={eggAt} s={mix(.4, .66, raise)} />}
     <Glow at={[eggAt[0], eggAt[1], .2]} size={1.1 + shine * .9} color="#FF9A2E" strength={.85 * shine} />
   </>;
@@ -286,7 +348,7 @@ export function Reveal({t, c, d}: P) {
     <Pop t={t} at={c('balut')} where={[mix(0, .46, other), mix(2.55, 2.4, other), .2]}><Card svg={sign('BALUT', '#E3271C', '#fff')} at={here} s={mix(1.25, .85, other)} /></Pop>
     <Pop t={t} at={c('buhay')} until={c('eh') - .1} where={[-.5, .75, .4]}><Card svg={check} at={here} s={.55} /></Pop>
     <Pop t={t} at={c('penoy')} where={[-.46, 2.4, .2]}><Card svg={sign('PENOY')} at={here} s={.85} /></Pop>
-    <Pop t={t} at={c('eh')} where={here}><Person who="magbabalut" light={NIGHT} face={t >= c('penoy') ? 'smug' : 'think'} arms="chin" at={[0, -.35, .55]} size={.62} t={t} /></Pop>
+    <Pop t={t} at={c('eh')} where={here}><Person who="magbabalut" light={NIGHT} keys={[{at: c('eh'), face: 'think', arms: 'chin', look: -.7}, {at: c('walang'), look: .8, tilt: 10}, {at: c('penoy'), face: 'smug', arms: 'cheer', look: 0, tilt: -6}]} at={[0, -.35, .55]} size={.62} t={t} /></Pop>
   </>;
 }
 
@@ -295,6 +357,10 @@ export function Ending({t, c, d}: P) {
   const call = c('sigaw'), close = c('tandaan');
   const walk = ramp(t, 0, c('narinig') + .3), x = mix(-1.3, .15, walk);
   const walking = walk < 1;
+  const keys: Key[] = [{at: 0, face: 'happy', arms: 'rest'}, {at: call - .15, arms: 'cup', face: 'shocked', lean: -8, tilt: -8}, {at: call + .55, face: 'laugh', arms: 'cheer', lean: 4, tilt: 6},
+    {at: close, arms: 'chin', face: 'think', lean: 0, tilt: 0}, {at: c('sumilip'), arms: 'holdUp', face: 'smug', look: -.7}, {at: c('niyan'), tilt: -8, look: 0}];
+  const held = grip(keys, t, [x, 0, 0]);
+  const run = go(t, call + .35, call + .95);
   return <>
     <Fly t={t} stops={[[0, [1.2, 4.6, 9], [-.2, 1.1, -1]], [c('narinig'), [0, 1.9, 5.4], [0, 1.2, 0]], [call - .1, [0, 1.8, 5], [.1, 1.25, 0]], [call + .3, [.1, 1.75, 4.3], [.1, 1.3, 0]],
       [close - .1, [.1, 1.75, 4.3], [.1, 1.3, 0]], [c('sumilip'), [0, 1.55, 3], [0, 1.38, 0]], [c('niyan') + .2, [.08, 1.4, 2.35], [.08, 1.38, 0]], [d, [.08, 1.4, 2.2], [.08, 1.38, 0]]]} />
@@ -307,11 +373,12 @@ export function Ending({t, c, d}: P) {
     <Glow at={[-1.3, 5.1, -6.9]} size={3.2} color="#9DB6FF" strength={.7} />
     {Array.from({length: 44}, (_, i) => <mesh key={i} position={[Math.sin(i * 5.1) * 9, 3 + ((i * 29) % 44) / 7, -11]}><circleGeometry args={[.025 + (i % 3) * .012, 8]} /><meshBasicMaterial color="#FFF4D8" toneMapped={false} /></mesh>)}
     <Lamp at={[1.15, 0, -.35]} on={1} />
-    <Person who="magbabalut" light={NIGHT} face={t >= c('sumilip') ? 'smug' : t >= close ? 'think' : t >= call ? 'laugh' : 'happy'} arms={t >= c('sumilip') ? 'rest' : t >= close ? 'chin' : t >= call ? 'cheer' : 'holdUp'}
-      at={[x + .0, 0, 0]} t={t} hop={walking ? Math.abs(Math.sin(t * 10)) * .07 : 0} tilt={walking ? Math.sin(t * 10) * .04 : 0} />
+    <Person who="magbabalut" light={NIGHT} keys={keys} walk={walking ? t * 3.4 : undefined} at={[x, 0, 0]} t={t} hop={jump(t, call, .18)} />
+    {walking && <Dust t={t} at={[x, 0, 0]} dir={-1} color="#8C86A8" />}
     {t < c('sumilip') && <Basket at={[x - .55, walking ? Math.abs(Math.sin(t * 10)) * .05 : 0, .35]} s={.8} />}
     <Pop t={t} at={call - .05} until={close + .3} where={[.08, 2.42, .3]}><Card svg={shout('BALUUUT!')} at={here} s={1.35 + jump(t, call, .3) + Math.sin(t * 25) * .03} turn={-.07} /></Pop>
-    <Pop t={t} at={call + .45} until={c('sumilip')} where={here}><Person who="suki" light={NIGHT} face="shocked" arms="cheer" at={[-.4, 0, .65]} size={.6} t={t} hop={jump(t, call + .45)} /></Pop>
-    <Pop t={t} at={c('sumilip')} where={[-.14, 1.12, .45]}><Card svg={candled({veins: 1, shadow: 1})} at={here} s={.34} /><Glow at={[0, 0, -.05]} size={.8} color="#FF9A2E" strength={.7} /></Pop>
+    {t >= call + .35 && t < c('sumilip') && <><Person who="suki" light={NIGHT} keys={[{at: 0, face: 'happy'}, {at: call + .95, face: 'laugh', arms: 'cheer'}]} walk={run < 1 ? t * 6.5 : undefined} at={[mix(-1.7, -.46, run), 0, .65]} size={.6} t={t} seed={3} />
+      {run < 1 && <Dust t={t} at={[mix(-1.7, -.46, run), 0, .65]} dir={-1} color="#8C86A8" />}</>}
+    <Pop t={t} at={c('sumilip')} where={[mix(held[0], -.1, ramp(t, c('sumilip'), .4)), mix(held[1], 1.14, ramp(t, c('sumilip'), .4)), .45]}><Card svg={candled({veins: 1, shadow: 1})} at={here} s={.34} /><Glow at={[0, 0, -.05]} size={.8} color="#FF9A2E" strength={.7} /></Pop>
   </>;
 }
