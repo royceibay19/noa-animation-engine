@@ -6,8 +6,8 @@ export type Arms = 'rest' | 'holdUp' | 'chin' | 'hips' | 'cheer';
 export type Who = 'magbabalut' | 'suki' | 'bata';
 /** Skin colour on the lit side and the shaded side, so the character belongs to the scene he stands in. */
 export type Light = {lit: string; shade: string};
-export const DAY: Light = {lit: '#D29463', shade: '#A5673F'};
-export const NIGHT: Light = {lit: '#EAAC6C', shade: '#9C6048'};
+export const DAY: Light = {lit: '#E9BB8E', shade: '#CF9866'};
+export const NIGHT: Light = {lit: '#F7CC96', shade: '#C28A66'};
 
 const INK = '#241612';
 const line = (d: string, w = 9, color = INK) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
