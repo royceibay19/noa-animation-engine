@@ -139,8 +139,8 @@ export function Tindahan({t}: {t: number}) {
       {[0, 1, 2].map(i => <Packet key={i} at={[0, -.09 - i * .215, i * .004]} name={bags[(i + k * 2) % 5][0]} color={bags[(i + k * 2) % 5][1]} turn={(i % 2 ? .05 : -.05)} />)}
     </group>)}
     {/* price cards pinned to the front of her table */}
-    <Note at={[-.3, .6, 1.045]} lines={['TURON', '₱15']} turn={-.05} w={.32} />
-    <Note at={[.32, .58, 1.045]} lines={['BAWAL', 'UTANG!']} turn={.06} w={.32} />
+    <Note at={[-.3, .71, 1.1]} lines={['TURON', '₱15']} turn={-.05} w={.25} />
+    <Note at={[.32, .7, 1.1]} lines={['BAWAL', 'UTANG!']} turn={.06} w={.25} />
     {/* roof, store name, scale */}
     <Box at={[.55, 3.02, -.9]} size={[3.2, .14, .7]} color="#7B4A28" />
     <StoreSign at={[0, 2.77, -.52]} />
