@@ -1,0 +1,42 @@
+// When everything happens in the fish ball video, taken from the word times of the recording.
+export type Word = {text: string; start: number; end: number};
+export type Speech = {duration: number; words: Word[]};
+export type SceneId = 'hook' | 'meet' | 'mince' | 'boil' | 'fry' | 'dip' | 'china' | 'today' | 'rumor' | 'truth' | 'mystery' | 'ask';
+export type Scene = {id: SceneId; from: number; to: number};
+export type Timeline = {seconds: number; words: Word[]; scenes: Scene[]; cues: Record<SceneId, Record<string, number>>};
+
+const LEAD = .2, TAIL = 1.2;
+const OPENS: [SceneId, string][] = [['hook', 'May kumalat'], ['meet', 'Tara'], ['mince', 'Una'], ['boil', 'Pangalawa'], ['fry', 'Pangatlo'], ['dip', 'Pang-apat'],
+  ['china', 'Saan ba'], ['today', 'Pagdating'], ['rumor', 'Eh'], ['truth', 'Hindi totoo'], ['mystery', 'Pero sino'], ['ask', 'Ikaw']];
+// the words that set something off, per scene
+const CUES: Record<SceneId, Record<string, string>> = {
+  hook: {tsismis: 'tsismis', ahas: 'ahas', totoo: 'Totoo'},
+  meet: {boyet: 'Boyet', nena: 'Aling', siya: 'Siya'},
+  mince: {giling: 'gigilingin', harina: 'harina', pampalasa: 'pampalasa'},
+  boil: {bilog: 'bibilugin', kulo: 'pakukuluan'},
+  fry: {prito: 'ipiprito', lumobo: 'lumobo', ginto: 'ginto', ingat: 'Ingat'},
+  dip: {tusok: 'tusok-tusok', matamis: 'matamis', maanghang: 'maanghang', suka: 'suka', isang: 'Pero isang', bawal: 'Bawal'},
+  china: {china: 'China', tsino: 'Tsino', asya: 'Asya'},
+  today: {paborito: 'paborito', kariton: 'kariton', kanto: 'kanto', paaralan: 'tapat'},
+  rumor: {ahas: 'ahas'},
+  truth: {vera: 'VERA', walang: 'walang'},
+  mystery: {sino: 'sino', walang: 'Walang'},
+  ask: {matamis: 'matamis', maanghang: 'maanghang', halo: 'halo', comment: 'I-comment'},
+};
+
+const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9ñ]+/g, '');
+export function buildTimeline(speech: Speech): Timeline {
+  const said = speech.words.map(w => plain(w.text));
+  const find = (phrase: string, after = 0) => {
+    const want = phrase.split(' ').map(plain);
+    const i = said.findIndex((_, i) => speech.words[i].start >= after && want.every((w, k) => said[i + k] === w));
+    if (i < 0) throw Error(`the recording never says "${phrase}"`);
+    return speech.words[i].start;
+  };
+  const seconds = +(speech.duration + TAIL).toFixed(3);
+  const starts: number[] = [];
+  OPENS.forEach(([, phrase], i) => starts.push(i ? +(find(phrase, starts[i - 1] + LEAD) - LEAD).toFixed(3) : 0));
+  const scenes = OPENS.map(([id], i) => ({id, from: starts[i], to: starts[i + 1] ?? seconds}));
+  const cues = Object.fromEntries(scenes.map(s => [s.id, Object.fromEntries(Object.entries(CUES[s.id]).map(([k, phrase]) => [k, find(phrase, s.from)]))])) as Timeline['cues'];
+  return {seconds, words: speech.words, scenes, cues};
+}

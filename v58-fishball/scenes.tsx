@@ -7,7 +7,11 @@ import {Day} from '../v58-turon/scenes.tsx';
 import {STALL} from '../v58-turon/arm.ts';
 import {Boyet, Arm} from './boyet.tsx';
 import {rig} from './arms.ts';
-import {Cart, Pan, Sauce, StickPlate, BallStick, Ball, BananaLeaf} from './fishball.tsx';
+import {NoaPanel} from '../v58-phase7/stick/StickScene';
+import {poseFor} from '../v58-phase7/stick/acting.ts';
+import {boyetSvg} from './boyet.tsx';
+import {HIM, SIZE} from './arms.ts';
+import {Cart, Jug, Pan, Sauce, StickPlate, BallStick, Ball, BananaLeaf} from './fishball.tsx';
 
 export function CartScene({t}: {t: number}) {
   return <>
@@ -16,16 +20,33 @@ export function CartScene({t}: {t: number}) {
     <Boyet t={t} />
     <Cart />
     <Pan t={t} at={[-.38, .95, .34]} />
-    <StickPlate at={[.5, .955, .26]} />
-    <Sauce at={[.06, .945, .86]} color="#8A4A12" name="MATAMIS" />
-    <Sauce at={[.28, .945, .89]} color="#B3261A" name="MAANGHANG" />
-    <Sauce at={[.5, .945, .86]} color="#D9C27A" name="SUKA" />
+    <StickPlate at={[.4, .935, .26]} />
+    <Jug at={[.66, .925, .62]} />
+    <Sauce at={[-.02, .925, .86]} color="#8A4A12" name="MATAMIS" />
+    <Sauce at={[.2, .925, .89]} color="#B3261A" name="MAANGHANG" />
+    <Sauce at={[.42, .925, .86]} color="#D9C27A" name="SUKA" />
     <Puffs t={t} at={[-.38, 1.15, .34]} n={10} spread={.4} rise={.6} size={.2} strength={.2} />
   </>;
 }
 export function CartArms({t}: {t: number}) {
   const [left, right] = rig(t);
   return <><Arm {...left} hold="strainer" /><Arm {...right} hold="stick" /></>;
+}
+
+/** The whole cart seen from a step back, with Boyet waving behind it. */
+export function FullCart({t, gesture = 'wave'}: {t: number; gesture?: 'wave' | 'show' | 'jump'}) {
+  return <>
+    <Camera pos={[1.1 - Math.min(t, 6) * .12, 2.45, 6.3]} look={[0, 1.38, .2]} fov={38} />
+    <Day t={t} />
+    <group position={HIM} scale={SIZE}><NoaPanel svg={boyetSvg(poseFor(gesture, 'front', 1, t))} /></group>
+    <Cart />
+    <Pan t={t} at={[-.38, .95, .34]} />
+    <StickPlate at={[.4, .935, .26]} />
+    <Jug at={[.66, .925, .62]} />
+    <Sauce at={[-.02, .925, .86]} color="#8A4A12" name="MATAMIS" />
+    <Sauce at={[.2, .925, .89]} color="#B3261A" name="MAANGHANG" />
+    <Sauce at={[.42, .925, .86]} color="#D9C27A" name="SUKA" />
+  </>;
 }
 
 export function BallsScene({t}: {t: number}) {

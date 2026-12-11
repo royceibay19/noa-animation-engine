@@ -1,9 +1,8 @@
 // Fish balls in 3D (mottled golden, like the user's picture), the pan of oil, the sauces and Boyet's cart.
 import React, {useMemo} from 'react';
-import {CanvasTexture, DoubleSide, SRGBColorSpace} from 'three';
+import {CanvasTexture, DoubleSide, SRGBColorSpace, Shape, Vector2, ExtrudeGeometry} from 'three';
 import {Box, Rod} from '../v58-bananacue/kit.tsx';
 import type {V} from '../v58-bananacue/kit.tsx';
-import {Board} from '../v58-bananacue/banana.tsx';
 import {BananaLeaf} from '../v58-turon/turon.tsx';
 import {LeafPlate} from '../v58-turon/food.tsx';
 
@@ -75,18 +74,64 @@ export function Sauce({at, color, name}: {at: V; color: string; name: string}) {
   </group>;
 }
 
-/** Boyet's wooden cart: counter top, painted front with his sign, and two wheels. */
+/** Red and white checkered cloth for the counter. */
+const cloth = () => canvas(512, 320, x => {
+  x.fillStyle = '#F4EEE2'; x.fillRect(0, 0, 512, 320);
+  x.fillStyle = '#C22A22'; x.globalAlpha = .55;
+  for (let i = 0; i < 16; i += 2) x.fillRect(i * 32, 0, 32, 320);
+  for (let j = 0; j < 10; j += 2) x.fillRect(0, j * 32, 512, 32);
+});
+/** The tapered wooden box under the counter. */
+function Hull() {
+  const g = useMemo(() => {
+    const shape = new Shape([new Vector2(-1.04, .84), new Vector2(1.04, .84), new Vector2(.74, .24), new Vector2(-.74, .24)]);
+    return new ExtrudeGeometry(shape, {depth: .72, bevelEnabled: false});
+  }, []);
+  return <mesh geometry={g} position={[0, 0, .3]} castShadow receiveShadow><meshStandardMaterial color="#C2862C" roughness={.75} /></mesh>;
+}
+function Wheel({at}: {at: V}) {
+  return <group position={at}>
+    <mesh rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[.17, .17, .1, 8]} /><meshStandardMaterial color="#26211e" roughness={.8} flatShading /></mesh>
+    <mesh position={[0, 0, .06]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[.08, .08, .03, 8]} /><meshStandardMaterial color="#6f6a64" metalness={.4} flatShading /></mesh>
+  </group>;
+}
+/** The big jug of orange sago drink that every cart has. */
+export function Jug({at}: {at: V}) {
+  return <group position={at}>
+    <Rod at={[0, .13, 0]} r={.12} h={.24} color="#F39A1E" sides={32} />
+    <mesh position={[0, .16, 0]}><cylinderGeometry args={[.135, .135, .32, 32, 1, true]} /><meshStandardMaterial color="#e8f4ff" transparent opacity={.3} roughness={.08} /></mesh>
+    <Rod at={[0, .34, 0]} r={.09} h={.05} color="#4F8A2E" sides={24} />
+    <Box at={[0, .385, 0]} size={[.13, .022, .03]} color="#4F8A2E" />
+  </group>;
+}
+
+/** Boyet's cart, modelled on the user's 3D reference: red roof on blue posts, checkered counter,
+ *  white FISHBALL! panel, tapered wooden body, small wheels and push handles. */
 export function Cart({y = .94}: {y?: number}) {
+  const check = useMemo(cloth, []);
   return <group>
-    <Board at={[0, y - .06, .42]} width={2.2} depth={1.35} />
-    <Box at={[0, (y - .12) / 2, 1.0]} size={[2.1, y - .12, .06]} color="#2F6DB0" />
-    <Box at={[0, y - .14, 1.04]} size={[2.14, .05, .04]} color="#FFE14D" />
-    <Sign at={[0, .67, 1.14]} w={1.06} h={.42} lines={['FISHBALL NI BOYET', '3 for ₱10']} size={52} />
-    {[-.78, .78].map(x => <group key={x} position={[x, .34, 1.12]}>
-      <mesh><torusGeometry args={[.19, .036, 12, 40]} /><meshStandardMaterial color="#1f1b19" roughness={.8} /></mesh>
-      {[0, 1, 2, 3].map(i => <Box key={i} at={[0, 0, 0]} size={[.36, .018, .018]} color="#C9CED3" turn={[0, 0, i * Math.PI / 4]} />)}
-      <mesh><sphereGeometry args={[.045, 16, 12]} /><meshStandardMaterial color="#C9CED3" /></mesh>
-    </group>)}
+    <Hull />
+    <Box at={[0, y - .06, .42]} size={[2.16, .08, 1.35]} color="#8A5A24" />
+    <mesh position={[0, y - .017, .42]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[2.14, 1.33]} /><meshStandardMaterial map={check} roughness={.85} /></mesh>
+    {/* the painted panels */}
+    <Box at={[0, .67, 1.08]} size={[2.14, .4, .04]} color="#1f1a17" />
+    <Sign at={[-.24, .67, 1.14]} w={.82} h={.34} lines={['FISHBALL!']} back="#F5F0E3" color="#C4201A" size={96} />
+    <Sign at={[.4, .67, 1.14]} w={.38} h={.34} lines={['MASARAP!', 'WALANG HEPA!']} back="#F5F0E3" color="#1E4F8F" size={56} />
+    {/* posts and roof */}
+    {[-.76, .76].map(x => [-.12, .62].map(z => <Box key={`${x}${z}`} at={[x, 1.68, z]} size={[.085, 1.5, .085]} color="#1F5FA8" />))}
+    {[-.12, .62].map(z => <Box key={z} at={[0, 2.38, z]} size={[1.6, .1, .08]} color="#C9941F" />)}
+    <Box at={[0, 2.48, .25]} size={[1.84, .09, 1.05]} color="#B7241D" />
+    <Box at={[0, 2.435, .78]} size={[1.84, .05, .03]} color="#241a16" />
+    <Rod at={[.35, 2.6, .2]} r={.085} h={.8} color="#8d99a6" turn={[0, 0, Math.PI / 2]} />
+    {/* strainer on one post, a cup of sticks on the other */}
+    <Rod at={[.76, 1.74, .69]} r={.012} h={.34} color="#C7CDD3" />
+    <mesh position={[.76, 1.52, .69]}><torusGeometry args={[.09, .014, 8, 28]} /><meshStandardMaterial color="#C7CDD3" metalness={.6} roughness={.35} /></mesh>
+    <mesh position={[.76, 1.52, .685]}><circleGeometry args={[.085, 28]} /><meshStandardMaterial color="#9AA3AB" transparent opacity={.45} side={DoubleSide} /></mesh>
+    <Rod at={[-.76, 1.56, .7]} r={.065} top={.075} h={.15} color="#3E8A4A" />
+    {Array.from({length: 9}, (_, i) => <Rod key={i} at={[-.8 + i * .01, 1.7, .69 + (i % 3) * .012]} r={.005} h={.2} color="#E9C98A" turn={[0, 0, (i - 4) * .05]} />)}
+    {/* push handles and wheels */}
+    {[.55, .8].map(z => <Box key={z} at={[1.22, y - .22, z]} size={[.44, .075, .075]} color="#6E4518" />)}
+    <Wheel at={[-.66, .2, 1.08]} /><Wheel at={[.66, .2, 1.08]} />
   </group>;
 }
 /** Sticks of fish balls on a banana-leaf plate. */
