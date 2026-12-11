@@ -5,7 +5,7 @@ import {pose as poseAt} from '../v58-balut/rig.ts';
 import type {Pose, Face, ArmsName} from '../v58-balut/rig.ts';
 export type {Face};
 export type Arms = ArmsName;
-export type Who = 'noa' | 'hacker' | 'empleyado' | 'guwardiya' | 'dealer' | 'amo';
+export type Who = 'noa' | 'hacker' | 'empleyado' | 'guwardiya' | 'dealer' | 'amo' | 'nena' | 'bata';
 /** Extra things a character can have on. */
 export type Wear = 'shades' | 'chain' | 'mustache' | 'headphones';
 /** Skin colour on the lit side and the shaded side, so the character belongs to the scene he stands in. */
@@ -104,6 +104,21 @@ const OUTFIT: Record<Who, Outfit> = {
     over: shape('M136 330 L182 292 L196 424 L134 418 Z', '#A8202A', 6) + shape('M264 330 L218 292 L204 424 L266 418 Z', '#A8202A', 6) + [352, 380].map(y => oval(200, y, 5, 5, '#F2C14E', 3)).join('')
       + shape('M200 292 L170 278 L170 308 Z', '#17171C', 5) + shape('M200 292 L230 278 L230 308 Z', '#17171C', 5) + oval(200, 293, 8, 8, '#17171C', 4),
     hat: shape('M96 138 Q86 50 200 46 Q322 50 306 144 Q286 86 214 88 Q150 70 96 138 Z', '#17120F', 9) + line('M140 72 Q196 48 262 70', 7, '#6A5A50')},
+  // Aling Nena: grey curly hair in a bun, glasses, a yellow flowered blouse and a green apron
+  nena: {shorts: '#6A4A8A', slipper: '#C0498A',
+    torso: '#F7C63A',
+    over: [[158, 312], [242, 318], [150, 366], [252, 372], [200, 292]].map(([x, y]) => [0, 1, 2, 3, 4].map(i => oval(x + Math.cos(i * 1.257) * 9, y + Math.sin(i * 1.257) * 9, 6, 6, '#fff')).join('') + oval(x, y, 5, 5, '#E8537A')).join('')
+      + shape('M166 332 H234 L252 440 Q200 456 148 440 Z', '#2FA58A', 6) + line('M172 332 L168 280 M228 332 L232 280', 8, '#2FA58A') + shape('M178 378 h44 v30 q-22 10 -44 0 Z', '#37BD9E', 5),
+    hat: [[104, 108, 30], [136, 72, 34], [182, 56, 34], [228, 58, 34], [270, 78, 33], [298, 114, 28], [94, 146, 24], [308, 150, 24]].map(([x, y, r]) => oval(x, y, r, r * .92, '#C9CCD4', 7)).join('')
+      + oval(200, 26, 36, 30, '#C9CCD4', 8) + line('M180 18 Q200 6 220 20 M120 96 q14 -16 32 -10 M196 64 q16 -12 34 0 M266 96 q16 -6 24 12', 5, '#8E93A0')
+      + `<g transform="translate(0 14)" fill="none" stroke="#7A3A2A" stroke-width="7"><circle cx="158" cy="178" r="40"/><circle cx="244" cy="178" r="40"/><path d="M198 174 q3 -8 6 0 M118 172 L96 160 M284 172 L306 160"/></g>`},
+  // a school girl: pigtails with ribbons, white blouse, blue skirt
+  bata: {shorts: '#2A4A9A', slipper: '#1E1E26',
+    torso: '#F7F7F2',
+    over: shape('M168 276 L200 298 L184 316 L154 290 Z', '#fff', 6) + shape('M232 276 L200 298 L216 316 L246 290 Z', '#fff', 6) + shape('M200 298 L186 340 L200 332 L214 340 Z', '#2A4A9A', 5)
+      + shape('M222 344 h30 v26 q-15 8 -30 0 Z', '#E8463A', 5) + shape('M136 386 Q200 404 264 386 L282 450 Q200 474 118 450 Z', '#2A4A9A', 7) + line('M170 398 L160 454 M200 402 V462 M230 398 L240 454', 5),
+    hat: [74, 326].map(x => oval(x, 176, 34, 46, '#2A1A14', 8)).join('') + [88, 312].map(x => oval(x, 130, 15, 12, '#E8463A', 6)).join('')
+      + shape('M92 150 Q84 48 200 44 Q316 48 308 150 Q290 100 236 96 Q216 118 184 98 Q130 90 92 150 Z', '#2A1A14', 9) + line('M140 74 Q196 52 258 72', 6, '#7A584A')},
   // the big boss of the bank: dark suit, gold tie, thin grey hair
   amo: {shorts: '#262A36', slipper: '#16161C',
     torso: '#2F3546',
