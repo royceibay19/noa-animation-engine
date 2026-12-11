@@ -67,7 +67,21 @@ const view = (k: (t: number) => number) => () => {
   </>;
 };
 
+/** The whole city in one picture, everything sharp: from the front corner, and straight down like a map. */
+const whole = (pos: V, look: V) => () => {
+  const {width, height} = useVideoConfig(), t = useCurrentFrame() / 30;
+  return <Stage time="sunny" blur={0} width={width} height={height}>
+    <Camera pos={pos} look={look} fov={38} />
+    <Sun />
+    <City t={t} />
+    <Details t={t} />
+    <People t={t} />
+  </Stage>;
+};
+
 registerRoot(() => <>
+  <Composition id="Whole" component={whole([17, 34, 43], [0, -1, 1.5])} width={1280} height={720} fps={30} durationInFrames={90} />
+  <Composition id="Map" component={whole([0, 60, 16], [0, 0, .6])} width={1280} height={960} fps={30} durationInFrames={90} />
   <Composition id="Air" component={view(() => 0)} width={540} height={960} fps={30} durationInFrames={90} />
   <Composition id="Street" component={view(() => 1)} width={540} height={960} fps={30} durationInFrames={90} />
   <Composition id="Wide" component={view(() => 0)} width={960} height={720} fps={30} durationInFrames={90} />
