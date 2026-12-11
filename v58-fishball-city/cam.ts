@@ -7,14 +7,14 @@ export type Pose = {pos: V3; look: V3};
 /** The shots that happen out in the city. The cooking close-ups stay as they were. */
 export const CITY: SceneId[] = ['hook', 'meet', 'china', 'today', 'rumor', 'truth', 'mystery', 'ask'];
 
-const SKY: Pose = {pos: [17, 25, 33], look: [-1, .2, -.5]};
-const HIGH: Pose = {pos: [7, 13, 23], look: [-.5, 1, 0]};
-const NOA: Pose = {pos: [-1.15, 2.35, 8.1], look: [-1.15, 1.35, 3.4]};
-const NEAR: Pose = {pos: [-1.2, 2.2, 7.4], look: [-1.2, 1.38, 3.4]};
-const BOYET: Pose = {pos: [.2, 2.8, 9.0], look: [.2, 1.55, 2.75]};
-const GROUP: Pose = {pos: [.05, 3.5, 11.4], look: [.05, 1.5, 3]};
-const CORNER: Pose = {pos: [-1.5, 8.5, 17], look: [-4.2, .8, 0]};
-const KIDS: Pose = {pos: [0, 4.2, 13.8], look: [0, 1.25, 3.5]};
+export const SKY: Pose = {pos: [17, 25, 33], look: [-1, .2, -.5]};
+export const HIGH: Pose = {pos: [7, 13, 23], look: [-.5, 1, 0]};
+export const NOA: Pose = {pos: [-1.15, 2.35, 8.1], look: [-1.15, 1.35, 3.4]};
+export const NEAR: Pose = {pos: [-1.2, 2.2, 7.4], look: [-1.2, 1.38, 3.4]};
+export const BOYET: Pose = {pos: [.2, 2.8, 9.0], look: [.2, 1.55, 2.75]};
+export const GROUP: Pose = {pos: [.05, 3.5, 11.4], look: [.05, 1.5, 3]};
+export const CORNER: Pose = {pos: [-1.5, 8.5, 17], look: [-4.2, .8, 0]};
+export const KIDS: Pose = {pos: [0, 4.2, 13.8], look: [0, 1.25, 3.5]};
 
 /** The camera's stops in one shot: [seconds into the shot, where]. */
 export function keys(id: SceneId, d: number, c: (cue: string) => number): [number, Pose][] {
@@ -33,8 +33,8 @@ export function keys(id: SceneId, d: number, c: (cue: string) => number): [numbe
 }
 
 const smooth = (k: number) => k * k * (3 - 2 * k);
-export function cameraAt(id: SceneId, t: number, d: number, c: (cue: string) => number): Pose {
-  const list = keys(id, d, c);
+/** Where the camera is at time t, moving smoothly from stop to stop. */
+export function along(list: [number, Pose][], t: number): Pose {
   const next = list.findIndex(([at]) => at > t);
   if (next === 0) return list[0][1];
   if (next < 0) return list[list.length - 1][1];
@@ -42,3 +42,4 @@ export function cameraAt(id: SceneId, t: number, d: number, c: (cue: string) => 
   const mix = (x: V3, y: V3) => x.map((v, i) => v + (y[i] - v) * k) as V3;
   return {pos: mix(a.pos, b.pos), look: mix(a.look, b.look)};
 }
+export const cameraAt = (id: SceneId, t: number, d: number, c: (cue: string) => number): Pose => along(keys(id, d, c), t);

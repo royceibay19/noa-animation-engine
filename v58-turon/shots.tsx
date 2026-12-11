@@ -151,7 +151,7 @@ export function HookShot(p: P) {
 }
 
 /** Turrón: the Spanish sweet, a pale bar full of almonds. */
-const Turron = () => <group>
+export const Turron = () => <group>
   <LeafPlate at={[0, 0, 0]} r={.26} />
   {[[-.03, .075, .07, .12], [.03, .075, -.07, -.1], [0, .15, 0, .02]].map(([x, y, z, a], i) => <group key={i} position={[x, y, z]} rotation={[0, a, 0]}>
     <Box at={[0, 0, 0]} size={[.34, .075, .11]} color="#F1DFB4" />
@@ -161,12 +161,12 @@ const Turron = () => <group>
   </group>)}
 </group>;
 /** Savory lumpia: thin, small rolls. */
-const Lumpia = () => <group>
+export const Lumpia = () => <group>
   <LeafPlate at={[0, 0, 0]} r={.26} />
   {[[-.11, 0], [-.037, 0], [.037, 0], [.11, 0], [-.073, 1], [0, 1], [.073, 1], [0, 2]].map(([z, up], i) =>
     <mesh key={i} position={[0, .075 + up * .058, z]} rotation={[0, (i % 3 - 1) * .08, Math.PI / 2]} castShadow><capsuleGeometry args={[.031, .3, 8, 14]} /><meshStandardMaterial color={i % 2 ? '#D08F38' : '#BE7A26'} roughness={.5} /></mesh>)}
 </group>;
-const Monggo = () => <group>
+export const Monggo = () => <group>
   <LeafPlate at={[0, 0, 0]} r={.26} />
   <Rod at={[0, .07, 0]} r={.14} top={.19} h={.09} color="#EDE7DA" />
   {Array.from({length: 150}, (_, i) => {const u = Math.sqrt(((i * 37) % 150) / 150), a = i * 2.4;

@@ -17,7 +17,7 @@ import {City} from '../v58-city/city.tsx';
 import {Details} from '../v58-city/details.tsx';
 import {cameraAt} from './cam.ts';
 
-const Sun = () => <>
+export const Sun = () => <>
   <Sky color="#A9DCF5" />
   <hemisphereLight args={['#fff6e4', '#8a9a70', 1.5]} />
   <directionalLight position={[-12, 20, 12]} intensity={1.9} color="#ffe9c4" castShadow shadow-mapSize={[4096, 4096]}
