@@ -9,14 +9,14 @@ import type {V} from '../v58-bananacue/kit.tsx';
 const hash = (n: number) => {const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s);};
 
 /** A solid triangle roof: ridge along x. */
-function Gable({at, w, d, h, color}: {at: V; w: number; d: number; h: number; color: string}) {
+export function Gable({at, w, d, h, color}: {at: V; w: number; d: number; h: number; color: string}) {
   const g = useMemo(() => {
     const g = new ExtrudeGeometry(new Shape([new Vector2(-d / 2, 0), new Vector2(d / 2, 0), new Vector2(0, h)]), {depth: w, bevelEnabled: false});
     g.translate(0, 0, -w / 2); g.rotateY(Math.PI / 2); return g;
   }, [w, d, h]);
   return <mesh position={at} geometry={g} castShadow receiveShadow><meshStandardMaterial color={color} roughness={.85} flatShading /></mesh>;
 }
-function Words({at, w, h, text, back, color}: {at: V; w: number; h: number; text: string; back: string; color: string}) {
+export function Words({at, w, h, text, back, color}: {at: V; w: number; h: number; text: string; back: string; color: string}) {
   const map = useMemo(() => {
     const c = document.createElement('canvas'); c.width = 1024; c.height = Math.round(1024 * h / w);
     const x = c.getContext('2d')!;
@@ -28,7 +28,7 @@ function Words({at, w, h, text, back, color}: {at: V; w: number; h: number; text
   }, []);
   return <mesh position={at}><planeGeometry args={[w, h]} /><meshBasicMaterial map={map} toneMapped={false} /></mesh>;
 }
-const Window = ({at, w = .5, h = .6, lit = false}: {at: V; w?: number; h?: number; lit?: boolean}) => <group position={at}>
+export const Window = ({at, w = .5, h = .6, lit = false}: {at: V; w?: number; h?: number; lit?: boolean}) => <group position={at}>
   <Box at={[0, 0, 0]} size={[w + .1, h + .1, .05]} color="#F2EEE4" />
   <Box at={[0, 0, .02]} size={[w, h, .05]} color={lit ? '#FFD98A' : '#4E7FA6'} />
   <Box at={[0, 0, .05]} size={[.04, h, .02]} color="#F2EEE4" />
@@ -109,12 +109,12 @@ export const Pine = ({at, s = 1}: {at: V; s?: number}) => <group position={at} s
   <Rod at={[0, .25, 0]} r={.1} h={.5} color="#6B4226" />
   {[[.62, .75], [.48, 1.15], [.33, 1.52]].map(([r, y]) => <mesh key={y} position={[0, y, 0]} castShadow><coneGeometry args={[r, .7, 7]} /><meshStandardMaterial color="#3F8A3A" roughness={.9} flatShading /></mesh>)}
 </group>;
-const Bush = ({at, s = 1}: {at: V; s?: number}) => <mesh position={at} scale={[s * .38, s * .3, s * .38]} castShadow><icosahedronGeometry args={[1, 0]} /><meshStandardMaterial color="#5AA544" roughness={.9} flatShading /></mesh>;
-const Fence = ({at, length}: {at: V; length: number}) => <group position={at}>
+export const Bush = ({at, s = 1}: {at: V; s?: number}) => <mesh position={at} scale={[s * .38, s * .3, s * .38]} castShadow><icosahedronGeometry args={[1, 0]} /><meshStandardMaterial color="#5AA544" roughness={.9} flatShading /></mesh>;
+export const Fence = ({at, length}: {at: V; length: number}) => <group position={at}>
   {Array.from({length: Math.floor(length / .24)}, (_, i) => <Box key={i} at={[-length / 2 + i * .24, .22, 0]} size={[.09, .44, .05]} color="#F5F2EA" />)}
   <Box at={[0, .26, -.03]} size={[length, .07, .04]} color="#F5F2EA" />
 </group>;
-const Lamp = ({at}: {at: V}) => <group position={at}>
+export const Lamp = ({at}: {at: V}) => <group position={at}>
   <Rod at={[0, 1.25, 0]} r={.05} h={2.5} color="#4a4f56" />
   <Box at={[0, 2.52, .22]} size={[.1, .08, .55]} color="#4a4f56" />
   <Box at={[0, 2.46, .44]} size={[.2, .08, .22]} color="#FFE9A0" />
@@ -131,7 +131,7 @@ function Fountain({at, t}: {at: V; t: number}) {
 }
 
 // ---------------------------------------------------------------- vehicles, all driving along +x
-const Wheels = ({x, z = .52, r = .22}: {x: number[]; z?: number; r?: number}) => <>
+export const Wheels = ({x, z = .52, r = .22}: {x: number[]; z?: number; r?: number}) => <>
   {x.map(px => [-z, z].map(pz => <group key={`${px}${pz}`} position={[px, r, pz]} rotation={[Math.PI / 2, 0, 0]}>
     <mesh castShadow><cylinderGeometry args={[r, r, .16, 10]} /><meshStandardMaterial color="#22201f" flatShading /></mesh>
     <mesh><cylinderGeometry args={[r * .45, r * .45, .18, 8]} /><meshStandardMaterial color="#c9ced3" flatShading /></mesh>
@@ -186,7 +186,7 @@ export function Bus() {
 }
 /** A vehicle that drives along the street and comes round again. `lane` is its z; it faces the way it drives. */
 function Driving({t, from, speed, lane, children}: {t: number; from: number; speed: number; lane: number; children: React.ReactNode}) {
-  const x = ((from + t * speed + 17) % 34 + 34) % 34 - 17;
+  const x = ((from + t * speed + 20) % 40 + 40) % 40 - 20;
   return <group position={[x, .06, lane]} rotation={[0, speed < 0 ? Math.PI : 0, 0]}>{children}</group>;
 }
 
@@ -195,17 +195,17 @@ function Driving({t, from, speed, lane, children}: {t: number; from: number; spe
 export function City({t, traffic = true}: {t: number; traffic?: boolean}) {
   return <group>
     {/* the block of land, its soil edge and the river below */}
-    <Box at={[0, -.2, -3]} size={[30, .4, 26]} color="#7FB45A" />
-    <Box at={[0, -.75, -3]} size={[29.8, .7, 25.8]} color="#9A6232" />
-    <Box at={[0, -1.35, -3]} size={[29.6, .5, 25.6]} color="#6E4220" />
-    <mesh position={[0, -1.7, -3]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[120, 120]} /><meshStandardMaterial color="#4FA8D8" roughness={.35} /></mesh>
+    <Box at={[0, -.2, -1]} size={[40, .4, 30]} color="#7FB45A" />
+    <Box at={[0, -.75, -1]} size={[39.8, .7, 29.8]} color="#9A6232" />
+    <Box at={[0, -1.35, -1]} size={[39.6, .5, 29.6]} color="#6E4220" />
+    <mesh position={[0, -1.7, -1]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[120, 120]} /><meshStandardMaterial color="#4FA8D8" roughness={.35} /></mesh>
     {/* streets and pavements */}
-    <Box at={[0, .02, 0]} size={[30, .06, 3.0]} color="#4b4f57" />
-    <Box at={[-6.2, .025, -3]} size={[2.8, .06, 26]} color="#4b4f57" />
-    {Array.from({length: 24}, (_, i) => <Box key={i} at={[-14.4 + i * 1.25, .06, 0]} size={[.6, .02, .1]} color="#F2EEE4" />)}
-    {Array.from({length: 20}, (_, i) => <Box key={i} at={[-6.2, .065, -15 + i * 1.25]} size={[.1, .02, .6]} color="#F2EEE4" />)}
+    <Box at={[0, .02, 0]} size={[40, .06, 3.0]} color="#4b4f57" />
+    <Box at={[-6.2, .025, -1]} size={[2.8, .06, 30]} color="#4b4f57" />
+    {Array.from({length: 32}, (_, i) => <Box key={i} at={[-19.4 + i * 1.25, .06, 0]} size={[.6, .02, .1]} color="#F2EEE4" />)}
+    {Array.from({length: 24}, (_, i) => <Box key={i} at={[-6.2, .065, -15 + i * 1.25]} size={[.1, .02, .6]} color="#F2EEE4" />)}
     {Array.from({length: 6}, (_, i) => <Box key={i} at={[-4.2, .07, -1.15 + i * .46]} size={[.8, .02, .22]} color="#F2EEE4" />)}
-    {[-2.15, 2.15].map(z => [[-11.3, 7.2], [5.2, 19.6]].map(([x, w]) => <Box key={`${z}${x}`} at={[x, .05, z]} size={[w, .1, 1.3]} color="#C9C3B6" />))}
+    {[-2.15, 2.15].map(z => [[-13.8, 12.4], [7.7, 24.6]].map(([x, w]) => <Box key={`${z}${x}`} at={[x, .05, z]} size={[w, .1, 1.3]} color="#C9C3B6" />))}
 
     {/* behind the street: the store, homes, the church */}
     <Store at={[.2, 0, -4.3]} />
@@ -233,18 +233,17 @@ export function City({t, traffic = true}: {t: number; traffic?: boolean}) {
     <Fence at={[-10.4, 0, 3.4]} length={3.4} />
     <House at={[11.6, 0, 5.6]} color="#F1EBDD" roof="#B7241D" turn={Math.PI} solar />
     <Fence at={[11.6, 0, 3.5]} length={3.4} />
-    {[[9.2, 8.2], [10.4, 9.0], [8.2, 9.2], [-9.2, 8.4], [-11.2, 8.8], [-12.6, 7.6], [-8.8, 6.8], [3.8, 8.6], [13.2, 8.4]].map(([x, z], i) => <Pine key={i} at={[x, 0, z]} s={.85 + hash(i + 20) * .45} />)}
+    {[[9.2, 8.2], [10.4, 9.0], [8.2, 9.2], [-8.4, 6.8]].map(([x, z], i) => <Pine key={i} at={[x, 0, z]} s={.85 + hash(i + 20) * .45} />)}
     {[[4.8, 4.2], [8.4, 4.4], [5.0, 7.6], [8.6, 7.2], [-4.4, 4.0], [2.2, -2.9], [6.2, -2.9], [-1.8, -2.9], [9.8, -2.9]].map(([x, z], i) => <Bush key={i} at={[x, .2, z]} s={.9 + hash(i + 40) * .4} />)}
     {[-12, -3.6, 2.9, 9.5].map(x => <Lamp key={x} at={[x, 0, -2.25]} />)}
 
     {/* more life in front of the street, like the busy blocks of the reference */}
-    <Apartment at={[-10.8, 0, 11.4]} floors={2} color="#4FA3A8" trim="#2c6368" />
     <House at={[-2.6, 0, 11.0]} color="#E7A94B" roof="#7A4630" turn={Math.PI} solar />
     <Fence at={[-2.6, 0, 9.0]} length={3.4} />
     <House at={[6.0, 0, 11.4]} color="#6FA9C9" roof="#A63A2A" turn={Math.PI} />
     <Box at={[3.6, .025, 8.9]} size={[4.6, .05, 2.6]} color="#5a5e66" />
     {[-1.5, 0, 1.5].map((x, i) => <group key={x} position={[3.6 + x, .06, 8.9]} rotation={[0, Math.PI / 2, 0]}><Car color={['#D7261E', '#2F6DB0', '#F5B316'][i]} /></group>)}
-    {[[-4.0, 8.2], [-13.4, 3.8], [13.8, 11.2], [9.4, 11.6], [-8.4, 11.8], [13.6, 1.9 + 1.6]].map(([x, z], i) => <Pine key={i} at={[x, 0, z]} s={.8 + hash(i + 60) * .45} />)}
+    {[[-4.2, 9.9], [-8.4, 11.8], [13.6, 3.5]].map(([x, z], i) => <Pine key={i} at={[x, 0, z]} s={.8 + hash(i + 60) * .45} />)}
     {traffic && <>
       <Driving t={t} from={-3} speed={2.1} lane={.7}><Jeepney /></Driving>
       <Driving t={t} from={9} speed={2.1} lane={.7}><Tricycle /></Driving>
@@ -252,7 +251,5 @@ export function City({t, traffic = true}: {t: number; traffic?: boolean}) {
       <Driving t={t} from={14} speed={-2.6} lane={-.7}><Bus /></Driving>
       <Driving t={t} from={-12} speed={-2.6} lane={-.7}><Car color="#2F6DB0" /></Driving>
     </>}
-    <group position={[-6.9, .06, 5.6]} rotation={[0, Math.PI / 2, 0]}><Car color="#F4F1EA" sign="#D7261E" /></group>
-    <group position={[-5.5, .06, -7.6]} rotation={[0, -Math.PI / 2, 0]}><Car color="#2F8F5B" /></group>
   </group>;
 }

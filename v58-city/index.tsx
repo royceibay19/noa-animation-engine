@@ -11,12 +11,13 @@ import {boyetSvg} from '../v58-fishball/boyet.tsx';
 import {HIM, SIZE} from '../v58-fishball/arms.ts';
 import {Cart, Pan, StickPlate, Jug} from '../v58-fishball/fishball.tsx';
 import {City} from './city.tsx';
+import {Details} from './details.tsx';
 
 const Sun = () => <>
   <Sky color="#A9DCF5" />
   <hemisphereLight args={['#fff6e4', '#8a9a70', 1.5]} />
   <directionalLight position={[-12, 20, 12]} intensity={1.9} color="#ffe9c4" castShadow shadow-mapSize={[4096, 4096]}
-    shadow-camera-left={-22} shadow-camera-right={22} shadow-camera-top={22} shadow-camera-bottom={-22} shadow-camera-far={70} shadow-bias={-.0004} />
+    shadow-camera-left={-30} shadow-camera-right={30} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-camera-far={90} shadow-bias={-.0004} />
 </>;
 
 /** Boyet with his cart on the front pavement, and neighbours around him. */
@@ -41,7 +42,7 @@ function People({t}: {t: number}) {
 }
 
 /** The camera dives from high above the city down to the street. */
-const AIR: [V, V] = [[17, 23, 29], [-.5, .4, -3.2]], STREET: [V, V] = [[0, 5.0, 14.2], [0, 1.9, 0]];
+const AIR: [V, V] = [[17, 25, 33], [-1, .2, -.5]], STREET: [V, V] = [[0, 5.0, 14.2], [0, 1.9, 0]];
 function Shot({t, k}: {t: number; k: number}) {
   const at = (a: V, b: V) => a.map((v, i) => mix(v, b[i], k)) as V;
   const orbit = Math.sin(t * .35) * 2 * (1 - k);
@@ -50,16 +51,25 @@ function Shot({t, k}: {t: number; k: number}) {
     <Camera pos={[pos[0] + orbit, pos[1], pos[2]]} look={at(AIR[1], STREET[1])} fov={38} />
     <Sun />
     <City t={t} />
+    <Details t={t} />
     <People t={t} />
   </>;
 }
 const view = (k: (t: number) => number) => () => {
   const {width, height} = useVideoConfig(), t = useCurrentFrame() / 30;
-  return <Stage time="sunny" blur={0} width={width} height={height}><Shot t={t} k={k(t)} /></Stage>;
+  const high = 1 - k(t);
+  // a soft blur at the top and bottom edges makes the view from above look like a toy model
+  const soft = (edge: 'top' | 'bottom', size: number) => <div style={{position: 'absolute', left: 0, right: 0, [edge]: 0, height: size,
+    backdropFilter: `blur(${5 * high}px)`, maskImage: `linear-gradient(to ${edge === 'top' ? 'bottom' : 'top'}, #000 35%, transparent)`}} />;
+  return <>
+    <Stage time="sunny" blur={0} width={width} height={height}><Shot t={t} k={k(t)} /></Stage>
+    {high > .02 && <>{soft('top', height * .24)}{soft('bottom', height * .17)}</>}
+  </>;
 };
 
 registerRoot(() => <>
   <Composition id="Air" component={view(() => 0)} width={540} height={960} fps={30} durationInFrames={90} />
   <Composition id="Street" component={view(() => 1)} width={540} height={960} fps={30} durationInFrames={90} />
+  <Composition id="Wide" component={view(() => 0)} width={960} height={720} fps={30} durationInFrames={90} />
   <Composition id="Fly" component={view(t => ramp(t, 2.2, 3.8))} width={540} height={960} fps={30} durationInFrames={240} />
 </>);
