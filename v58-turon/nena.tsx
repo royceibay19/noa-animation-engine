@@ -1,13 +1,11 @@
 // Aling Nena for the turon video: older, with black-and-white hair and a yellow flowered blouse.
 // Her arms are drawn on top of the picture so they can reach over the table and really hold things.
 import React from 'react';
-import {PerspectiveCamera, Vector3} from 'three';
 import {NoaPanel} from '../v58-phase7/stick/StickScene';
 import {noaSvg, NOA_DESIGN, PEOPLE} from '../v58-phase7/stick/noa.ts';
 import {poseFor} from '../v58-phase7/stick/acting.ts';
+import type {Limb, P2, V} from './arm.ts';
 
-export type V = [number, number, number];
-export type Cam = {pos: V; look: V};
 const INK = '#1C1818', SKIN = '#BA7A4E', BLOUSE = '#F2C94C', SIZE = PEOPLE.nena.size;
 
 const flower = (x: number, y: number, r: number, c: string) =>
@@ -19,9 +17,6 @@ const GREY = ['M114 92 Q128 74 148 72', 'M92 152 Q96 132 114 124', 'M94 188 Q104
     `<path d="${d}" transform="translate(${dx},${dy}) " fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join('')).join('');
 const AGE = '<path d="M150 178 Q144 188 150 197 M250 178 Q256 188 250 197 M178 106 Q200 101 222 106" fill="none" stroke="#7A4526" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>';
 
-/** Where a point of her drawing (400 x 600) sits in the 3D world. */
-export const onNena = (at: V, x: number, y: number): V => [at[0] + (x / 400 - .5) * 1.6 * SIZE, at[1] + (1.05 + (.5 - y / 600) * 2.4) * SIZE, at[2]];
-
 export function Nena({at, t}: {at: V; t: number}) {
   const pose = poseFor('idle', 'front', 1, t);
   const tucked = {root: {x: 200, y: 300}, ctrl: {x: 200, y: 300}, joint: {x: 200, y: 300}, end: {x: 200, y: 300}};   // hidden behind her body
@@ -32,43 +27,45 @@ export function Nena({at, t}: {at: V; t: number}) {
   return <group position={at} scale={SIZE}><NoaPanel svg={svg} /></group>;
 }
 
-/** The screen position of a world point, for a 540 x 960 picture. */
-export function onScreen(cam: Cam, p: V): [number, number] {
-  const c = new PerspectiveCamera(38, 540 / 960, .1, 100);
-  c.position.set(...cam.pos); c.lookAt(...cam.look); c.updateMatrixWorld();
-  const v = new Vector3(...p).project(c);
-  return [(v.x + 1) * 270, (1 - v.y) * 480];
-}
-
 /** A cartoon hand: wrist at 0,0, fingers pointing down the +y axis. `flip` puts the thumb on the other side. */
 function Hand({flip}: {flip: 1 | -1}) {
   const parts = (stroke: boolean) => {
     const o = stroke ? {stroke: INK, strokeWidth: 9, fill: INK} : {fill: SKIN};
     return <>
-      <ellipse cx={0} cy={18} rx={22} ry={24} {...o} />
-      {[-15, -5, 5, 15].map((x, i) => <rect key={x} x={x - 5.2} y={22} width={10.4} height={[27, 33, 32, 24][flip > 0 ? i : 3 - i]} rx={5.2} {...o} />)}
-      <rect x={-5.5} y={0} width={11} height={30} rx={5.5} transform={`translate(${flip * 19},8) rotate(${-flip * 38})`} {...o} />
+      <ellipse cx={0} cy={15} rx={18} ry={19} {...o} />
+      {[-12.5, -4, 4.5, 13].map((x, i) => <rect key={x} x={x - 4.3} y={18} width={8.6} height={[22, 27, 26, 19][flip > 0 ? i : 3 - i]} rx={4.3} {...o} />)}
+      <rect x={-4.6} y={0} width={9.2} height={24} rx={4.6} transform={`translate(${flip * 15},7) rotate(${-flip * 38})`} {...o} />
     </>;
   };
   return <g>{parts(true)}{parts(false)}
-    {[-10, 0, 10].map(x => <path key={x} d={`M${x} 34 V46`} stroke="#8A5230" strokeWidth={2.5} strokeLinecap="round" />)}
-    <ellipse cx={-6} cy={10} rx={7} ry={9} fill="#D39A6C" opacity={.7} />
+    {[-8.3, .2, 8.7].map(x => <path key={x} d={`M${x} 28 V37`} stroke="#8A5230" strokeWidth={2.2} strokeLinecap="round" />)}
+    <ellipse cx={-5} cy={8} rx={6} ry={7} fill="#D39A6C" opacity={.7} />
   </g>;
 }
 
-type P2 = [number, number];
-/** One arm from her shoulder, through the elbow, to the wrist. `tongs` = she holds kitchen tongs in it. */
-export function Arm({shoulder, elbow, wrist, flip, point, tongs}: {shoulder: P2; elbow: P2; wrist: P2; flip: 1 | -1; point: number; tongs?: P2}) {
-  const sleeveEnd: P2 = [shoulder[0] + (elbow[0] - shoulder[0]) * .62, shoulder[1] + (elbow[1] - shoulder[1]) * .62];
-  const bare = `M${sleeveEnd} L${elbow} L${wrist}`, sleeve = `M${shoulder} L${sleeveEnd}`;
-  const line = (d: string, w: number, c: string) => <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />;
-  const mid: P2 = [(shoulder[0] + sleeveEnd[0]) / 2, (shoulder[1] + sleeveEnd[1]) / 2];
-  const blade = (k: number) => `M${wrist[0]} ${wrist[1] + 14} Q${(wrist[0] + tongs![0]) / 2 + k * 1.6} ${(wrist[1] + tongs![1]) / 2 + 12} ${tongs![0] + k * .5} ${tongs![1]}`;
+/** A limb piece that is thicker at one end: a circle at each end joined by straight sides. */
+function taper(a: P2, b: P2, ra: number, rb: number) {
+  const d = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d;
+  return `M${a[0] + nx * ra} ${a[1] + ny * ra} L${b[0] + nx * rb} ${b[1] + ny * rb} A${rb} ${rb} 0 0 0 ${b[0] - nx * rb} ${b[1] - ny * rb} L${a[0] - nx * ra} ${a[1] - ny * ra} A${ra} ${ra} 0 0 0 ${a[0] + nx * ra} ${a[1] + ny * ra} Z`;
+}
+
+/** One arm: upper arm from the shoulder to the elbow, forearm getting thinner to the wrist, short sleeve on top. */
+export function Arm({shoulder, elbow, wrist, flip, point, tongs}: Limb) {
+  const along = (k: number): P2 => [shoulder[0] + (elbow[0] - shoulder[0]) * k, shoulder[1] + (elbow[1] - shoulder[1]) * k];
+  const skin = [taper(shoulder, elbow, 17, 14), taper(elbow, wrist, 14, 9)];
+  const sleeve = taper(shoulder, along(.58), 23, 19), angle = Math.atan2(elbow[1] - shoulder[1], elbow[0] - shoulder[0]) * 180 / Math.PI;
+  const mid = along(.3);
+  const blade = (k: number) => `M${wrist[0]} ${wrist[1] + 16} Q${(wrist[0] + tongs![0]) / 2 + k * 1.6} ${(wrist[1] + tongs![1]) / 2 + 10} ${tongs![0] + k * .4} ${tongs![1]}`;
+  const line = (d: string, w: number, c: string) => <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" />;
   return <g>
-    {line(bare, 37, INK)}{line(bare, 27, SKIN)}
-    {line(sleeve, 50, INK)}{line(sleeve, 40, BLOUSE)}
-    <g transform={`translate(${mid})`}>{[0, 1, 2, 3, 4].map(k => <circle key={k} cx={Math.cos(k * 1.257) * 8} cy={Math.sin(k * 1.257) * 8} r={6} fill="#E2536B" />)}<circle r={4.5} fill="#FFF3B0" /></g>
-    {tongs && [-9, 9].map(k => <React.Fragment key={k}>{line(blade(k), 13, INK)}{line(blade(k), 7, '#D5DBE0')}</React.Fragment>)}
+    {skin.map(d => <path key={d} d={d} fill={INK} stroke={INK} strokeWidth={10} strokeLinejoin="round" />)}
+    {skin.map(d => <path key={d} d={d} fill={SKIN} />)}
+    {/* the crease on the inside of the elbow */}
+    <circle cx={elbow[0]} cy={elbow[1]} r={4} fill="#8A5230" opacity={.35} />
+    <path d={sleeve} fill={BLOUSE} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <g transform={`translate(${along(.58)}) rotate(${angle})`}><path d="M-4 -17 Q2 0 -4 17" fill="none" stroke="#C99A1E" strokeWidth={4} strokeLinecap="round" /></g>
+    <g transform={`translate(${mid})`}>{[0, 1, 2, 3, 4].map(k => <circle key={k} cx={Math.cos(k * 1.257) * 6.5} cy={Math.sin(k * 1.257) * 6.5} r={5} fill="#E2536B" />)}<circle r={3.8} fill="#FFF3B0" /></g>
+    {tongs && [-8, 8].map(k => <React.Fragment key={k}>{line(blade(k), 12, INK)}{line(blade(k), 6, '#D5DBE0')}</React.Fragment>)}
     <g transform={`translate(${wrist}) rotate(${point})`}><Hand flip={flip} /></g>
   </g>;
 }

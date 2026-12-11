@@ -4,17 +4,12 @@ import React from 'react';
 import {Sky, Camera} from '../v58-phase7/stick/StickScene';
 import {Rod, Heap, Puffs} from '../v58-bananacue/kit.tsx';
 import type {V} from '../v58-bananacue/kit.tsx';
+import {STALL, WRAP, HER, WRAPPING, rig} from './arm.ts';
 import {Shine} from '../v58-bananacue/banana.tsx';
 import {TuronPlate, BananaLeaf} from './turon.tsx';
-import {Nena, Arm, onNena, onScreen} from './nena.tsx';
-import type {Cam} from './nena.tsx';
+import {Nena, Arm} from './nena.tsx';
 import {Tindahan} from './store.tsx';
 import {Table, TuronPile, BananaCueTray, Maruya, Puto, LeafPlate} from './food.tsx';
-
-const STALL: Cam = {pos: [0, 2.45, 4.15], look: [0, 1.5, 0]};
-const WRAP: Cam = {pos: [0, 2.95, 3.45], look: [0, 1.38, .15]};
-const HER: V = [-.12, .42, -.36];
-const WRAPPING: V = [0, .42, -.36];
 
 const Day = ({t}: {t: number}) => <>
   <Sky color="#BFE3F2" />
@@ -31,24 +26,16 @@ export function StallScene({t}: {t: number}) {
     <Nena at={HER} t={t} />
     <Table />
     <BananaCueTray at={[-.37, .95, .5]} />
-    <TuronPile at={[.34, .96, .36]} />
+    <TuronPile at={[.34, .96, .22]} />
     <Maruya at={[.2, .95, .87]} />
     <Puto at={[.68, .95, .8]} />
     <LeafPlate at={[-.82, .955, .2]} r={.16} />
     <Rod at={[-.82, 1.04, .2]} r={.1} top={.12} h={.12} color="#E8E2D6" />
     <Heap at={[-.82, 1.1, .2]} r={.095} color="#A9601A" grain="#D99A3E" />
-    <Puffs t={t} at={[.34, 1.25, .36]} n={8} spread={.3} rise={.5} size={.18} strength={.14} />
+    <Puffs t={t} at={[.34, 1.25, .22]} n={8} spread={.3} rise={.5} size={.18} strength={.14} />
   </>;
 }
-export function StallArms({t}: {t: number}) {
-  const s = (p: V) => onScreen(STALL, p), up = Math.sin(t * 2.2) * 7;
-  const left = s(onNena(HER, 160, 250)), right = s(onNena(HER, 240, 250)), turon = s([.32, 1.28, .38]);
-  const rest = s([-.42, 1.2, .2]), work: [number, number] = [turon[0] - 22, turon[1] - 66 + up];
-  return <>
-    <Arm shoulder={left} elbow={[left[0] - 54, left[1] + 70]} wrist={rest} flip={1} point={-24} />
-    <Arm shoulder={right} elbow={[right[0] + 72, right[1] + 56]} wrist={work} flip={-1} point={16} tongs={[turon[0] + 6, turon[1] + up]} />
-  </>;
-}
+export const StallArms = ({t}: {t: number}) => <>{rig('stall', t).map((arm, i) => <Arm key={i} {...arm} />)}</>;
 
 /** A banana slice cut lengthwise, with the line of tiny seeds down the middle. */
 function Slice({at, turn}: {at: V; turn: number}) {
@@ -61,19 +48,19 @@ function Slice({at, turn}: {at: V; turn: number}) {
 
 /** Rolling: saba and langka inside, the near edge of the wrapper already folded over them. */
 export function WrapScene({t}: {t: number}) {
-  const move = Math.sin(t * 2.6) * .025;
+  const move = Math.sin(t * 2.6) * .02;
   return <>
     <Camera pos={WRAP.pos} look={WRAP.look} fov={38} />
     <Day t={t} />
     <Nena at={WRAPPING} t={t} />
     <Table />
-    <BananaLeaf at={[0, .955, .52]} width={1.12} depth={.78} />
-    <mesh position={[0, .975, .48]} rotation={[0, Math.PI / 4, 0]} receiveShadow castShadow><boxGeometry args={[.46, .012, .46]} /><meshStandardMaterial color="#F1DDAC" roughness={.9} /></mesh>
-    <Slice at={[-.02, 1.005, .44]} turn={.04} />
-    <Slice at={[.03, 1.018, .49]} turn={-.07} />
-    {[0, 1, 2, 3, 4].map(i => <mesh key={i} position={[-.18 + i * .09, 1.047, .44 + (i % 2) * .045]} rotation={[0, .4 - i * .2, 0]} scale={[.085, .016, .022]} castShadow><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial color="#FFC400" roughness={.4} /></mesh>)}
+    <BananaLeaf at={[0, .955, .2]} width={1.12} depth={.8} />
+    <mesh position={[0, .975, .08]} rotation={[0, Math.PI / 4, 0]} receiveShadow castShadow><boxGeometry args={[.46, .012, .46]} /><meshStandardMaterial color="#F1DDAC" roughness={.9} /></mesh>
+    <Slice at={[-.02, 1.005, .04]} turn={.04} />
+    <Slice at={[.03, 1.018, .09]} turn={-.07} />
+    {[0, 1, 2, 3, 4].map(i => <mesh key={i} position={[-.18 + i * .09, 1.047, .04 + (i % 2) * .045]} rotation={[0, .4 - i * .2, 0]} scale={[.085, .016, .022]} castShadow><sphereGeometry args={[1, 14, 10]} /><meshStandardMaterial color="#FFC400" roughness={.4} /></mesh>)}
     {/* the folded part, being rolled away from the viewer */}
-    <mesh position={[0, 1.025, .58 + move]} rotation={[0, 0, Math.PI / 2]} castShadow><capsuleGeometry args={[.062, .46, 10, 24]} /><meshStandardMaterial color="#EBD39C" roughness={.8} /></mesh>
+    <mesh position={[0, 1.025, .18 + move]} rotation={[0, 0, Math.PI / 2]} castShadow><capsuleGeometry args={[.062, .46, 10, 24]} /><meshStandardMaterial color="#EBD39C" roughness={.8} /></mesh>
     {/* brown sugar and langka at her side, finished ones at the other, all on leaves */}
     <LeafPlate at={[-.72, .955, .34]} r={.2} />
     <Rod at={[-.72, 1.03, .34]} r={.13} top={.17} h={.1} color="#E8E2D6" />
@@ -84,15 +71,7 @@ export function WrapScene({t}: {t: number}) {
     {[0, 1, 2, 3].map(i => <mesh key={i} position={[.7, 1.035, .36 + i * .1]} rotation={[0, .1, Math.PI / 2]} castShadow><capsuleGeometry args={[.036, .24, 8, 16]} /><meshStandardMaterial color="#EBD39C" roughness={.75} /></mesh>)}
   </>;
 }
-export function WrapArms({t}: {t: number}) {
-  const s = (p: V) => onScreen(WRAP, p), move = Math.sin(t * 2.6) * .025;
-  const left = s(onNena(WRAPPING, 160, 250)), right = s(onNena(WRAPPING, 240, 250));
-  const l = s([-.23, 1.09, .55 + move]), r = s([.23, 1.09, .55 + move]);
-  return <>
-    <Arm shoulder={left} elbow={[l[0] - 58, (left[1] + l[1]) / 2 + 8]} wrist={[l[0] - 14, l[1] - 36]} flip={1} point={-20} />
-    <Arm shoulder={right} elbow={[r[0] + 58, (right[1] + r[1]) / 2 + 8]} wrist={[r[0] + 14, r[1] - 36]} flip={-1} point={20} />
-  </>;
-}
+export const WrapArms = ({t}: {t: number}) => <>{rig('wrap', t).map((arm, i) => <Arm key={i} {...arm} />)}</>;
 
 /** The finished turon, close up, like the photo. */
 export function PlateScene({t}: {t: number}) {
