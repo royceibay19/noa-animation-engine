@@ -35,7 +35,7 @@ const Counter = ({t, children}: {t: number; children: React.ReactNode}) => <>
 </>;
 
 /** The snake of the rumour: a green cartoon snake that rises from behind the counter and sticks out its tongue. */
-function Snake({t, at}: {t: number; at: V}) {
+export function Snake({t, at}: {t: number; at: V}) {
   const n = 24;
   const spot = (i: number): V => {const u = i / (n - 1); return [Math.sin(u * 7 + t * 3) * .13 * (1 - u * .4), u * .78, Math.cos(u * 4) * .03];};
   const head = spot(n - 1), flick = Math.max(0, Math.sin(t * 7));
@@ -197,14 +197,14 @@ export function DipShot(p: P) {
 }
 
 // ---------------------------------------------------------------- where it came from
-const Lantern = ({t, side}: {t: number; side: number}) => <group rotation={[0, 0, Math.sin(t * 2 + side) * .07]}>
+export const Lantern = ({t, side}: {t: number; side: number}) => <group rotation={[0, 0, Math.sin(t * 2 + side) * .07]}>
   <Rod at={[0, .22, 0]} r={.008} h={.16} color="#5a3510" />
   <mesh scale={[1, .82, 1]}><sphereGeometry args={[.15, 28, 20]} /><meshStandardMaterial color="#D7261E" emissive="#7a100a" roughness={.5} /></mesh>
   {[.125, -.125].map(y => <Rod key={y} at={[0, y, 0]} r={.07} h={.035} color="#E9B82C" />)}
   {[0, 1, 2].map(i => <Rod key={i} at={[-.025 + i * .025, -.2, 0]} r={.006} h={.12} color="#E9B82C" />)}
 </group>;
 /** Chinese fish ball soup: white balls in clear broth. */
-const Soup = () => <group>
+export const Soup = () => <group>
   <LeafPlate at={[0, 0, 0]} r={.27} />
   <Rod at={[0, .09, 0]} r={.15} top={.23} h={.13} color="#2E5E9E" sides={40} />
   <mesh position={[0, .157, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[.215, 40]} /><meshStandardMaterial color="#E8C877" roughness={.15} /></mesh>
