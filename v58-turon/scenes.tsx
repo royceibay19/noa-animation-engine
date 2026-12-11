@@ -11,7 +11,7 @@ import {Nena, Arm} from './nena.tsx';
 import {Tindahan} from './store.tsx';
 import {Table, TuronPile, BananaCueTray, Maruya, Puto, LeafPlate} from './food.tsx';
 
-const Day = ({t}: {t: number}) => <>
+export const Day = ({t}: {t: number}) => <>
   <Sky color="#BFE3F2" />
   <hemisphereLight args={['#fff8ea', '#c29a70', 1.75]} />
   <directionalLight position={[-2.2, 4.2, 3]} intensity={1.7} color="#ffe6bd" castShadow />
@@ -38,7 +38,7 @@ export function StallScene({t}: {t: number}) {
 export const StallArms = ({t}: {t: number}) => <>{rig('stall', t).map((arm, i) => <Arm key={i} {...arm} />)}</>;
 
 /** A banana slice cut lengthwise, with the line of tiny seeds down the middle. */
-function Slice({at, turn}: {at: V; turn: number}) {
+export function Slice({at, turn}: {at: V; turn: number}) {
   return <group position={at} rotation={[0, turn, 0]}>
     <mesh scale={[.24, .024, .075]} castShadow><sphereGeometry args={[1, 32, 18]} /><meshStandardMaterial color="#F7DC7E" roughness={.5} /></mesh>
     <mesh position={[0, .022, 0]} scale={[.17, .005, .022]}><sphereGeometry args={[1, 24, 12]} /><meshStandardMaterial color="#E4AE35" /></mesh>
