@@ -17,13 +17,18 @@ const GREY = ['M114 92 Q128 74 148 72', 'M92 152 Q96 132 114 124', 'M94 188 Q104
     `<path d="${d}" transform="translate(${dx},${dy}) " fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`).join('')).join('');
 const AGE = '<path d="M150 178 Q144 188 150 197 M250 178 Q256 188 250 197 M178 106 Q200 101 222 106" fill="none" stroke="#7A4526" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>';
 
+/** Her drawing with the grey hair, the flowers on her blouse and the lines of age. */
+export function nenaSvg(pose: ReturnType<typeof poseFor>) {
+  const grow = PEOPLE.nena.head, head = `translate(200,215) scale(${grow}) translate(-200,-215)`;
+  return noaSvg({design: NOA_DESIGN, who: 'nena', shirt: BLOUSE, view: 'front', face: 'happy', pose})
+    .replaceAll('#2B1A12', '#4B4644')
+    .replace(/<\/svg>$/, `<g transform="translate(${pose.xf.dx},${pose.xf.dy})">${BLOOMS.map(([x, y, c]) => flower(x, y, 8, c)).join('')}<g transform="${head}">${GREY}${AGE}</g></g></svg>`);
+}
+
 export function Nena({at, t}: {at: V; t: number}) {
   const pose = poseFor('idle', 'front', 1, t);
   const tucked = {root: {x: 200, y: 300}, ctrl: {x: 200, y: 300}, joint: {x: 200, y: 300}, end: {x: 200, y: 300}};   // hidden behind her body
-  const grow = PEOPLE.nena.head, head = `translate(200,215) scale(${grow}) translate(-200,-215)`;
-  const svg = noaSvg({design: NOA_DESIGN, who: 'nena', shirt: BLOUSE, view: 'front', face: 'happy', pose: {...pose, arms: {L: tucked, R: tucked}, handFront: {L: false, R: false}}})
-    .replaceAll('#2B1A12', '#4B4644')
-    .replace(/<\/svg>$/, `<g transform="translate(${pose.xf.dx},${pose.xf.dy})">${BLOOMS.map(([x, y, c]) => flower(x, y, 8, c)).join('')}<g transform="${head}">${GREY}${AGE}</g></g></svg>`);
+  const svg = nenaSvg({...pose, arms: {L: tucked, R: tucked}, handFront: {L: false, R: false}});
   return <group position={at} scale={SIZE}><NoaPanel svg={svg} /></group>;
 }
 
