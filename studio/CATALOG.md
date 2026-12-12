@@ -51,3 +51,12 @@ Banner art: `amount(text, colour)` from `lib/art.ts` (yellow words), `sign(text,
 ## Look rules
 
 Food on a banana leaf. Hands connect to arms. Aling Nena has grey hair. No real bank brands or real people on screen. A new picture about every 2 seconds. Keep actors within x ±0.9 at z = 0.
+
+## Road and barangay (video: kanto)
+- Road: `parts/props/road.tsx` Roads (round, wet), TrafficLight, Sign, RoadCar. Cars: `parts/props/cars.tsx` RoadCar (seated driver), Cockpit (from the driver's seat, use `Path fov={62}`).
+- Barangay: `parts/props/brgy.tsx` House (shop = sari-sari store), Tricycle, Jeepney, Banderitas, Wire, Post, Cone.
+- Sky and weather: `parts/props/sky.tsx` Sky (clear, morning, night), Birds, Motes, Rain.
+- Light: `parts/looks.tsx` Gold, Night, Lamp. Grades `gold`, `moon`.
+- Camera: `Path` (one unbroken curve). Guard: `wear={['vest']}`.
+- Test without a recording: `engine/estimate.mjs <script.txt> <speech.json>` (pictures only, never publish).
+- Story shape: surprising claim, failed fixes, wild fix, anger, proof, reason, lesson.

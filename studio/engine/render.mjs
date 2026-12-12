@@ -14,8 +14,8 @@ export async function openRenderer(videoDir, inputProps, entry = 'index.tsx') {
   const compose = () => api.selectComposition({serveUrl, id: 'Video', inputProps, browserExecutable: CHROME});
   const common = {serveUrl, inputProps, browserExecutable: CHROME, timeoutInMilliseconds: 120000, chromiumOptions: {gl: 'angle'}};
   return {
-    async video(outputLocation, {scale = 1, concurrency = 2, onProgress} = {}) {
-      await api.renderMedia({...common, composition: await compose(), codec: 'h264', scale, concurrency, outputLocation, onProgress});
+    async video(outputLocation, {scale = 1, concurrency = 2, onProgress, frameRange = null} = {}) {
+      await api.renderMedia({...common, composition: await compose(), codec: 'h264', frameRange, scale, concurrency, outputLocation, onProgress});
     },
     async still(seconds, output, {scale = 1} = {}) {
       const composition = await compose();

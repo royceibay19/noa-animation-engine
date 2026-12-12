@@ -6,9 +6,9 @@ import {Cy, Orb} from './props/base.tsx';
 import type {V} from './base3d.tsx';
 
 /** A low warm sun. The sky and ground light are cool, so shadows turn purple-blue. */
-export const Gold = () => <Light back="#F6CFA4" fill={['#B7C6FF', '#5A3F8C', 1.05]} sun={['#FFBE6A', 3.5, [-9, 5.2, 4]]} rim={['#FFD09A', 1.3]} haze={[17, 52]} reach={16} />;
+export const Gold = () => <Light back="#F1D2B2" fill={['#A6BCFF', '#43307A', .76]} sun={['#FFBC6C', 3.5, [-8, 6, 6]]} rim={['#FFB870', 1.7]} haze={[19, 46]} shine={.55} reach={16} />;
 /** Deep blue night. Put `Lamp`s where the warm light should be. */
-export const Night = () => <Light back="#141C46" fill={['#6478C8', '#22163A', .85]} sun={['#8FA6FF', .7, [-6, 9, 3]]} rim={['#6F8CFF', 1]} haze={[18, 55]} reach={16} />;
+export const Night = () => <Light back="#171A48" fill={['#5A70C8', '#1C1236', .75]} sun={['#8FA6FF', .9, [-6, 9, 3]]} rim={['#7A8CFF', 1.6]} haze={[16, 48]} shine={.6} reach={16} />;
 /** A street lamp that really lights what is under it. About 3.4 tall. */
 export function Lamp({at}: {at: V}) {
   return <group position={at}>
