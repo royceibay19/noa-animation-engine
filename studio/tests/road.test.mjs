@@ -48,3 +48,12 @@ test('the road story finds every one of its phrases in its script', async () => 
   assert.equal(tl.scenes.length, 9);
   for (const s of tl.scenes) assert.ok(s.to > s.from, s.id);
 });
+test('a camera shake is still before the hit and dies away after it', async () => {
+  const {shakeAt} = await import('../lib/path.ts');
+  assert.deepEqual(shakeAt(1, 0), [0, 0]);
+  assert.deepEqual(shakeAt(1, 2), [0, 0]);
+  const size = t => Math.max(...[0, .01, .02, .03, .04].map(o => Math.hypot(...shakeAt(t + o, 2))));
+  assert.ok(size(2.05) > .03);
+  assert.ok(size(2.4) < size(2.05));
+  assert.deepEqual(shakeAt(3, 2), [0, 0]);
+});

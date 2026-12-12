@@ -16,3 +16,10 @@ function curve(t: number, stops: PathStop[], which: 1 | 2): P3 {
     + (-2 * u3 + 3 * u2) * b[which][j] + (u3 - u2) * h * speed(i + 1, j)) as P3;
 }
 export const smoothAt = (t: number, stops: PathStop[]) => ({pos: curve(t, stops, 1), look: curve(t, stops, 2)});
+/** How far the picture is knocked off at `t` by a hit at `hit` seconds (0 = no hit). Gone after half a second. */
+export function shakeAt(t: number, hit: number): [number, number] {
+  const u = t - hit;
+  if (!hit || u < 0 || u > .5) return [0, 0];
+  const size = .09 * (1 - u / .5) ** 2;
+  return [Math.sin(u * 83) * size, Math.cos(u * 67) * size];
+}

@@ -9,10 +9,11 @@ export const ease = (u: number) => {const v = clamp(u); return v * v * (3 - 2 * 
 /** 0 before `from`, 1 after `from + length`, smooth in between. */
 export const ramp = (t: number, from: number, length = .4) => ease((t - from) / length);
 export const mix = (a: number, b: number, k: number) => a + (b - a) * k;
-export function Camera({pos, look, fov}: {pos: [number, number, number]; look: [number, number, number]; fov: number}) {
+export function Camera({pos, look, fov, before}: {pos: [number, number, number]; look: [number, number, number]; fov: number; before?: {pos: [number, number, number]; look: [number, number, number]}}) {
   const {camera} = useThree(); const c = camera as PerspectiveCamera;
   c.position.set(...pos); if (c.fov !== fov) {c.fov = fov; c.updateProjectionMatrix();}
-  c.lookAt(...look); c.updateMatrixWorld(); return null;
+  c.lookAt(...look); c.updateMatrixWorld();
+  c.userData.focus = Math.hypot(look[0] - pos[0], look[1] - pos[1], look[2] - pos[2]); c.userData.before = before; return null;
 }
 function softDot() {
   const c = document.createElement('canvas'); c.width = c.height = 64;

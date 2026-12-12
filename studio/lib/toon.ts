@@ -12,6 +12,8 @@ export type Wear = 'shades' | 'vest' | 'chain' | 'mustache' | 'headphones';
 export type Light = {lit: string; shade: string};
 export const DAY: Light = {lit: '#FFFCF4', shade: '#E2D9CF'};
 export const NIGHT: Light = {lit: '#FFEBCB', shade: '#ACAEC9'};
+/** Late sun: warm on one side, violet on the other. */
+export const GOLDEN: Light = {lit: '#FFEFD6', shade: '#C9A6B8'};
 
 const INK = '#33190F';
 const line = (d: string, w = 9, color = INK) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;

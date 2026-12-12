@@ -1,5 +1,5 @@
 // The building blocks of every prop: rounded shapes with an ink outline, painted labels, and reflections.
-import React, {useMemo} from 'react';
+import React, {useContext, useMemo} from 'react';
 import {useThree} from '@react-three/fiber';
 import {BackSide, CanvasTexture, PMREMGenerator, SRGBColorSpace, RepeatWrapping, DoubleSide} from 'three';
 import type {Texture} from 'three';
@@ -9,6 +9,8 @@ import type {V} from '../base3d.tsx';
 
 export type {V};
 export const INK = '#1B1018';
+/** Ink outlines round props. A realistic scene sets this to false. */
+export const Lines = React.createContext(true);
 export type Skin = {color: string; rough?: number; metal?: number; glow?: string; map?: Texture | null; flat?: boolean};
 export const Mat = ({color, rough = .62, metal = 0, glow = '#000000', map = null, flat = false}: Skin) =>
   <meshStandardMaterial color={color} roughness={rough} metalness={metal} emissive={glow} map={map} flatShading={flat} />;
@@ -22,23 +24,25 @@ const rounded = (w: number, h: number, d: number, r: number) => {
 };
 /** A box with soft corners. `line` is how thick its ink outline is (0 = none). */
 export function RB({at, size, r = .02, turn, line = .007, ...skin}: Skin & {at: V; size: V; r?: number; turn?: V; line?: number}) {
-  const [w, h, d] = size;
+  const [w, h, d] = size, ink = useContext(Lines);
   return <group position={at} rotation={turn}>
     <mesh geometry={rounded(w, h, d, r)} castShadow receiveShadow><Mat {...skin} /></mesh>
-    {line > 0 && <mesh geometry={rounded(w + line * 2, h + line * 2, d + line * 2, r + line)}><meshBasicMaterial color={INK} side={BackSide} /></mesh>}
+    {ink && line > 0 && <mesh geometry={rounded(w + line * 2, h + line * 2, d + line * 2, r + line)}><meshBasicMaterial color={INK} side={BackSide} /></mesh>}
   </group>;
 }
 /** A cylinder or cone, with the same outline. */
 export function Cy({at, r, h, top, turn, sides = 32, line = .006, ...skin}: Skin & {at: V; r: number; h: number; top?: number; turn?: V; sides?: number; line?: number}) {
+  const ink = useContext(Lines);
   return <group position={at} rotation={turn}>
     <mesh castShadow receiveShadow><cylinderGeometry args={[top ?? r, r, h, sides]} /><Mat {...skin} /></mesh>
-    {line > 0 && <mesh><cylinderGeometry args={[(top ?? r) + line, r + line, h + line * 2, sides]} /><meshBasicMaterial color={INK} side={BackSide} /></mesh>}
+    {ink && line > 0 && <mesh><cylinderGeometry args={[(top ?? r) + line, r + line, h + line * 2, sides]} /><meshBasicMaterial color={INK} side={BackSide} /></mesh>}
   </group>;
 }
 export function Orb({at, r, scale = [1, 1, 1], line = .006, ...skin}: Skin & {at: V; r: number; scale?: V; line?: number}) {
+  const ink = useContext(Lines);
   return <group position={at} scale={scale}>
     <mesh castShadow receiveShadow><sphereGeometry args={[r, 28, 20]} /><Mat {...skin} /></mesh>
-    {line > 0 && <mesh><sphereGeometry args={[r + line, 28, 20]} /><meshBasicMaterial color={INK} side={BackSide} /></mesh>}
+    {ink && line > 0 && <mesh><sphereGeometry args={[r + line, 28, 20]} /><meshBasicMaterial color={INK} side={BackSide} /></mesh>}
   </group>;
 }
 export function Ring({at, r, thick, turn, arc = Math.PI * 2, ...skin}: Skin & {at: V; r: number; thick: number; turn?: V; arc?: number}) {

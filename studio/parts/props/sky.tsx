@@ -1,6 +1,7 @@
 // Sky and weather: a painted sky all round, drifting clouds, stars and moon, birds, dust in the sun, rain.
-import React from 'react';
-import {BackSide, DoubleSide} from 'three';
+import React, {useLayoutEffect} from 'react';
+import {useThree} from '@react-three/fiber';
+import {BackSide, DoubleSide, PMREMGenerator, EquirectangularReflectionMapping} from 'three';
 import {paint} from './base.tsx';
 import {Glow} from '../cards.tsx';
 import {dice} from '../../lib/noise.ts';
@@ -31,6 +32,9 @@ export function Sky({weather, t}: {weather: Weather; t: number}) {
       for (let k = 0; k < 9; k++) puff(cx + (k - 4) * size * .3 + r() * 18, cy - r() * size * .22, size * (.3 + r() * .3), size * (.18 + r() * .16), s.cloud, .8);
     }
   });
+  const {gl, scene} = useThree();
+  const mirror = React.useMemo(() => {const copy = map.clone(); copy.mapping = EquirectangularReflectionMapping; copy.needsUpdate = true; return new PMREMGenerator(gl).fromEquirectangular(copy).texture;}, [gl, map]);
+  useLayoutEffect(() => {scene.environment = mirror; scene.environmentIntensity = .55;});
   return <>
     <mesh rotation={[0, t * .004, 0]} renderOrder={-10}><sphereGeometry args={[48, 48, 32]} /><meshBasicMaterial map={map} side={BackSide} fog={false} toneMapped={false} depthWrite={false} /></mesh>
     {weather === 'night' && <group position={[-9, 13, -38]}>

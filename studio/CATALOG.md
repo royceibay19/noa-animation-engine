@@ -60,3 +60,9 @@ Food on a banana leaf. Hands connect to arms. Aling Nena has grey hair. No real 
 - Camera: `Path` (one unbroken curve). Guard: `wear={['vest']}`.
 - Test without a recording: `engine/estimate.mjs <script.txt> <speech.json>` (pictures only, never publish).
 - Story shape: surprising claim, failed fixes, wild fix, anger, proof, reason, lesson.
+
+### Camera look and movement (opt-in)
+- `<Film bloom threshold dof motion />` (parts/film.tsx): blurry distance, motion blur on fast camera moves, glow on bright things.
+- `<Path t stops shake={seconds} />`: smooth camera flight, with a jolt at `shake`.
+- `<Lines.Provider value={false}>` (parts/props/base.tsx): no ink outlines on props (more realistic).
+- parts/props/life.tsx: `LeafTree`, `FallingLeaves`, `Traffic`, `Walkers`, `Dust`, `Skid`, `Shock` (the "!" over a head).

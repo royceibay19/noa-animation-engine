@@ -15,6 +15,7 @@ export const ARMS = {
   hammerUp: [[100, 374], [128, 418], [340, 268], [326, 158]],
   hammerDown: [[100, 374], [128, 418], [284, 396], [150, 396]],
   lap: [[110, 384], [166, 424], [290, 384], [234, 424]],
+  drive: [[88, 366], [136, 300], [312, 366], [264, 300]],
 } satisfies Record<string, Arm4>;
 export type ArmsName = keyof typeof ARMS;
 

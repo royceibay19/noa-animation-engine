@@ -1,15 +1,22 @@
 // A glossy car with real glass and a driver at the wheel, and the same car seen from the driver's seat.
 import React, {useMemo} from 'react';
-import {Shape, ExtrudeGeometry, BackSide} from 'three';
+import {Shape, ExtrudeGeometry} from 'three';
 import {Card, Glow} from '../cards.tsx';
-import {RB, Cy, Orb, Ring, Art, words, INK} from './base.tsx';
+import {RB, Cy, Orb, Ring, Art, words, paint} from './base.tsx';
 import type {V} from './base.tsx';
 import {toonShapes} from '../../lib/toon.ts';
 import type {ToonProps} from '../../lib/toon.ts';
 
 /** Head, body and hands only: the legs are under the dashboard. */
-const seated = (p: ToonProps) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 400 600"><defs><clipPath id="up"><rect x="0" y="0" width="400" height="446"/></clipPath></defs><g clip-path="url(#up)">${toonShapes({arms: 'lap', ...p})}</g></svg>`;
+const wheelInHands = `<path d="M118 318 Q200 262 282 318" fill="none" stroke="#1B1A20" stroke-width="17" stroke-linecap="round"/><path d="M118 318 Q200 262 282 318" fill="none" stroke="#4A4854" stroke-width="5" stroke-linecap="round"/>`;
+const seated = (p: ToonProps) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 400 600"><defs><clipPath id="up"><rect x="0" y="0" width="400" height="446"/></clipPath></defs><g clip-path="url(#up)">${toonShapes({arms: 'drive', ...p})}</g>${wheelInHands}</svg>`;
 const extrude = (s: Shape, depth: number, bevel: number) => {const g = new ExtrudeGeometry(s, {depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 4, curveSegments: 20}); g.translate(0, 0, -depth / 2); return g;};
+/** A soft dark patch, for the shade right under a car. */
+const blob = () => paint('blob', 256, 128, (x, w, h) => {
+  x.save(); x.translate(w / 2, h / 2); x.scale(w / 2, h / 2);
+  const g = x.createRadialGradient(0, 0, .2, 0, 0, 1); g.addColorStop(0, 'rgba(10,6,16,.95)'); g.addColorStop(.7, 'rgba(10,6,16,.5)'); g.addColorStop(1, 'rgba(10,6,16,0)');
+  x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore();
+});
 function shapes() {
   const body = new Shape();                         // side view of the lower body, with wheel arches
   body.moveTo(-1.45, .42); body.lineTo(-1.3, .34); body.absarc(-.9, .34, .4, Math.PI, 0, true); body.lineTo(.5, .34); body.absarc(.9, .34, .4, Math.PI, 0, true);
@@ -36,18 +43,17 @@ export function RoadCar({at, color = '#C8262E', heading = 0, gone = 0, driver, b
   const paintwork = <meshStandardMaterial color={color} roughness={.14} metalness={.45} envMapIntensity={1.6} />;
   return <group position={at} rotation={[0, heading, 0]}>
     <mesh geometry={g.body} castShadow receiveShadow>{paintwork}</mesh>
-    <mesh geometry={g.body} scale={[1.008, 1.012, 1.014]} position={[0, -.008, 0]}><meshBasicMaterial color={INK} side={BackSide} /></mesh>
+    <mesh position={[0, .016, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[3.7, 2.1]} /><meshBasicMaterial map={blob()} transparent opacity={.75} depthWrite={false} /></mesh>
     <RB at={[0, .4, 0]} size={[2.5, .12, 1.45]} color="#1C1D24" line={0} />
     <RB at={[-.15, .99, 0]} size={[1.75, .03, 1.12]} color="#23242C" line={0} />
     <group position={[-.16, 0, 0]}>{driver && <group position={[0, 1.04, 0]} rotation={[0, -heading, 0]}><Card svg={seated(driver)} at={[0, 0, 0]} s={1.72} /></group>}</group>
-    <Ring at={[.52, .98, 0]} r={.15} thick={.024} turn={[0, Math.PI / 2 - .25, 0]} color="#1A1A20" />
     <mesh geometry={g.glass} renderOrder={3}><meshStandardMaterial color="#9CD0F4" roughness={.04} metalness={.6} transparent opacity={.17} depthWrite={false} envMapIntensity={2.4} /></mesh>
     <mesh geometry={g.roof} castShadow>{paintwork}</mesh>
     {[-.66, .66].map(z => <group key={z}>
       <RB at={[.56, 1.36, z]} size={[.08, .96, .06]} turn={[0, 0, .6]} color={color} rough={.15} metal={.45} />
       <RB at={[-.86, 1.38, z]} size={[.14, .84, .06]} turn={[0, 0, -.42]} color={color} rough={.15} metal={.45} />
       <RB at={[.66, 1.06, z * 1.14]} size={[.13, .12, .14]} r={.05} color={color} rough={.15} metal={.45} />
-      <RB at={[-.1, .72, z * 1.075]} size={[1.9, .022, .012]} color="#FFFFFF66" line={0} />
+      <RB at={[-.1, .66, z * 1.075]} size={[1.0, .05, .02]} r={.01} color="#2A2C34" metal={.7} rough={.25} line={0} />
       <RB at={[-.34, .84, z * 1.08]} size={[.17, .035, .02]} color="#D8DCE4" metal={.9} rough={.2} line={0} />
       <RB at={[-.06, .7, z * 1.075]} size={[.012, .5, .012]} color="#00000088" line={0} />
     </group>)}
