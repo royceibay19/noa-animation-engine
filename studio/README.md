@@ -10,4 +10,6 @@ node --no-warnings --experimental-strip-types studio\make.mjs turon "C:\path\to\
 
 The finished video is in a new folder under `out\`, with a smaller `-small` copy.
 
+Setting up on another PC: see `SETUP.md`.
+
 For Claude: read `CATALOG.md` first. Tests: `node --no-warnings --experimental-strip-types --test studio/tests/*.test.mjs`.
