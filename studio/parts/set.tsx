@@ -31,7 +31,7 @@ export function Person({at, size = 1, t, hop = 0, tilt = 0, keys, walk, sit, sha
 
 export type Lighting = {back: string; fill: [string, string, number]; sun: [string, number, V]; rim?: [string, number]; haze?: [number, number]};
 /** Background colour, soft light from all around, one hard light that casts shadows, and a light from behind. */
-export function Light({back, fill, sun, rim = ['#cfe0ff', .8], haze = [9, 30], shine = .3}: Lighting & {shine?: number}) {
+export function Light({back, fill, sun, rim = ['#cfe0ff', .8], haze = [9, 30], shine = .3, reach = 6}: Lighting & {shine?: number; reach?: number}) {
   const {scene} = useThree();
   scene.background = new Color(back);
   return <>
@@ -39,7 +39,7 @@ export function Light({back, fill, sun, rim = ['#cfe0ff', .8], haze = [9, 30], s
     <fog attach="fog" args={[back, ...haze]} />
     <hemisphereLight args={fill} />
     <directionalLight color={sun[0]} intensity={sun[1]} position={sun[2]} castShadow shadow-mapSize={[2048, 2048]}
-      shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-camera-far={40} shadow-bias={-.0004} shadow-normalBias={.02} />
+      shadow-camera-left={-reach} shadow-camera-right={reach} shadow-camera-top={reach} shadow-camera-bottom={-reach} shadow-camera-far={40} shadow-bias={-.0004} shadow-normalBias={.02} />
     <directionalLight color={rim[0]} intensity={rim[1]} position={[3.5, 3, -6]} />
   </>;
 }

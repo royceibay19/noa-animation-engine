@@ -7,7 +7,7 @@ export type {Face};
 export type Arms = ArmsName;
 export type Who = 'noa' | 'hacker' | 'empleyado' | 'guwardiya' | 'dealer' | 'amo' | 'nena' | 'bata';
 /** Extra things a character can have on. */
-export type Wear = 'shades' | 'chain' | 'mustache' | 'headphones';
+export type Wear = 'shades' | 'vest' | 'chain' | 'mustache' | 'headphones';
 /** Skin colour on the lit side and the shaded side, so the character belongs to the scene he stands in. */
 export type Light = {lit: string; shade: string};
 export const DAY: Light = {lit: '#FFFCF4', shade: '#E2D9CF'};
@@ -135,6 +135,8 @@ const ON_FACE: Partial<Record<Wear, string>> = {
     + [92, 308].map(x => oval(x, 190, 25, 36, '#E8463A', 8) + oval(x, 190, 10, 18, '#23232B')).join(''),
 };
 const ON_BODY: Partial<Record<Wear, string>> = {
+  vest: shape('M136 318 Q150 284 180 274 L188 444 Q148 446 135 418 Z', '#C9EE2E', 7) + shape('M264 318 Q250 284 220 274 L212 444 Q252 446 265 418 Z', '#C9EE2E', 7)
+    + line('M138 368 L186 372 M214 372 L262 368 M137 404 L187 410 M213 410 L263 404', 11, '#F4F6FA'),
   chain: line('M164 282 Q168 356 200 364 Q232 356 236 282', 15) + line('M164 282 Q168 356 200 364 Q232 356 236 282', 8, '#FFD23E') + oval(200, 382, 25, 25, '#FFD23E', 7)
     + `<text x="200" y="396" text-anchor="middle" font-family="Arial Black, Arial" font-size="36" fill="${INK}">$</text>` + sparkle(232, 356, 17),
 };

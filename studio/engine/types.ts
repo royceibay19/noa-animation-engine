@@ -3,7 +3,7 @@ export type SceneDef = {
   id: string;
   /** the first words of this scene, as they stand in the script */
   opens: string;
-  grade: 'sunny' | 'day' | 'evening' | 'night';
+  grade: 'gold' | 'sunny' | 'day' | 'evening' | 'night';
   mood: 'happy' | 'hopeful' | 'worried';
   /** no dissolve into this scene */
   hard?: boolean;

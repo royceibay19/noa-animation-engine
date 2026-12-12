@@ -2,7 +2,9 @@
 import React from 'react';
 import {Card, flyAt, Fly as Glide} from './cards.tsx';
 import type {Stop} from './cards.tsx';
-import {onScreen} from '../lib/frame.ts';
+import {onScreen, FOV} from '../lib/frame.ts';
+import {smoothAt} from '../lib/path.ts';
+import {Camera} from './base3d.tsx';
 import type {V} from './base3d.tsx';
 import {pose, handWorld} from '../lib/rig.ts';
 import type {Key, How} from '../lib/rig.ts';
@@ -34,6 +36,8 @@ export const expand = (stops: Stop[]): Stop[] => stops.reduce<Stop[]>((out, s) =
   out.push([s[0], s[1], s[2]]);
   return out;
 }, []);
+/** One curve through the stops, never halting at one (see lib/path.ts). */
+export const Path = ({t, stops}: {t: number; stops: Stop[]}) => <Camera {...smoothAt(t, stops)} fov={FOV} />;
 export const Fly = ({t, stops}: {t: number; stops: Stop[]}) => <Glide t={t} stops={expand(stops)} />;
 /** Big words held in front of the camera, so no camera move can cut them off. `y` is -1 (bottom) to 1 (top). */
 export const Banner = ({t, at, until, stops, svg, y = .62, share = .8}: {t: number; at: number; until?: number; stops: Stop[]; svg: string; y?: number; share?: number}) => {

@@ -1,0 +1,797 @@
+{
+ "ready": true,
+ "estimated": true,
+ "duration": 65.81,
+ "words": [
+  {
+   "text": "May",
+   "start": 0.1,
+   "end": 0.335
+  },
+  {
+   "text": "kanto",
+   "start": 0.365,
+   "end": 0.69
+  },
+  {
+   "text": "na",
+   "start": 0.72,
+   "end": 0.91
+  },
+  {
+   "text": "mas",
+   "start": 0.94,
+   "end": 1.175
+  },
+  {
+   "text": "naging",
+   "start": 1.205,
+   "end": 1.575
+  },
+  {
+   "text": "ligtas",
+   "start": 1.605,
+   "end": 1.975
+  },
+  {
+   "text": "noong",
+   "start": 2.005,
+   "end": 2.33
+  },
+  {
+   "text": "tinanggalan",
+   "start": 2.36,
+   "end": 2.955
+  },
+  {
+   "text": "ng",
+   "start": 2.985,
+   "end": 3.175
+  },
+  {
+   "text": "traffic",
+   "start": 3.205,
+   "end": 3.62
+  },
+  {
+   "text": "light.",
+   "start": 3.65,
+   "end": 3.975
+  },
+  {
+   "text": "Alam",
+   "start": 4.375,
+   "end": 4.655
+  },
+  {
+   "text": "mo,",
+   "start": 4.685,
+   "end": 4.875
+  },
+  {
+   "text": "sa",
+   "start": 5.075,
+   "end": 5.265
+  },
+  {
+   "text": "barangay",
+   "start": 5.295,
+   "end": 5.755
+  },
+  {
+   "text": "na",
+   "start": 5.785,
+   "end": 5.975
+  },
+  {
+   "text": "ito,",
+   "start": 6.005,
+   "end": 6.24
+  },
+  {
+   "text": "halos",
+   "start": 6.44,
+   "end": 6.765
+  },
+  {
+   "text": "araw-araw",
+   "start": 6.795,
+   "end": 7.255
+  },
+  {
+   "text": "may",
+   "start": 7.285,
+   "end": 7.52
+  },
+  {
+   "text": "banggaan",
+   "start": 7.55,
+   "end": 8.01
+  },
+  {
+   "text": "sa",
+   "start": 8.04,
+   "end": 8.23
+  },
+  {
+   "text": "kanto.",
+   "start": 8.26,
+   "end": 8.585
+  },
+  {
+   "text": "Naglagay",
+   "start": 8.985,
+   "end": 9.445
+  },
+  {
+   "text": "si",
+   "start": 9.475,
+   "end": 9.665
+  },
+  {
+   "text": "Kuya",
+   "start": 9.695,
+   "end": 9.975
+  },
+  {
+   "text": "Guard",
+   "start": 10.005,
+   "end": 10.33
+  },
+  {
+   "text": "ng",
+   "start": 10.36,
+   "end": 10.55
+  },
+  {
+   "text": "stop",
+   "start": 10.58,
+   "end": 10.86
+  },
+  {
+   "text": "sign.",
+   "start": 10.89,
+   "end": 11.17
+  },
+  {
+   "text": "May",
+   "start": 11.57,
+   "end": 11.805
+  },
+  {
+   "text": "banggaan",
+   "start": 11.835,
+   "end": 12.295
+  },
+  {
+   "text": "pa",
+   "start": 12.325,
+   "end": 12.515
+  },
+  {
+   "text": "rin.",
+   "start": 12.545,
+   "end": 12.78
+  },
+  {
+   "text": "Naglagay",
+   "start": 13.18,
+   "end": 13.64
+  },
+  {
+   "text": "siya",
+   "start": 13.67,
+   "end": 13.95
+  },
+  {
+   "text": "ng",
+   "start": 13.98,
+   "end": 14.17
+  },
+  {
+   "text": "traffic",
+   "start": 14.2,
+   "end": 14.615
+  },
+  {
+   "text": "light.",
+   "start": 14.645,
+   "end": 14.97
+  },
+  {
+   "text": "Lalo",
+   "start": 15.37,
+   "end": 15.65
+  },
+  {
+   "text": "lang",
+   "start": 15.68,
+   "end": 15.96
+  },
+  {
+   "text": "nagmadali",
+   "start": 15.99,
+   "end": 16.495
+  },
+  {
+   "text": "ang",
+   "start": 16.525,
+   "end": 16.76
+  },
+  {
+   "text": "mga",
+   "start": 16.79,
+   "end": 17.025
+  },
+  {
+   "text": "driver",
+   "start": 17.055,
+   "end": 17.425
+  },
+  {
+   "text": "para",
+   "start": 17.455,
+   "end": 17.735
+  },
+  {
+   "text": "maabutan",
+   "start": 17.765,
+   "end": 18.225
+  },
+  {
+   "text": "ang",
+   "start": 18.255,
+   "end": 18.49
+  },
+  {
+   "text": "berde.",
+   "start": 18.52,
+   "end": 18.845
+  },
+  {
+   "text": "Dinagdagan",
+   "start": 19.245,
+   "end": 19.795
+  },
+  {
+   "text": "pa",
+   "start": 19.825,
+   "end": 20.015
+  },
+  {
+   "text": "niya",
+   "start": 20.045,
+   "end": 20.325
+  },
+  {
+   "text": "ng",
+   "start": 20.355,
+   "end": 20.545
+  },
+  {
+   "text": "mga",
+   "start": 20.575,
+   "end": 20.81
+  },
+  {
+   "text": "karatula.",
+   "start": 20.84,
+   "end": 21.3
+  },
+  {
+   "text": "Wala",
+   "start": 21.7,
+   "end": 21.98
+  },
+  {
+   "text": "nang",
+   "start": 22.01,
+   "end": 22.29
+  },
+  {
+   "text": "bumabasa.",
+   "start": 22.32,
+   "end": 22.78
+  },
+  {
+   "text": "Kaya",
+   "start": 23.18,
+   "end": 23.46
+  },
+  {
+   "text": "isang",
+   "start": 23.49,
+   "end": 23.815
+  },
+  {
+   "text": "gabi,",
+   "start": 23.845,
+   "end": 24.125
+  },
+  {
+   "text": "tinanggal",
+   "start": 24.325,
+   "end": 24.83
+  },
+  {
+   "text": "niya",
+   "start": 24.86,
+   "end": 25.14
+  },
+  {
+   "text": "lahat.",
+   "start": 25.17,
+   "end": 25.495
+  },
+  {
+   "text": "Ilaw.",
+   "start": 25.895,
+   "end": 26.175
+  },
+  {
+   "text": "Karatula.",
+   "start": 26.575,
+   "end": 27.035
+  },
+  {
+   "text": "Lahat.",
+   "start": 27.435,
+   "end": 27.76
+  },
+  {
+   "text": "At",
+   "start": 28.16,
+   "end": 28.35
+  },
+  {
+   "text": "gumawa",
+   "start": 28.38,
+   "end": 28.75
+  },
+  {
+   "text": "siya",
+   "start": 28.78,
+   "end": 29.06
+  },
+  {
+   "text": "ng",
+   "start": 29.09,
+   "end": 29.28
+  },
+  {
+   "text": "maliit",
+   "start": 29.31,
+   "end": 29.68
+  },
+  {
+   "text": "na",
+   "start": 29.71,
+   "end": 29.9
+  },
+  {
+   "text": "rotonda.",
+   "start": 29.93,
+   "end": 30.345
+  },
+  {
+   "text": "Kinaumagahan,",
+   "start": 30.745,
+   "end": 31.385
+  },
+  {
+   "text": "sumugod",
+   "start": 31.585,
+   "end": 32
+  },
+  {
+   "text": "si",
+   "start": 32.03,
+   "end": 32.22
+  },
+  {
+   "text": "Aling",
+   "start": 32.25,
+   "end": 32.575
+  },
+  {
+   "text": "Nena.",
+   "start": 32.605,
+   "end": 32.885
+  },
+  {
+   "text": "Gusto",
+   "start": 33.285,
+   "end": 33.61
+  },
+  {
+   "text": "mo",
+   "start": 33.64,
+   "end": 33.83
+  },
+  {
+   "text": "ba",
+   "start": 33.86,
+   "end": 34.05
+  },
+  {
+   "text": "kaming",
+   "start": 34.08,
+   "end": 34.45
+  },
+  {
+   "text": "madisgrasya?",
+   "start": 34.48,
+   "end": 35.075
+  },
+  {
+   "text": "Panoorin",
+   "start": 35.475,
+   "end": 35.935
+  },
+  {
+   "text": "mo",
+   "start": 35.965,
+   "end": 36.155
+  },
+  {
+   "text": "sila.",
+   "start": 36.185,
+   "end": 36.465
+  },
+  {
+   "text": "Walang",
+   "start": 36.865,
+   "end": 37.235
+  },
+  {
+   "text": "ilaw",
+   "start": 37.265,
+   "end": 37.545
+  },
+  {
+   "text": "na",
+   "start": 37.575,
+   "end": 37.765
+  },
+  {
+   "text": "susundan,",
+   "start": 37.795,
+   "end": 38.255
+  },
+  {
+   "text": "kaya",
+   "start": 38.455,
+   "end": 38.735
+  },
+  {
+   "text": "bumagal",
+   "start": 38.765,
+   "end": 39.18
+  },
+  {
+   "text": "ang",
+   "start": 39.21,
+   "end": 39.445
+  },
+  {
+   "text": "mga",
+   "start": 39.475,
+   "end": 39.71
+  },
+  {
+   "text": "driver.",
+   "start": 39.74,
+   "end": 40.11
+  },
+  {
+   "text": "Tumingin",
+   "start": 40.51,
+   "end": 40.97
+  },
+  {
+   "text": "sila",
+   "start": 41,
+   "end": 41.28
+  },
+  {
+   "text": "sa",
+   "start": 41.31,
+   "end": 41.5
+  },
+  {
+   "text": "kanto.",
+   "start": 41.53,
+   "end": 41.855
+  },
+  {
+   "text": "Tumingin",
+   "start": 42.255,
+   "end": 42.715
+  },
+  {
+   "text": "sa",
+   "start": 42.745,
+   "end": 42.935
+  },
+  {
+   "text": "tumatawid.",
+   "start": 42.965,
+   "end": 43.47
+  },
+  {
+   "text": "Nagkatinginan.",
+   "start": 43.87,
+   "end": 44.555
+  },
+  {
+   "text": "At",
+   "start": 44.955,
+   "end": 45.145
+  },
+  {
+   "text": "kumaunti",
+   "start": 45.175,
+   "end": 45.635
+  },
+  {
+   "text": "ang",
+   "start": 45.665,
+   "end": 45.9
+  },
+  {
+   "text": "banggaan.",
+   "start": 45.93,
+   "end": 46.39
+  },
+  {
+   "text": "Alam",
+   "start": 46.79,
+   "end": 47.07
+  },
+  {
+   "text": "mo",
+   "start": 47.1,
+   "end": 47.29
+  },
+  {
+   "text": "kung",
+   "start": 47.32,
+   "end": 47.6
+  },
+  {
+   "text": "bakit?",
+   "start": 47.63,
+   "end": 47.955
+  },
+  {
+   "text": "Kapag",
+   "start": 48.355,
+   "end": 48.68
+  },
+  {
+   "text": "berde",
+   "start": 48.71,
+   "end": 49.035
+  },
+  {
+   "text": "ang",
+   "start": 49.065,
+   "end": 49.3
+  },
+  {
+   "text": "ilaw,",
+   "start": 49.33,
+   "end": 49.61
+  },
+  {
+   "text": "akala",
+   "start": 49.81,
+   "end": 50.135
+  },
+  {
+   "text": "mo",
+   "start": 50.165,
+   "end": 50.355
+  },
+  {
+   "text": "ligtas",
+   "start": 50.385,
+   "end": 50.755
+  },
+  {
+   "text": "ka",
+   "start": 50.785,
+   "end": 50.975
+  },
+  {
+   "text": "na,",
+   "start": 51.005,
+   "end": 51.195
+  },
+  {
+   "text": "kaya",
+   "start": 51.395,
+   "end": 51.675
+  },
+  {
+   "text": "hindi",
+   "start": 51.705,
+   "end": 52.03
+  },
+  {
+   "text": "ka",
+   "start": 52.06,
+   "end": 52.25
+  },
+  {
+   "text": "na",
+   "start": 52.28,
+   "end": 52.47
+  },
+  {
+   "text": "tumitingin.",
+   "start": 52.5,
+   "end": 53.05
+  },
+  {
+   "text": "Hango",
+   "start": 53.45,
+   "end": 53.775
+  },
+  {
+   "text": "ito",
+   "start": 53.805,
+   "end": 54.04
+  },
+  {
+   "text": "sa",
+   "start": 54.07,
+   "end": 54.26
+  },
+  {
+   "text": "totoong",
+   "start": 54.29,
+   "end": 54.705
+  },
+  {
+   "text": "nangyari",
+   "start": 54.735,
+   "end": 55.195
+  },
+  {
+   "text": "sa",
+   "start": 55.225,
+   "end": 55.415
+  },
+  {
+   "text": "bayan",
+   "start": 55.445,
+   "end": 55.77
+  },
+  {
+   "text": "ng",
+   "start": 55.8,
+   "end": 55.99
+  },
+  {
+   "text": "Drachten,",
+   "start": 56.02,
+   "end": 56.48
+  },
+  {
+   "text": "sa",
+   "start": 56.68,
+   "end": 56.87
+  },
+  {
+   "text": "Netherlands.",
+   "start": 56.9,
+   "end": 57.495
+  },
+  {
+   "text": "Ang",
+   "start": 57.895,
+   "end": 58.13
+  },
+  {
+   "text": "aral:",
+   "start": 58.16,
+   "end": 58.44
+  },
+  {
+   "text": "hindi",
+   "start": 58.64,
+   "end": 58.965
+  },
+  {
+   "text": "lang",
+   "start": 58.995,
+   "end": 59.275
+  },
+  {
+   "text": "ilaw",
+   "start": 59.305,
+   "end": 59.585
+  },
+  {
+   "text": "ang",
+   "start": 59.615,
+   "end": 59.85
+  },
+  {
+   "text": "mag-iingat",
+   "start": 59.88,
+   "end": 60.385
+  },
+  {
+   "text": "sa",
+   "start": 60.415,
+   "end": 60.605
+  },
+  {
+   "text": "iyo",
+   "start": 60.635,
+   "end": 60.87
+  },
+  {
+   "text": "sa",
+   "start": 60.9,
+   "end": 61.09
+  },
+  {
+   "text": "daan.",
+   "start": 61.12,
+   "end": 61.4
+  },
+  {
+   "text": "Ikaw",
+   "start": 61.8,
+   "end": 62.08
+  },
+  {
+   "text": "mismo.",
+   "start": 62.11,
+   "end": 62.435
+  },
+  {
+   "text": "Kaya",
+   "start": 62.835,
+   "end": 63.115
+  },
+  {
+   "text": "kahit",
+   "start": 63.145,
+   "end": 63.47
+  },
+  {
+   "text": "berde",
+   "start": 63.5,
+   "end": 63.825
+  },
+  {
+   "text": "na,",
+   "start": 63.855,
+   "end": 64.045
+  },
+  {
+   "text": "tumingin",
+   "start": 64.245,
+   "end": 64.705
+  },
+  {
+   "text": "ka",
+   "start": 64.735,
+   "end": 64.925
+  },
+  {
+   "text": "pa",
+   "start": 64.955,
+   "end": 65.145
+  },
+  {
+   "text": "rin.",
+   "start": 65.175,
+   "end": 65.41
+  }
+ ]
+}

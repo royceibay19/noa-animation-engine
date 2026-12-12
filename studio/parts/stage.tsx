@@ -6,6 +6,7 @@ import {ThreeCanvas} from '@remotion/three';
 /** Colour grade per time of day: warm tint, slightly lifted blacks, dark corners. */
 const GRADE: Record<string, {tint: string; amount: number; lift: string; vignette: number}> = {
   day: {tint: '#ffb54a', amount: .22, lift: '#140d04', vignette: .38},
+  gold: {tint: '#ffa958', amount: .18, lift: '#120a22', vignette: .32},
   sunny: {tint: '#ffd27a', amount: .06, lift: '#050505', vignette: .16},
   evening: {tint: '#ff7a1e', amount: .34, lift: '#160a06', vignette: .48},
   night: {tint: '#3550c8', amount: .3, lift: '#080a18', vignette: .58},
