@@ -1,0 +1,27 @@
+// The 3D canvas with the colour grade on top.
+import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import {ThreeCanvas} from '@remotion/three';
+
+/** Colour grade per time of day: warm tint, slightly lifted blacks, dark corners. */
+const GRADE: Record<string, {tint: string; amount: number; lift: string; vignette: number}> = {
+  day: {tint: '#ffb54a', amount: .22, lift: '#140d04', vignette: .38},
+  sunny: {tint: '#ffd27a', amount: .06, lift: '#050505', vignette: .16},
+  evening: {tint: '#ff7a1e', amount: .34, lift: '#160a06', vignette: .48},
+  night: {tint: '#3550c8', amount: .3, lift: '#080a18', vignette: .58},
+};
+/** The 3D canvas with the colour grade on top. */
+export function Stage({time, blur = 0, width, height, children}: {time: string; blur?: number; width: number; height: number; children: React.ReactNode}) {
+  const g = GRADE[time] ?? GRADE.day;
+  return <div style={{position: 'relative', width, height, overflow: 'hidden', background: '#000'}}>
+    <svg width="0" height="0" style={{position: 'absolute'}}><filter id="whip-blur" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur stdDeviation={`${blur.toFixed(1)} 0`} edgeMode="duplicate" /></filter></svg>
+    <div style={{width, height, filter: `${blur > .5 ? 'url(#whip-blur) ' : ''}saturate(1.12) contrast(1.04)`}}>
+      <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: .1, far: 80, position: [0, 1.35, 4.5]}}>
+        {children}
+      </ThreeCanvas>
+    </div>
+    <AbsoluteFill style={{background: g.tint, opacity: g.amount, mixBlendMode: 'soft-light'}} />
+    <AbsoluteFill style={{background: g.lift, mixBlendMode: 'screen'}} />
+    <AbsoluteFill style={{background: `radial-gradient(ellipse 85% 70% at 50% 46%, transparent 55%, rgba(18,8,2,${g.vignette}) 100%)`}} />
+  </div>;
+}

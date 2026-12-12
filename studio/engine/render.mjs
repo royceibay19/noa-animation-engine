@@ -1,0 +1,25 @@
+// Bundles one video folder with the engine and renders it, or single pictures from it.
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const nodeModules = path.resolve(here, '../../../noa-engine/node_modules'), req = createRequire(path.join(nodeModules, 'noop.js'));
+const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
+
+export async function openRenderer(videoDir, inputProps) {
+  const {bundle} = req('@remotion/bundler'), api = req('@remotion/renderer');
+  const serveUrl = await bundle({entryPoint: path.join(here, 'index.tsx'), enableCaching: false,
+    webpackOverride: c => ({...c, resolve: {...c.resolve, alias: {...c.resolve?.alias, '@video': videoDir}, modules: [nodeModules, 'node_modules']}})});
+  const compose = () => api.selectComposition({serveUrl, id: 'Video', inputProps, browserExecutable: CHROME});
+  const common = {serveUrl, inputProps, browserExecutable: CHROME, timeoutInMilliseconds: 120000, chromiumOptions: {gl: 'angle'}};
+  return {
+    async video(outputLocation, {scale = 1, concurrency = 2, onProgress} = {}) {
+      await api.renderMedia({...common, composition: await compose(), codec: 'h264', scale, concurrency, outputLocation, onProgress});
+    },
+    async still(seconds, output, {scale = 1} = {}) {
+      const composition = await compose();
+      await api.renderStill({...common, composition, frame: Math.min(composition.durationInFrames - 1, Math.round(seconds * 30)), scale, output});
+    },
+  };
+}
