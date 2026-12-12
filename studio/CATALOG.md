@@ -16,6 +16,12 @@ node --no-warnings --experimental-strip-types studio\sheet.mjs <name> "<run fold
 node --no-warnings --experimental-strip-types studio\make.mjs <name> "<voice.mp3>" --hd --speech "<run folder>\speech.json"
 ```
 
+## Thumbnails
+
+`videos/<name>/thumb.tsx` (copy turon's; frame and title in `parts/thumbframe.tsx`), then
+`node --no-warnings --experimental-strip-types studio\thumb.mjs <name>` gives facebook, tiktok and instagram (1080x1920) in a new `out\` folder.
+YouTube (1280x720) is not built yet.
+
 ## Cast (`lib/toon.ts`, used through `Person` in `parts/set.tsx`)
 
 `who`: noa, nena (Aling Nena), bata (school girl), empleyado, guwardiya, dealer, amo (boss), hacker.
