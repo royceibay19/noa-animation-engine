@@ -24,7 +24,7 @@ YouTube (1280x720) is not built yet.
 
 ## Cast (`lib/toon.ts`, used through `Person` in `parts/set.tsx`)
 
-`who`: noa, nena (Aling Nena), bata (school girl), empleyado, guwardiya, dealer, amo (boss), hacker.
+`who`: noa, nena (Aling Nena), bata (school girl), empleyado, guwardiya, dealer, amo (boss), hacker, tala (young woman host), kenji (old-time Japanese vendor), buboy (boy, red cap), kikay (small girl, buns), migo (boy, bed hair), ramon (father, towel), lupita (Mexican seller, braids), kapitan (galleon captain).
 Faces: happy, smug, shocked, sweat, angry, think (draws a "?"; looks odd with glasses), laugh, sleep.
 Arms (`lib/rig.ts`): rest, holdUp, chin, hips, cheer, reach, cup, hammerUp, hammerDown, lap.
 Behind a counter: `at={[0, .24, -.3]}` so `lap` hands rest on the top (.78).
@@ -66,3 +66,28 @@ Food on a banana leaf. Hands connect to arms. Aling Nena has grey hair. No real 
 - `<Path t stops shake={seconds} />`: smooth camera flight, with a jolt at `shake`.
 - `<Lines.Provider value={false}>` (parts/props/base.tsx): no ink outlines on props (more realistic).
 - parts/props/life.tsx: `LeafTree`, `FallingLeaves`, `Traffic`, `Walkers`, `Dust`, `Skid`, `Shock` (the "!" over a head).
+
+## The first seconds (from the turon results, docs/studies/2026-12-13-thingify-turon-performance.md)
+- Open with `Opening` (parts/hook.tsx): a face, the thing, the question in big words and movement from frame 0, a new shot at 1.2 s. Demo: `videos/hookdemo/`. Start the script with the surprise itself, not "Alam mo bang...".
+- Check every new video: `node --no-warnings --experimental-strip-types studio\hookcheck.mjs <name> "<speech.json>" <folder>`. It warns when no face shows in the first 0.5 s or nothing changes by 1.5 s, and makes `opening.png`. It only sees characters drawn with `Person`.
+- Big words: use `headline` and `note` (lib/text.ts) instead of `amount` and `sign`. Long text wraps and never shrinks below a readable size; text that cannot fit stops the run.
+
+## Adobo (video: adobo)
+- `parts/food/adobo.tsx`: AdoboBowl (toyo, puti, gata), Palayok on a wood fire, OldBook, HaloHalo, Morion (Spanish helmet, placed over a character head).
+
+## Halo-halo (video: halohalo)
+- `parts/food/halohalo.tsx`: Heap (toppings), HaloBowl (fills up one topping at a time), IceBlock, Crushed, MongoStall, Beans, Tin, IcePlant, Champorado.
+
+## Champorado (video: champorado)
+- `parts/places/champorado.tsx`: RainyKitchen, RainWindow, Table, MexicoMarket, Basket, Pod, Galleon, Sea.
+- Every new video needs its own cast, place, story shape and camera style (user rejected look-alike videos).
+
+## Thumbnails: close-up style (locked 2026-12-13)
+`parts/thumbclose.tsx`: CloseThumb(small, big, accent). One giant food, one face, at most four words. Vary colours and sides per video. The old `thumbframe.tsx` recipe is retired.
+
+## 3D characters and the "from above" camera (2026-12-13)
+- `parts/person3d.tsx` `<Person3D who at size t turn face arms keys />`: the same drawn faces and clothes on a round 3D head and body, with 3D limbs, hair and hats. Cast: migo, ramon, lupita, kapitan, nanay, bunso, lolo, mateo, rosa, pepe, marino, kusinero, bosun. Arms and legs are always black; tear and sweat drops are real 3D drops in front of the face. `parts/crowds.tsx` fills the kitchen, market and ship. `turn` rotates the character; a flat `Person` cannot do that.
+- `lib/swoop.ts` `swoop(at, target, {close, side, takes, high})`: three `Fly` stops: a short look at the whole place from high up (each place passes its own `from`), then a quick dive to `target`. Use it at the moment the narrator names a person or thing: `<Fly t={t} stops={swoop(c('migo'), [x, y, z])} />`. Check the view from above for sails, lamps or flags in the way.
+- `clip.mjs <video>` renders `videos/<name>/clip.tsx` as a short silent test clip, before there is a voice.
+- `tour([{at, target, close}, ...], {from, out})` (same file): for several names in one place: dive to the first, then zoom out, slide left or right and zoom in on each next one.
+- `calm([{at, view, move}])` and `near(target, close, side)` (same file): the quiet camera. Still shots with clean cuts; it glides only where `move` seconds is given. Prefer this: constant motion made the viewer dizzy. Set `calm: true` in the story and `sway={0}` on Fly and Banner.

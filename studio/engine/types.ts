@@ -12,6 +12,8 @@ export type SceneDef = {
   /** the words that set something off: name -> words in the script */
   cues: Record<string, string>;
 };
-export type Story = {keywords: string[]; scenes: SceneDef[]};
+export type Story = {keywords: string[]; scenes: SceneDef[];
+  /** nothing zooms by itself: no punch-in on key words, no zoom while one scene dissolves into the next */
+  calm?: boolean};
 export type Scene = {id: string; from: number; to: number};
 export type Timeline = {seconds: number; words: import('../lib/word.ts').Word[]; scenes: Scene[]; cues: Record<string, Record<string, number>>};

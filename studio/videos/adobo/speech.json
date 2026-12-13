@@ -1,0 +1,604 @@
+{
+ "ready": true,
+ "duration": 50.991,
+ "words": [
+  {
+   "text": "Hindi",
+   "start": 0,
+   "end": 0.42
+  },
+  {
+   "text": "Pinoy",
+   "start": 0.42,
+   "end": 0.86
+  },
+  {
+   "text": "ang",
+   "start": 0.86,
+   "end": 1
+  },
+  {
+   "text": "pangalan",
+   "start": 1,
+   "end": 1.38
+  },
+  {
+   "text": "ng",
+   "start": 1.38,
+   "end": 1.48
+  },
+  {
+   "text": "adobo?!",
+   "start": 1.48,
+   "end": 2.1
+  },
+  {
+   "text": "Oo!",
+   "start": 2.62,
+   "end": 2.86
+  },
+  {
+   "text": "Galing",
+   "start": 3.54,
+   "end": 3.68
+  },
+  {
+   "text": "ito",
+   "start": 3.68,
+   "end": 3.94
+  },
+  {
+   "text": "sa",
+   "start": 3.94,
+   "end": 4.06
+  },
+  {
+   "text": "salitang",
+   "start": 4.06,
+   "end": 4.46
+  },
+  {
+   "text": "Espanyol",
+   "start": 4.46,
+   "end": 5.04
+  },
+  {
+   "text": "na",
+   "start": 5.04,
+   "end": 5.18
+  },
+  {
+   "text": "\"adobar,\"",
+   "start": 5.18,
+   "end": 6.04
+  },
+  {
+   "text": "ibig",
+   "start": 6.28,
+   "end": 6.42
+  },
+  {
+   "text": "sabihin,",
+   "start": 6.42,
+   "end": 7.06
+  },
+  {
+   "text": "timplahan",
+   "start": 7.28,
+   "end": 7.88
+  },
+  {
+   "text": "o",
+   "start": 7.88,
+   "end": 8.08
+  },
+  {
+   "text": "ibabad.",
+   "start": 8.08,
+   "end": 8.7
+  },
+  {
+   "text": "Eh",
+   "start": 9.14,
+   "end": 9.54
+  },
+  {
+   "text": "sa",
+   "start": 9.6,
+   "end": 9.76
+  },
+  {
+   "text": "kanila",
+   "start": 9.76,
+   "end": 9.96
+  },
+  {
+   "text": "ba",
+   "start": 9.96,
+   "end": 10.12
+  },
+  {
+   "text": "galing",
+   "start": 10.12,
+   "end": 10.36
+  },
+  {
+   "text": "ang",
+   "start": 10.36,
+   "end": 10.52
+  },
+  {
+   "text": "luto?",
+   "start": 10.588,
+   "end": 10.86
+  },
+  {
+   "text": "Hindi!",
+   "start": 11.22,
+   "end": 11.72
+  },
+  {
+   "text": "Bago",
+   "start": 12.18,
+   "end": 12.44
+  },
+  {
+   "text": "pa",
+   "start": 12.44,
+   "end": 12.6
+  },
+  {
+   "text": "sila",
+   "start": 12.6,
+   "end": 12.78
+  },
+  {
+   "text": "dumating,",
+   "start": 12.78,
+   "end": 13.26
+  },
+  {
+   "text": "nagluluto",
+   "start": 13.6,
+   "end": 14.12
+  },
+  {
+   "text": "na",
+   "start": 14.12,
+   "end": 14.28
+  },
+  {
+   "text": "ng",
+   "start": 14.28,
+   "end": 14.38
+  },
+  {
+   "text": "may",
+   "start": 14.38,
+   "end": 14.6
+  },
+  {
+   "text": "suka",
+   "start": 14.6,
+   "end": 14.94
+  },
+  {
+   "text": "ang",
+   "start": 14.94,
+   "end": 15.08
+  },
+  {
+   "text": "mga",
+   "start": 15.08,
+   "end": 15.34
+  },
+  {
+   "text": "ninuno",
+   "start": 15.34,
+   "end": 15.72
+  },
+  {
+   "text": "natin.",
+   "start": 15.72,
+   "end": 16.38
+  },
+  {
+   "text": "Nakakatulong",
+   "start": 16.7,
+   "end": 17.22
+  },
+  {
+   "text": "ang",
+   "start": 17.22,
+   "end": 17.38
+  },
+  {
+   "text": "suka",
+   "start": 17.38,
+   "end": 17.8
+  },
+  {
+   "text": "para",
+   "start": 17.8,
+   "end": 18.02
+  },
+  {
+   "text": "hindi",
+   "start": 18.02,
+   "end": 18.36
+  },
+  {
+   "text": "agad",
+   "start": 18.36,
+   "end": 18.58
+  },
+  {
+   "text": "masira",
+   "start": 18.58,
+   "end": 19.02
+  },
+  {
+   "text": "ang",
+   "start": 19.02,
+   "end": 19.14
+  },
+  {
+   "text": "ulam,",
+   "start": 19.14,
+   "end": 19.64
+  },
+  {
+   "text": "kahit",
+   "start": 19.84,
+   "end": 20.04
+  },
+  {
+   "text": "wala",
+   "start": 20.04,
+   "end": 20.28
+  },
+  {
+   "text": "pang",
+   "start": 20.28,
+   "end": 20.44
+  },
+  {
+   "text": "ref.",
+   "start": 20.44,
+   "end": 20.82
+  },
+  {
+   "text": "Nang",
+   "start": 21.28,
+   "end": 21.4
+  },
+  {
+   "text": "makita",
+   "start": 21.4,
+   "end": 21.8
+  },
+  {
+   "text": "ito",
+   "start": 21.8,
+   "end": 22
+  },
+  {
+   "text": "ng",
+   "start": 22,
+   "end": 22.1
+  },
+  {
+   "text": "mga",
+   "start": 22.1,
+   "end": 22.36
+  },
+  {
+   "text": "Espanyol,",
+   "start": 22.36,
+   "end": 23.04
+  },
+  {
+   "text": "tinawag",
+   "start": 23.24,
+   "end": 23.64
+  },
+  {
+   "text": "nila",
+   "start": 23.64,
+   "end": 23.86
+  },
+  {
+   "text": "itong",
+   "start": 23.86,
+   "end": 24.28
+  },
+  {
+   "text": "adobo.",
+   "start": 24.28,
+   "end": 24.98
+  },
+  {
+   "text": "Noong",
+   "start": 24.98,
+   "end": 25.64
+  },
+  {
+   "text": "1613,",
+   "start": 25.64,
+   "end": 28.12
+  },
+  {
+   "text": "nakasulat",
+   "start": 28.32,
+   "end": 28.84
+  },
+  {
+   "text": "na",
+   "start": 28.84,
+   "end": 29
+  },
+  {
+   "text": "ito",
+   "start": 29,
+   "end": 29.22
+  },
+  {
+   "text": "sa",
+   "start": 29.22,
+   "end": 29.38
+  },
+  {
+   "text": "isang",
+   "start": 29.38,
+   "end": 29.56
+  },
+  {
+   "text": "diksyunaryong",
+   "start": 29.56,
+   "end": 30.2
+  },
+  {
+   "text": "Tagalog:",
+   "start": 30.2,
+   "end": 30.78
+  },
+  {
+   "text": "\"adobo",
+   "start": 31.42,
+   "end": 31.82
+  },
+  {
+   "text": "de",
+   "start": 31.82,
+   "end": 31.96
+  },
+  {
+   "text": "los",
+   "start": 31.96,
+   "end": 32.2
+  },
+  {
+   "text": "naturales.\"",
+   "start": 32.2,
+   "end": 33
+  },
+  {
+   "text": "Adobo",
+   "start": 33.4,
+   "end": 33.94
+  },
+  {
+   "text": "ng",
+   "start": 33.94,
+   "end": 34.06
+  },
+  {
+   "text": "mga",
+   "start": 34.06,
+   "end": 34.32
+  },
+  {
+   "text": "katutubo.",
+   "start": 34.32,
+   "end": 35.14
+  },
+  {
+   "text": "Eh",
+   "start": 35.38,
+   "end": 35.78
+  },
+  {
+   "text": "ano",
+   "start": 35.92,
+   "end": 36.02
+  },
+  {
+   "text": "ang",
+   "start": 36.02,
+   "end": 36.14
+  },
+  {
+   "text": "dati",
+   "start": 36.14,
+   "end": 36.44
+  },
+  {
+   "text": "nating",
+   "start": 36.44,
+   "end": 36.68
+  },
+  {
+   "text": "tawag",
+   "start": 36.68,
+   "end": 37.06
+  },
+  {
+   "text": "dito?",
+   "start": 37.06,
+   "end": 37.38
+  },
+  {
+   "text": "Walang",
+   "start": 37.86,
+   "end": 38.12
+  },
+  {
+   "text": "nakakaalam.",
+   "start": 38.12,
+   "end": 38.94
+  },
+  {
+   "text": "Kayo,",
+   "start": 39.24,
+   "end": 39.74
+  },
+  {
+   "text": "adobo",
+   "start": 39.98,
+   "end": 40.28
+  },
+  {
+   "text": "na",
+   "start": 40.28,
+   "end": 40.38
+  },
+  {
+   "text": "may",
+   "start": 40.38,
+   "end": 40.5
+  },
+  {
+   "text": "toyo",
+   "start": 40.5,
+   "end": 40.96
+  },
+  {
+   "text": "o",
+   "start": 40.96,
+   "end": 41.14
+  },
+  {
+   "text": "walang",
+   "start": 41.14,
+   "end": 41.42
+  },
+  {
+   "text": "toyo?",
+   "start": 41.42,
+   "end": 41.76
+  },
+  {
+   "text": "I-comment",
+   "start": 42.12,
+   "end": 42.46
+  },
+  {
+   "text": "mo!",
+   "start": 42.46,
+   "end": 42.72
+  },
+  {
+   "text": "May",
+   "start": 43.12,
+   "end": 43.22
+  },
+  {
+   "text": "adobong",
+   "start": 43.22,
+   "end": 43.7
+  },
+  {
+   "text": "puti,",
+   "start": 43.7,
+   "end": 44.24
+  },
+  {
+   "text": "at",
+   "start": 44.24,
+   "end": 44.48
+  },
+  {
+   "text": "sa",
+   "start": 44.48,
+   "end": 44.64
+  },
+  {
+   "text": "Bicol,",
+   "start": 44.64,
+   "end": 45.22
+  },
+  {
+   "text": "may",
+   "start": 45.32,
+   "end": 45.46
+  },
+  {
+   "text": "gata",
+   "start": 45.46,
+   "end": 45.887
+  },
+  {
+   "text": "pa.",
+   "start": 45.887,
+   "end": 46.1
+  },
+  {
+   "text": "Sunod:",
+   "start": 46.58,
+   "end": 46.98
+  },
+  {
+   "text": "saan",
+   "start": 47.28,
+   "end": 47.56
+  },
+  {
+   "text": "galing",
+   "start": 47.56,
+   "end": 47.82
+  },
+  {
+   "text": "ang",
+   "start": 47.82,
+   "end": 48
+  },
+  {
+   "text": "pangalan",
+   "start": 48,
+   "end": 48.38
+  },
+  {
+   "text": "ng",
+   "start": 48.38,
+   "end": 48.52
+  },
+  {
+   "text": "halo-halo?",
+   "start": 48.52,
+   "end": 49.24
+  },
+  {
+   "text": "I-follow",
+   "start": 49.48,
+   "end": 49.9
+  },
+  {
+   "text": "mo",
+   "start": 49.9,
+   "end": 50.1
+  },
+  {
+   "text": "para",
+   "start": 50.1,
+   "end": 50.32
+  },
+  {
+   "text": "malaman!",
+   "start": 50.32,
+   "end": 50.78
+  }
+ ],
+ "alignment": {
+  "charMatch": 0.98
+ }
+}

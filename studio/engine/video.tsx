@@ -25,7 +25,7 @@ export function Video({speech}: {speech: Speech}) {
   const accents = useMemo(() => keyTimes(story, speech.words), [speech]);
   const hit = accents.find(at => now >= at && now < at + .35);
   // a small punch-in on each key word
-  const punch = hit === undefined ? 1 : 1 + .045 * Math.sin(Math.min(1, (now - hit) / .08) * Math.PI / 2) * (1 - (now - hit) / .35);
+  const punch = story.calm || hit === undefined ? 1 : 1 + .045 * Math.sin(Math.min(1, (now - hit) / .08) * Math.PI / 2) * (1 - (now - hit) / .35);
   const found = tl.scenes.findIndex(s => now < s.to), n = found < 0 ? tl.scenes.length - 1 : found, s = tl.scenes[n];
   const into = n && !story.scenes[n].hard ? Math.min(1, (now - s.from) / FADE) : 1;
   const word = speech.words.find(w => now >= w.start && now < w.end);
@@ -39,7 +39,7 @@ export function Video({speech}: {speech: Speech}) {
     <AbsoluteFill style={{transform: `scale(${punch})`}}>
     {/* the scene before stays underneath while the new one dissolves in over it */}
     {into < 1 && <div key={tl.scenes[n - 1].id} style={layer}><Shot tl={tl} s={tl.scenes[n - 1]} now={now} say={say} width={width} height={height} /></div>}
-    <div key={s.id} style={{...layer, opacity: into, transform: `scale(${1 + (1 - into) * .08})`}}><Shot tl={tl} s={s} now={now} say={say} width={width} height={height} /></div>
+    <div key={s.id} style={{...layer, opacity: into, transform: `scale(${story.calm ? 1 : 1 + (1 - into) * .08})`}}><Shot tl={tl} s={s} now={now} say={say} width={width} height={height} /></div>
     </AbsoluteFill>
     {flash && <AbsoluteFill style={{background: flash[1], opacity: .7 * (1 - (now - flash[0]) / .22)}} />}
     {said && <div style={{position: 'absolute', left: 14 * k, right: 14 * k, top: '71%', textAlign: 'center', transform: `scale(${pop})`, fontFamily: "Montserrat, 'Arial Black', Arial, sans-serif",

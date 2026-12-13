@@ -11,15 +11,15 @@ export async function openRenderer(videoDir, inputProps, entry = 'index.tsx') {
   const {bundle} = req('@remotion/bundler'), api = req('@remotion/renderer');
   const serveUrl = await bundle({entryPoint: path.join(here, entry), enableCaching: false,
     webpackOverride: c => ({...c, resolve: {...c.resolve, alias: {...c.resolve?.alias, '@video': videoDir}, modules: [nodeModules, 'node_modules']}})});
-  const compose = () => api.selectComposition({serveUrl, id: 'Video', inputProps, browserExecutable: CHROME});
+  const compose = (props = inputProps) => api.selectComposition({serveUrl, id: 'Video', inputProps: props, browserExecutable: CHROME});
   const common = {serveUrl, inputProps, browserExecutable: CHROME, timeoutInMilliseconds: 120000, chromiumOptions: {gl: 'angle'}};
   return {
     async video(outputLocation, {scale = 1, concurrency = 2, onProgress, frameRange = null} = {}) {
       await api.renderMedia({...common, composition: await compose(), codec: 'h264', frameRange, scale, concurrency, outputLocation, onProgress});
     },
-    async still(seconds, output, {scale = 1} = {}) {
-      const composition = await compose();
-      await api.renderStill({...common, composition, frame: Math.min(composition.durationInFrames - 1, Math.round(seconds * 30)), scale, output});
+    async still(seconds, output, {scale = 1, props} = {}) {
+      const all = {...inputProps, ...props}, composition = await compose(all);
+      await api.renderStill({...common, inputProps: all, composition, frame: Math.min(composition.durationInFrames - 1, Math.round(seconds * 30)), scale, output});
     },
   };
 }

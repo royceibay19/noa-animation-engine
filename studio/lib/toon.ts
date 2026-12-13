@@ -5,7 +5,7 @@ import {pose as poseAt} from './rig.ts';
 import type {Pose, Face, ArmsName} from './rig.ts';
 export type {Face};
 export type Arms = ArmsName;
-export type Who = 'noa' | 'hacker' | 'empleyado' | 'guwardiya' | 'dealer' | 'amo' | 'nena' | 'bata';
+export type Who = 'noa' | 'hacker' | 'empleyado' | 'guwardiya' | 'dealer' | 'amo' | 'nena' | 'bata' | 'tala' | 'kenji' | 'buboy' | 'kikay' | 'migo' | 'ramon' | 'lupita' | 'kapitan' | 'nanay' | 'bunso' | 'lolo' | 'mateo' | 'rosa' | 'pepe' | 'marino' | 'kusinero' | 'bosun';
 /** Extra things a character can have on. */
 export type Wear = 'shades' | 'vest' | 'chain' | 'mustache' | 'headphones';
 /** Skin colour on the lit side and the shaded side, so the character belongs to the scene he stands in. */
@@ -21,12 +21,17 @@ const shape = (d: string, fill: string, w = 8) => `<path d="${d}" fill="${fill}"
 const flat = (d: string, fill: string, opacity = 1) => `<path d="${d}" fill="${fill}" opacity="${opacity}"/>`;
 const oval = (x: number, y: number, rx: number, ry = rx, fill = INK, w = 0) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}"${w ? ` stroke="${INK}" stroke-width="${w}"` : ''}/>`;
 const eye = (x: number, y: number, r: number, pupil: number, dx = 0, dy = 0) => oval(x, y, r, r * 1.08, '#fff', 7) + oval(x + dx, y + dy, pupil) + oval(x + dx - pupil * .35, y + dy - pupil * .4, pupil * .32, pupil * .32, '#fff');
-const drop = (x: number, y: number, s = 1) => `<path transform="translate(${x},${y}) scale(${s})" d="M0 0 q-18 27 0 37 q20 -6 0 -37 Z" fill="#9FDBF7" stroke="${INK}" stroke-width="5"/>`;
+/** A tear or sweat drop, tip at (x, y). */
+const drop = (x: number, y: number, s: number, turn: number) => `<path transform="translate(${x},${y}) rotate(${turn}) scale(${s})" d="M0 0 q-18 27 0 37 q20 -6 0 -37 Z" fill="#9FDBF7" stroke="${INK}" stroke-width="5"/>`;
+/** Where each face has drops: [x, y, size, turn in degrees]. */
+export type Tear = [number, number, number, number];
+const TEARS: Partial<Record<Face, Tear[]>> = {sweat: [[312, 116, 1.4, 0], [88, 150, 1, 0], [330, 196, .8, 0]], laugh: [[92, 150, 1.1, 55], [310, 150, 1.1, -55]]};
+const drops = (f: Face) => (TEARS[f] ?? []).map(t => drop(...t)).join('');
 const sparkle = (x: number, y: number, r: number) => shape(`M${x} ${y - r} Q${x + r * .18} ${y - r * .18} ${x + r} ${y} Q${x + r * .18} ${y + r * .18} ${x} ${y + r} Q${x - r * .18} ${y + r * .18} ${x - r} ${y} Q${x - r * .18} ${y - r * .18} ${x} ${y - r} Z`, '#FFF4A8', 4);
 const blush = oval(124, 226, 19, 11, '#E0604A') .replace('/>', ' opacity=".55"/>') + oval(278, 226, 19, 11, '#E0604A').replace('/>', ' opacity=".55"/>');
 
 /** Eyes, brows and mouth, centred on x = 200. Everything is drawn big so it reads on a phone. */
-function face(f: Face, blink = false): string {
+function face(f: Face, blink = false, wet = true): string {
   const shut = (x: number, y: number, r: number) => line(`M${x - r} ${y} Q${x} ${y + r * .7} ${x + r} ${y}`, 11);
   switch (f) {
     case 'sleep': return line('M120 142 Q150 132 180 144', 10) + line('M222 144 Q252 132 282 142', 10) + shut(154, 180, 28) + shut(248, 180, 28)
@@ -44,7 +49,7 @@ function face(f: Face, blink = false): string {
     case 'sweat': return line('M118 146 Q152 142 182 112', 13) + line('M220 112 Q250 142 284 146', 13)
       + eye(150, 180, 34, 7, 8, 4) + eye(252, 180, 34, 7, -8, 4)
       + shape('M146 240 Q172 222 200 236 Q228 222 256 240 L250 268 Q226 256 200 266 Q174 256 152 268 Z', '#fff') + line('M150 254 Q175 240 200 251 Q226 240 253 254 M173 233 V262 M200 238 V264 M227 233 V262', 4)
-      + line('M176 84 V112 M200 78 V114 M224 84 V112', 6, '#4B6FD1') + drop(312, 116, 1.4) + drop(88, 150, 1) + drop(330, 196, .8);
+      + line('M176 84 V112 M200 78 V114 M224 84 V112', 6, '#4B6FD1') + (wet ? drops(f) : '');
     case 'angry': return line('M108 122 L188 168', 20) + line('M294 122 L214 168', 20)
       + eye(158, 190, 25, 8, 6, 2) + eye(244, 190, 25, 8, -6, 2)
       + shape('M140 276 Q150 222 201 222 Q252 222 262 276 Q201 256 140 276 Z', '#4A130F') + flat('M164 235 Q201 222 238 235 L236 244 Q201 236 166 244 Z', '#fff')
@@ -57,7 +62,7 @@ function face(f: Face, blink = false): string {
     case 'laugh': return line('M120 128 Q150 100 180 122', 12) + line('M222 122 Q252 100 282 128', 12)
       + line('M122 184 L160 160 L184 186', 14) + line('M218 186 L242 160 L280 184', 14)
       + shape('M128 204 Q201 218 274 204 Q268 292 201 292 Q134 292 128 204 Z', '#4A130F') + flat('M140 212 Q201 224 262 212 L258 228 Q201 238 144 228 Z', '#fff') + flat('M160 272 Q202 242 244 272 Q226 288 202 288 Q178 288 160 272 Z', '#E8736A')
-      + drop(92, 150, 1.1).replace('translate(92,150)', 'translate(92,150) rotate(55)') + drop(310, 150, 1.1).replace('translate(310,150)', 'translate(310,150) rotate(-55)') + blush;
+      + (wet ? drops(f) : '') + blush;
     default: return line('M122 136 Q152 112 182 132', 12) + line('M220 132 Q250 112 280 136', 12)
       + (blink ? shut(154, 178, 28) + shut(248, 178, 28) : eye(154, 178, 28, 16) + eye(248, 178, 28, 16))
       + shape('M148 224 Q201 238 254 224 Q244 278 201 278 Q158 278 148 224 Z', '#4A130F') + flat('M158 230 Q201 240 244 230 L240 244 Q201 252 162 244 Z', '#fff') + blush;
@@ -72,7 +77,8 @@ const belt = shape('M126 394 Q200 414 274 394 L272 416 Q200 438 128 416 Z', '#5A
   + [140, 232].map(x => shape(`M${x} 400 h28 v34 q-14 6 -28 0 Z`, '#8A6234', 5) + line(`M${x + 3} 412 h22`, 4)).join('');
 
 type Outfit = {torso: string; over: string; hat: string; shorts: string; slipper: string};
-const OUTFIT: Record<Who, Outfit> = {
+const OUTFIT = {} as Record<Who, Outfit>;
+Object.assign(OUTFIT, {
   noa: {shorts: '#2E3A5C', slipper: '#C0392B',
     torso: '#E8912A',
     // an open orange jacket over a white shirt
@@ -126,7 +132,111 @@ const OUTFIT: Record<Who, Outfit> = {
     torso: '#2F3546',
     over: shape('M170 276 L200 340 L230 276 L214 272 L186 272 Z', '#F7F4EC', 6) + shape('M192 290 L208 290 L214 360 L200 380 L186 360 Z', '#E0A830', 5) + line('M168 278 L196 352 L172 332 M232 278 L204 352 L228 332', 6) + [378, 404].map(y => oval(200, y, 5, 5, '#C8CCD8', 3)).join(''),
     hat: shape('M96 150 Q82 96 122 74 Q128 108 114 156 Z', '#B8BCC4', 8) + shape('M304 150 Q318 96 278 74 Q272 108 286 156 Z', '#B8BCC4', 8) + line('M160 80 Q200 62 244 82', 6, '#8A8E96')},
-};
+});
+
+// The halo-halo cast.
+// Tala, the young host: long black hair tied to one side with a coral band, teal blouse, denim skirt
+Object.assign(OUTFIT, {
+  tala: {shorts: '#35507A', slipper: '#E06A4A',
+    torso: '#1F9C94',
+    over: shape('M168 276 Q200 312 232 276 L220 272 L180 272 Z', '#FFF3DE', 6) + [[160, 346], [236, 332], [176, 380], [232, 376]].map(([x, y]) => oval(x, y, 7, 7, '#F6C445', 3)).join('')
+      + shape('M134 392 Q200 410 266 392 L280 452 Q200 472 120 452 Z', '#3F63A0', 7) + line('M200 408 V458', 5),
+    hat: shape('M306 108 Q372 130 356 214 Q346 268 376 306 Q322 302 312 244 Q300 190 312 150 Z', '#1D130F', 9)
+      + shape('M92 190 Q70 54 200 40 Q334 48 308 176 Q300 116 250 94 Q206 138 118 128 Q96 150 92 190 Z', '#1D130F', 9)
+      + oval(316, 116, 19, 24, '#F26B4E', 6) + line('M136 72 Q196 46 262 70', 6, '#6A4A40')},
+  // the mongo-ya vendor: indigo work coat tied with a sash, a white cloth round the head
+  kenji: {shorts: '#4A4038', slipper: '#8A6234',
+    torso: '#2D3E73',
+    over: line('M172 278 L224 394 M228 278 L198 338', 15, '#EDE6D4') + line('M172 278 L224 394 M228 278 L198 338', 5, '#B8AE96')
+      + shape('M130 390 H270 L268 418 H132 Z', '#C9B58A', 6) + shape('M214 416 l22 40 h-18 l-18 -40 Z', '#C9B58A', 5),
+    hat: shape('M100 132 Q96 46 200 42 Q304 46 300 132 Q266 74 200 80 Q134 74 100 132 Z', '#16100E', 9)
+      + shape('M94 120 Q200 82 306 120 L302 146 Q200 112 98 146 Z', '#F7F4EC', 8) + shape('M300 126 L346 108 L338 136 L352 160 L304 144 Z', '#F7F4EC', 7)},
+  // a small boy: red cap worn sideways, striped shirt
+  buboy: {shorts: '#5A7A3A', slipper: '#2A6AC8',
+    torso: '#F6C445',
+    over: [316, 352, 388].map(y => line(`M136 ${y} Q200 ${y + 18} 264 ${y}`, 14, '#2A6AC8')).join('') + shape('M172 276 Q200 300 228 276 L216 272 L184 272 Z', '#E8463A', 5),
+    hat: shape('M98 146 L112 108 L132 124 L140 92 L164 112 Z', '#231812', 8)
+      + shape('M106 116 Q108 36 206 34 Q300 40 300 118 Q200 84 106 116 Z', '#E0402F', 9) + shape('M284 92 Q354 80 376 112 Q330 128 292 120 Z', '#B82E22', 8) + oval(204, 38, 14, 10, '#B82E22', 5)},
+  // a small girl: two round buns with yellow clips, pink dress
+  kikay: {shorts: '#D45A86', slipper: '#7A3AA0',
+    torso: '#F490B4',
+    over: shape('M170 276 Q200 306 230 276 L218 272 L182 272 Z', '#fff', 6) + shape('M134 390 Q200 408 266 390 L290 456 Q200 480 110 456 Z', '#F490B4', 7)
+      + line('M134 390 Q200 408 266 390', 10, '#fff') + sparkle(228, 344, 16),
+    hat: [96, 304].map(x => oval(x, 78, 40, 38, '#3A1E14', 8)).join('')
+      + shape('M92 160 Q86 54 200 48 Q314 54 308 160 Q286 96 222 98 Q206 122 186 96 Q116 94 92 160 Z', '#3A1E14', 9) + [112, 288].map(x => oval(x, 104, 17, 13, '#F6C445', 6)).join('')},
+});
+
+// The champorado cast.
+// Migo, a boy just out of bed: spiky bed hair, green pyjamas with white dots
+Object.assign(OUTFIT, {
+  migo: {shorts: '#2F8F5B', slipper: '#E0A830',
+    torso: '#3DAE72',
+    over: [[160, 320], [238, 312], [176, 366], [228, 378], [200, 340], [152, 404], [246, 410]].map(([x, y]) => oval(x, y, 7, 7, '#F4FFF6')).join('')
+      + line('M200 292 V420', 5) + shape('M168 276 L200 300 L186 318 L156 290 Z', '#57C68A', 6) + shape('M232 276 L200 300 L214 318 L244 290 Z', '#57C68A', 6),
+    hat: shape('M92 146 L78 88 L122 104 L116 40 L164 76 L188 8 L214 68 L258 26 L262 82 L322 62 L298 108 L330 132 L308 148 Q260 92 200 100 Q136 96 92 146 Z', '#1C1210', 9) + line('M150 70 Q180 52 204 62', 6, '#6A4A40')},
+  // Tatay Ramon: white sando, a face towel over one shoulder, short hair and stubble
+  ramon: {shorts: '#2E4A7A', slipper: '#2A2A30',
+    torso: '#F6F6F2',
+    over: shape('M150 290 Q170 330 164 272 L188 272 Q200 306 212 272 L236 272 Q230 330 250 290 L268 348 L268 300 L132 300 L132 348 Z', '#C98B62', 5) + line('M164 276 Q166 318 150 344 M236 276 Q234 318 250 344', 6)
+      + shape('M226 274 Q262 280 260 300 L252 386 L220 380 L232 300 Z', '#E8463A', 6) + line('M228 362 L252 366', 7, '#fff'),
+    hat: shape('M96 128 Q96 46 200 42 Q304 46 304 128 Q272 82 200 88 Q128 82 96 128 Z', '#161010', 9) + line('M146 62 Q200 46 258 64', 6, '#5A4038')
+      + [[150, 262], [166, 272], [184, 276], [216, 276], [234, 272], [250, 262]].map(([x, y]) => oval(x, y, 3.4, 3.4, '#5A4038')).join('')},
+  // Lupita, a cacao seller in Mexico: two long braids with ribbons, embroidered white blouse, red skirt
+  lupita: {shorts: '#B82E3A', slipper: '#8A5A32',
+    torso: '#FFF8EC',
+    over: line('M168 284 Q200 320 232 284', 12, '#E8463A') + [[164, 306], [182, 322], [200, 328], [218, 322], [236, 306]].map(([x, y], i) => oval(x, y, 9, 9, ['#2FA58A', '#F6C440', '#C4467A'][i % 3], 3)).join('')
+      + shape('M134 388 Q200 408 266 388 L294 458 Q200 484 106 458 Z', '#C8323E', 7) + line('M122 438 Q200 462 278 438', 8, '#F6C440') + line('M128 422 Q200 444 272 422', 5, '#2FA58A'),
+    hat: [62, 338].map((x, i) => [0, 1, 2, 3, 4].map(k => oval(x + (i ? 1 : -1) * k * 3, 172 + k * 34, 22 - k * 2, 24, '#24140E', 7)).join('') + oval(x + (i ? 13 : -13), 326, 17, 12, '#C4467A', 5)).join('')
+      + shape('M90 156 Q76 48 200 42 Q324 48 310 156 Q282 92 204 94 L200 58 L196 94 Q118 92 90 156 Z', '#24140E', 9)},
+  // the captain of the galleon: a wide hat with a feather, a dark blue coat with brass buttons, a beard
+  kapitan: {shorts: '#33261C', slipper: '#1A1210',
+    torso: '#27406E',
+    over: line('M200 292 V420', 6) + [318, 350, 382].map(y => [178, 222].map(x => oval(x, y, 7, 7, '#F2C14E', 3)).join('')).join('')
+      + shape('M164 272 L200 320 L236 272 L220 268 L180 268 Z', '#F7F4EC', 6) + belt,
+    hat: shape('M36 118 Q104 76 200 92 Q296 76 364 118 Q292 134 200 122 Q108 134 36 118 Z', '#3A2416', 9) + shape('M112 102 Q116 18 200 16 Q284 18 288 102 Q200 82 112 102 Z', '#4A2E1C', 9)
+      + shape('M258 66 Q326 -4 372 26 Q322 30 300 74 Z', '#C8323E', 7) + oval(200, 74, 14, 14, '#F2C14E', 5)
+      + shape('M110 214 Q122 300 200 306 Q278 300 290 214 Q266 262 236 262 Q200 250 164 262 Q134 262 110 214 Z', '#5A3A22', 7)},
+});
+
+// More people, so a place is never empty (champorado video).
+Object.assign(OUTFIT, {
+  // the mother: a flowered house dress and a yellow headband
+  nanay: {shorts: '#7A3A6A', slipper: '#C0498A', torso: '#B8528A',
+    over: [[164, 320], [236, 332], [186, 368], [228, 396], [160, 402]].map(([x, y]) => oval(x, y, 9, 9, '#FFE7F0', 3) + oval(x, y, 3, 3, '#F6C440')).join('') + line('M170 282 Q200 306 230 282', 10, '#FFF3DE'),
+    hat: shape('M92 170 Q76 44 200 40 Q324 44 308 170 Q290 96 200 92 Q110 96 92 170 Z', '#24160F', 9) + shape('M100 112 Q200 70 300 112 L296 134 Q200 96 104 134 Z', '#F6C440', 7)},
+  // the youngest: a sky blue shirt with a star
+  bunso: {shorts: '#2A4A8A', slipper: '#E8463A', torso: '#66B8F0',
+    over: sparkle(200, 356, 30) + shape('M172 276 Q200 300 228 276 L216 272 L184 272 Z', '#fff', 5),
+    hat: shape('M94 150 Q90 50 200 46 Q310 50 306 150 Q270 90 200 108 Q130 90 94 150 Z', '#1C1210', 9)},
+  // the grandfather: white hair, a brown cardigan
+  lolo: {shorts: '#4A4A52', slipper: '#4A3020', torso: '#8A6440',
+    over: shape('M180 276 L200 340 L220 276 Z', '#F4EEDF', 5) + line('M200 340 V424', 6) + [362, 390, 414].map(y => oval(212, y, 5, 5, '#3A2418')).join(''),
+    hat: shape('M96 156 Q86 86 126 76 Q128 112 116 156 Z', '#D8DAE0', 8) + shape('M304 156 Q314 86 274 76 Q272 112 284 156 Z', '#D8DAE0', 8)},
+  // a market man: a wide straw hat and a striped poncho
+  mateo: {shorts: '#E8DCC0', slipper: '#8A5A32', torso: '#C8323E',
+    over: [['#F6C440', 318], ['#2FA58A', 346], ['#F4EEDF', 374], ['#27406E', 402]].map(([c, y]) => line(`M138 ${y} H262`, 15, c as string)).join(''),
+    hat: shape('M38 116 Q200 164 362 116 Q316 78 200 84 Q84 78 38 116 Z', '#E0B860', 9) + shape('M132 94 Q136 8 200 6 Q264 8 268 94 Q200 112 132 94 Z', '#E8C470', 9) + line('M136 78 Q200 96 264 78', 14, '#C8323E')},
+  // a market woman: a red flower in her hair, a green shawl
+  rosa: {shorts: '#E07A2A', slipper: '#7A3A2A', torso: '#F4EEDF',
+    over: shape('M134 292 Q200 372 266 292 L268 330 Q200 420 132 330 Z', '#2F8A6E', 6) + line('M150 398 Q200 420 250 398', 9, '#E07A2A'),
+    hat: shape('M90 172 Q74 46 200 42 Q326 46 310 172 Q286 90 200 96 Q114 90 90 172 Z', '#20130D', 9) + oval(292, 98, 26, 24, '#E8303A', 6) + oval(292, 98, 9, 9, '#F6C440')},
+  // a market boy: a flat cap and suspenders
+  pepe: {shorts: '#6A4A2E', slipper: '#2A2A30', torso: '#F2E4C0',
+    over: line('M166 282 L162 424 M234 282 L238 424', 13, '#8A4A2A') + [320, 356].map(y => oval(200, y, 5, 5, '#8A4A2A')).join(''),
+    hat: shape('M94 124 Q104 40 206 40 Q308 46 308 124 Q200 92 94 124 Z', '#5A6A8A', 9)},
+  // a sailor: a striped shirt and a red bandana
+  marino: {shorts: '#33404E', slipper: '#2A1E16', torso: '#F4EEDF',
+    over: [308, 334, 360, 386, 412].map(y => line(`M138 ${y} H262`, 11, '#2A4A7A')).join(''),
+    hat: shape('M94 134 Q96 40 200 40 Q304 40 306 134 Q200 88 94 134 Z', '#B8302A', 9) + shape('M298 116 L352 138 L330 150 L348 178 L296 138 Z', '#B8302A', 7)},
+  // the ship's cook: a tall white hat and an apron
+  kusinero: {shorts: '#4A3A30', slipper: '#2A1E16', torso: '#C8A878',
+    over: shape('M162 324 H238 L256 444 Q200 460 144 444 Z', '#F7F4EC', 6) + line('M170 326 L164 280 M230 326 L236 280', 8, '#F7F4EC'),
+    hat: shape('M118 108 Q70 80 104 40 Q112 2 164 20 Q200 -12 236 20 Q288 2 296 40 Q330 80 282 108 Z', '#FBF8F0', 9) + shape('M122 100 H278 V132 Q200 116 122 132 Z', '#F0ECE0', 7)},
+  // the boatswain: a green coat, a brown cap and a belt
+  bosun: {shorts: '#2E2620', slipper: '#1A1210', torso: '#4A6A4A',
+    over: line('M200 292 V418', 6) + [322, 356, 390].map(y => oval(186, y, 6, 6, '#C8A04A', 3)).join('') + belt,
+    hat: shape('M92 132 Q100 46 204 44 Q306 50 308 132 Q200 100 92 132 Z', '#6A4426', 9)},
+});
 
 /** Things drawn on the face (they move with the head) and on the body. */
 const ON_FACE: Partial<Record<Wear, string>> = {
@@ -180,3 +290,12 @@ export function toonShapes({who = 'noa', face: f = 'happy', arms = 'rest', light
     + `${arm([150, 312], p.le, p.lh, -1)}${head}${arm([250, 312], p.re, p.rh, 1)}</g></g>`;
 }
 export const toonSvg = (p: ToonProps) => `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1800" viewBox="0 0 400 600">${toonShapes(p)}</svg>`;
+
+/** The pieces of a drawing that the 3D characters (parts/person3d.tsx) wrap round their round head and body. */
+export function parts3d(who: Who, p: Pose, talk?: number): {face: string; over: string; torso: string; shorts: string; slipper: string; tears: Tear[]} {
+  const c = OUTFIT[who];
+  const face2 = `<g transform="translate(${(p.look * 26).toFixed(1)} 6) translate(200 196) scale(.84) translate(-200 -196)">${talk === undefined ? face(p.face, p.blink, false) : talking(talk)}</g>`;
+  // the drops' places, moved the same way the face is
+  const tears = (talk === undefined ? TEARS[p.face] ?? [] : []).map(([x, y, size, turn]): Tear => [p.look * 26 + 200 + (x - 200) * .84, 6 + 196 + (y - 196) * .84, size * .84, turn]);
+  return {tears, face: face2, over: c.over, torso: c.torso, shorts: c.shorts, slipper: c.slipper};
+}

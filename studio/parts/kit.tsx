@@ -42,10 +42,10 @@ export const Path = ({t, stops, fov = FOV, shake = 0}: {t: number; stops: Stop[]
   const moved = (p: V) => [p[0] + jolt[0], p[1] + jolt[1], p[2]] as V;
   return <Camera pos={moved(now.pos)} look={moved(now.look)} fov={fov} before={before} />;
 };
-export const Fly = ({t, stops}: {t: number; stops: Stop[]}) => <Glide t={t} stops={expand(stops)} />;
+export const Fly = ({t, stops, sway}: {t: number; stops: Stop[]; sway?: number}) => <Glide t={t} stops={expand(stops)} sway={sway} />;
 /** Big words held in front of the camera, so no camera move can cut them off. `y` is -1 (bottom) to 1 (top). */
-export const Banner = ({t, at, until, stops, svg, y = .62, share = .8}: {t: number; at: number; until?: number; stops: Stop[]; svg: string; y?: number; share?: number}) => {
-  const cam = flyAt(t, expand(stops)), spot = onScreen(cam.pos, cam.look, 0, y, share, 1.2);
+export const Banner = ({t, at, until, stops, svg, y = .62, share = .8, sway}: {t: number; at: number; until?: number; stops: Stop[]; svg: string; y?: number; share?: number; sway?: number}) => {
+  const cam = flyAt(t, expand(stops), sway), spot = onScreen(cam.pos, cam.look, 0, y, share, 1.2);
   return <group position={spot.at} rotation={spot.turn}><Pop t={t} at={at} until={until} where={here}><Card svg={svg} at={here} s={spot.width / .667} /></Pop></group>;
 };
 /** The same camera path, jolted for a moment at time `at`. */

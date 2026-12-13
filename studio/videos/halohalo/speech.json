@@ -1,0 +1,554 @@
+{
+ "ready": true,
+ "duration": 50.5991875,
+ "words": [
+  {
+   "text": "Galing",
+   "start": 0,
+   "end": 0.46
+  },
+  {
+   "text": "sa",
+   "start": 0.46,
+   "end": 0.68
+  },
+  {
+   "text": "Hapon",
+   "start": 0.68,
+   "end": 1.02
+  },
+  {
+   "text": "ang",
+   "start": 1.02,
+   "end": 1.22
+  },
+  {
+   "text": "halo-halo?!",
+   "start": 1.22,
+   "end": 2.12
+  },
+  {
+   "text": "Oo,",
+   "start": 2.6,
+   "end": 2.78
+  },
+  {
+   "text": "ayon",
+   "start": 3.22,
+   "end": 3.5
+  },
+  {
+   "text": "sa",
+   "start": 3.5,
+   "end": 3.64
+  },
+  {
+   "text": "isang",
+   "start": 3.64,
+   "end": 3.84
+  },
+  {
+   "text": "historyador!",
+   "start": 3.84,
+   "end": 4.18
+  },
+  {
+   "text": "Ang",
+   "start": 5.14,
+   "end": 5.22
+  },
+  {
+   "text": "pangalan,",
+   "start": 5.22,
+   "end": 5.82
+  },
+  {
+   "text": "simple",
+   "start": 6,
+   "end": 6.3
+  },
+  {
+   "text": "lang:",
+   "start": 6.3,
+   "end": 6.58
+  },
+  {
+   "text": "\"halo,\"",
+   "start": 7.02,
+   "end": 7.38
+  },
+  {
+   "text": "kasi",
+   "start": 7.68,
+   "end": 8.02
+  },
+  {
+   "text": "hinahalo",
+   "start": 8.18,
+   "end": 8.58
+  },
+  {
+   "text": "mo.",
+   "start": 8.58,
+   "end": 8.88
+  },
+  {
+   "text": "Pero",
+   "start": 9.34,
+   "end": 9.68
+  },
+  {
+   "text": "saan",
+   "start": 10.02,
+   "end": 10.08
+  },
+  {
+   "text": "nagsimula?",
+   "start": 10.08,
+   "end": 10.66
+  },
+  {
+   "text": "Bago",
+   "start": 11.14,
+   "end": 11.42
+  },
+  {
+   "text": "ang",
+   "start": 11.42,
+   "end": 11.62
+  },
+  {
+   "text": "giyera,",
+   "start": 11.62,
+   "end": 12.2
+  },
+  {
+   "text": "may",
+   "start": 12.32,
+   "end": 12.42
+  },
+  {
+   "text": "mga",
+   "start": 12.42,
+   "end": 12.64
+  },
+  {
+   "text": "Hapon",
+   "start": 12.64,
+   "end": 12.98
+  },
+  {
+   "text": "dito",
+   "start": 12.98,
+   "end": 13.3
+  },
+  {
+   "text": "na",
+   "start": 13.3,
+   "end": 13.42
+  },
+  {
+   "text": "nagtitinda",
+   "start": 13.42,
+   "end": 14.04
+  },
+  {
+   "text": "ng",
+   "start": 14.04,
+   "end": 14.28
+  },
+  {
+   "text": "\"mongo-ya\":",
+   "start": 14.28,
+   "end": 15.08
+  },
+  {
+   "text": "matamis",
+   "start": 15.52,
+   "end": 15.84
+  },
+  {
+   "text": "na",
+   "start": 15.84,
+   "end": 16.02
+  },
+  {
+   "text": "monggo,",
+   "start": 16.02,
+   "end": 16.42
+  },
+  {
+   "text": "dinurog",
+   "start": 16.8,
+   "end": 17.2
+  },
+  {
+   "text": "na",
+   "start": 17.2,
+   "end": 17.32
+  },
+  {
+   "text": "yelo,",
+   "start": 17.32,
+   "end": 17.72
+  },
+  {
+   "text": "asukal",
+   "start": 18.1,
+   "end": 18.68
+  },
+  {
+   "text": "at",
+   "start": 18.68,
+   "end": 18.88
+  },
+  {
+   "text": "gatas.",
+   "start": 18.88,
+   "end": 19.42
+  },
+  {
+   "text": "Sampung",
+   "start": 19.84,
+   "end": 20.24
+  },
+  {
+   "text": "sentimo",
+   "start": 20.24,
+   "end": 20.72
+  },
+  {
+   "text": "lang!",
+   "start": 20.72,
+   "end": 20.86
+  },
+  {
+   "text": "Eh",
+   "start": 21.32,
+   "end": 21.72
+  },
+  {
+   "text": "saan",
+   "start": 21.84,
+   "end": 22.06
+  },
+  {
+   "text": "galing",
+   "start": 22.06,
+   "end": 22.3
+  },
+  {
+   "text": "ang",
+   "start": 22.3,
+   "end": 22.42
+  },
+  {
+   "text": "yelo?",
+   "start": 22.42,
+   "end": 22.78
+  },
+  {
+   "text": "Noong",
+   "start": 23.22,
+   "end": 23.52
+  },
+  {
+   "text": "1902,",
+   "start": 23.52,
+   "end": 25.12
+  },
+  {
+   "text": "nagtayo",
+   "start": 25.78,
+   "end": 26.22
+  },
+  {
+   "text": "ang",
+   "start": 26.22,
+   "end": 26.38
+  },
+  {
+   "text": "mga",
+   "start": 26.38,
+   "end": 26.66
+  },
+  {
+   "text": "Amerikano",
+   "start": 26.66,
+   "end": 27.128
+  },
+  {
+   "text": "ng",
+   "start": 27.273,
+   "end": 27.46
+  },
+  {
+   "text": "planta",
+   "start": 27.46,
+   "end": 27.78
+  },
+  {
+   "text": "ng",
+   "start": 27.78,
+   "end": 27.88
+  },
+  {
+   "text": "yelo",
+   "start": 27.88,
+   "end": 28.18
+  },
+  {
+   "text": "sa",
+   "start": 28.18,
+   "end": 28.34
+  },
+  {
+   "text": "Maynila.",
+   "start": 28.34,
+   "end": 29.08
+  },
+  {
+   "text": "Tapos,",
+   "start": 29.22,
+   "end": 29.78
+  },
+  {
+   "text": "dinagdagan",
+   "start": 29.9,
+   "end": 30.32
+  },
+  {
+   "text": "na",
+   "start": 30.32,
+   "end": 30.54
+  },
+  {
+   "text": "ng",
+   "start": 30.54,
+   "end": 30.66
+  },
+  {
+   "text": "mga",
+   "start": 30.66,
+   "end": 30.88
+  },
+  {
+   "text": "Pinoy:",
+   "start": 30.88,
+   "end": 31.38
+  },
+  {
+   "text": "saging",
+   "start": 31.66,
+   "end": 31.96
+  },
+  {
+   "text": "na",
+   "start": 31.96,
+   "end": 32.16
+  },
+  {
+   "text": "saba,",
+   "start": 32.16,
+   "end": 32.68
+  },
+  {
+   "text": "langka,",
+   "start": 32.94,
+   "end": 33.48
+  },
+  {
+   "text": "kaong,",
+   "start": 33.84,
+   "end": 34.36
+  },
+  {
+   "text": "nata,",
+   "start": 34.66,
+   "end": 35.16
+  },
+  {
+   "text": "ube,",
+   "start": 35.4,
+   "end": 35.66
+  },
+  {
+   "text": "at",
+   "start": 35.92,
+   "end": 36.14
+  },
+  {
+   "text": "leche",
+   "start": 36.14,
+   "end": 36.46
+  },
+  {
+   "text": "flan!",
+   "start": 36.46,
+   "end": 36.9
+  },
+  {
+   "text": "At",
+   "start": 37.4,
+   "end": 37.54
+  },
+  {
+   "text": "ang",
+   "start": 37.54,
+   "end": 37.66
+  },
+  {
+   "text": "mga",
+   "start": 37.66,
+   "end": 37.86
+  },
+  {
+   "text": "tindahan",
+   "start": 37.86,
+   "end": 38.32
+  },
+  {
+   "text": "ng",
+   "start": 38.32,
+   "end": 38.48
+  },
+  {
+   "text": "mongo-ya?",
+   "start": 38.48,
+   "end": 39.34
+  },
+  {
+   "text": "Nawala",
+   "start": 39.58,
+   "end": 39.94
+  },
+  {
+   "text": "pagkatapos",
+   "start": 39.94,
+   "end": 40.52
+  },
+  {
+   "text": "ng",
+   "start": 40.52,
+   "end": 40.68
+  },
+  {
+   "text": "giyera.",
+   "start": 40.68,
+   "end": 41.197
+  },
+  {
+   "text": "Kayo,",
+   "start": 41.52,
+   "end": 42.04
+  },
+  {
+   "text": "ano",
+   "start": 42.2,
+   "end": 42.3
+  },
+  {
+   "text": "ang",
+   "start": 42.3,
+   "end": 42.44
+  },
+  {
+   "text": "una",
+   "start": 42.44,
+   "end": 42.65
+  },
+  {
+   "text": "niyong",
+   "start": 42.65,
+   "end": 42.84
+  },
+  {
+   "text": "kinakain:",
+   "start": 42.84,
+   "end": 43.4
+  },
+  {
+   "text": "ube",
+   "start": 43.72,
+   "end": 44.12
+  },
+  {
+   "text": "o",
+   "start": 44.12,
+   "end": 44.28
+  },
+  {
+   "text": "leche",
+   "start": 44.28,
+   "end": 44.62
+  },
+  {
+   "text": "flan?",
+   "start": 44.62,
+   "end": 44.94
+  },
+  {
+   "text": "I-comment",
+   "start": 45.24,
+   "end": 45.6
+  },
+  {
+   "text": "mo!",
+   "start": 45.6,
+   "end": 45.92
+  },
+  {
+   "text": "Sunod:",
+   "start": 46.36,
+   "end": 46.78
+  },
+  {
+   "text": "may",
+   "start": 47.02,
+   "end": 47.18
+  },
+  {
+   "text": "kinalaman",
+   "start": 47.18,
+   "end": 47.66
+  },
+  {
+   "text": "ba",
+   "start": 47.66,
+   "end": 47.82
+  },
+  {
+   "text": "ang",
+   "start": 47.82,
+   "end": 48
+  },
+  {
+   "text": "Mexico",
+   "start": 48,
+   "end": 48.48
+  },
+  {
+   "text": "sa",
+   "start": 48.48,
+   "end": 48.7
+  },
+  {
+   "text": "champorado?",
+   "start": 48.7,
+   "end": 49.34
+  },
+  {
+   "text": "I-follow",
+   "start": 49.76,
+   "end": 50.16
+  },
+  {
+   "text": "mo!",
+   "start": 50.16,
+   "end": 50.34
+  }
+ ],
+ "alignment": {
+  "charMatch": 0.978
+ }
+}

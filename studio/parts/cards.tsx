@@ -43,14 +43,14 @@ export function Cloud({at, size, color = '#ffffff', strength = .9}: {at: V; size
 }
 /** The camera travels smoothly through [time, position, look-at] stops, and never quite stands still. */
 export type Stop = [number, V, V];
-export function flyAt(t: number, stops: Stop[]) {
+export function flyAt(t: number, stops: Stop[], sway = 1) {
   let i = 0;
   while (i + 2 < stops.length && t >= stops[i + 1][0]) i++;
   const a = stops[i], b = stops[i + 1] ?? a, k = ease((t - a[0]) / Math.max(.001, b[0] - a[0]));
   const between = (p: V, q: V) => p.map((v, j) => mix(v, q[j], k)) as V;
   const pos = between(a[1], b[1]);
-  return {pos: [pos[0] + Math.sin(t * .7) * .035, pos[1] + Math.sin(t * .9) * .025, pos[2]] as V, look: between(a[2], b[2])};
+  return {pos: [pos[0] + Math.sin(t * .7) * .035 * sway, pos[1] + Math.sin(t * .9) * .025 * sway, pos[2]] as V, look: between(a[2], b[2])};
 }
-export function Fly({t, stops}: {t: number; stops: Stop[]}) {
-  return <Camera {...flyAt(t, stops)} fov={FOV} />;
+export function Fly({t, stops, sway}: {t: number; stops: Stop[]; sway?: number}) {
+  return <Camera {...flyAt(t, stops, sway)} fov={FOV} />;
 }
