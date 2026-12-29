@@ -4,11 +4,17 @@ import {createRoot} from 'react-dom/client';
 import {Player} from '@remotion/player';
 import type {PlayerRef} from '@remotion/player';
 import {Cinema, readyScenes, viewAt} from '../cinema.tsx';
-import type {Media} from '../cinema.tsx';
+import type {Media, Reach} from '../cinema.tsx';
 import {sceneAt, sizeOf} from '../format.ts';
 import type {Doc, Scene} from '../format.ts';
 import type {Word} from '../../lib/word.ts';
 import {Panel} from './panel.tsx';
+import type {Tab} from './panel.tsx';
+import {Hands} from './hands.tsx';
+import {begin, changedScene, describe, record, redo, undo} from '../history.ts';
+import {itemOf} from '../place.ts';
+import {remove} from '../library.ts';
+import type {Eye} from '../view.ts';
 import {Explorer} from './explorer.tsx';
 import type {Inventory} from './explorer.tsx';
 
@@ -38,8 +44,20 @@ function useFit([w, h]: [number, number]) {
   return {box, size};
 }
 
+/** A number for everything done with one press: of the mouse, or of the same key again and again. */
+function useGesture() {
+  const n = useRef(0);
+  useEffect(() => {
+    let key = '', at = 0;
+    const mouse = () => {n.current++; key = '';}, keys = (e: KeyboardEvent) => {if (e.key !== key || (!e.repeat && e.timeStamp - at > 700)) n.current++; key = e.key; at = e.timeStamp;};
+    window.addEventListener('pointerdown', mouse, true); window.addEventListener('keydown', keys, true);
+    return () => {window.removeEventListener('pointerdown', mouse, true); window.removeEventListener('keydown', keys, true);};
+  }, []);
+  return n;
+}
+
 function Desk({open, stock, start, picker, saved, dirty}: {open: Open; stock: Inventory | string | null; start: number; picker: React.ReactNode; saved: (id: string) => void; dirty: (yes: boolean) => void}) {
-  const [doc, setDoc] = useState(open.doc), [kept, setKept] = useState(open.doc), [title, setTitle] = useState(open.doc.title), [note, setNote] = useState<{text: string; bad?: boolean}>({text: ''}), [saving, setSaving] = useState(false);
+  const [steps, setSteps] = useState(() => begin(open.doc)), {now: doc} = steps, gesture = useGesture(), [kept, setKept] = useState(open.doc), [title, setTitle] = useState(open.doc.title), [note, setNote] = useState<{text: string; bad?: boolean}>({text: ''}), [saving, setSaving] = useState(false);
   const last = doc.durationInFrames - 1, player = useRef<PlayerRef>(null);
   const [frame, setFrame] = useState(start), [playing, setPlaying] = useState(false), {box, size} = useFit(sizeOf(doc)), ready = size !== null;
   useEffect(() => {
@@ -50,11 +68,13 @@ function Desk({open, stock, start, picker, saved, dirty}: {open: Open; stock: In
     return () => {p.removeEventListener('frameupdate', at); p.removeEventListener('play', on); p.removeEventListener('pause', off); p.removeEventListener('ended', off);};
   }, [ready]);
   const on = sceneAt(doc, frame);
+  const [chosen, setChosen] = useState<string | null>(null), [tab, openTab] = useState<Tab>('Camera'), [hold, setHold] = useState<Eye | null>(null), reach = useRef<Reach>(new Map()).current;
+  const one = itemOf(on.scene, chosen)?.id ?? null, pick = (id: string | null) => {setChosen(id); if (id) openTab('Object');};
   // build the scenes one after another before the first play, so playing never has to stop for one
   const [built, setBuilt] = useState<number[]>([]), drawn = useCallback((i: number) => setBuilt(was => was.includes(i) ? was : [...was, i]), []);
   const wanted = readyScenes(doc, on.index), next = wanted.find(i => !built.includes(i)), waiting = built.length < wanted.length;
   const building = wanted.filter(i => built.includes(i) || i === next).join();
-  const inputProps = useMemo(() => ({doc, words: open.words, media: open.media, live: {ready: building.split(',').filter(Boolean).map(Number), drawn}}), [doc, open, building, drawn]);
+  const inputProps = useMemo(() => ({doc, words: open.words, media: open.media, live: {ready: building.split(',').filter(Boolean).map(Number), drawn, reach, hold: hold ?? undefined}}), [doc, open, building, drawn, hold]);
   const go = (to: number) => player.current?.seekTo(Math.max(0, Math.min(last, to)));
   useEffect(() => {
     const press = (e: KeyboardEvent) => {
@@ -65,7 +85,16 @@ function Desk({open, stock, start, picker, saved, dirty}: {open: Open; stock: In
     window.addEventListener('keydown', press);
     return () => window.removeEventListener('keydown', press);
   }, [last, waiting]);
-  const change = (next: Scene) => {setDoc(d => ({...d, scenes: d.scenes.map(s => s.id === next.id ? next : s)})); setNote({text: ''});};
+  const step = (make: (d: Doc) => Doc) => {setSteps(h => record(h, make(h.now), gesture.current)); setNote({text: ''});};
+  const change = (next: Scene) => step(d => ({...d, scenes: d.scenes.map(s => s.id === next.id ? next : s)}));
+  /** Goes to the scene that changes, so that it is never undone unseen. */
+  const travel = (way: typeof undo, said: string) => {
+    const next = way(steps);
+    if (next === steps || hold) return;
+    const i = changedScene(steps.now, next.now);
+    setSteps(next); setNote({text: `${said}: ${way === undo ? describe(next.now, steps.now) : describe(steps.now, next.now)}`});
+    if (i >= 0 && i !== on.index) {player.current?.pause(); go(next.now.scenes[i].startFrame);}
+  };
   const unsaved = doc !== kept || title.trim() !== kept.title;
   useEffect(() => dirty(unsaved), [unsaved]);
   const save = async () => {
@@ -73,27 +102,38 @@ function Desk({open, stock, start, picker, saved, dirty}: {open: Open; stock: In
     setSaving(true);
     try {
       const {id} = await ask<{id: string}>('/api/save', {id: open.id, title, doc}), now = {...doc, title: title.trim()};
-      setDoc(d => d === doc ? now : d); setKept(now); setTitle(title.trim()); setNote({text: `Saved as ${id}.json`}); saved(id);
+      setSteps(h => h.now === doc ? {...h, now} : h); setKept(now); setTitle(title.trim()); setNote({text: `Saved as ${id}.json`}); saved(id);
     } catch (e) {setNote({text: (e as Error).message, bad: true});}
     setSaving(false);
   };
   useEffect(() => {
-    const press = (e: KeyboardEvent) => {if ((e.ctrlKey || e.metaKey) && e.code === 'KeyS') {e.preventDefault(); save();}};
+    const press = (e: KeyboardEvent) => {
+      const ctrl = e.ctrlKey || e.metaKey, key = e.key.toLowerCase(), typing = e.target instanceof Element && !!e.target.closest('input:not([type=range])');
+      if (ctrl && key === 's') {e.preventDefault(); save();}
+      // while typing, these keys belong to the text
+      if (typing) return;
+      if (ctrl && (key === 'y' || (key === 'z' && e.shiftKey))) {e.preventDefault(); travel(redo, 'Redone');}
+      else if (ctrl && key === 'z') {e.preventDefault(); travel(undo, 'Undone');}
+      if (e.key === 'Delete' && one && !hold) {change(remove(one, on.scene)); setChosen(null);}
+      if (e.key === 'Escape' && !hold) setChosen(null);
+    };
     window.addEventListener('keydown', press);
     return () => window.removeEventListener('keydown', press);
   });
   return <>
     <header className="bar"><h1>NOA Cinematic Studio</h1>{picker}
       <form onSubmit={e => {e.preventDefault(); save();}}><label>Save as <input value={title} maxLength={80} onChange={e => setTitle(e.target.value)} /></label><button className="main" disabled={saving || !unsaved}>Save</button></form>
+      <div className="steps"><button disabled={!steps.past.length} title="Ctrl+Z" onClick={() => travel(undo, 'Undone')}>Undo</button><button disabled={!steps.future.length} title="Ctrl+Y" onClick={() => travel(redo, 'Redone')}>Redo</button></div>
       <span role="status" className={note.bad ? 'bad' : 'soft'}>{note.text || (unsaved ? 'Not saved yet' : '')}</span>
     </header>
-    <Explorer key={on.scene.id} s={on.scene} sight={viewAt(on.scene, on.local, doc.fps)} stock={stock} change={change} />
+    <Explorer key={on.scene.id} s={on.scene} sight={viewAt(on.scene, on.local, doc.fps)} stock={stock} change={change} undo={() => travel(undo, 'Undone')} chosen={one} pick={pick} />
     <main ref={box}>{size && <div className="view" style={{width: size[0], height: size[1], left: size[2], top: size[3]}}>
       <Player ref={player} component={Cinema} inputProps={inputProps} durationInFrames={doc.durationInFrames} fps={doc.fps}
         compositionWidth={sizeOf(doc)[0]} compositionHeight={sizeOf(doc)[1]} initialFrame={start} style={{width: size[0], height: size[1]}} acknowledgeRemotionLicense
-        errorFallback={({error}) => <p className="note bad">This scene could not be drawn: {error.message}</p>} /></div>}</main>
-    <Panel s={on.scene} first={open.doc.scenes[on.index]} sight={viewAt(on.scene, on.local, doc.fps)} local={on.local} quality={doc.quality} change={change}
-      setQuality={q => {setDoc(({quality: _, ...d}) => q ? {...d, quality: q} : d); setNote({text: ''});}} />
+        errorFallback={({error}) => <p className="note bad">This scene could not be drawn: {error.message}</p>} />
+      {!playing && <Hands s={on.scene} index={on.index} local={on.local} sight={hold ?? viewAt(on.scene, on.local, doc.fps)} reach={reach} chosen={one} pick={pick} change={change} hold={setHold} />}</div>}</main>
+    <Panel s={on.scene} first={open.doc.scenes[on.index]} sight={viewAt(on.scene, on.local, doc.fps)} local={on.local} quality={doc.quality} change={change} tab={tab} open={openTab} edit={{chosen: one, pick, hold: setHold}}
+      setQuality={q => {if (q !== doc.quality) step(({quality: _, ...d}) => q ? {...d, quality: q} : d);}} />
     <footer>
       <div className="row">
         <button className="main" disabled={waiting} onClick={e => playing ? player.current?.pause() : player.current?.play(e)}>{playing ? 'Pause' : 'Play'}</button>

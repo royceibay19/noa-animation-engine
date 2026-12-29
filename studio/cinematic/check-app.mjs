@@ -1,5 +1,5 @@
 // Uses every control on the studio page with a real mouse and keyboard, and measures that the picture really changes. Then saves, and opens what was saved.
-//   node --no-warnings --experimental-strip-types studio\cinematic\check-app.mjs [camera,light,look,render,v4,save,assets]
+//   node --no-warnings --experimental-strip-types studio\cinematic\check-app.mjs [camera,light,look,render,v4,save,assets,edit,edit2]
 // Works on copies in a temporary folder: your own scene files are not touched.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -35,7 +35,7 @@ async function open(id, frame, size) {
       const {data} = await call('Page.captureScreenshot', {format: 'png', clip: {...box, scale: 1}});
       same = data === last ? same + 1 : 0; last = data;
     }
-    if (same < 2) throw Error('the picture never settled');
+    if (same < 2) {fs.writeFileSync(path.join(out, 'never-settled.png'), Buffer.from(last || '', 'base64')); throw Error('the picture never settled');}
     return last;
   };
   /** Scrolls to a control and gives the middle of it. `find` is code for the element. */
@@ -63,7 +63,15 @@ async function open(id, frame, size) {
   const note = () => js(`return document.querySelector('.bar [role=status]').textContent`);
   const ready = async () => {for (let i = 0; i < 300; i++) {if (await js(`const b = ${button('Play')}; return !!b && !b.disabled`)) return; await wait(100);} throw Error('the scenes were never ready');};
   await ready();
-  return {...page, picture, click, drag, key, type, button, tab, toggle, named, pick, note};
+  /** Points in the picture, from 0 to 540 and 0 to 960. */
+  const inView = async (x, y) => js(`const r = document.querySelector('.view').getBoundingClientRect(); return [r.x + ${x} / 540 * r.width, r.y + ${y} / 960 * r.height];`);
+  const press = async (x, y, dx = 0, dy = 0) => {
+    const [a, b] = await inView(x, y), [c, d] = await inView(x + dx, y + dy);
+    await mouse('mouseMoved', a, b); await mouse('mousePressed', a, b, 1);
+    if (dx || dy) for (let i = 1; i <= 8; i++) {await mouse('mouseMoved', a + (c - a) * i / 8, b + (d - b) * i / 8, 1); await wait(20);}
+    await mouse('mouseReleased', c, d); await wait(60);
+  };
+  return {...page, picture, press, click, drag, key, type, button, tab, toggle, named, pick, note};
 }
 
 /** Uses one control at a time, each from the untouched scene. */
@@ -146,10 +154,78 @@ async function assets() {
   await p.click(`document.querySelector('[aria-label="Remove jar"]')`); say(!(await names()).includes('jar') && apart(near, await p.picture()) > .5, 'assets: Remove takes it away, and the camera that looked at it goes back');
   await p.click(`document.querySelector('.bar input')`); await p.js(`document.querySelector('.bar input').select()`); await p.type('With assets'); await p.click(p.button('Save')); await wait(600);
   const saved = read('with-assets.json').scenes[1]; say(saved.props.some(x => x.id === 'jar-2') && saved.actors.some(x => x.who === 'lupita') && !saved.props.some(x => x.id === 'jar'), 'assets: the saved file has what was added and not what was removed');
+  // what was added is picked; its box is on the page only, so put it away before comparing
+  await p.js(`document.activeElement.blur()`); await p.key('Escape', 'Escape', {windowsVirtualKeyCode: 27}); say(!(await p.js(`return document.querySelector('.hands .edge')`)), 'assets: Escape puts the selection box away');
   const shown = await p.picture(), q = await open('with-assets', 300); say(apart(shown, await q.picture()) < .05, 'assets: opening the saved file shows the same picture');
   say(fs.readFileSync(path.join(dir, 'sample-champorado.json'), 'utf8') === before, 'assets: the file it came from is unchanged');
   say(!p.errors.length && !q.errors.length, `assets: no errors on the page ${[...p.errors, ...q.errors].join(' | ')}`);
   await p.close(); await q.close();
+}
+
+const picked = p => p.js(`return ${p.named('Picked', 'select')}?.value ?? ''`), values = p => p.js(`return Object.fromEntries([...document.querySelectorAll('.object .slider')].map(l => [l.querySelector('span').textContent, Number(l.querySelector('input').value)]))`);
+/** The selection box is hidden for comparing pictures; it still listens to the mouse. */
+const bare = (p, on) => p.js(`document.querySelector('.hands').style.opacity = ${on ? 0 : 1}`);
+async function edit() {
+  const p = await open('sample-champorado', 300);
+  const shot = async n => {await bare(p, false); fs.writeFileSync(path.join(out, `edit-${n}.png`), Buffer.from(await p.picture(), 'base64')); await bare(p, true);};
+  await bare(p, true);
+  const start = await p.picture(), undo = `document.querySelector('.steps button:first-child')`, redo = `document.querySelector('.steps button:last-child')`, still = async () => p.js(`return document.querySelector('.steps button').disabled`);
+  for (const [id, x, y] of [['tatay', 160, 350], ['migo', 410, 600], ['mesa', 60, 555], ['', 300, 200]]) {await p.press(x, y); say(await picked(p) === id, `edit: a click on ${id || 'the window'} in the picture picks ${await picked(p) || 'nothing'}`);}
+  say(await still(), 'edit: picking alone is not a change');
+  await p.press(410, 600); say(await p.js(`return ${p.tab('Object')}.getAttribute('aria-selected')`) === 'true', 'edit: picking opens the Object tab'); await shot('picked');
+  /** Does something, sees the picture and the numbers change, and goes back with one Undo. */
+  const use = async (what, act, changes, least = .3) => {
+    const was = await values(p); await act();
+    const now = await values(p), png = await p.picture(), by = apart(start, png), moved = Object.keys(was).filter(k => Math.abs(was[k] - now[k]) > 1e-6);
+    await shot(what.replace(/\W+/g, '-'));
+    await p.click(undo); const back = apart(start, await p.picture()), alone = await still();
+    await p.click(redo); const again = apart(png, await p.picture()); await p.click(undo);
+    say(by >= least && back < .05 && again < .05 && alone && String(moved) === String(changes), `edit: ${what} changed ${moved.join(' and ') || 'nothing'}, the picture by ${by.toFixed(2)}; one Undo goes back (${back.toFixed(2)}), Redo again (${again.toFixed(2)})`);
+  };
+  const knob = async (n, dx, dy) => {const [x, y] = await p.js(`const v = document.querySelector('.view').getBoundingClientRect(), r = document.querySelector('.hands .${n}').getBoundingClientRect(); return [(r.x + r.width / 2 - v.x) / v.width * 540, (r.y + r.height / 2 - v.y) / v.height * 960];`); await p.press(x, y, dx, dy);};
+  await use('drag in the picture', () => p.press(410, 600, -150, 30), ['Left or right', 'Back or front']);
+  await use('lift handle', () => knob('lift', 0, -90), ['Down or up']); await use('turn handle', () => knob('spin', 120, 0), ['Turn']); await use('size handle', () => knob('grow', 0, -70), ['Size']);
+  for (const [n, off] of [['Left or right', -.02], ['Down or up', .1], ['Back or front', -.04], ['Turn', .2], ['Size', .1]]) await use(`slider ${n}`, () => p.click(p.named(n, 'input[type=range]'), off), [n]);
+  await use('drag on the plan', () => p.drag(`document.querySelector('.plan [data-id=migo]')`, -25, -4), ['Left or right', 'Back or front']);
+  await use('arrow keys on a slider', async () => {await p.js(`${p.named('Turn', 'input[type=range]')}.focus()`); for (let i = 0; i < 25; i++) await p.key('ArrowRight', undefined, {windowsVirtualKeyCode: 39});}, ['Turn'], .1);
+  say(!p.errors.length, `edit: no errors on the page ${p.errors.join(' | ')}`);
+  await p.close();
+}
+async function edit2() {
+  const p = await open('sample-champorado', 40), undo = `document.querySelector('.steps button:first-child')`, redo = `document.querySelector('.steps button:last-child')`, off = b => p.js(`return ${b}.disabled`), names = () => p.js(`return [...document.querySelectorAll('.here b')].map(b => b.textContent)`);
+  const z = more => p.key(more ? 'Z' : 'z', 'KeyZ', {modifiers: more ? 10 : 2, windowsVirtualKeyCode: 90});
+  await bare(p, true); const start = await p.picture(), pick = id => p.pick('Picked', id);
+  await p.click(p.tab('Object')); await pick('mesa'); say(await p.js(`return document.querySelector('.object').textContent.includes('Carries champorado')`), 'edit: the table says what it carries');
+  await p.click(p.named('Left or right', 'input[type=range]'), .04); const table = (await values(p))['Left or right']; await pick('champorado');
+  say(table > .3 && Math.abs((await values(p))['Left or right'] - (-.16 + table)) < .02, 'edit: the bowl moves with its table');
+  say((await p.note()).length > 0 && !(await off(undo)), 'edit: the page says there are changes'); await z(); say((await p.note()) === 'Undone: move mesa and what is on it' && apart(start, await p.picture()) < .05, `edit: Ctrl+Z goes back and says so: ${await p.note()}`);
+  await z(true); await pick('mesa'); say((await values(p))['Left or right'] === table, 'edit: Ctrl+Shift+Z does it again'); await z();
+  await pick('champorado'); await p.click(p.named('Down or up', 'input[type=range]'), .2); const high = (await values(p))['Down or up']; await p.click(p.button('Set down')); const low = (await values(p))['Down or up'];
+  say(high > 1.5 && Math.abs(low - .8) < .04, `edit: Set down puts the bowl back on the table, from ${high} to ${low} m`);
+  await p.click(p.button('Copy')); say(await picked(p) === 'champorado-2', 'edit: Copy makes a second one and picks it'); const two = await p.picture(); fs.writeFileSync(path.join(out, 'edit-copy.png'), Buffer.from(two, 'base64'));
+  await p.click(p.button('Remove', '.object')); await p.click(`[...document.querySelectorAll('.kinds button')][0]`); say(!(await names()).includes('champorado-2'), 'edit: Remove takes it away');
+  await p.click(`[...document.querySelectorAll('.here .name')].find(b => b.textContent.startsWith('migo'))`); say(await picked(p) === 'migo', 'edit: the scene list picks too');
+  await p.js(`document.activeElement.blur()`); await p.key('Delete', 'Delete', {windowsVirtualKeyCode: 46}); say(!(await names()).includes('migo'), 'edit: the Delete key removes what is picked'); await p.click(undo); say((await names()).includes('migo'), 'edit: and Undo brings it back');
+  // other scenes, and settings
+  await p.click(`document.querySelector('.strip button:nth-child(3)')`); await wait(400); await p.click(p.tab('Light')); await p.click(p.button('Night')); await p.click(`document.querySelector('.strip button:nth-child(1)')`); await wait(400);
+  await p.click(undo); await wait(400); say(await p.js(`return document.querySelector('.strip [aria-current=true]').textContent`) === 'mexico' && (await p.note()) === 'Undone: change the light', 'edit: undoing a change in another scene goes to that scene');
+  await p.click(redo); await p.click(p.tab('Render')); await p.click(p.button('Draft')); await p.click(undo); say((await p.note()) === 'Undone: change the quality', 'edit: the quality can be undone');
+  while (!(await off(undo))) await p.click(undo);
+  await p.click(`document.querySelector('.strip button:nth-child(1)')`); await p.click(`document.querySelector('.bar input')`); await wait(200);
+  say((await p.note()).startsWith('Undone') && await off(p.button('Save')), 'edit: everything undone means nothing to save'); await p.type('x'); await z(); say(await off(redo) === false, 'edit: Ctrl+Z while typing the name leaves the scene alone');
+  // save after moving, go on undoing after it
+  while (!(await off(redo))) await p.click(redo);
+  await p.click(p.tab('Object')); await p.click(`document.querySelector('.strip button:nth-child(1)')`); await wait(300); await pick('migo'); await p.click(p.named('Turn', 'input[type=range]'), .1); const turned = (await values(p)).Turn;
+  await p.click(`document.querySelector('.bar input')`); await p.js(`document.querySelector('.bar input').select()`); await p.type('Moved'); await p.click(p.button('Save')); await wait(600);
+  say(Math.abs(read('moved.json').scenes[0].actors[0].turn * 180 / Math.PI - turned) < .01 && read('moved.json').scenes[2].light.preset === 'night', 'edit: the saved file has the new positions');
+  const now = await p.picture(), frame = await p.js(`return document.querySelector('footer input[type=range]').value`), q = await open('moved', frame); say(apart(now, await q.picture()) < .05, 'edit: opening it shows the same picture'); await q.close();
+  await p.click(undo); say((await p.note()) === 'Undone: turn migo' && !(await off(p.button('Save'))), 'edit: Undo still works after saving');
+  // V4's flat drawings are found in the picture too
+  const v = await open('v4:episode.json', 720); await v.click(v.tab('Object')); const who = await v.js(`return [...${v.named('Picked', 'select')}.options].map(o => o.value).filter(Boolean)`);
+  let hit = ''; for (const [x, y] of [[270, 480], [270, 560], [200, 480], [340, 480], [270, 400], [160, 520], [380, 520]]) {await v.press(x, y); if ((hit = await picked(v))) {await bare(v, true); const a = await v.picture(); await v.press(x, y, 90, 20); const by = apart(a, await v.picture()); await v.click(undo); say(by > .3 && apart(a, await v.picture()) < .05, `edit: V4's ${hit} is picked and dragged in the picture (${by.toFixed(2)}), and goes back`); await bare(v, false); fs.writeFileSync(path.join(out, 'edit-v4.png'), Buffer.from(await v.picture(), 'base64')); break;}}
+  say(!!hit, `edit: found in the V4 picture: ${hit || 'nothing'} of ${who.join(', ')}`);
+  say(!p.errors.length && !v.errors.length, `edit: no errors on the page ${[...p.errors, ...v.errors].join(' | ')}`);
+  await p.close(); await v.close();
 }
 
 const slide = (p, name, off) => [`slider ${name}`, () => p.click(p.named(name, 'input[type=range]'), off)];
@@ -188,7 +264,7 @@ const old = p => [
 ];
 try {
   // two pages at a time: more than that and they wait for each other's graphics
-  const parts = {camera: () => controls('sample-champorado', 300, studio), save: saving, assets, light: () => controls('sample-champorado', 300, lamps), look: () => controls('sample-champorado', 300, looks), render: () => controls('sample-champorado', 300, renders), v4: () => controls('v4:episode.json', 80, old)};
+  const parts = {camera: () => controls('sample-champorado', 300, studio), save: saving, assets, edit, edit2, light: () => controls('sample-champorado', 300, lamps), look: () => controls('sample-champorado', 300, looks), render: () => controls('sample-champorado', 300, renders), v4: () => controls('v4:episode.json', 80, old)};
   const queue = Object.entries(parts).filter(([n]) => !process.argv[2] || process.argv[2].split(',').includes(n)).map(([, run]) => run);
   const done = [], work = async () => {for (let run; (run = queue.shift());) done.push(...await Promise.allSettled([run()]));};
   await Promise.all([work(), work()]);

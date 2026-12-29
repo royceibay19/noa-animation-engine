@@ -67,7 +67,7 @@ const FIT: Record<string, number> = {'food/banana#BananaCue': .16, 'food/banana#
 const HIGH: Record<string, number> = {'props/things#Chandelier': 1.9, 'props/office#CeilingLamp': 1.9, 'set#Lantern': 1.7, 'props/brgy#Banderitas': 2, 'props/brgy#Wire': 2.4, 'props/vault#SecurityCam': 1.9, 'props/office#Clock': 1.5, 'props/office#Poster': 1.1,
   'props/office#Window': 1.1, 'places/champorado#RainWindow': 1.1, 'props/store#PlaceMap': .9, 'v4:object/question': 1.6, 'v4:object/clock': 1.4, 'props/things#Calendar': 1.2, 'props/store#Sachets': 1.3, 'props/things#Firecrackers': .9, 'v4:detail/outlet': .3};
 /** Things with a top to put something on: [height, half its width, half its depth, how far the middle is moved to the front]. */
-const TOPS: Record<string, [number, number, number, number]> = {'places/kitchen#Table': [.8, .85, .3, 0], 'places/champorado#Table': [.78, 1.05, .32, 0], 'props/office#Desk': [.78, .7, .24, 0], 'props/store#Counter': [.78, .95, .28, 0], 'props/nature#Counter': [.86, 1.1, .35, .55], 'food/food#Table': [.94, .95, .5, .42]};
+export const TOPS: Record<string, [number, number, number, number]> = {'places/kitchen#Table': [.8, .85, .3, 0], 'places/champorado#Table': [.78, 1.05, .32, 0], 'props/office#Desk': [.78, .7, .24, 0], 'props/store#Counter': [.78, .95, .28, 0], 'props/nature#Counter': [.86, 1.1, .35, .55], 'food/food#Table': [.94, .95, .5, .42]};
 /** How far one can go in a room before its walls: to the sides, the back and the front. */
 const WALLS: Record<string, [number, number, number]> = {'places/kitchen#Kitchen': [1.9, -1.2, 2.6], 'places/champorado#RainyKitchen': [3, -1.2, 4], 'places/champorado#MexicoMarket': [3, -.4, 4], 'places/galleon#Galleon': [1.2, -.4, .4], 'props/nature#Room': [2.6, -1.1, 4], 'set#Room': [2.3, -2.1, 4]};
 /** The back wall of a room, for things that hang on one: how far back it is, and from where to where its window is. */
@@ -76,7 +76,7 @@ const FLAT = /#(Clock|Poster|Window|RainWindow|PlaceMap|Calendar|SecurityCam)$|^
 
 const DEG = Math.PI / 180;
 /** Where a point is in the picture: across and up from -1 to 1, and how far away. */
-function onScreen({pos, look, fov}: Eye, p: V3): V3 {
+export function onScreen({pos, look, fov}: Eye, p: V3): V3 {
   const sub = (a: V3, b: V3) => a.map((n, i) => n - b[i]) as V3, dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = (a: V3) => {const d = Math.hypot(...a) || 1; return a.map(n => n / d) as V3;};
   const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const ahead = unit(sub(look, pos)), right = unit(cross(ahead, [0, 1, 0])), up = cross(right, ahead), to = sub(p, pos), far = Math.max(.01, dot(to, ahead)), k = 1 / Math.tan(fov * DEG / 2);

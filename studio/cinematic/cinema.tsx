@@ -3,6 +3,7 @@ import React, {useContext, useLayoutEffect, useMemo, useRef} from 'react';
 import {AbsoluteFill, Audio, Internals, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';
 import {useFrame, useThree} from '@react-three/fiber';
+import type {Camera as Lens, Scene as World} from 'three';
 import {Stage} from '../parts/stage.tsx';
 import {Camera as Eye} from '../parts/base3d.tsx';
 import {flyAt} from '../parts/cards.tsx';
@@ -59,20 +60,30 @@ function Standby({live, drawn}: {live: boolean; drawn: () => void}) {
   return null;
 }
 
-/** One scene, in its own canvas. */
-function Picture({doc, index, words, standby}: {doc: Doc; index: number; words: Word[]; standby?: React.ReactNode}) {
+/** What the studio page needs to find the thing under the mouse. */
+export type Reach = Map<number, {world: World; lens: Lens}>;
+function Within({reach, index}: {reach: Reach; index: number}) {
+  const world = useThree(s => s.scene), lens = useThree(s => s.camera);
+  useLayoutEffect(() => {reach.set(index, {world, lens}); return () => {reach.delete(index);};}, [reach, index, world, lens]);
+  return null;
+}
+// what has not changed is not worked out again: while one thing is dragged, the rest of a large place stands still
+const StillPlace = React.memo(Place), StillThing = React.memo(Thing), StillCast = React.memo(Cast);
+
+/** One scene, in its own canvas. `hold` keeps the camera where it is while something is dragged. */
+function Picture({doc, index, words, standby, hold}: {doc: Doc; index: number; words: Word[]; standby?: React.ReactNode; hold?: Sight}) {
   const frame = useCurrentFrame(), {fps, width, height} = useVideoConfig(), now = frame / fps;
   const s = doc.scenes[index], length = s.endFrame - s.startFrame, local = Math.max(0, Math.min(length - 1, frame - s.startFrame));
   const word = words.find(w => now >= w.start && now < w.end), say = word && .25 + .75 * Math.abs(Math.sin((now - word.start) * 17));
   const inside = <>
-    <Eye {...viewAt(s, local, fps)} />
+    <Eye {...hold ?? viewAt(s, local, fps)} />
     {old(s.light.preset) ? <V4Light doc={doc} s={s} frame={frame} local={local} fps={fps} /> : <SetLight l={s.light} />}
     {old(s.place) ? <V4Place s={s} index={index} frame={frame} local={local} fps={fps} />
-      : <Place name={s.place as StudioPlace} t={local / fps} light={old(s.light.preset) ? 'day' : s.light.preset as StudioLight} />}
+      : <StillPlace name={s.place as StudioPlace} t={local / fps} light={old(s.light.preset) ? 'day' : s.light.preset as StudioLight} />}
     {s.effects && <V4Effects s={s} local={local} fps={fps} />}
-    {s.actors.map(a => old(a.who) ? <V4Cast key={a.id} a={a} frame={frame} local={local} fps={fps} words={doc.speech === 'v4:speech.json' ? undefined : words} />
-      : <Cast key={a.id} a={a} frame={local} fps={fps} say={say} />)}
-    {s.props.map(p => <Thing key={p.id} p={p} t={local / fps} />)}
+    {s.actors.map(a => <group key={a.id} userData={{id: a.id}}>{old(a.who) ? <V4Cast a={a} frame={frame} local={local} fps={fps} words={doc.speech === 'v4:speech.json' ? undefined : words} />
+      : <StillCast a={a} frame={local} fps={fps} say={a.speaks ? say : undefined} />}</group>)}
+    {s.props.map(p => <group key={p.id} userData={{id: p.id}}><StillThing p={p} t={local / fps} /></group>)}
     {s.render?.floor && <StudioFloor name={s.render.floor} pattern={s.render.pattern} />}
     {doc.quality && <ShadowQuality q={doc.quality} />}
     {(s.look || s.render) && <Filter look={s.look} render={s.render} />}
@@ -90,13 +101,14 @@ function Hold({still, frame, children}: {still: boolean; frame: number; children
   const stopped = useMemo(() => ({...last.current, playing: false, imperativePlaying: {current: false}, frame: {[id]: frame}}), [still, id, frame]);
   return <Clock.Provider value={still ? stopped : now}>{children}</Clock.Provider>;
 }
+type Live = {ready: number[]; drawn: (index: number) => void; reach: Reach; hold?: Sight};
 /** A scene, shown or waiting. Memo: while it waits nothing changes for it, so it is not drawn again. */
-const Layer = React.memo(function Layer({doc, index, words, on, drawn}: {doc: Doc; index: number; words: Word[]; on: boolean; drawn?: (index: number) => void}) {
+const Layer = React.memo(function Layer({doc, index, words, on, live, hold}: {doc: Doc; index: number; words: Word[]; on: boolean; live?: Live; hold?: Sight}) {
   return <AbsoluteFill style={{visibility: on ? 'visible' : 'hidden'}}>
-    <Picture doc={doc} index={index} words={words} standby={drawn && <Standby live={on} drawn={() => drawn(index)} />} />
+    <Picture doc={doc} index={index} words={words} hold={hold} standby={live && <><Standby live={on} drawn={() => live.drawn(index)} /><Within reach={live.reach} index={index} /></>} />
   </AbsoluteFill>;
   // while one scene is being changed, the waiting ones are left alone; each takes the newest file when its turn comes
-}, (a, b) => a.on === b.on && a.index === b.index && a.words === b.words && a.drawn === b.drawn && a.doc.quality === b.doc.quality && (a.doc === b.doc || (!b.on && a.doc.scenes[a.index] === b.doc.scenes[b.index])));
+}, (a, b) => a.on === b.on && a.index === b.index && a.words === b.words && a.hold === b.hold && a.live?.drawn === b.live?.drawn && a.live?.reach === b.live?.reach && a.doc.quality === b.doc.quality && (a.doc === b.doc || (!b.on && a.doc.scenes[a.index] === b.doc.scenes[b.index])));
 
 /** A browser allows about 16 canvases at once, so a long video keeps only the scenes around the current one. */
 const MOST = 8;
@@ -106,12 +118,12 @@ export const readyScenes = (d: Doc, index: number): number[] => {
 };
 
 /** `live`, only on the studio page: building a place takes seconds, so the scenes named in `ready` are built ahead and wait, unseen, for their turn. */
-export function Cinema({doc, words, media = {}, live}: {doc: Doc; words: Word[]; media?: Media; live?: {ready: number[]; drawn: (index: number) => void}}) {
+export function Cinema({doc, words, media = {}, live}: {doc: Doc; words: Word[]; media?: Media; live?: Live}) {
   const frame = useCurrentFrame(), {fps, width} = useVideoConfig(), {scene: s, index, local} = sceneAt(doc, frame);
   const shown = live ? [...new Set([index, ...live.ready])].sort((a, b) => a - b) : [index];
   return <AbsoluteFill style={{background: old(s.light.preset) ? '#202332' : '#000', overflow: 'hidden'}}>
     {shown.map(i => <Hold key={doc.scenes[i].id} still={i !== index} frame={doc.scenes[i].startFrame}>
-      <Layer doc={doc} index={i} words={words} on={i === index} drawn={live?.drawn} />
+      <Layer doc={doc} index={i} words={words} on={i === index} live={live} hold={i === index ? live?.hold : undefined} />
     </Hold>)}
     {doc.captions === 'v4' && <V4Captions s={s} words={words} frame={frame} fps={fps} width={width} />}
     {doc.captions === 'studio' && <Captions doc={doc} words={words} now={frame / fps} k={width / 540} />}

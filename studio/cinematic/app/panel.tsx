@@ -1,5 +1,5 @@
 // The panel on the right: camera, light, look and render settings of the scene that is on.
-import React, {useState} from 'react';
+import React from 'react';
 import {LIGHT} from '../world.tsx';
 import {LIGHTS, PATTERNS, V4_LIGHTS} from '../names.ts';
 import type {PatternName} from '../names.ts';
@@ -11,6 +11,8 @@ import type {Curve as Points, FloorName, GradeName, Look, Quality, Render} from 
 import type {Doc, Scene, V3} from '../format.ts';
 import {Curve} from './curve.tsx';
 import {Floor} from './floor.tsx';
+import {ObjectTab} from './object.tsx';
+import type {Editing} from './object.tsx';
 
 const VIEW: Record<View['view'], string> = {video: 'Video camera', front: 'Front', left: 'Left', right: 'Right', top: 'Top', wide: 'Wide'};
 const MOVE: Record<NonNullable<View['move']>, string> = {still: 'Hold still', orbit: 'Auto-orbit', push: 'Push in', pull: 'Pull back', 'slide-left': 'Slide left', 'slide-right': 'Slide right', rise: 'Rise'};
@@ -52,16 +54,16 @@ export function tidyRender(l: Render): Render | undefined {
 function Switch({name, on, set}: {name: string; on: boolean; set: (on: boolean) => void}) {
   return <div className="switch"><span>{name}</span><button role="switch" aria-label={name} aria-checked={on} onClick={() => set(!on)}><i /></button></div>;
 }
-function Slider({name, value, limits: [min, max], step, show, set, off}: {name: string; value: number; limits: readonly [number, number]; step: number; show: (v: number) => string; set: (v: number) => void; off?: boolean}) {
+export function Slider({name, value, limits: [min, max], step, show, set, off}: {name: string; value: number; limits: readonly [number, number]; step: number; show: (v: number) => string; set: (v: number) => void; off?: boolean}) {
   return <label className="slider" data-off={off || undefined}><span>{name}</span><output>{show(value)}</output>
     <input type="range" min={min} max={max} step={step} value={value} disabled={off} style={{'--at': `${(value - min) / (max - min) * 100}%`} as React.CSSProperties} onChange={e => set(Number(e.target.value))} /></label>;
 }
 
 const signed = (v: number) => `${v > 0 ? '+' : ''}${Math.round(v * 100)}`, stops = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
-const TABS = ['Camera', 'Light', 'Look', 'Render'] as const;
+const TABS = ['Object', 'Camera', 'Light', 'Look', 'Render'] as const;
+export type Tab = typeof TABS[number];
 
-export function Panel({s, first, sight, local, quality, change, setQuality}: {s: Scene; first: Scene; sight: Eye; local: number; quality?: Quality; change: (s: Scene) => void; setQuality: (q: Doc['quality']) => void}) {
-  const [tab, open] = useState<typeof TABS[number]>('Camera');
+export function Panel({s, first, sight, local, quality, change, setQuality, tab, open, edit}: {tab: Tab; open: (t: Tab) => void; edit: Editing; s: Scene; first: Scene; sight: Eye; local: number; quality?: Quality; change: (s: Scene) => void; setQuality: (q: Doc['quality']) => void}) {
   const v: View = s.view ?? {view: 'video'}, shift = v.shift ?? [0, 0, 0], l = s.light, still = !v.move || v.move === 'still';
   const put = <K extends 'view' | 'look' | 'render'>(key: K, value: Scene[K] | undefined) => {const {[key]: _, ...rest} = s; change((value ? {...rest, [key]: value} : rest) as Scene);};
   const view = (more: Partial<View>) => put('view', tidyView({...v, ...more}));
@@ -80,6 +82,7 @@ export function Panel({s, first, sight, local, quality, change, setQuality}: {s:
   };
   return <aside aria-label="Scene settings">
     <div className="tabs" role="tablist" onKeyDown={move}>{TABS.map(n => <button key={n} id={`tab-${n}`} role="tab" aria-selected={tab === n} tabIndex={tab === n ? 0 : -1} onClick={() => open(n)}>{n}</button>)}</div>
+    {tab === 'Object' && <ObjectTab s={s} first={first} sight={sight} local={local} change={change} edit={edit} />}
     {tab === 'Camera' && <section className="camera" role="tabpanel" aria-labelledby="tab-Camera">
       <header><h2>Camera</h2><button className="quiet" disabled={!s.view} onClick={() => view({view: 'video', focus: undefined, shift: undefined, distance: undefined, turn: undefined, tilt: undefined, fov: undefined, move: undefined, strength: undefined})}>Reset camera</button></header>
       <Floor s={s} sight={sight} local={local} change={view} />
