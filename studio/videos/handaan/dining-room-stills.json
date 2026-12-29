@@ -1,0 +1,1145 @@
+{
+ "format": "noa-cinematic",
+ "version": 1,
+ "title": "Ang Huling Handaan: dining room",
+ "fps": 30,
+ "durationInFrames": 180,
+ "frame": "9:16",
+ "captions": "none",
+ "scenes": [
+  {
+   "id": "gabi-1",
+   "startFrame": 0,
+   "endFrame": 30,
+   "place": "places/dining#DiningRoom",
+   "light": {
+    "preset": "night",
+    "main": 0.18,
+    "ambient": 0.4
+   },
+   "camera": {
+    "type": "shots",
+    "fov": 47,
+    "shots": [
+     {
+      "frame": 0,
+      "pos": [
+       0,
+       2.2,
+       5.0
+      ],
+      "look": [
+       0,
+       1.02,
+       -0.6
+      ]
+     }
+    ]
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "mesa",
+     "asset": "places/dining#FeastTable",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "silya-lola",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0,
+      0,
+      -1.42
+     ]
+    },
+    {
+     "id": "plato-lola",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0,
+      0.792,
+      -0.98
+     ]
+    },
+    {
+     "id": "silya-dulo",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0,
+      0,
+      1.42
+     ],
+     "turn": 3.1415927
+    },
+    {
+     "id": "plato-dulo",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0,
+      0.792,
+      0.98
+     ],
+     "turn": 3.1415927
+    },
+    {
+     "id": "silya-kaliwa1",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      -0.84,
+      0,
+      -0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "plato-kaliwa1",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      -0.41,
+      0.792,
+      -0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "silya-kaliwa2",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      -0.84,
+      0,
+      0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "plato-kaliwa2",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      -0.41,
+      0.792,
+      0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "silya-kanan1",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0.84,
+      0,
+      -0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "plato-kanan1",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0.41,
+      0.792,
+      -0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "silya-kanan2",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0.84,
+      0,
+      0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "plato-kanan2",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0.41,
+      0.792,
+      0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "pancit",
+     "asset": "food/handa#Pancit",
+     "at": [
+      0,
+      0.792,
+      -0.52
+     ]
+    },
+    {
+     "id": "spaghetti",
+     "asset": "food/handa#Spaghetti",
+     "at": [
+      0,
+      0.792,
+      0.02
+     ]
+    },
+    {
+     "id": "manok",
+     "asset": "food/handa#FriedChicken",
+     "at": [
+      0,
+      0.805,
+      0.53
+     ],
+     "turn": 0.35,
+     "size": 0.84
+    }
+   ]
+  },
+  {
+   "id": "gabi-2",
+   "startFrame": 30,
+   "endFrame": 60,
+   "place": "places/dining#DiningRoom",
+   "light": {
+    "preset": "night",
+    "main": 0.18,
+    "ambient": 0.4
+   },
+   "camera": {
+    "type": "shots",
+    "fov": 43,
+    "shots": [
+     {
+      "frame": 0,
+      "pos": [
+       -0.12,
+       1.62,
+       2.2
+      ],
+      "look": [
+       -0.3,
+       1.16,
+       -2.5
+      ]
+     }
+    ]
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "mesa",
+     "asset": "places/dining#FeastTable",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "silya-lola",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0,
+      0,
+      -1.42
+     ]
+    },
+    {
+     "id": "plato-lola",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0,
+      0.792,
+      -0.98
+     ]
+    },
+    {
+     "id": "silya-dulo",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0,
+      0,
+      1.42
+     ],
+     "turn": 3.1415927
+    },
+    {
+     "id": "plato-dulo",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0,
+      0.792,
+      0.98
+     ],
+     "turn": 3.1415927
+    },
+    {
+     "id": "silya-kaliwa1",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      -0.84,
+      0,
+      -0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "plato-kaliwa1",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      -0.41,
+      0.792,
+      -0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "silya-kaliwa2",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      -0.84,
+      0,
+      0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "plato-kaliwa2",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      -0.41,
+      0.792,
+      0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "silya-kanan1",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0.84,
+      0,
+      -0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "plato-kanan1",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0.41,
+      0.792,
+      -0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "silya-kanan2",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0.84,
+      0,
+      0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "plato-kanan2",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0.41,
+      0.792,
+      0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "pancit",
+     "asset": "food/handa#Pancit",
+     "at": [
+      0,
+      0.792,
+      -0.52
+     ]
+    },
+    {
+     "id": "spaghetti",
+     "asset": "food/handa#Spaghetti",
+     "at": [
+      0,
+      0.792,
+      0.02
+     ]
+    },
+    {
+     "id": "manok",
+     "asset": "food/handa#FriedChicken",
+     "at": [
+      0,
+      0.805,
+      0.53
+     ],
+     "turn": 0.35,
+     "size": 0.84
+    }
+   ]
+  },
+  {
+   "id": "gabi-3",
+   "startFrame": 60,
+   "endFrame": 90,
+   "place": "places/dining#DiningRoom",
+   "light": {
+    "preset": "night",
+    "main": 0.18,
+    "ambient": 0.4
+   },
+   "camera": {
+    "type": "shots",
+    "fov": 38,
+    "shots": [
+     {
+      "frame": 0,
+      "pos": [
+       0.42,
+       1.85,
+       2.0
+      ],
+      "look": [
+       -0.06,
+       0.8,
+       0.02
+      ]
+     }
+    ]
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "mesa",
+     "asset": "places/dining#FeastTable",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "silya-lola",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0,
+      0,
+      -1.42
+     ]
+    },
+    {
+     "id": "plato-lola",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0,
+      0.792,
+      -0.98
+     ]
+    },
+    {
+     "id": "silya-dulo",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0,
+      0,
+      1.42
+     ],
+     "turn": 3.1415927
+    },
+    {
+     "id": "plato-dulo",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0,
+      0.792,
+      0.98
+     ],
+     "turn": 3.1415927
+    },
+    {
+     "id": "silya-kaliwa1",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      -0.84,
+      0,
+      -0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "plato-kaliwa1",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      -0.41,
+      0.792,
+      -0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "silya-kaliwa2",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      -0.84,
+      0,
+      0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "plato-kaliwa2",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      -0.41,
+      0.792,
+      0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "silya-kanan1",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0.84,
+      0,
+      -0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "plato-kanan1",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0.41,
+      0.792,
+      -0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "silya-kanan2",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0.84,
+      0,
+      0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "plato-kanan2",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0.41,
+      0.792,
+      0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "pancit",
+     "asset": "food/handa#Pancit",
+     "at": [
+      0,
+      0.792,
+      -0.52
+     ]
+    },
+    {
+     "id": "spaghetti",
+     "asset": "food/handa#Spaghetti",
+     "at": [
+      0,
+      0.792,
+      0.02
+     ]
+    },
+    {
+     "id": "manok",
+     "asset": "food/handa#FriedChicken",
+     "at": [
+      0,
+      0.805,
+      0.53
+     ],
+     "turn": 0.35,
+     "size": 0.84
+    }
+   ]
+  },
+  {
+   "id": "umaga-1",
+   "startFrame": 90,
+   "endFrame": 120,
+   "place": "places/dining#DiningRoom",
+   "light": {
+    "preset": "day",
+    "main": 0.85,
+    "ambient": 0.95
+   },
+   "camera": {
+    "type": "shots",
+    "fov": 47,
+    "shots": [
+     {
+      "frame": 0,
+      "pos": [
+       0,
+       2.2,
+       5.0
+      ],
+      "look": [
+       0,
+       1.02,
+       -0.6
+      ]
+     }
+    ]
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "mesa",
+     "asset": "places/dining#FeastTable",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "silya-lola",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0,
+      0,
+      -1.42
+     ]
+    },
+    {
+     "id": "plato-lola",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0,
+      0.792,
+      -0.98
+     ]
+    },
+    {
+     "id": "silya-dulo",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0,
+      0,
+      1.42
+     ],
+     "turn": 3.1415927
+    },
+    {
+     "id": "plato-dulo",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0,
+      0.792,
+      0.98
+     ],
+     "turn": 3.1415927
+    },
+    {
+     "id": "silya-kaliwa1",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      -0.84,
+      0,
+      -0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "plato-kaliwa1",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      -0.41,
+      0.792,
+      -0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "silya-kaliwa2",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      -0.84,
+      0,
+      0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "plato-kaliwa2",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      -0.41,
+      0.792,
+      0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "silya-kanan1",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0.84,
+      0,
+      -0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "plato-kanan1",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0.41,
+      0.792,
+      -0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "silya-kanan2",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0.84,
+      0,
+      0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "plato-kanan2",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0.41,
+      0.792,
+      0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "pancit",
+     "asset": "food/handa#Pancit",
+     "at": [
+      0,
+      0.792,
+      -0.52
+     ]
+    },
+    {
+     "id": "spaghetti",
+     "asset": "food/handa#Spaghetti",
+     "at": [
+      0,
+      0.792,
+      0.02
+     ]
+    },
+    {
+     "id": "manok",
+     "asset": "food/handa#FriedChicken",
+     "at": [
+      0,
+      0.805,
+      0.53
+     ],
+     "turn": 0.35,
+     "size": 0.84
+    }
+   ]
+  },
+  {
+   "id": "umaga-2",
+   "startFrame": 120,
+   "endFrame": 150,
+   "place": "places/dining#DiningRoom",
+   "light": {
+    "preset": "day",
+    "main": 0.85,
+    "ambient": 0.95
+   },
+   "camera": {
+    "type": "shots",
+    "fov": 42,
+    "shots": [
+     {
+      "frame": 0,
+      "pos": [
+       1.25,
+       1.75,
+       2.55
+      ],
+      "look": [
+       -0.35,
+       0.86,
+       -0.9
+      ]
+     }
+    ]
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "mesa",
+     "asset": "places/dining#FeastTable",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "silya-lola",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0,
+      0,
+      -1.42
+     ]
+    },
+    {
+     "id": "plato-lola",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0,
+      0.792,
+      -0.98
+     ]
+    },
+    {
+     "id": "silya-dulo",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0,
+      0,
+      1.42
+     ],
+     "turn": 3.1415927
+    },
+    {
+     "id": "plato-dulo",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0,
+      0.792,
+      0.98
+     ],
+     "turn": 3.1415927
+    },
+    {
+     "id": "silya-kaliwa1",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      -0.84,
+      0,
+      -0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "plato-kaliwa1",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      -0.41,
+      0.792,
+      -0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "silya-kaliwa2",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      -0.84,
+      0,
+      0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "plato-kaliwa2",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      -0.41,
+      0.792,
+      0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "silya-kanan1",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0.84,
+      0,
+      -0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "plato-kanan1",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0.41,
+      0.792,
+      -0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "silya-kanan2",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0.84,
+      0,
+      0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "plato-kanan2",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0.41,
+      0.792,
+      0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "pancit",
+     "asset": "food/handa#Pancit",
+     "at": [
+      0,
+      0.792,
+      -0.52
+     ]
+    },
+    {
+     "id": "spaghetti",
+     "asset": "food/handa#Spaghetti",
+     "at": [
+      0,
+      0.792,
+      0.02
+     ]
+    },
+    {
+     "id": "manok",
+     "asset": "food/handa#FriedChicken",
+     "at": [
+      0,
+      0.805,
+      0.53
+     ],
+     "turn": 0.35,
+     "size": 0.84
+    }
+   ]
+  },
+  {
+   "id": "umaga-3",
+   "startFrame": 150,
+   "endFrame": 180,
+   "place": "places/dining#DiningRoom",
+   "light": {
+    "preset": "day",
+    "main": 0.85,
+    "ambient": 0.95
+   },
+   "camera": {
+    "type": "shots",
+    "fov": 38,
+    "shots": [
+     {
+      "frame": 0,
+      "pos": [
+       0.42,
+       1.85,
+       2.0
+      ],
+      "look": [
+       -0.06,
+       0.8,
+       0.02
+      ]
+     }
+    ]
+   },
+   "actors": [],
+   "props": [
+    {
+     "id": "mesa",
+     "asset": "places/dining#FeastTable",
+     "at": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "silya-lola",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0,
+      0,
+      -1.42
+     ]
+    },
+    {
+     "id": "plato-lola",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0,
+      0.792,
+      -0.98
+     ]
+    },
+    {
+     "id": "silya-dulo",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0,
+      0,
+      1.42
+     ],
+     "turn": 3.1415927
+    },
+    {
+     "id": "plato-dulo",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0,
+      0.792,
+      0.98
+     ],
+     "turn": 3.1415927
+    },
+    {
+     "id": "silya-kaliwa1",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      -0.84,
+      0,
+      -0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "plato-kaliwa1",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      -0.41,
+      0.792,
+      -0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "silya-kaliwa2",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      -0.84,
+      0,
+      0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "plato-kaliwa2",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      -0.41,
+      0.792,
+      0.48
+     ],
+     "turn": 1.5707963
+    },
+    {
+     "id": "silya-kanan1",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0.84,
+      0,
+      -0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "plato-kanan1",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0.41,
+      0.792,
+      -0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "silya-kanan2",
+     "asset": "places/kitchen#Chair",
+     "at": [
+      0.84,
+      0,
+      0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "plato-kanan2",
+     "asset": "food/handa#PlaceSetting",
+     "at": [
+      0.41,
+      0.792,
+      0.48
+     ],
+     "turn": -1.5707963
+    },
+    {
+     "id": "pancit",
+     "asset": "food/handa#Pancit",
+     "at": [
+      0,
+      0.792,
+      -0.52
+     ]
+    },
+    {
+     "id": "spaghetti",
+     "asset": "food/handa#Spaghetti",
+     "at": [
+      0,
+      0.792,
+      0.02
+     ]
+    },
+    {
+     "id": "manok",
+     "asset": "food/handa#FriedChicken",
+     "at": [
+      0,
+      0.805,
+      0.53
+     ],
+     "turn": 0.35,
+     "size": 0.84
+    }
+   ]
+  }
+ ]
+}

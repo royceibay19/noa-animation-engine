@@ -7,21 +7,21 @@ import type {V} from './base3d.tsx';
 import {FOV} from '../lib/frame.ts';
 
 /** A flat drawing standing in the 3D world. `s` = its height; the picture is two thirds as wide. */
-export function Card({svg, at, s, turn = 0, shadow = false, opacity = 1}: {svg: string; at: V; s: number; turn?: number; shadow?: boolean; opacity?: number}) {
-  const canvas = useMemo(() => {const c = document.createElement('canvas'); c.width = 800; c.height = 1200; return c;}, []);
+export function Card({svg, at, s, turn = 0, shadow = false, opacity = 1, tint, detail = 1}: {svg: string; at: V; s: number; turn?: number; shadow?: boolean; opacity?: number; /** The colour of the light on it. */ tint?: string; /** 2: drawn with twice the dots, for close-ups. */ detail?: number}) {
+  const canvas = useMemo(() => {const c = document.createElement('canvas'); c.width = 800 * detail; c.height = 1200 * detail; return c;}, [detail]);
   const map = useMemo(() => {const t = new CanvasTexture(canvas); t.colorSpace = SRGBColorSpace; t.minFilter = LinearFilter; t.generateMipmaps = false; return t;}, [canvas]);
   useEffect(() => {
     const handle = delayRender('drawing'), img = new Image();
     let done = false;
     const finish = () => {if (!done) {done = true; continueRender(handle);}};
-    img.onload = () => {if (done) return; const x = canvas.getContext('2d')!; x.clearRect(0, 0, 800, 1200); x.drawImage(img, 0, 0, 800, 1200); map.needsUpdate = true; finish();};
+    img.onload = () => {if (done) return; const x = canvas.getContext('2d')!; x.clearRect(0, 0, canvas.width, canvas.height); x.drawImage(img, 0, 0, canvas.width, canvas.height); map.needsUpdate = true; finish();};
     img.onerror = () => cancelRender(new Error('could not draw'));
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     return () => {img.onload = null; img.onerror = null; finish();};
-  }, [svg]);
+  }, [svg, canvas, map]);
   useEffect(() => () => map.dispose(), [map]);
   return <mesh position={at} rotation={[0, 0, turn]} castShadow={shadow}><planeGeometry args={[s * 2 / 3, s]} />
-    <meshBasicMaterial map={map} transparent alphaTest={opacity < 1 ? .02 : .4} opacity={opacity} side={DoubleSide} toneMapped={false} /></mesh>;
+    <meshBasicMaterial map={map} color={tint} transparent alphaTest={opacity < 1 ? .02 : .4} opacity={opacity} side={DoubleSide} toneMapped={false} /></mesh>;
 }
 function dot() {
   const c = document.createElement('canvas'); c.width = c.height = 128;

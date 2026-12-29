@@ -2,7 +2,7 @@
 // Names that start with 'v4:' are drawn by the V4 engine's own code. world.tsx, props.tsx and v4.tsx must draw every name listed here (the type check makes sure).
 // scan.mjs compares these lists with the real files, so a name whose file or part is gone is found at once.
 export const PLACES = ['places/kitchen#Kitchen', 'places/mexico#Plaza', 'places/champorado#RainyKitchen', 'places/champorado#MexicoMarket', 'places/galleon#Galleon', 'props/road#Roads',
-  'props/city#Street', 'props/nature#Room', 'props/nature#Ground', 'set#Room'] as const;
+  'props/city#Street', 'props/nature#Room', 'props/nature#Ground', 'set#Room', 'places/dining#DiningRoom', 'places/dining#DoorOpens', 'places/dining#HouseFront', 'places/kitchen#LolaKitchen'] as const;
 export const PROPS = [
   'places/kitchen#Table', 'places/kitchen#Chair', 'places/mexico#Stall', 'places/mexico#Basket', 'places/mexico#Crate', 'places/mexico#Sack', 'places/mexico#Jar', 'places/mexico#Barrel', 'places/mexico#Pod',
   'places/champorado#RainWindow', 'places/champorado#Table', 'places/champorado#Pod', 'places/champorado#Basket', 'places/champorado#Galleon',
@@ -22,7 +22,9 @@ export const PROPS = [
   'props/store#PlaceMap', 'props/store#Stall', 'props/store#School',
   'props/things#MapBoard', 'props/things#Calendar', 'props/things#Conveyor', 'props/things#Beacon', 'props/things#CasinoTable', 'props/things#Roulette', 'props/things#Chips', 'props/things#Cards', 'props/things#SlotMachine', 'props/things#Chandelier',
   'props/things#Curtain', 'props/things#LawBook', 'props/things#Smartphone', 'props/things#Firecrackers',
-  'props/vault#VaultDoor', 'props/vault#BoxWall', 'props/vault#Cash', 'props/vault#Pile', 'props/vault#MoneyBag', 'props/vault#GoldBars', 'props/vault#Ropes', 'props/vault#SecurityCam', 'props/vault#Column', 'props/vault#FloorSeal', 'set#Lantern'] as const;
+  'props/vault#VaultDoor', 'props/vault#BoxWall', 'props/vault#Cash', 'props/vault#Pile', 'props/vault#MoneyBag', 'props/vault#GoldBars', 'props/vault#Ropes', 'props/vault#SecurityCam', 'props/vault#Column', 'props/vault#FloorSeal', 'set#Lantern',
+  'places/dining#FeastTable', 'food/handa#Pancit', 'food/handa#Spaghetti', 'food/handa#FriedChicken', 'food/handa#PlaceSetting',
+  'props/newyear#PhoneMessage', 'props/newyear#PhoneReply', 'props/newyear#PhoneBack', 'props/newyear#Fireworks', 'props/newyear#WindowFireworks', 'props/newyear#Neighbours', 'food/handa#TubPancit', 'food/handa#TubSpaghetti', 'food/handa#TubChicken', 'food/handa#TubLid', 'food/handa#TubsClosed'] as const;
 /** Pictures painted in code that cover things: wood grain, tiles, cloth. Lib files are named with their folder. */
 export const TEXTURES = ['lib/tex#wood', 'lib/tex#bamboo', 'lib/tex#thatch', 'lib/tex#weave', 'lib/tex#earth', 'lib/tex#meadow', 'lib/tex#sackcloth', 'lib/tex#shell', 'lib/tex#leaf', 'lib/tex#ripples', 'lib/tex#sky',
   'places/kit3d#planks', 'places/kit3d#plaster', 'places/kit3d#cobbles', 'places/kit3d#floorTiles', 'places/kit3d#sailcloth', 'places/kit3d#striped'] as const;
@@ -46,8 +48,10 @@ export const V4_CAST = ['v4:sam', 'v4:mia', 'v4:alex', 'v4:emma', 'v4:james'] as
 /** Real 3D: these can be seen from any side. */
 export const CAST_3D = ['migo', 'ramon', 'lupita', 'kapitan', 'nanay', 'bunso', 'lolo', 'mateo', 'rosa', 'pepe', 'marino', 'kusinero', 'bosun', 'mira', 'pilar', 'dodong', 'charm', 'kapben'] as const;
 /** Flat drawings: these only look right from the front. */
-export const CAST_FLAT = ['noa', 'hacker', 'empleyado', 'guwardiya', 'dealer', 'amo', 'nena', 'bata', 'tala', 'kenji', 'buboy', 'kikay'] as const;
-export const FACES = ['happy', 'smug', 'shocked', 'sweat', 'angry', 'think', 'laugh', 'sleep', 'sad'] as const;
+export const CAST_FLAT = ['noa', 'hacker', 'empleyado', 'guwardiya', 'dealer', 'amo', 'nena', 'bata', 'tala', 'kenji', 'buboy', 'kikay', 'lola', 'lolaHanda', 'apo'] as const;
+/** The ones of Ang Huling Handaan, drawn by videos/handaan. */
+export const CAST_HANDAAN = ['lola', 'lolaHanda', 'apo'] as const satisfies readonly (typeof CAST_FLAT[number])[];
+export const FACES = ['happy', 'smug', 'shocked', 'sweat', 'angry', 'think', 'laugh', 'sleep', 'sad', 'tear', 'weep'] as const;
 
 export type StudioPlace = typeof PLACES[number];
 export type StudioProp = typeof PROPS[number];

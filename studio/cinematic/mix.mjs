@@ -60,7 +60,7 @@ export async function peaksOf(file) {
   return out.map(v => Math.round(v / most * 100));
 }
 
-const SAD = new Set(['sad', 'worried', 'guilty', 'sweat', 'angry']), GLAD = new Set(['happy', 'laugh', 'cheer', 'smug']);
+const SAD = new Set(['sad', 'tear', 'worried', 'guilty', 'sweat', 'angry']), GLAD = new Set(['happy', 'weep', 'laugh', 'cheer', 'smug']);
 /** What the audio director would put under this narration. */
 export function suggest(doc, words) {
   const said = words.filter(w => w.start < doc.durationInFrames / doc.fps);

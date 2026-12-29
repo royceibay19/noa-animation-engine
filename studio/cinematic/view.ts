@@ -53,7 +53,7 @@ function subject(s: Scene, frame: number, focus?: string): Box {
 /** Direction of each view, in degrees around and up. */
 const FROM: Record<Exclude<View['view'], 'video'>, [number, number]> = {front: [0, 5], left: [-60, 5], right: [60, 5], top: [0, 84], wide: [0, 14]};
 /** Rooms with side walls: how far the walls are from the middle, and where the open front is. Past that angle the camera would be behind a wall. */
-const ROOMS: Record<string, {wall: number; front: number}> = {'places/kitchen#Kitchen': {wall: 2.1, front: 2.3}};
+const ROOMS: Record<string, {wall: number; front: number}> = {'places/kitchen#Kitchen': {wall: 2.1, front: 2.3}, 'places/dining#DiningRoom': {wall: 1.9, front: 3.2}, 'places/dining#DoorOpens': {wall: 1.9, front: 3.2}, 'places/kitchen#LolaKitchen': {wall: 2.1, front: 2.3}};
 /** How far to stand to fit something this large, seen from `turn` degrees around. */
 function fit(size: V3, turn: number, half: number, shape: number) {
   const c = Math.abs(Math.cos(turn * DEG)), i = Math.abs(Math.sin(turn * DEG));

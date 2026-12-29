@@ -1,7 +1,7 @@
 // How the characters move. A scene lists what he does at which moment; this works out where every
 // part of him is at any time, travelling smoothly (with a little overshoot) from one pose to the next.
 // Drawing space is 400 x 600.
-export type Face = 'happy' | 'smug' | 'shocked' | 'sweat' | 'angry' | 'think' | 'laugh' | 'sleep' | 'sad';
+export type Face = 'happy' | 'smug' | 'shocked' | 'sweat' | 'angry' | 'think' | 'laugh' | 'sleep' | 'sad' | 'tear' | 'weep';
 export type Point = [number, number];
 type Arm4 = [Point, Point, Point, Point];   // left elbow, left hand, right elbow, right hand
 export const ARMS = {
@@ -17,6 +17,13 @@ export const ARMS = {
   lap: [[110, 384], [166, 424], [290, 384], [234, 424]],
   hold: [[90, 372], [134, 414], [310, 372], [266, 414]],
   drive: [[88, 366], [136, 300], [312, 366], [264, 300]],
+  phone: [[92, 366], [172, 330], [308, 366], [228, 330]],
+  pack: [[80, 372], [146, 344], [320, 372], [254, 344]],
+  wipe: [[105, 374], [110, 434], [352, 330], [280, 238]],
+  knock: [[105, 374], [110, 434], [322, 306], [374, 262]],
+  // the two halves of a hug: a big one holds a small one who stands at screen right, and the small one holds on
+  embrace: [[150, 440], [296, 428], [392, 340], [374, 412]],
+  cling: [[76, 356], [18, 330], [262, 404], [92, 376]],
 } satisfies Record<string, Arm4>;
 export type ArmsName = keyof typeof ARMS;
 

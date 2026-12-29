@@ -9,8 +9,8 @@ import {Slider, Switch} from './panel.tsx';
 import {useInSight} from './smooth.ts';
 import type {Sel} from './timeline.tsx';
 
-export const FACE_NAMES: Record<Face, string> = {happy: 'Happy', smug: 'Smug', shocked: 'Shocked', sweat: 'Nervous', angry: 'Angry', think: 'Thinking', laugh: 'Laughing', sleep: 'Asleep', sad: 'Sad'};
-export const ARM_NAMES: Record<ArmsName, string> = {rest: 'At rest', holdUp: 'Hand up', chin: 'Hand on chin', hips: 'Hands on hips', cheer: 'Cheering', reach: 'Reaching', cup: 'Holding a cup', hammerUp: 'Hammer up', hammerDown: 'Hammer down', lap: 'Hands in lap', hold: 'Holding', drive: 'Driving'};
+export const FACE_NAMES: Record<Face, string> = {happy: 'Happy', smug: 'Smug', shocked: 'Shocked', sweat: 'Nervous', angry: 'Angry', think: 'Thinking', laugh: 'Laughing', sleep: 'Asleep', sad: 'Sad', tear: 'One tear', weep: 'Tears of joy'};
+export const ARM_NAMES: Record<ArmsName, string> = {rest: 'At rest', holdUp: 'Hand up', chin: 'Hand on chin', hips: 'Hands on hips', cheer: 'Cheering', reach: 'Reaching', cup: 'Holding a cup', hammerUp: 'Hammer up', hammerDown: 'Hammer down', lap: 'Hands in lap', hold: 'Holding', drive: 'Driving', phone: 'Reading a phone', pack: 'Closing a lid', wipe: 'Wiping a tear', knock: 'Knocking', embrace: 'Hugging someone', cling: 'Holding on'};
 // the ones V4 draws differently from each other
 const EMOTIONS = ['neutral', 'happy', 'hopeful', 'sad', 'worried', 'angry', 'fear', 'shocked', 'thinking', 'determined'], MOTIONS = ['idle', 'gesture', 'point', 'think', 'slump', 'celebrate', 'surprised', 'sit', 'walk', 'run'];
 /** The list, and what the file has when that is not in it. */

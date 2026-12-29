@@ -4,6 +4,7 @@ import type {Texture} from 'three';
 import * as tex from '../lib/tex.ts';
 import * as kit from '../parts/places/kit3d.tsx';
 import {Table, Chair} from '../parts/places/kitchen.tsx';
+import {FeastTable} from '../parts/places/dining.tsx';
 import * as mexico from '../parts/places/mexico.tsx';
 import * as old from '../parts/places/champorado.tsx';
 import * as halo from '../parts/food/halohalo.tsx';
@@ -11,6 +12,8 @@ import * as adobo from '../parts/food/adobo.tsx';
 import * as banana from '../parts/food/banana.tsx';
 import * as dishes from '../parts/food/dishes.tsx';
 import * as food from '../parts/food/food.tsx';
+import * as handa from '../parts/food/handa.tsx';
+import * as newyear from '../parts/props/newyear.tsx';
 import * as turon from '../parts/food/turon.tsx';
 import * as brgy from '../parts/props/brgy.tsx';
 import {RoadCar} from '../parts/props/cars.tsx';
@@ -172,6 +175,22 @@ export const PROP: Record<StudioProp, (p: {t: number}) => React.ReactNode> = {
   'props/vault#Column': () => <vault.Column at={at} />,
   'props/vault#FloorSeal': () => <vault.FloorSeal at={at} />,
   'set#Lantern': ({t}) => <Lantern at={at} t={t} />,
+  'places/dining#FeastTable': () => <FeastTable at={at} />,
+  'food/handa#Pancit': () => <handa.Pancit />,
+  'food/handa#Spaghetti': () => <handa.Spaghetti />,
+  'food/handa#FriedChicken': () => <handa.FriedChicken />,
+  'food/handa#PlaceSetting': () => <handa.PlaceSetting />,
+  'props/newyear#PhoneMessage': ({t}) => <newyear.PhoneMessage t={t} />,
+  'props/newyear#PhoneReply': ({t}) => <newyear.PhoneReply t={t} />,
+  'props/newyear#PhoneBack': () => <newyear.PhoneBack />,
+  'props/newyear#Fireworks': ({t}) => <newyear.Fireworks t={t} />,
+  'props/newyear#WindowFireworks': ({t}) => <newyear.WindowFireworks t={t} />,
+  'props/newyear#Neighbours': ({t}) => <newyear.Neighbours t={t} />,
+  'food/handa#TubPancit': () => <handa.TubPancit />,
+  'food/handa#TubSpaghetti': () => <handa.TubSpaghetti />,
+  'food/handa#TubChicken': () => <handa.TubChicken />,
+  'food/handa#TubLid': () => <handa.TubLid />,
+  'food/handa#TubsClosed': () => <handa.TubsClosed />,
 };
 export const TEXTURE: Record<TextureName, () => Texture> = {
   'lib/tex#wood': tex.wood, 'lib/tex#bamboo': tex.bamboo, 'lib/tex#thatch': tex.thatch, 'lib/tex#weave': tex.weave, 'lib/tex#earth': tex.earth, 'lib/tex#meadow': tex.meadow, 'lib/tex#sackcloth': tex.sackcloth,

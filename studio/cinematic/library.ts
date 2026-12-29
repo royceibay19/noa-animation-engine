@@ -12,7 +12,7 @@ export type Kind = typeof KINDS[number];
 export const OFFERED: Record<Exclude<Kind, 'picture'>, readonly string[]> = {character: [...CAST_3D, ...CAST_FLAT, ...V4_CAST], place: [...PLACES, ...V4_PLACES], prop: [...PROPS, ...V4_PROPS], texture: TEXTURES, material: MATERIALS};
 
 const TITLES: Record<string, string> = {
-  'places/mexico#Plaza': 'Mexican plaza', 'places/champorado#RainyKitchen': 'Kitchen (first version)', 'places/champorado#MexicoMarket': 'Mexican market (first version)', 'places/kitchen#Kitchen': 'Filipino kitchen', 'places/galleon#Galleon': 'Galleon deck',
+  'places/mexico#Plaza': 'Mexican plaza', 'places/champorado#RainyKitchen': 'Kitchen (first version)', 'places/champorado#MexicoMarket': 'Mexican market (first version)', 'places/kitchen#Kitchen': 'Filipino kitchen', 'places/kitchen#LolaKitchen': 'Lola\'s kitchen', 'places/dining#DoorOpens': 'Dining room, door opens', 'places/galleon#Galleon': 'Galleon deck',
   'props/road#Roads': 'Crossroads', 'props/nature#Room': 'Balut maker\'s house', 'props/nature#Ground': 'Countryside', 'set#Room': 'Plain room',
   'places/kitchen#Table': 'Kitchen table', 'places/kitchen#Chair': 'Kitchen chair', 'places/champorado#Table': 'Long table', 'food/food#Table': 'Food table', 'props/things#CasinoTable': 'Casino table',
   'places/mexico#Stall': 'Mexican stall', 'props/store#Stall': 'Palengke stall', 'food/halohalo#MongoStall': 'Mongo-ya stall', 'places/mexico#Basket': 'Cacao basket', 'places/champorado#Basket': 'Cacao pod basket', 'props/nature#Basket': 'Egg basket',
@@ -26,7 +26,8 @@ const TITLES: Record<string, string> = {
   'props/things#MapBoard': 'Route map', 'props/vault#Pile': 'Cash pile', 'props/vault#Ropes': 'Rope barrier', 'props/vault#SecurityCam': 'Security camera', 'set#Lantern': 'Paper lantern', 'props/brgy#Post': 'Electric post', 'props/brgy#Cone': 'Traffic cone', 'props/brgy#House': 'Barangay house',
   'v4:object/money': 'Money (V4)', 'v4:hold/money': 'Money to hold (V4)', 'v4:hold/phone': 'Phone to hold (V4)', 'v4:hold/bag': 'Bag to hold (V4)', 'v4:hold/wallet': 'Wallet to hold (V4)', 'v4:object/question': 'Question mark (V4)', 'v4:furniture/Plant': 'Potted plant (V4)', 'v4:object/plant': 'Small plant (V4)',
   'v4:home': 'Home (V4)', 'v4:gift': 'Gift room (V4)', 'v4:desk': 'Room with a desk (V4)', 'v4:flood': 'Flooded street (V4)', 'v4:livingroom': 'Living room (V4)', 'v4:plain': 'Grey room (V4)', 'props/base#Mat': 'Studio surface',
-  noa: 'Noa', amo: 'Amo (boss)', bata: 'Bata (school girl)', kapben: 'Kap Ben', nena: 'Aling Nena', kapitan: 'Kapitan',
+  noa: 'Noa', amo: 'Amo (boss)', bata: 'Bata (school girl)', kapben: 'Kap Ben', nena: 'Aling Nena', kapitan: 'Kapitan', 'props/newyear#PhoneMessage': 'Phone, message from Anak', 'props/newyear#PhoneReply': 'Phone, Lola\'s reply', 'props/newyear#PhoneBack': 'Phone from behind', 'props/newyear#WindowFireworks': 'Fireworks behind the window', 'props/newyear#Neighbours': 'Family celebrating',
+  'food/handa#TubPancit': 'Container of pancit', 'food/handa#TubSpaghetti': 'Container of spaghetti', 'food/handa#TubChicken': 'Container of chicken', 'food/handa#TubLid': 'Container lid', 'food/handa#TubsClosed': 'Closed containers', lola: 'Lola (duster)', lolaHanda: 'Lola (handaan)', apo: 'Apo (granddaughter)',
 };
 const plain = (name: string) => name.replace(/^v4:/, '').replace(/^.*[#/]/, '').replace(/\.\w+$/, '');
 export function titleOf(name: string): string {
@@ -60,7 +61,7 @@ export function groupOf(name: string, kind: Kind): string {
 /** The space an asset takes at size 1, measured from its drawing: lowest and highest corner. */
 export type Box = {lo: V3; hi: V3};
 /** The usual size in the finished videos; everybody else is .85. */
-const SIZE: Record<string, number> = {migo: .64, bunso: .55, pepe: .62, mira: .62, dodong: .62, buboy: .52, kikay: .52, bata: .55, ramon: .95, lupita: .82, pilar: .8, noa: .8, tala: .72, nena: .85};
+const SIZE: Record<string, number> = {migo: .64, bunso: .55, pepe: .62, mira: .62, dodong: .62, buboy: .52, kikay: .52, bata: .55, ramon: .95, lupita: .82, pilar: .8, noa: .8, tala: .72, nena: .85, apo: .56};
 /** Parts that were drawn very large for a close-up, or very small for a view from above: the size that fits beside people. */
 const FIT: Record<string, number> = {'food/banana#BananaCue': .16, 'food/banana#Board': .22, 'food/banana#Saba': .25, 'food/turon#Turon': .25, 'food/turon#TuronHalf': .25, 'food/turon#BananaLeaf': .35, 'food/turon#BambooTray': .28, 'food/turon#TuronPlate': .28,
   'food/adobo#OldBook': .5, 'props/things#Smartphone': .22, 'props/things#LawBook': .6, 'props/city#Car': 3.4, 'props/city#Truck': 3.6, 'props/city#Tree': 2, 'props/city#StreetLamp': 1.8, 'props/city#BankFront': 2, 'props/nature#Hut': 1.6};
@@ -68,11 +69,11 @@ const FIT: Record<string, number> = {'food/banana#BananaCue': .16, 'food/banana#
 const HIGH: Record<string, number> = {'props/things#Chandelier': 1.9, 'props/office#CeilingLamp': 1.9, 'set#Lantern': 1.7, 'props/brgy#Banderitas': 2, 'props/brgy#Wire': 2.4, 'props/vault#SecurityCam': 1.9, 'props/office#Clock': 1.5, 'props/office#Poster': 1.1,
   'props/office#Window': 1.1, 'places/champorado#RainWindow': 1.1, 'props/store#PlaceMap': .9, 'v4:object/question': 1.6, 'v4:object/clock': 1.4, 'props/things#Calendar': 1.2, 'props/store#Sachets': 1.3, 'props/things#Firecrackers': .9, 'v4:detail/outlet': .3};
 /** Things with a top to put something on: [height, half its width, half its depth, how far the middle is moved to the front]. */
-export const TOPS: Record<string, [number, number, number, number]> = {'places/kitchen#Table': [.8, .85, .3, 0], 'places/champorado#Table': [.78, 1.05, .32, 0], 'props/office#Desk': [.78, .7, .24, 0], 'props/store#Counter': [.78, .95, .28, 0], 'props/nature#Counter': [.86, 1.1, .35, .55], 'food/food#Table': [.94, .95, .5, .42]};
+export const TOPS: Record<string, [number, number, number, number]> = {'places/kitchen#Table': [.8, .85, .3, 0], 'places/dining#FeastTable': [.79, .5, 1.05, 0], 'places/champorado#Table': [.78, 1.05, .32, 0], 'props/office#Desk': [.78, .7, .24, 0], 'props/store#Counter': [.78, .95, .28, 0], 'props/nature#Counter': [.86, 1.1, .35, .55], 'food/food#Table': [.94, .95, .5, .42]};
 /** How far one can go in a room before its walls: to the sides, the back and the front. */
-const WALLS: Record<string, [number, number, number]> = {'places/kitchen#Kitchen': [1.9, -1.2, 2.6], 'places/champorado#RainyKitchen': [3, -1.2, 4], 'places/champorado#MexicoMarket': [3, -.4, 4], 'places/galleon#Galleon': [1.2, -.4, .4], 'props/nature#Room': [2.6, -1.1, 4], 'set#Room': [2.3, -2.1, 4]};
+const WALLS: Record<string, [number, number, number]> = {'places/kitchen#Kitchen': [1.9, -1.2, 2.6], 'places/dining#DiningRoom': [1.8, -2.3, 2.8], 'places/dining#DoorOpens': [1.8, -2.3, 2.8], 'places/dining#HouseFront': [2.4, .3, 4], 'places/kitchen#LolaKitchen': [1.9, -1.2, 2.6], 'places/champorado#RainyKitchen': [3, -1.2, 4], 'places/champorado#MexicoMarket': [3, -.4, 4], 'places/galleon#Galleon': [1.2, -.4, .4], 'props/nature#Room': [2.6, -1.1, 4], 'set#Room': [2.3, -2.1, 4]};
 /** The back wall of a room, for things that hang on one: how far back it is, and from where to where its window is. */
-const BACK: Record<string, [number, number, number]> = {'places/kitchen#Kitchen': [-1.25, 0, 0], 'places/champorado#RainyKitchen': [-1.2, 0, 0], 'props/nature#Room': [-1.84, .25, 1.2], 'set#Room': [-2.33, 0, 0]};
+const BACK: Record<string, [number, number, number]> = {'places/kitchen#Kitchen': [-1.25, 0, 0], 'places/dining#DiningRoom': [-2.38, -1.7, 1.4], 'places/dining#DoorOpens': [-2.38, -1.7, 1.4], 'places/kitchen#LolaKitchen': [-1.25, 0, 0], 'places/champorado#RainyKitchen': [-1.2, 0, 0], 'props/nature#Room': [-1.84, .25, 1.2], 'set#Room': [-2.33, 0, 0]};
 const FLAT = /#(Clock|Poster|Window|RainWindow|PlaceMap|Calendar|SecurityCam)$|^v4:(object\/clock|detail\/outlet)$/;
 
 const DEG = Math.PI / 180;

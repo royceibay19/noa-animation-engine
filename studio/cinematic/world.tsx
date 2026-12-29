@@ -6,7 +6,8 @@ import {Person3D} from '../parts/person3d.tsx';
 import {Gold, Night} from '../parts/looks.tsx';
 import {Sky} from '../parts/props/sky.tsx';
 import type {Weather} from '../parts/props/sky.tsx';
-import {Kitchen} from '../parts/places/kitchen.tsx';
+import {Kitchen, LolaKitchen} from '../parts/places/kitchen.tsx';
+import {DiningRoom, DoorOpens, HouseFront} from '../parts/places/dining.tsx';
 import {Plaza} from '../parts/places/mexico.tsx';
 import {RainyKitchen, MexicoMarket} from '../parts/places/champorado.tsx';
 import {Galleon, Sea, Islands, deck} from '../parts/places/galleon.tsx';
@@ -15,13 +16,16 @@ import {Street} from '../parts/props/city.tsx';
 import {Ground, Horizon, Room as Workroom} from '../parts/props/nature.tsx';
 import {Floor, Room} from '../parts/set.tsx';
 import {PROP} from './props.tsx';
-import {CAST_3D} from './names.ts';
+import {CAST_3D, CAST_HANDAAN} from './names.ts';
+import {HandaanPerson} from '../videos/handaan/person.tsx';
+import type {Name as Handaan} from '../videos/handaan/cast.ts';
 import type {StudioPlace, StudioProp, StudioLight, Cast3D, CastFlat, V4Prop} from './names.ts';
 import {V4Object} from './v4.tsx';
 import {placeOf} from './v4import.ts';
 import type {Actor, Prop, Scene, V3} from './format.ts';
 
 const SKY: Record<StudioLight, Weather> = {day: 'morning', golden: 'morning', workshop: 'clear', indoor: 'clear', night: 'night'};
+const sunny = (l: StudioLight) => l === 'day' || l === 'golden';
 const PLACE: Record<StudioPlace, (p: {t: number; light: StudioLight}) => React.ReactNode> = {
   'places/kitchen#Kitchen': ({t}) => <Kitchen t={t} />,
   'places/mexico#Plaza': ({t, light}) => <><Sky weather={SKY[light]} t={t} /><Plaza t={t} /></>,
@@ -34,6 +38,11 @@ const PLACE: Record<StudioPlace, (p: {t: number; light: StudioLight}) => React.R
   'props/nature#Room': ({light}) => <Workroom window={light === 'night' ? undefined : '#8FD0FF'} />,
   'props/nature#Ground': ({t, light}) => <><Sky weather={SKY[light]} t={t} /><Ground color="#7FA83A" grass /><Horizon t={t} /></>,
   'set#Room': () => <Room floor="#B98A5A" wall="#E8D8B8" low="#8FA88A" />,
+  // the lights decide whether it is New Year's Eve or the morning after
+  'places/dining#DiningRoom': ({t, light}) => <DiningRoom t={t} morning={sunny(light)} />,
+  'places/dining#DoorOpens': ({t, light}) => <DoorOpens t={t} morning={sunny(light)} />,
+  'places/dining#HouseFront': ({t, light}) => <><Sky weather={SKY[light]} t={t} /><HouseFront t={t} morning={sunny(light)} /></>,
+  'places/kitchen#LolaKitchen': ({t}) => <LolaKitchen t={t} />,
 };
 const HERE: V3 = [0, 0, 0];
 type LightSet = Lighting & {shine?: number; reach?: number};
@@ -55,10 +64,10 @@ export const Place = ({name, t, light}: {name: StudioPlace; t: number; light: St
 export const Thing = ({p, t}: {p: Prop; t: number}) => <group position={p.at} rotation={[0, p.turn ?? 0, 0]} scale={p.size ?? 1}>{p.asset.startsWith('v4:') ? <V4Object name={p.asset as V4Prop} /> : PROP[p.asset as StudioProp]({t})}</group>;
 
 /** `frame` counts from the start of the scene, and breathing and blinking began `before` that; `say` is how open the mouth is while a word is said (undefined in silence). */
-export function Cast({a, frame, before = 0, fps, say}: {a: Actor; frame: number; before?: number; fps: number; say?: number}) {
+export function Cast({a, frame, before = 0, fps, say, light}: {a: Actor; frame: number; before?: number; fps: number; say?: number; /** The light of the scene, for drawings that carry it themselves. */ light?: string}) {
   const t = (frame + before) / fps, {at, moving} = placeOf(a, frame);
   const keys = (a.keys ?? [{frame: 0}]).map(({frame: f, ...k}) => ({at: (f && f + before) / fps, ...k}));
   const how = {at, size: a.size, t, keys, sit: a.sit, walk: moving ? t * 2.4 : undefined, talk: a.speaks ? say : undefined};
   return (CAST_3D as readonly string[]).includes(a.who) ? <Person3D who={a.who as Cast3D} turn={a.turn} {...how} />
-    : <group position={at} rotation={[0, a.turn ?? 0, 0]}><Person who={a.who as CastFlat} {...how} at={HERE} /></group>;
+    : <group position={at} rotation={[0, a.turn ?? 0, 0]}>{(CAST_HANDAAN as readonly string[]).includes(a.who) ? <HandaanPerson who={a.who as Handaan} {...how} at={HERE} light={light} /> : <Person who={a.who as Exclude<CastFlat, Handaan>} {...how} at={HERE} />}</group>;
 }

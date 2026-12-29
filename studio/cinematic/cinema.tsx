@@ -91,7 +91,7 @@ function Picture({doc, index, words, standby, hold}: {doc: Doc; index: number; w
       : <StillPlace name={s.place as StudioPlace} t={since / fps} light={old(s.light.preset) ? 'day' : s.light.preset as StudioLight} />}
     {s.effects && <V4Effects s={s} local={since} fps={fps} />}
     {s.actors.map(a => <group key={a.id} userData={{id: a.id}}>{old(a.who) ? <V4Cast a={a} frame={frame} local={local} before={before} fps={fps} words={doc.speech === 'v4:speech.json' ? undefined : words} />
-      : <StillCast a={a} frame={local} before={before} fps={fps} say={a.speaks ? say : undefined} />}</group>)}
+      : <StillCast a={a} light={s.light.preset} frame={local} before={before} fps={fps} say={a.speaks ? say : undefined} />}</group>)}
     {s.props.map(p => <group key={p.id} userData={{id: p.id}}><StillThing p={p} t={since / fps} /></group>)}
     {s.render?.floor && <StudioFloor name={s.render.floor} pattern={s.render.pattern} />}
     {doc.quality && <ShadowQuality q={doc.quality} />}

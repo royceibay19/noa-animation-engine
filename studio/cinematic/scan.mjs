@@ -101,9 +101,13 @@ export const readIndex = () => {try {return JSON.parse(text(path.join(PREVIEWS, 
 /** The inventory. `dir` is the folder of scene files, `offered` what the studio can draw; a test gives its own. */
 export function scan(dir = undefined, offered = OFFERED) {
   const {drawn, painted} = studioParts(), v4 = v4Parts(), index = readIndex(), assets = [], missing = [];
-  const cast = new Set(exportsOf(path.join(studio, 'lib/toon.ts')).find(e => e.id === 'Who')?.code.match(/'(\w+)'/g)?.map(n => n.slice(1, -1)) ?? []);
-  const whoFile = {file: path.join(studio, 'lib/toon.ts'), where: 'studio/lib/toon.ts', line: exportsOf(path.join(studio, 'lib/toon.ts')).find(e => e.id === 'Who')?.line ?? 1, code: '', about: ''};
-  const find = (name, kind) => name.startsWith('v4:') ? v4.get(name) : kind === 'character' ? cast.has(name) && whoFile : kind === 'texture' ? painted.get(name) : drawn.get(name);
+  // the characters: a list of names in the file that draws them
+  const cast = new Map();
+  for (const [where, id] of [['lib/toon.ts', 'Who'], ['videos/handaan/cast.ts', 'Name']]) {
+    const file = path.join(studio, where), list = exportsOf(file).find(e => e.id === id);
+    for (const [, name] of list?.code.matchAll(/'(\w+)'/g) ?? []) cast.set(name, {file, where: `studio/${where}`, line: list.line, code: '', about: ''});
+  }
+  const find = (name, kind) => name.startsWith('v4:') ? v4.get(name) : kind === 'character' ? cast.get(name) : kind === 'texture' ? painted.get(name) : drawn.get(name);
   const put = (name, kind, at, more = {}) => {
     const kept = index[name], shot = !!kept && fs.existsSync(previewFile(name));
     assets.push({name, kind, title: titleOf(name), group: groupOf(name, kind), file: at.where, line: at.line, about: at.about, preview: shot ? kept.hash : '', old: shot && kept.hash !== hashOf(at.file), ...(kept?.box && {box: kept.box}), ...more});
@@ -137,7 +141,7 @@ export function scan(dir = undefined, offered = OFFERED) {
   for (const a of assets) if (['prop', 'place'].includes(a.kind)) {const id = a.name.split(/[#/]/).pop().toLowerCase(); names.set(id, [...names.get(id) ?? [], a.title]);}
   const shared = [...names.values()].filter(l => l.length > 1), offer = new Set(assets.map(a => a.name));
   const fresh = [...drawn].filter(([name]) => !offer.has(name) && !toolOf(name)).map(([name, e]) => ({name, title: titleOf(name), file: e.where, line: e.line}));
-  for (const name of cast) if (!offer.has(name)) fresh.push({name, title: titleOf(name), file: whoFile.where, line: whoFile.line});
+  for (const [name, at] of cast) if (!offer.has(name)) fresh.push({name, title: titleOf(name), file: at.where, line: at.line});
   for (const s of listScenes(dir)) {
     try {const {doc} = loadScene(s.id, dir); if (doc.voice) fileOf(doc.voice, 'voice');} catch (e) {missing.push(`Scene file "${s.title}": ${e.message}`);}
   }

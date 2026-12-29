@@ -127,7 +127,7 @@ async function assets() {
   const kind = n => `[...document.querySelectorAll('.kinds button')].find(b => b.firstChild.textContent === '${n}')`, tile = n => `document.querySelector('.tiles button[title=${JSON.stringify(n)}]')`, names = () => p.js(`return [...document.querySelectorAll('.here b')].map(b => b.textContent)`);
   const find = async text => {await p.click(`document.querySelector('.explorer input')`); await p.js(`document.querySelector('.explorer input').select()`); await p.type(text); await wait(80);};
   const whole = async name => {const {data} = await p.call('Page.captureScreenshot', {format: 'png'}); await shot(`page-${name}`, data);};
-  const counts = {Characters: 35, Places: 22, Props: 179, Textures: 17, Materials: 5};
+  const counts = {Characters: 38, Places: 26, Props: 195, Textures: 17, Materials: 5};
   for (const [n, many] of Object.entries(counts)) {
     await p.click(kind(n)); await wait(150);
     const got = await p.js(`const all = [...document.querySelectorAll('.tiles img')]; all.forEach(i => {i.loading = 'eager';}); await Promise.all(all.map(i => i.decode().catch(() => 0))); return [document.querySelectorAll('.tiles button').length, all.filter(i => i.naturalWidth > 0).length]`);

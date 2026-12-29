@@ -25,7 +25,7 @@ const eye = (x: number, y: number, r: number, pupil: number, dx = 0, dy = 0) => 
 const drop = (x: number, y: number, s: number, turn: number) => `<path transform="translate(${x},${y}) rotate(${turn}) scale(${s})" d="M0 0 q-18 27 0 37 q20 -6 0 -37 Z" fill="#9FDBF7" stroke="${INK}" stroke-width="5"/>`;
 /** Where each face has drops: [x, y, size, turn in degrees]. */
 export type Tear = [number, number, number, number];
-const TEARS: Partial<Record<Face, Tear[]>> = {sweat: [[312, 116, 1.4, 0], [88, 150, 1, 0], [330, 196, .8, 0]], laugh: [[92, 150, 1.1, 55], [310, 150, 1.1, -55]]};
+const TEARS: Partial<Record<Face, Tear[]>> = {sweat: [[312, 116, 1.4, 0], [88, 150, 1, 0], [330, 196, .8, 0]], laugh: [[92, 150, 1.1, 55], [310, 150, 1.1, -55]], tear: [[262, 212, 1, 0]], weep: [[140, 212, 1, 0], [262, 212, 1, 0]]};
 const drops = (f: Face) => (TEARS[f] ?? []).map(t => drop(...t)).join('');
 const sparkle = (x: number, y: number, r: number) => shape(`M${x} ${y - r} Q${x + r * .18} ${y - r * .18} ${x + r} ${y} Q${x + r * .18} ${y + r * .18} ${x} ${y + r} Q${x - r * .18} ${y + r * .18} ${x - r} ${y} Q${x - r * .18} ${y - r * .18} ${x} ${y - r} Z`, '#FFF4A8', 4);
 const blush = oval(124, 226, 19, 11, '#E0604A') .replace('/>', ' opacity=".55"/>') + oval(278, 226, 19, 11, '#E0604A').replace('/>', ' opacity=".55"/>');
@@ -37,9 +37,9 @@ function face(f: Face, blink = false, wet = true): string {
     case 'sleep': return line('M120 142 Q150 132 180 144', 10) + line('M222 144 Q252 132 282 142', 10) + shut(154, 180, 28) + shut(248, 180, 28)
       + oval(202, 250, 17, 22, '#4A130F', 7)
       + [[300, 96, 40], [338, 56, 54], [368, 6, 66]].map(([x, y, n]) => `<text x="${x}" y="${y}" font-family="Arial Black, Arial" font-size="${n}" fill="#fff" stroke="${INK}" stroke-width="7" paint-order="stroke">z</text>`).join('');
-    case 'sad': return line('M116 142 Q152 138 182 116', 12) + line('M220 116 Q250 138 286 142', 12)
+    case 'tear': case 'weep': case 'sad': return line('M116 142 Q152 138 182 116', 12) + line('M220 116 Q250 138 286 142', 12)
       + (blink ? shut(154, 186, 26) + shut(248, 186, 26) : eye(154, 188, 27, 13, 0, 7) + eye(248, 188, 27, 13, 0, 7))
-      + line('M168 260 Q201 234 236 260', 11);
+      + line(f === 'weep' ? 'M164 244 Q201 276 240 244' : 'M168 260 Q201 234 236 260', 11) + (wet ? drops(f) : '');
     case 'smug': return line('M118 146 L186 168', 17) + line('M220 150 Q256 104 296 136', 17)
       + (blink ? shut(156, 184, 26) + shut(248, 180, 28) : oval(156, 188, 25, 17, '#fff', 7) + oval(248, 184, 27, 20, '#fff', 7) + oval(166, 192, 10) + oval(262, 188, 11)
         + line('M130 178 H184', 11) + line('M220 171 H278', 11))
