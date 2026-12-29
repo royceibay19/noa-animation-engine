@@ -1,0 +1,534 @@
+{
+ "version": 2,
+ "seconds": 77.09,
+ "levels": {
+  "voice": -18,
+  "music": -28,
+  "duck": -4.5,
+  "ambience": -37,
+  "master": -15
+ },
+ "music": [
+  {
+   "asset": "guitar_suspense",
+   "mood": "mystery",
+   "from": 0,
+   "to": 6.32,
+   "fadeIn": 0.4,
+   "fadeOut": 0.25,
+   "gain": 0,
+   "why": "Ito raw ang mana ko."
+  },
+  {
+   "asset": "cello_mocked",
+   "mood": "mocked",
+   "from": 6.32,
+   "to": 9.94,
+   "fadeIn": 0.15,
+   "fadeOut": 1.2,
+   "gain": 2,
+   "why": "Sabi ni Kuya Ben, \"Uy, may lalagyan ka na ng sinulid!\""
+  },
+  {
+   "asset": "rondalla_warm",
+   "mood": "warm",
+   "from": 9.94,
+   "to": 29.62,
+   "fadeIn": 1.2,
+   "fadeOut": 0.25,
+   "gain": 0,
+   "why": "Apat na taon, ako ang kasama niya sa karinderya."
+  },
+  {
+   "asset": "dawn_reveal",
+   "mood": "revelation",
+   "from": 29.62,
+   "to": 39.94,
+   "fadeIn": 0.15,
+   "fadeOut": 0.25,
+   "gain": 3,
+   "why": "Binasa ni Kapitan ang sulat ni Lola."
+  },
+  {
+   "asset": "piano_mocked",
+   "mood": "mocked",
+   "from": 39.94,
+   "to": 54.02,
+   "fadeIn": 0.15,
+   "fadeOut": 1.2,
+   "gain": 2,
+   "why": "Tawa sila nang tawa."
+  },
+  {
+   "asset": "kundiman_sad",
+   "mood": "sad",
+   "from": 54.02,
+   "to": 62.94,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Isang taon."
+  },
+  {
+   "asset": "strings_mystery",
+   "mood": "mystery",
+   "from": 62.94,
+   "to": 69.04,
+   "fadeIn": 1.2,
+   "fadeOut": 0.25,
+   "gain": 0,
+   "why": "Kinuha ko ang lumang kutsara ni Lola, at sinungkit ko ang takip."
+  },
+  {
+   "asset": "piano_memory",
+   "mood": "revelation",
+   "from": 69.04,
+   "to": 77.09,
+   "fadeIn": 0.15,
+   "fadeOut": 1,
+   "gain": 3,
+   "why": "Pero nang makita ko ang nasa ilalim... napaupo ako."
+  }
+ ],
+ "ambience": [
+  {
+   "asset": "amb_barangay",
+   "from": 0,
+   "to": 9.74
+  },
+  {
+   "asset": "amb_karinderya",
+   "from": 9.74,
+   "to": 21.3
+  },
+  {
+   "asset": "amb_room_night",
+   "from": 21.3,
+   "to": 29.42
+  },
+  {
+   "asset": "amb_barangay",
+   "from": 29.42,
+   "to": 43.52
+  },
+  {
+   "asset": "amb_street",
+   "from": 43.52,
+   "to": 53.82
+  },
+  {
+   "asset": "amb_room_night",
+   "from": 53.82,
+   "to": 77.09
+  }
+ ],
+ "sfx": [
+  {
+   "asset": "impact_deep",
+   "at": 0,
+   "gain": -14,
+   "pan": 0,
+   "why": "cold open"
+  },
+  {
+   "asset": "tin_tap",
+   "at": 2.25,
+   "gain": -9,
+   "pan": 0,
+   "why": "\"Lata\""
+  },
+  {
+   "asset": "tin_lid",
+   "at": 2.86,
+   "gain": -14,
+   "pan": 0,
+   "why": "\"biskwit.\""
+  },
+  {
+   "asset": "sting_low",
+   "at": 6.32,
+   "gain": -13,
+   "pan": 0,
+   "why": "the laugh turns cruel"
+  },
+  {
+   "asset": "tin_tap",
+   "at": 8.16,
+   "gain": -12,
+   "pan": 0,
+   "why": "\"lalagyan\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 9.29,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"care\""
+  },
+  {
+   "asset": "pot_stir",
+   "at": 13.66,
+   "gain": -12,
+   "pan": 0,
+   "why": "\"nagluluto,\""
+  },
+  {
+   "asset": "spoon_clink",
+   "at": 16.56,
+   "gain": -10,
+   "pan": 0,
+   "why": "\"Sinusubuan\""
+  },
+  {
+   "asset": "cloth_move",
+   "at": 18.46,
+   "gain": -14,
+   "pan": 0,
+   "why": "\"hinihilot\""
+  },
+  {
+   "asset": "riser_short",
+   "at": 18.55,
+   "gain": -15,
+   "pan": 0,
+   "why": "rising into \"hanggang\""
+  },
+  {
+   "asset": "impact_soft",
+   "at": 20.18,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"hanggang\" lands"
+  },
+  {
+   "asset": "sigh",
+   "at": 20.44,
+   "gain": -16,
+   "pan": 0,
+   "why": "\"makatulog.\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 20.85,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"sibs\""
+  },
+  {
+   "asset": "camera_beep",
+   "at": 23.04,
+   "gain": -12,
+   "pan": 0,
+   "why": "\"video\""
+  },
+  {
+   "asset": "tear_drop",
+   "at": 24.48,
+   "gain": -13,
+   "pan": 0,
+   "why": "\"umiiyak.\""
+  },
+  {
+   "asset": "camera_beep",
+   "at": 25.7,
+   "gain": -15,
+   "pan": 0,
+   "why": "\"take.\""
+  },
+  {
+   "asset": "cymbal_swell",
+   "at": 27.42,
+   "gain": -17,
+   "pan": 0,
+   "why": "swell into the revelation"
+  },
+  {
+   "asset": "phone_ring",
+   "at": 27.44,
+   "gain": -13,
+   "pan": 0,
+   "why": "\"tumawag\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 28.97,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"letter\""
+  },
+  {
+   "asset": "paper",
+   "at": 29.47,
+   "gain": -12,
+   "pan": 0,
+   "why": "\"Binasa\""
+  },
+  {
+   "asset": "paper",
+   "at": 31.22,
+   "gain": -10,
+   "pan": 0,
+   "why": "\"sulat\""
+  },
+  {
+   "asset": "riser_short",
+   "at": 36.85,
+   "gain": -15,
+   "pan": 0,
+   "why": "rising into \"lata.\"\""
+  },
+  {
+   "asset": "impact_soft",
+   "at": 38.98,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"lata.\"\" lands"
+  },
+  {
+   "asset": "tin_tap",
+   "at": 39.03,
+   "gain": -9,
+   "pan": 0,
+   "why": "\"lata.\"\""
+  },
+  {
+   "asset": "laugh_pair",
+   "at": 39.89,
+   "gain": -13,
+   "pan": 0,
+   "why": "\"Tawa\""
+  },
+  {
+   "asset": "sting_low",
+   "at": 39.94,
+   "gain": -13,
+   "pan": 0,
+   "why": "the laugh turns cruel"
+  },
+  {
+   "asset": "sit_creak",
+   "at": 40.44,
+   "gain": -18,
+   "pan": 0,
+   "why": "Ben leans back laughing"
+  },
+  {
+   "asset": "heartbeat",
+   "at": 41.76,
+   "gain": -12,
+   "pan": 0,
+   "why": "Christian looks down"
+  },
+  {
+   "asset": "tear_drop",
+   "at": 42.87,
+   "gain": -12,
+   "pan": 0,
+   "why": "\"makatingin.\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 43.07,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"struggle\""
+  },
+  {
+   "asset": "shutter_down",
+   "at": 44.52,
+   "gain": -10,
+   "pan": 0,
+   "why": "\"sarado\""
+  },
+  {
+   "asset": "cart_roll",
+   "at": 49.82,
+   "gain": -11,
+   "pan": 0,
+   "why": "\"nagtulak\""
+  },
+  {
+   "asset": "step_tsinelas",
+   "at": 50.46,
+   "gain": -12,
+   "pan": 0,
+   "why": "\"kariton.\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 53.37,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"year\""
+  },
+  {
+   "asset": "jeep_pass",
+   "at": 59.68,
+   "gain": -9,
+   "pan": 0,
+   "why": "\"dyip...\""
+  },
+  {
+   "asset": "riser_short",
+   "at": 59.89,
+   "gain": -15,
+   "pan": 0,
+   "why": "rising into \"kumalansing\""
+  },
+  {
+   "asset": "impact_soft",
+   "at": 61.46,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"kumalansing\" lands"
+  },
+  {
+   "asset": "coins_rattle",
+   "at": 61.51,
+   "gain": -6,
+   "pan": 0,
+   "why": "\"kumalansing\""
+  },
+  {
+   "asset": "tin_tap",
+   "at": 62.15,
+   "gain": -9,
+   "pan": 0,
+   "why": "\"lata.\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 62.29,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"open\""
+  },
+  {
+   "asset": "step_tsinelas",
+   "at": 62.54,
+   "gain": -14,
+   "pan": 0,
+   "why": "he crosses to the shelf"
+  },
+  {
+   "asset": "spoon_clink",
+   "at": 63.84,
+   "gain": -9,
+   "pan": 0,
+   "why": "\"kutsara\""
+  },
+  {
+   "asset": "tin_tap",
+   "at": 65.4,
+   "gain": -12,
+   "pan": 0,
+   "why": "\"sinungkit\""
+  },
+  {
+   "asset": "tin_lid",
+   "at": 65.93,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"takip.\""
+  },
+  {
+   "asset": "cymbal_swell",
+   "at": 66.84,
+   "gain": -17,
+   "pan": 0,
+   "why": "swell into the revelation"
+  },
+  {
+   "asset": "coins_rattle",
+   "at": 67.24,
+   "gain": -18,
+   "pan": 0,
+   "why": "\"butones\""
+  },
+  {
+   "asset": "gasp",
+   "at": 69.48,
+   "gain": -15,
+   "pan": 0,
+   "why": "\"makita\""
+  },
+  {
+   "asset": "riser_short",
+   "at": 70.19,
+   "gain": -15,
+   "pan": 0,
+   "why": "rising into \"napaupo\""
+  },
+  {
+   "asset": "impact_soft",
+   "at": 71.64,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"napaupo\" lands"
+  },
+  {
+   "asset": "sit_creak",
+   "at": 71.69,
+   "gain": -10,
+   "pan": 0,
+   "why": "\"napaupo\""
+  },
+  {
+   "asset": "riser",
+   "at": 73.1,
+   "gain": -16,
+   "pan": 0,
+   "why": "cliffhanger"
+  },
+  {
+   "asset": "impact_deep",
+   "at": 75.72,
+   "gain": -7,
+   "pan": 0,
+   "why": "end of part"
+  }
+ ],
+ "silences": [
+  {
+   "from": 5.97,
+   "to": 6.32,
+   "why": "quiet before the mocked turn"
+  },
+  {
+   "from": 19.75,
+   "to": 20.18,
+   "why": "held breath after \"niya...\""
+  },
+  {
+   "from": 29.27,
+   "to": 29.62,
+   "why": "quiet before the revelation turn"
+  },
+  {
+   "from": 38.05,
+   "to": 38.98,
+   "why": "held breath after \"Christian...\""
+  },
+  {
+   "from": 53.67,
+   "to": 54.02,
+   "why": "quiet before the sad turn"
+  },
+  {
+   "from": 61.09,
+   "to": 61.46,
+   "why": "held breath after \"dyip...\""
+  },
+  {
+   "from": 68.69,
+   "to": 69.04,
+   "why": "quiet before the revelation turn"
+  },
+  {
+   "from": 71.39,
+   "to": 71.64,
+   "why": "held breath after \"ilalim...\""
+  }
+ ],
+ "notes": []
+}

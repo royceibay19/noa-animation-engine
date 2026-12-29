@@ -1,0 +1,294 @@
+{
+ "version": 2,
+ "seconds": 75.88,
+ "levels": {
+  "voice": -18,
+  "music": -28,
+  "duck": -4.5,
+  "ambience": -37,
+  "master": -15
+ },
+ "music": [
+  {
+   "asset": "strings_mystery",
+   "mood": "mystery",
+   "from": 0,
+   "to": 3.38,
+   "fadeIn": 0.4,
+   "fadeOut": 0.25,
+   "gain": 0,
+   "why": "Pinagdikit namin ang dalawang kalahating susi."
+  },
+  {
+   "asset": "piano_memory",
+   "mood": "revelation",
+   "from": 3.38,
+   "to": 9.46,
+   "fadeIn": 0.15,
+   "fadeOut": 1.2,
+   "gain": 3,
+   "why": "Bumukas ang kahon."
+  },
+  {
+   "asset": "kundiman_sad",
+   "mood": "sad",
+   "from": 9.46,
+   "to": 11.86,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Binasa ito ni Marites nang malakas."
+  },
+  {
+   "asset": "rondalla_warm",
+   "mood": "warm",
+   "from": 11.86,
+   "to": 17.2,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "\"Mahal kong mga apo...\" \"Hindi mana ang lata."
+  },
+  {
+   "asset": "kundiman_sad",
+   "mood": "sad",
+   "from": 17.2,
+   "to": 41.76,
+   "fadeIn": 1.2,
+   "fadeOut": 0.25,
+   "gain": 0,
+   "why": "Ang lupa ay hindi para sa pinakamalakas, kundi para sa pinakamabait.\""
+  },
+  {
+   "asset": "dawn_reveal",
+   "mood": "revelation",
+   "from": 41.76,
+   "to": 43.72,
+   "fadeIn": 0.15,
+   "fadeOut": 1.2,
+   "gain": 3,
+   "why": "\"Pera lang ang nakita namin.\""
+  },
+  {
+   "asset": "rondalla_warm",
+   "mood": "warm",
+   "from": 43.72,
+   "to": 62.18,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "\"Hindi ko kayo kaaway,\" sabi ni Marites."
+  },
+  {
+   "asset": "kundiman_sad",
+   "mood": "sad",
+   "from": 62.18,
+   "to": 67.16,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Sa itaas, may bagong karatula: Karinderya nina Pilar at Rosario."
+  },
+  {
+   "asset": "rondalla_warm",
+   "mood": "warm",
+   "from": 67.16,
+   "to": 75.88,
+   "fadeIn": 1.2,
+   "fadeOut": 1,
+   "gain": 0,
+   "why": "Lola, nakauwi na ang anak mo."
+  }
+ ],
+ "ambience": [
+  {
+   "asset": "amb_karinderya",
+   "from": 0,
+   "to": 47.8
+  },
+  {
+   "asset": "amb_street",
+   "from": 47.8,
+   "to": 66.96
+  },
+  {
+   "asset": "amb_karinderya",
+   "from": 66.96,
+   "to": 75.88
+  }
+ ],
+ "sfx": [
+  {
+   "asset": "impact_deep",
+   "at": 0,
+   "gain": -14,
+   "pan": 0,
+   "why": "cold open"
+  },
+  {
+   "asset": "tin_tap",
+   "at": 0.9,
+   "gain": -14,
+   "pan": 0,
+   "why": "the key halves click together"
+  },
+  {
+   "asset": "cymbal_swell",
+   "at": 1.18,
+   "gain": -17,
+   "pan": 0,
+   "why": "swell into the revelation"
+  },
+  {
+   "asset": "tin_lid",
+   "at": 3.38,
+   "gain": -12,
+   "pan": 0,
+   "why": "the lid swings open"
+  },
+  {
+   "asset": "paper",
+   "at": 6.4,
+   "gain": -10,
+   "pan": 0,
+   "why": "\"sulat,\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 8.81,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"letter\""
+  },
+  {
+   "asset": "paper",
+   "at": 9.31,
+   "gain": -12,
+   "pan": 0,
+   "why": "\"Binasa\""
+  },
+  {
+   "asset": "riser_short",
+   "at": 12.31,
+   "gain": -15,
+   "pan": 0,
+   "why": "rising into \"\"Hindi\""
+  },
+  {
+   "asset": "impact_soft",
+   "at": 13.94,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"\"Hindi\" lands"
+  },
+  {
+   "asset": "tin_tap",
+   "at": 14.7,
+   "gain": -12,
+   "pan": 0,
+   "why": "\"mana\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 35.33,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"family\""
+  },
+  {
+   "asset": "step_tsinelas",
+   "at": 37.68,
+   "gain": -16,
+   "pan": 0,
+   "why": "the two step in"
+  },
+  {
+   "asset": "cymbal_swell",
+   "at": 39.56,
+   "gain": -17,
+   "pan": 0,
+   "why": "swell into the revelation"
+  },
+  {
+   "asset": "whoosh",
+   "at": 47.35,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"open\""
+  },
+  {
+   "asset": "pot_stir",
+   "at": 51.28,
+   "gain": -15,
+   "pan": 0,
+   "why": "Kuya stirs the pot"
+  },
+  {
+   "asset": "spoon_clink",
+   "at": 52.72,
+   "gain": -16,
+   "pan": 0,
+   "why": "Ate sets plates"
+  },
+  {
+   "asset": "shutter_down",
+   "at": 57.1,
+   "gain": -14,
+   "pan": 0,
+   "why": "the shutter is opened"
+  },
+  {
+   "asset": "step_leather",
+   "at": 58.16,
+   "gain": -16,
+   "pan": 0,
+   "why": "the old man walks in"
+  },
+  {
+   "asset": "coins_rattle",
+   "at": 60.98,
+   "gain": -17,
+   "pan": 0,
+   "why": "she waves the coins away"
+  },
+  {
+   "asset": "whoosh",
+   "at": 66.51,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"end\""
+  },
+  {
+   "asset": "riser",
+   "at": 71.84,
+   "gain": -16,
+   "pan": 0,
+   "why": "cliffhanger"
+  },
+  {
+   "asset": "impact_deep",
+   "at": 74.46,
+   "gain": -7,
+   "pan": 0,
+   "why": "end of part"
+  }
+ ],
+ "silences": [
+  {
+   "from": 3.03,
+   "to": 3.38,
+   "why": "quiet before the revelation turn"
+  },
+  {
+   "from": 13.51,
+   "to": 13.94,
+   "why": "held breath after \"apo...\"\""
+  },
+  {
+   "from": 41.41,
+   "to": 41.76,
+   "why": "quiet before the revelation turn"
+  }
+ ],
+ "notes": []
+}

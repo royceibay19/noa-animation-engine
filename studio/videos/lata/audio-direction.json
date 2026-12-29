@@ -1,0 +1,17 @@
+{
+ "style": "acoustic",
+ "places": {"hook": "amb_barangay", "care": "amb_karinderya", "sibs": "amb_room_night", "letter": "amb_barangay", "struggle": "amb_street", "year": "amb_room_night", "open": "amb_room_night"},
+ "moods": [
+  {"sentence": "Ito raw ang mana", "mood": "mystery"},
+  {"sentence": "Uy, may lalagyan", "mood": "mocked"},
+  {"sentence": "Isang taon", "mood": "sad"}
+ ],
+ "quiet": ["mana"],
+ "actions": [
+  {"word": "Kay", "nth": 1, "sound": "paper", "offset": -0.3, "gain": -16, "why": "the Kapitan raises the letter"},
+  {"word": "Tawa", "sound": "sit_creak", "offset": 0.5, "gain": -18, "why": "Ben leans back laughing"},
+  {"word": "Ako", "nth": 4, "sound": "heartbeat", "offset": 0.0, "gain": -12, "why": "Christian looks down"},
+  {"word": "nagtulak", "sound": "step_tsinelas", "offset": 0.7, "gain": -14, "why": "Christian's steps behind the cart"},
+  {"word": "Kinuha", "sound": "step_tsinelas", "offset": -0.4, "gain": -14, "why": "he crosses to the shelf"}
+ ]
+}

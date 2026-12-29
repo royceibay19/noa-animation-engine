@@ -1,0 +1,640 @@
+{
+ "ready": true,
+ "duration": 65.8808125,
+ "words": [
+  {
+   "text": "Tapos",
+   "start": 0.0,
+   "end": 0.58
+  },
+  {
+   "text": "na",
+   "start": 0.58,
+   "end": 0.82
+  },
+  {
+   "text": "ang",
+   "start": 0.82,
+   "end": 0.98
+  },
+  {
+   "text": "paghihintay.",
+   "start": 0.98,
+   "end": 2.16
+  },
+  {
+   "text": "Ano",
+   "start": 2.34,
+   "end": 2.84
+  },
+  {
+   "text": "ang",
+   "start": 2.84,
+   "end": 2.96
+  },
+  {
+   "text": "naging",
+   "start": 2.96,
+   "end": 3.26
+  },
+  {
+   "text": "boto?",
+   "start": 3.26,
+   "end": 3.76
+  },
+  {
+   "text": "Noong",
+   "start": 4.6,
+   "end": 4.92
+  },
+  {
+   "text": "ikalabimpito",
+   "start": 4.92,
+   "end": 5.68
+  },
+  {
+   "text": "ng",
+   "start": 5.68,
+   "end": 5.92
+  },
+  {
+   "text": "Disyembre,",
+   "start": 5.92,
+   "end": 6.36
+  },
+  {
+   "text": "nagbotohan",
+   "start": 7.06,
+   "end": 7.72
+  },
+  {
+   "text": "ang",
+   "start": 7.72,
+   "end": 7.8
+  },
+  {
+   "text": "mga",
+   "start": 7.8,
+   "end": 8.06
+  },
+  {
+   "text": "senador",
+   "start": 8.06,
+   "end": 8.5
+  },
+  {
+   "text": "hukom",
+   "start": 8.5,
+   "end": 9.08
+  },
+  {
+   "text": "sa",
+   "start": 9.08,
+   "end": 9.34
+  },
+  {
+   "text": "impeachment",
+   "start": 9.34,
+   "end": 10.08
+  },
+  {
+   "text": "ni",
+   "start": 10.08,
+   "end": 10.38
+  },
+  {
+   "text": "Bise",
+   "start": 10.38,
+   "end": 10.76
+  },
+  {
+   "text": "Presidente",
+   "start": 10.76,
+   "end": 11.36
+  },
+  {
+   "text": "Sara",
+   "start": 11.36,
+   "end": 11.78
+  },
+  {
+   "text": "Duterte.",
+   "start": 11.78,
+   "end": 12.22
+  },
+  {
+   "text": "Isang",
+   "start": 13.16,
+   "end": 13.46
+  },
+  {
+   "text": "paratang",
+   "start": 13.46,
+   "end": 14.02
+  },
+  {
+   "text": "ang",
+   "start": 14.02,
+   "end": 14.18
+  },
+  {
+   "text": "pinagbotohan.",
+   "start": 14.18,
+   "end": 15.36
+  },
+  {
+   "text": "Yaman",
+   "start": 15.72,
+   "end": 16.2
+  },
+  {
+   "text": "na",
+   "start": 16.2,
+   "end": 16.6
+  },
+  {
+   "text": "hindi",
+   "start": 16.6,
+   "end": 17.18
+  },
+  {
+   "text": "raw",
+   "start": 17.18,
+   "end": 17.38
+  },
+  {
+   "text": "maipaliwanag.",
+   "start": 17.38,
+   "end": 18.0
+  },
+  {
+   "text": "Labing-apat",
+   "start": 19.22,
+   "end": 20.1
+  },
+  {
+   "text": "ang",
+   "start": 20.1,
+   "end": 20.26
+  },
+  {
+   "text": "kailangan",
+   "start": 20.26,
+   "end": 20.84
+  },
+  {
+   "text": "para",
+   "start": 20.84,
+   "end": 21.1
+  },
+  {
+   "text": "ma-convict",
+   "start": 21.1,
+   "end": 21.9
+  },
+  {
+   "text": "at",
+   "start": 21.9,
+   "end": 22.34
+  },
+  {
+   "text": "pinagtalunan",
+   "start": 22.34,
+   "end": 23.16
+  },
+  {
+   "text": "pa",
+   "start": 23.16,
+   "end": 23.52
+  },
+  {
+   "text": "kung",
+   "start": 23.52,
+   "end": 23.78
+  },
+  {
+   "text": "ilang",
+   "start": 23.78,
+   "end": 24.24
+  },
+  {
+   "text": "boto",
+   "start": 24.24,
+   "end": 24.56
+  },
+  {
+   "text": "yun.",
+   "start": 24.56,
+   "end": 24.94
+  },
+  {
+   "text": "Ang",
+   "start": 25.46,
+   "end": 25.68
+  },
+  {
+   "text": "hatol?",
+   "start": 25.68,
+   "end": 26.52
+  },
+  {
+   "text": "Guilty.",
+   "start": 26.68,
+   "end": 27.32
+  },
+  {
+   "text": "Labinlima",
+   "start": 27.32,
+   "end": 28.86
+  },
+  {
+   "text": "ang",
+   "start": 28.86,
+   "end": 29.02
+  },
+  {
+   "text": "bumoto",
+   "start": 29.02,
+   "end": 29.46
+  },
+  {
+   "text": "ng",
+   "start": 29.46,
+   "end": 29.64
+  },
+  {
+   "text": "guilty,",
+   "start": 29.64,
+   "end": 30.22
+  },
+  {
+   "text": "apat",
+   "start": 30.7,
+   "end": 31.1
+  },
+  {
+   "text": "ang",
+   "start": 31.1,
+   "end": 31.32
+  },
+  {
+   "text": "not",
+   "start": 31.32,
+   "end": 31.66
+  },
+  {
+   "text": "guilty,",
+   "start": 31.66,
+   "end": 32.14
+  },
+  {
+   "text": "at",
+   "start": 32.54,
+   "end": 32.66
+  },
+  {
+   "text": "isa",
+   "start": 32.66,
+   "end": 33.22
+  },
+  {
+   "text": "ang",
+   "start": 33.22,
+   "end": 33.32
+  },
+  {
+   "text": "nag-abstain,",
+   "start": 33.32,
+   "end": 34.52
+  },
+  {
+   "text": "ibig",
+   "start": 34.74,
+   "end": 34.96
+  },
+  {
+   "text": "sabihin,",
+   "start": 34.96,
+   "end": 35.74
+  },
+  {
+   "text": "aalisin",
+   "start": 35.96,
+   "end": 36.54
+  },
+  {
+   "text": "siya",
+   "start": 36.54,
+   "end": 36.72
+  },
+  {
+   "text": "sa",
+   "start": 36.72,
+   "end": 36.9
+  },
+  {
+   "text": "puwesto.",
+   "start": 36.9,
+   "end": 37.62
+  },
+  {
+   "text": "Magnonomina",
+   "start": 38.08,
+   "end": 38.9
+  },
+  {
+   "text": "ang",
+   "start": 38.9,
+   "end": 39.02
+  },
+  {
+   "text": "pangulo",
+   "start": 39.02,
+   "end": 39.48
+  },
+  {
+   "text": "ng",
+   "start": 39.48,
+   "end": 39.78
+  },
+  {
+   "text": "bagong",
+   "start": 39.78,
+   "end": 40.26
+  },
+  {
+   "text": "Bise-Presidente",
+   "start": 40.26,
+   "end": 41.24
+  },
+  {
+   "text": "mula",
+   "start": 41.24,
+   "end": 41.74
+  },
+  {
+   "text": "sa",
+   "start": 41.74,
+   "end": 41.9
+  },
+  {
+   "text": "kongreso",
+   "start": 41.9,
+   "end": 42.58
+  },
+  {
+   "text": "at",
+   "start": 42.58,
+   "end": 43.08
+  },
+  {
+   "text": "kailangan",
+   "start": 43.08,
+   "end": 43.58
+  },
+  {
+   "text": "itong",
+   "start": 43.58,
+   "end": 43.8
+  },
+  {
+   "text": "aprubahan",
+   "start": 43.8,
+   "end": 44.4
+  },
+  {
+   "text": "ng",
+   "start": 44.4,
+   "end": 44.62
+  },
+  {
+   "text": "Kamara",
+   "start": 44.62,
+   "end": 45.2
+  },
+  {
+   "text": "at",
+   "start": 45.2,
+   "end": 45.52
+  },
+  {
+   "text": "ng",
+   "start": 45.52,
+   "end": 45.7
+  },
+  {
+   "text": "Senado.",
+   "start": 45.7,
+   "end": 46.78
+  },
+  {
+   "text": "Tandaan,",
+   "start": 46.98,
+   "end": 47.7
+  },
+  {
+   "text": "ang",
+   "start": 48.1,
+   "end": 48.3
+  },
+  {
+   "text": "hatol",
+   "start": 48.3,
+   "end": 48.76
+  },
+  {
+   "text": "sa",
+   "start": 48.76,
+   "end": 48.96
+  },
+  {
+   "text": "impeachment",
+   "start": 48.96,
+   "end": 49.62
+  },
+  {
+   "text": "ay",
+   "start": 49.62,
+   "end": 50.14
+  },
+  {
+   "text": "hindi",
+   "start": 50.14,
+   "end": 50.54
+  },
+  {
+   "text": "hatol",
+   "start": 50.54,
+   "end": 51.0
+  },
+  {
+   "text": "sa",
+   "start": 51.0,
+   "end": 51.16
+  },
+  {
+   "text": "kasong",
+   "start": 51.16,
+   "end": 51.54
+  },
+  {
+   "text": "kriminal",
+   "start": 51.54,
+   "end": 52.12
+  },
+  {
+   "text": "at",
+   "start": 52.12,
+   "end": 52.76
+  },
+  {
+   "text": "ang",
+   "start": 52.76,
+   "end": 52.88
+  },
+  {
+   "text": "mga",
+   "start": 52.88,
+   "end": 53.12
+  },
+  {
+   "text": "alegasyon",
+   "start": 53.12,
+   "end": 53.74
+  },
+  {
+   "text": "tungkol",
+   "start": 53.74,
+   "end": 54.08
+  },
+  {
+   "text": "sa",
+   "start": 54.08,
+   "end": 54.3
+  },
+  {
+   "text": "pera",
+   "start": 54.3,
+   "end": 54.6
+  },
+  {
+   "text": "sa",
+   "start": 54.6,
+   "end": 54.78
+  },
+  {
+   "text": "botong",
+   "start": 54.78,
+   "end": 55.12
+  },
+  {
+   "text": "ito,",
+   "start": 55.12,
+   "end": 55.9
+  },
+  {
+   "text": "hindi",
+   "start": 56.26,
+   "end": 56.46
+  },
+  {
+   "text": "pa",
+   "start": 56.46,
+   "end": 56.6
+  },
+  {
+   "text": "rin",
+   "start": 56.6,
+   "end": 56.76
+  },
+  {
+   "text": "napatutunayan.",
+   "start": 56.76,
+   "end": 57.86
+  },
+  {
+   "text": "Sang-ayon",
+   "start": 58.38,
+   "end": 58.84
+  },
+  {
+   "text": "ka",
+   "start": 58.84,
+   "end": 59.0
+  },
+  {
+   "text": "ba",
+   "start": 59.0,
+   "end": 59.18
+  },
+  {
+   "text": "sa",
+   "start": 59.18,
+   "end": 59.32
+  },
+  {
+   "text": "naging",
+   "start": 59.32,
+   "end": 59.58
+  },
+  {
+   "text": "resulta?",
+   "start": 59.58,
+   "end": 60.4
+  },
+  {
+   "text": "Comment",
+   "start": 60.78,
+   "end": 61.0
+  },
+  {
+   "text": "below.",
+   "start": 61.0,
+   "end": 61.72
+  },
+  {
+   "text": "Sa",
+   "start": 62.04,
+   "end": 62.22
+  },
+  {
+   "text": "susunod,",
+   "start": 62.22,
+   "end": 62.96
+  },
+  {
+   "text": "sundan",
+   "start": 63.12,
+   "end": 63.6
+  },
+  {
+   "text": "natin",
+   "start": 63.6,
+   "end": 63.92
+  },
+  {
+   "text": "ang",
+   "start": 63.92,
+   "end": 64.24
+  },
+  {
+   "text": "pera.",
+   "start": 64.24,
+   "end": 65.06
+  },
+  {
+   "text": "Abangan.",
+   "start": 65.18,
+   "end": 65.6
+  }
+ ],
+ "language": "tl",
+ "languageCheck": {
+  "detected": "tl",
+  "detectedProbability": 0.965,
+  "requested": "tl",
+  "requestedProbability": 0.965,
+  "ok": true
+ },
+ "model": "faster-whisper-medium"
+}

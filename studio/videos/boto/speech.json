@@ -1,0 +1,515 @@
+{
+ "ready": true,
+ "duration": 54.2040625,
+ "words": [
+  {
+   "text": "Isang",
+   "start": 0.0,
+   "end": 0.62
+  },
+  {
+   "text": "boto,",
+   "start": 0.62,
+   "end": 1.42
+  },
+  {
+   "text": "magkano",
+   "start": 1.88,
+   "end": 2.48
+  },
+  {
+   "text": "nga",
+   "start": 2.48,
+   "end": 2.8
+  },
+  {
+   "text": "ba?",
+   "start": 2.8,
+   "end": 3.06
+  },
+  {
+   "text": "Sa",
+   "start": 3.94,
+   "end": 4.1
+  },
+  {
+   "text": "ikalabimpito",
+   "start": 4.1,
+   "end": 4.9
+  },
+  {
+   "text": "ng",
+   "start": 4.9,
+   "end": 5.06
+  },
+  {
+   "text": "Disyembre,",
+   "start": 5.06,
+   "end": 6.0
+  },
+  {
+   "text": "bo-boto",
+   "start": 6.24,
+   "end": 6.88
+  },
+  {
+   "text": "ang",
+   "start": 6.88,
+   "end": 7.06
+  },
+  {
+   "text": "mga",
+   "start": 7.06,
+   "end": 7.3
+  },
+  {
+   "text": "senador",
+   "start": 7.3,
+   "end": 7.74
+  },
+  {
+   "text": "hukom",
+   "start": 7.74,
+   "end": 8.4
+  },
+  {
+   "text": "kung",
+   "start": 8.4,
+   "end": 8.78
+  },
+  {
+   "text": "tatanggalin",
+   "start": 8.78,
+   "end": 9.54
+  },
+  {
+   "text": "sa",
+   "start": 9.54,
+   "end": 9.76
+  },
+  {
+   "text": "puwesto",
+   "start": 9.76,
+   "end": 10.34
+  },
+  {
+   "text": "si",
+   "start": 10.34,
+   "end": 10.78
+  },
+  {
+   "text": "Bise Presidente",
+   "start": 10.78,
+   "end": 11.88
+  },
+  {
+   "text": "Sara",
+   "start": 11.88,
+   "end": 12.34
+  },
+  {
+   "text": "Duterte.",
+   "start": 12.34,
+   "end": 13.4
+  },
+  {
+   "text": "Isang",
+   "start": 13.7,
+   "end": 14.06
+  },
+  {
+   "text": "paratang",
+   "start": 14.06,
+   "end": 14.56
+  },
+  {
+   "text": "na",
+   "start": 14.56,
+   "end": 14.74
+  },
+  {
+   "text": "lang",
+   "start": 14.74,
+   "end": 14.88
+  },
+  {
+   "text": "ang",
+   "start": 14.88,
+   "end": 15.14
+  },
+  {
+   "text": "natitira,",
+   "start": 15.14,
+   "end": 15.8
+  },
+  {
+   "text": "yaman",
+   "start": 16.4,
+   "end": 16.98
+  },
+  {
+   "text": "na",
+   "start": 16.98,
+   "end": 17.46
+  },
+  {
+   "text": "hindi",
+   "start": 17.46,
+   "end": 18.0
+  },
+  {
+   "text": "raw",
+   "start": 18.0,
+   "end": 18.18
+  },
+  {
+   "text": "maipaliwanag.",
+   "start": 18.18,
+   "end": 19.34
+  },
+  {
+   "text": "Itinatanggi",
+   "start": 19.7,
+   "end": 20.34
+  },
+  {
+   "text": "niya",
+   "start": 20.34,
+   "end": 20.52
+  },
+  {
+   "text": "ito,",
+   "start": 20.52,
+   "end": 21.32
+  },
+  {
+   "text": "pero",
+   "start": 21.52,
+   "end": 21.76
+  },
+  {
+   "text": "bago",
+   "start": 21.76,
+   "end": 22.2
+  },
+  {
+   "text": "ang",
+   "start": 22.2,
+   "end": 22.36
+  },
+  {
+   "text": "botohan,",
+   "start": 22.36,
+   "end": 23.26
+  },
+  {
+   "text": "may",
+   "start": 23.46,
+   "end": 23.7
+  },
+  {
+   "text": "lumutang",
+   "start": 23.7,
+   "end": 24.54
+  },
+  {
+   "text": "tungkol",
+   "start": 24.54,
+   "end": 24.88
+  },
+  {
+   "text": "sa",
+   "start": 24.88,
+   "end": 25.1
+  },
+  {
+   "text": "pera.",
+   "start": 25.1,
+   "end": 25.78
+  },
+  {
+   "text": "Sabi",
+   "start": 25.78,
+   "end": 26.46
+  },
+  {
+   "text": "ni",
+   "start": 26.46,
+   "end": 26.58
+  },
+  {
+   "text": "Congressman",
+   "start": 26.58,
+   "end": 27.12
+  },
+  {
+   "text": "Toby",
+   "start": 27.12,
+   "end": 27.46
+  },
+  {
+   "text": "Tiangco,",
+   "start": 27.46,
+   "end": 28.18
+  },
+  {
+   "text": "nakatanggap",
+   "start": 28.42,
+   "end": 29.0
+  },
+  {
+   "text": "siya",
+   "start": 29.0,
+   "end": 29.18
+  },
+  {
+   "text": "ng",
+   "start": 29.18,
+   "end": 29.46
+  },
+  {
+   "text": "limang",
+   "start": 29.46,
+   "end": 29.98
+  },
+  {
+   "text": "milyong",
+   "start": 29.98,
+   "end": 30.44
+  },
+  {
+   "text": "pisong",
+   "start": 30.44,
+   "end": 30.84
+  },
+  {
+   "text": "tseke",
+   "start": 30.84,
+   "end": 31.46
+  },
+  {
+   "text": "matapos",
+   "start": 31.46,
+   "end": 32.2
+  },
+  {
+   "text": "bumoto",
+   "start": 32.2,
+   "end": 32.74
+  },
+  {
+   "text": "para",
+   "start": 32.74,
+   "end": 33.06
+  },
+  {
+   "text": "i-impeach",
+   "start": 33.06,
+   "end": 33.88
+  },
+  {
+   "text": "ang",
+   "start": 33.88,
+   "end": 34.12
+  },
+  {
+   "text": "Bise Presidente.",
+   "start": 34.12,
+   "end": 35.06
+  },
+  {
+   "text": "Hindi",
+   "start": 35.7,
+   "end": 36.12
+  },
+  {
+   "text": "raw",
+   "start": 36.12,
+   "end": 36.26
+  },
+  {
+   "text": "niya",
+   "start": 36.26,
+   "end": 36.48
+  },
+  {
+   "text": "i-deposito.",
+   "start": 36.48,
+   "end": 37.32
+  },
+  {
+   "text": "Isang",
+   "start": 37.96,
+   "end": 38.2
+  },
+  {
+   "text": "political",
+   "start": 38.2,
+   "end": 38.74
+  },
+  {
+   "text": "analyst",
+   "start": 38.74,
+   "end": 39.12
+  },
+  {
+   "text": "naman",
+   "start": 39.12,
+   "end": 39.52
+  },
+  {
+   "text": "ang",
+   "start": 39.52,
+   "end": 39.72
+  },
+  {
+   "text": "nagsabing",
+   "start": 39.72,
+   "end": 40.54
+  },
+  {
+   "text": "hanggang",
+   "start": 40.54,
+   "end": 41.1
+  },
+  {
+   "text": "tatlong",
+   "start": 41.1,
+   "end": 41.8
+  },
+  {
+   "text": "bilyon",
+   "start": 41.8,
+   "end": 42.36
+  },
+  {
+   "text": "daw",
+   "start": 42.36,
+   "end": 42.6
+  },
+  {
+   "text": "ang",
+   "start": 42.6,
+   "end": 42.84
+  },
+  {
+   "text": "alok",
+   "start": 42.84,
+   "end": 43.16
+  },
+  {
+   "text": "sa",
+   "start": 43.16,
+   "end": 43.34
+  },
+  {
+   "text": "bawat",
+   "start": 43.34,
+   "end": 43.6
+  },
+  {
+   "text": "senador.",
+   "start": 43.6,
+   "end": 44.12
+  },
+  {
+   "text": "Wala",
+   "start": 44.82,
+   "end": 45.14
+  },
+  {
+   "text": "siyang",
+   "start": 45.14,
+   "end": 45.3
+  },
+  {
+   "text": "inilabas",
+   "start": 45.3,
+   "end": 45.78
+  },
+  {
+   "text": "na",
+   "start": 45.78,
+   "end": 45.9
+  },
+  {
+   "text": "ebidensya",
+   "start": 45.9,
+   "end": 46.64
+  },
+  {
+   "text": "at",
+   "start": 46.64,
+   "end": 47.1
+  },
+  {
+   "text": "itinanggi",
+   "start": 47.1,
+   "end": 47.66
+  },
+  {
+   "text": "ito",
+   "start": 47.66,
+   "end": 48.1
+  },
+  {
+   "text": "ni",
+   "start": 48.1,
+   "end": 48.24
+  },
+  {
+   "text": "Senador",
+   "start": 48.24,
+   "end": 48.5
+  },
+  {
+   "text": "Lacson.",
+   "start": 48.66,
+   "end": 49.14
+  },
+  {
+   "text": "Totoo",
+   "start": 49.88,
+   "end": 50.3
+  },
+  {
+   "text": "ba",
+   "start": 50.3,
+   "end": 50.8
+  },
+  {
+   "text": "o",
+   "start": 50.8,
+   "end": 51.14
+  },
+  {
+   "text": "hindi?",
+   "start": 51.14,
+   "end": 51.64
+  },
+  {
+   "text": "Comment",
+   "start": 52.26,
+   "end": 52.54
+  },
+  {
+   "text": "below.",
+   "start": 52.54,
+   "end": 53.04
+  },
+  {
+   "text": "Abangan.",
+   "start": 53.58,
+   "end": 54.04
+  }
+ ],
+ "language": "tl",
+ "languageCheck": {
+  "detected": "tl",
+  "detectedProbability": 0.947,
+  "requested": "tl",
+  "requestedProbability": 0.947,
+  "ok": true
+ },
+ "model": "faster-whisper-medium"
+}

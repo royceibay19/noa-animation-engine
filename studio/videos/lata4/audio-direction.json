@@ -1,0 +1,22 @@
+{
+ "style": "acoustic",
+ "places": {"name": "amb_barangay", "past": "amb_street", "marites": "amb_room_night", "why": "amb_karinderya", "key": "amb_room_night"},
+ "moods": [
+  {"sentence": "Dalawang", "mood": "mystery"},
+  {"sentence": "Napaupo", "mood": "revelation"},
+  {"sentence": "Ikinuwento", "mood": "sad"},
+  {"sentence": "Lumaki", "mood": "sad"},
+  {"sentence": "Kaya pala nagbukas", "mood": "warm"},
+  {"sentence": "Tahimik", "mood": "sad"},
+  {"sentence": "Ipinagsandok", "mood": "warm"},
+  {"sentence": "Doon ko", "mood": "mystery"}
+ ],
+ "actions": [
+  {"word": "Inalis", "sound": "paper", "offset": 0.5, "gain": -16, "why": "the thumb leaves the old name"},
+  {"word": "Napaupo", "sound": "sit_creak", "offset": 0.3, "gain": -13, "why": "she drops into the chair"},
+  {"word": "Iniwan", "sound": "step_tsinelas", "offset": 0.0, "gain": -16, "why": "she comes to the gate"},
+  {"word": "bumalik", "sound": "step_tsinelas", "offset": 0.0, "gain": -15, "why": "she walks back"},
+  {"word": "Doon", "sound": "heartbeat", "offset": 0.4, "gain": -14, "why": "he notices the key"},
+  {"word": "kahong", "sound": "sit_creak", "offset": 0.2, "gain": -14, "why": "the board is pried up"}
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "style": "acoustic",
+ "places": {"recap": "amb_room_night", "wake": "amb_room_night", "title": "amb_karinderya", "visit": "amb_barangay", "reopen": "amb_karinderya", "woman": "amb_street"},
+ "moods": [
+  {"sentence": "Lata lang", "mood": "mystery"},
+  {"sentence": "Tama siya", "mood": "sad"},
+  {"sentence": "Binuksan ko ulit", "mood": "warm"},
+  {"sentence": "Si Kuya, tagahugas", "mood": "warm"},
+  {"sentence": "At ang lata", "mood": "warm"},
+  {"sentence": "Pero kinagabihan", "mood": "mystery"}
+ ],
+ "actions": [
+  {"word": "butones", "sound": "paper", "offset": 0.2, "gain": -18, "why": "things come out of the tin"},
+  {"word": "Sulat", "sound": "paper", "offset": 0.0, "gain": -16, "why": "he unfolds the letter"},
+  {"word": "Binuklat", "sound": "paper", "offset": 0.1, "gain": -15, "why": "the title is unfolded"},
+  {"word": "Tumakbo", "sound": "step_tsinelas", "offset": 0.1, "gain": -13, "why": "he runs to the Kapitan"},
+  {"word": "makatingin", "sound": "heartbeat", "offset": 0.0, "gain": -14, "why": "Ben cannot look up"}
+ ]
+}

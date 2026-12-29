@@ -1,0 +1,142 @@
+// Ang Presyo ng Isang Boto? Part 1: 3D plates, calm camera, one clean cut per thought. Each shot begins on a spoken word.
+import React from 'react';
+import {AbsoluteFill, Img} from 'remotion';
+import {draw, SENATORS} from './cast.tsx';
+import type {Name} from './cast.tsx';
+import {pose} from '../../lib/rig.ts';
+import type {Key} from '../../lib/rig.ts';
+import envelope from './plates/envelope.png';
+import senate from './plates/senate.png';
+import folders from './plates/folders.png';
+import checks from './plates/checks.png';
+import court from './plates/court.png';
+import courtFg from './plates/court-fg.png';
+import house from './plates/house.png';
+import houseFg from './plates/house-fg.png';
+import studio from './plates/studio.png';
+import studioFg from './plates/studio-fg.png';
+import senado from './plates/senado.png';
+import senadoFg from './plates/senado-fg.png';
+import judgesBg from './plates/judges.png';
+import chair0 from './plates/judges-0-chair.png';
+import desk0 from './plates/judges-0-desk.png';
+import chair1 from './plates/judges-1-chair.png';
+import desk1 from './plates/judges-1-desk.png';
+import chair2 from './plates/judges-2-chair.png';
+import desk2 from './plates/judges-2-desk.png';
+import chair3 from './plates/judges-3-chair.png';
+import desk3 from './plates/judges-3-desk.png';
+import SEATS from './plates/judges.json';
+import board from './plates/board.png';
+
+type Words = {text: string; start: number; end: number}[];
+type Line = {at?: number; text: string; size: number; y: number; fill?: string; box?: string};
+/** A person in the picture: left, top and width of their drawing in the 1080 x 1920 frame. */
+type Person = {who: Name; x: number; y: number; w: number; face: NonNullable<Key['face']>; arms?: Key['arms']; tag?: string; talks?: boolean; shake?: number; dim?: number; then?: {at: number; face: NonNullable<Key['face']>; arms?: Key['arms']}};
+type Shot = {people?: Person[]; fg?: string; rows?: boolean; from: number; plate: string; lines: Line[]; source?: string; shade?: number; zoom?: [number, number]; light?: number};
+
+const INK = '#0b0812', GOLD = '#FFD92E', RED = '#c5221c';
+const ease = (u: number) => {const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v);};
+
+function shots(words: Words): Shot[] {
+  const clean = (s: string) => s.toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const at = (word: string, after = 0) => {
+    const w = words.find(x => x.start >= after - .01 && clean(x.text) === word);
+    if (!w) throw new Error(`the narration has no "${word}" after ${after.toFixed(1)}`);
+    return Math.max(0, w.start - .15);
+  };
+  const sa = at('sa'), judges = at('senador', sa), one = at('isang', judges), denies = at('itinatanggi', one), but = at('pero', denies),
+    said = at('sabi', but), no = at('hindi', said), analyst = at('isang', no), none = at('wala', analyst), lacson = at('itinanggi', none),
+    true_ = at('totoo', lacson), comment = at('comment', true_), next = at('abangan', comment);
+  const votes = at('bo-boto', sa), trial = at('kung', judges), check = at('tseke', said);
+  // the twenty senator-judges, one to a chair, row by row from the back
+  const senators: Person[] = (SEATS as number[][][]).flat().map(([cx, desk, wide], i) => {
+    const w = wide * 1.08;
+    return {who: SENATORS[i], x: cx - w / 2, y: desk - w * .98, w, face: i % 3 === 0 ? 'think' : i % 3 === 1 ? 'happy' : 'sad'};
+  });
+  const ask: Line[] = [{at: votes, text: 'MANANATILI', size: 104, y: 300}, {at: votes + .12, text: 'O AALISIN?', size: 104, y: 420, fill: GOLD}];
+  const five: Line[] = [{at: said, text: '₱5 MILYON', size: 138, y: 300, fill: GOLD}, {at: said + .12, text: 'AYON KAY REP. TIANGCO', size: 56, y: 410},
+    {at: no, text: 'HINDI RAW IDINEPOSITO', size: 56, y: 1220, box: INK}];
+  const sara = (extra: Partial<Person>): Person => ({who: 'sara', x: 290, y: 615, w: 500, face: 'sad', tag: 'VP SARA DUTERTE', ...extra});
+  const toby = (extra: Partial<Person>): Person => ({who: 'tiangco', x: 290, y: 615, w: 500, face: 'think', talks: true, ...extra});
+  return [
+    {from: 0, plate: envelope, zoom: [1, 1.07], people: [{who: 'noa', x: 560, y: 560, w: 470, face: 'think', arms: 'chin'}], lines: [
+      {text: 'MAGKANO', size: 150, y: 330}, {text: 'ANG BOTO?', size: 132, y: 480, fill: GOLD}, {text: 'MGA ALEGASYON', size: 46, y: 580, box: RED}]},
+    {from: sa, plate: senate, people: [{who: 'noa', x: 80, y: 800, w: 460, face: 'happy', arms: 'holdUp', talks: true}], lines: [
+      {text: '17 DISYEMBRE', size: 108, y: 330, fill: GOLD}, {text: '1 PM · BOTOHAN', size: 66, y: 430}], source: 'GMA News · NET25, 16 Dis 2026'},
+    {from: votes, plate: judgesBg, rows: true, people: senators, lines: ask, source: 'GMA News · NET25, 16 Dis 2026'},
+    {from: trial, plate: court, fg: courtFg, people: [sara({})], lines: ask, source: 'GMA News · NET25, 16 Dis 2026'},
+    {from: one, plate: folders, lines: [{text: '1 NA LANG', size: 130, y: 300, fill: GOLD}], source: 'GMA News, 13 Okt 2026'},
+    {from: denies, plate: court, fg: courtFg, people: [sara({arms: 'holdUp', shake: denies})], lines: [{at: one, text: '1 NA LANG', size: 130, y: 300, fill: GOLD},
+      {text: 'ITINATANGGI NI VP SARA', size: 56, y: 1220, box: INK}], source: 'GMA News, 13 Okt 2026'},
+    {from: but, plate: envelope, shade: .45, zoom: [1.12, 1.24], people: [{who: 'noa', x: 300, y: 560, w: 480, face: 'shocked', arms: 'cup', talks: true}], lines: [
+      {text: 'PERO BAGO', size: 96, y: 330}, {text: 'ANG BOTOHAN…', size: 96, y: 445, fill: GOLD}]},
+    {from: said, plate: house, fg: houseFg, people: [toby({arms: 'reach'})], lines: five, source: 'NET25, 16 Dis · Daily Tribune, 15 Dis 2026'},
+    {from: check, plate: checks, lines: five, source: 'NET25, 16 Dis · Daily Tribune, 15 Dis 2026'},
+    {from: no, plate: house, fg: houseFg, people: [toby({arms: 'holdUp', shake: no})], lines: five, source: 'NET25, 16 Dis · Daily Tribune, 15 Dis 2026'},
+    {from: analyst, plate: studio, fg: studioFg, people: [{who: 'tiquia', x: 290, y: 615, w: 500, face: 'smug', arms: 'holdUp', tag: 'MALOU TIQUIA', talks: true}], lines: [
+      {text: 'HANGGANG', size: 84, y: 260}, {text: '₱3 BILYON?', size: 130, y: 400, fill: GOLD}, {text: 'ALEGASYON NG ISANG ANALYST', size: 44, y: 1220, box: RED}],
+      source: 'Philstar, 15 Dis 2026'},
+    {from: none, plate: senado, fg: senadoFg, people: [{who: 'lacson', x: 290, y: 615, w: 500, face: 'angry', arms: 'holdUp', tag: 'SEN. PING LACSON', shake: lacson}], lines: [
+      {text: 'WALANG', size: 104, y: 300}, {text: 'EBIDENSYA', size: 112, y: 420, fill: GOLD}, {at: lacson, text: 'ITINANGGI NI SEN. LACSON', size: 54, y: 1220, box: INK}],
+      source: 'Manila Times, 9 Dis · Philstar, 15 Dis 2026'},
+    {from: true_, plate: board, people: [{who: 'noa', x: 335, y: 520, w: 410, face: 'think', arms: 'chin', talks: true, then: {at: comment, face: 'happy', arms: 'cheer'}}], lines: [
+      {text: 'TOTOO BA?', size: 134, y: 330, fill: GOLD}, {at: comment, text: 'COMMENT BELOW', size: 56, y: 1140, box: INK},
+      {at: next, text: 'PART 2 · ABANGAN', size: 60, y: 1290, box: RED}]},
+  ];
+}
+
+const ROWS = [[chair0, desk0], [chair1, desk1], [chair2, desk2], [chair3, desk3]];
+const font = {fontFamily: "'Arial Black', Arial", fontWeight: 900, textAnchor: 'middle' as const};
+
+export function Film({now, words}: {now: number; words: Words}) {
+  const list = shots(words), found = list.findIndex((s, i) => now < (list[i + 1]?.from ?? 1e9)), s = list[found];
+  const end = list[found + 1]?.from ?? words[words.length - 1].end + 1.2, t = now - s.from;
+  const [z0, z1] = s.zoom ?? (s.fg || s.rows ? [1, 1] : [1, 1.05]), zoom = z0 + (z1 - z0) * ease(t / (end - s.from));
+  const person = (p: Person, i: number) => {
+        const keys: Key[] = [{at: 0, face: p.face, arms: p.arms ?? 'rest'}, ...(p.then ? [{at: p.then.at - s.from, face: p.then.face, arms: p.then.arms}] : [])];
+        const q = pose(keys, t, {seed: p.who.length + i});
+        const word = p.talks ? words.find(w => now >= w.start && now < w.end) : undefined;
+        const talk = p.talks ? (word ? .25 + .75 * Math.abs(Math.sin((now - word.start) * 14)) : 0) : undefined;
+        const no_ = p.shake !== undefined && now >= p.shake && now < p.shake + 2.2 ? Math.sin((now - p.shake) * 11) * 9 : 0;
+        const svg = draw(p.who, {...q, tilt: q.tilt + no_, blink: (t + p.who.length * .7 + i) % 3.1 < .11}, 'warm', 'left', talk);
+        const h = p.w * 1.5, feet = p.y + p.w * 1.405;
+        return <g key={p.who + i}>
+          {s.rows ? null : <ellipse cx={p.x + p.w / 2} cy={feet} rx={p.w * .24} ry={p.w * .04} fill="#000" opacity=".5" />}
+          <image href={'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)} x={p.x} y={p.y} width={p.w} height={h} style={{filter: `brightness(${p.dim ?? .94})`}} />
+        </g>;
+  };
+  return <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+    <AbsoluteFill style={{transform: `scale(${zoom})`}}><Img src={s.plate} style={{width: '100%', height: '100%', filter: `brightness(${s.light ?? 1})`}} /></AbsoluteFill>
+    <svg viewBox="0 0 1080 1920" width="100%" height="100%" style={{position: 'absolute'}}>
+      <defs><linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity=".65" /><stop offset=".34" stopColor="#000" stopOpacity="0" /></linearGradient></defs>
+      <rect width="1080" height="1920" fill="url(#top)" />
+      {s.shade ? <rect width="1080" height="1920" fill="#000" opacity={s.shade} /> : null}
+      {s.rows ? ROWS.map(([chair, desk], r) => <g key={r}>
+        <image href={chair} width="1080" height="1920" />
+        {s.people!.slice(r * 5, r * 5 + 5).map((p, i) => person(p, r * 5 + i))}
+        <image href={desk} width="1080" height="1920" />
+      </g>) : s.people?.map(person)}
+      {s.fg ? <image href={s.fg} width="1080" height="1920" /> : null}
+      {s.people?.filter(p => p.tag).map(p => {
+        const wide = p.tag!.length * 26 + 40, cx = Math.min(1060 - wide / 2, p.x + p.w / 2), cy = p.y + p.w * .04;
+        return <g key={p.tag}><rect x={cx - wide / 2} y={cy - 34} width={wide} height="48" rx="8" fill="#fff" stroke={INK} strokeWidth="4" />
+          <text {...font} x={cx} y={cy} fontSize="28" fill={INK} textLength={wide - 36} lengthAdjust="spacingAndGlyphs">{p.tag}</text></g>;
+      })}
+      {s.lines.map((l, i) => {
+        const since = now - (l.at ?? s.from + i * .12);
+        if (since < 0) return null;
+        const pop = 1 + .12 * Math.max(0, 1 - since / .18), wide = Math.min(1000, l.text.length * l.size * .74 + 60);
+        return <g key={i} transform={`translate(540 ${l.y}) scale(${pop})`} opacity={Math.min(1, since / .1)}>
+          {l.box ? <rect x={-wide / 2} y={-l.size * 1.02} width={wide} height={l.size * 1.45} rx="14" fill={l.box} opacity=".92" /> : null}
+          <text {...font} fontSize={l.size} fill={l.fill ?? '#fff'} stroke={l.box ? 'none' : INK} strokeWidth={l.size * .14} paintOrder="stroke"
+            textLength={l.text.length * l.size * .74 > 960 ? 940 : undefined} lengthAdjust="spacingAndGlyphs">{l.text}</text>
+        </g>;
+      })}
+      <rect x="290" y="70" width="500" height="50" rx="25" fill="#000" opacity=".55" />
+      <text {...font} x="540" y="104" fontSize="26" fill="#fff">KARTUN NA ILUSTRASYON · HINDI AKTUWAL</text>
+      {s.source ? <g><rect x="90" y="1630" width="900" height="60" rx="12" fill="#000" opacity=".66" />
+        <text {...font} x="540" y="1671" fontSize="29" fill="#e8e8f0" textLength={s.source.length > 44 ? 850 : undefined} lengthAdjust="spacingAndGlyphs">Source: {s.source}</text></g> : null}
+    </svg>
+  </AbsoluteFill>;
+}

@@ -1,0 +1,312 @@
+{
+ "version": 2,
+ "seconds": 69.56,
+ "levels": {
+  "voice": -18,
+  "music": -28,
+  "duck": -4.5,
+  "ambience": -37,
+  "master": -15
+ },
+ "music": [
+  {
+   "asset": "guitar_suspense",
+   "mood": "mystery",
+   "from": 0,
+   "to": 6.66,
+   "fadeIn": 0.4,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "May dumating na babae, may latang kapareho ng akin."
+  },
+  {
+   "asset": "rondalla_warm",
+   "mood": "warm",
+   "from": 6.66,
+   "to": 14.62,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Pinaupo ko muna siya at binigyan ng mainit na sabaw."
+  },
+  {
+   "asset": "strings_mystery",
+   "mood": "mystery",
+   "from": 14.62,
+   "to": 19.12,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Binuksan niya ang lata niya."
+  },
+  {
+   "asset": "kundiman_sad",
+   "mood": "sad",
+   "from": 19.12,
+   "to": 28.32,
+   "fadeIn": 1.2,
+   "fadeOut": 0.25,
+   "gain": 0,
+   "why": "Kalahati lang ng lumang litrato: batang Lola, may kargang sanggol."
+  },
+  {
+   "asset": "dawn_reveal",
+   "mood": "revelation",
+   "from": 28.32,
+   "to": 31.44,
+   "fadeIn": 0.15,
+   "fadeOut": 0.25,
+   "gain": 3,
+   "why": "Pinagdikit namin."
+  },
+  {
+   "asset": "piano_mocked",
+   "mood": "mocked",
+   "from": 31.44,
+   "to": 34.38,
+   "fadeIn": 0.15,
+   "fadeOut": 0.25,
+   "gain": 2,
+   "why": "Biglang dumating sina Kuya."
+  },
+  {
+   "asset": "tension_dark",
+   "mood": "tension",
+   "from": 34.38,
+   "to": 43.94,
+   "fadeIn": 0.15,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "sigaw ni Ate."
+  },
+  {
+   "asset": "kundiman_sad",
+   "mood": "sad",
+   "from": 43.94,
+   "to": 54.5,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Kinaumagahan, wala na ang titulo sa aparador."
+  },
+  {
+   "asset": "guitar_suspense",
+   "mood": "mystery",
+   "from": 54.5,
+   "to": 59.02,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Umiling si Kapitan."
+  },
+  {
+   "asset": "kundiman_sad",
+   "mood": "sad",
+   "from": 59.02,
+   "to": 69.56,
+   "fadeIn": 1.2,
+   "fadeOut": 1,
+   "gain": 0,
+   "why": "At ang pangalang nakasulat doon... hindi kay Marites."
+  }
+ ],
+ "ambience": [
+  {
+   "asset": "amb_street",
+   "from": 0,
+   "to": 14.42
+  },
+  {
+   "asset": "amb_karinderya",
+   "from": 14.42,
+   "to": 43.74
+  },
+  {
+   "asset": "amb_room_night",
+   "from": 43.74,
+   "to": 54.3
+  },
+  {
+   "asset": "amb_barangay",
+   "from": 54.3,
+   "to": 69.56
+  }
+ ],
+ "sfx": [
+  {
+   "asset": "impact_deep",
+   "at": 0,
+   "gain": -14,
+   "pan": 0,
+   "why": "cold open"
+  },
+  {
+   "asset": "sit_creak",
+   "at": 7.06,
+   "gain": -17,
+   "pan": 0,
+   "why": "she sits"
+  },
+  {
+   "asset": "whoosh",
+   "at": 13.97,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"photo\""
+  },
+  {
+   "asset": "tin_tap",
+   "at": 15.33,
+   "gain": -9,
+   "pan": 0,
+   "why": "\"lata\""
+  },
+  {
+   "asset": "coins_rattle",
+   "at": 16.6,
+   "gain": -18,
+   "pan": 0,
+   "why": "\"butones,\""
+  },
+  {
+   "asset": "riser_short",
+   "at": 24.87,
+   "gain": -15,
+   "pan": 0,
+   "why": "rising into \"nahulog\""
+  },
+  {
+   "asset": "paper",
+   "at": 24.9,
+   "gain": -15,
+   "pan": 0,
+   "why": "he turns the envelope over"
+  },
+  {
+   "asset": "cymbal_swell",
+   "at": 26.12,
+   "gain": -17,
+   "pan": 0,
+   "why": "swell into the revelation"
+  },
+  {
+   "asset": "impact_soft",
+   "at": 26.58,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"nahulog\" lands"
+  },
+  {
+   "asset": "paper",
+   "at": 28.62,
+   "gain": -15,
+   "pan": 0,
+   "why": "the halves meet"
+  },
+  {
+   "asset": "whoosh",
+   "at": 30.79,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"siblings\""
+  },
+  {
+   "asset": "sting_low",
+   "at": 31.44,
+   "gain": -13,
+   "pan": 0,
+   "why": "the laugh turns cruel"
+  },
+  {
+   "asset": "step_tsinelas",
+   "at": 31.54,
+   "gain": -13,
+   "pan": 0,
+   "why": "Ben and Riza burst in"
+  },
+  {
+   "asset": "whoosh",
+   "at": 43.29,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"gone\""
+  },
+  {
+   "asset": "step_tsinelas",
+   "at": 47.36,
+   "gain": -13,
+   "pan": 0,
+   "why": "the chase"
+  },
+  {
+   "asset": "whoosh",
+   "at": 53.85,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"kapitan\""
+  },
+  {
+   "asset": "heartbeat",
+   "at": 54.5,
+   "gain": -14,
+   "pan": 0,
+   "why": "the Kapitan shakes their head"
+  },
+  {
+   "asset": "riser_short",
+   "at": 60.03,
+   "gain": -15,
+   "pan": 0,
+   "why": "rising into \"hindi\""
+  },
+  {
+   "asset": "impact_soft",
+   "at": 61.68,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"hindi\" lands"
+  },
+  {
+   "asset": "riser",
+   "at": 65.56,
+   "gain": -16,
+   "pan": 0,
+   "why": "cliffhanger"
+  },
+  {
+   "asset": "impact_deep",
+   "at": 68.18,
+   "gain": -7,
+   "pan": 0,
+   "why": "end of part"
+  }
+ ],
+ "silences": [
+  {
+   "from": 26.07,
+   "to": 26.58,
+   "why": "held breath after \"ko...\""
+  },
+  {
+   "from": 27.97,
+   "to": 28.32,
+   "why": "quiet before the revelation turn"
+  },
+  {
+   "from": 31.09,
+   "to": 31.44,
+   "why": "quiet before the mocked turn"
+  },
+  {
+   "from": 34.03,
+   "to": 34.38,
+   "why": "quiet before the tension turn"
+  },
+  {
+   "from": 61.23,
+   "to": 61.68,
+   "why": "held breath after \"doon...\""
+  }
+ ],
+ "notes": []
+}

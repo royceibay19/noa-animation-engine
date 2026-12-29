@@ -1,0 +1,17 @@
+[afraid] Dumating ang bagyo nang mas maaga kaysa sa inaasahan.
+[suspense] Alas-siyete pa lang ng gabi, bumaha na ang ilog. Namatay ang kuryente. Namatay ang elektronikong sirena.
+[whispers] Tumakbo ako sa tore. [shouting] "Lolo Ben! Ang kampana!"
+
+[nervous] Nakatayo siya sa itaas, nanginginig, hawak ang lubid.
+[quiet] "Hindi ko kaya, iho," sabi niya. [pause] "Naaalala ko ang tunog."
+[crying] Nakita ko ang luha niya. Labing-isang taon niyang pasan ito.
+[determined] Kinuha ko ang lubid sa kamay niya.
+
+[low] Tumingin ako sa orasan. Tama ang oras. [pause] Ako mismo ang nag-ayos nito.
+[firm] Alam ko na kung kailan. [pause] Alam ko na kung ilang minuto ang mayroon kami.
+[shouting] Hinila ko ang lubid. Isa. Dalawa. Tatlo. [pause] Hindi ako tumigil.
+
+[afraid] Mula sa itaas, nakita ko ang tubig, malapit na sa pulang pader ng paaralan.
+[suspense] Sa ilalim ng tore, nagsimula nang lumabas ang mga tao.
+[whispers] Pero hindi pa tapos ang pitong minuto.
+[warm] Abangan mo ang huling Part. I-follow mo ako!

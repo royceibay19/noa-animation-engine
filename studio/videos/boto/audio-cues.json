@@ -1,0 +1,128 @@
+{
+ "version": 2,
+ "seconds": 55.4,
+ "levels": {
+  "voice": -18,
+  "music": -28,
+  "duck": -4.5,
+  "ambience": -37,
+  "master": -15
+ },
+ "music": [
+  {
+   "asset": "mystery_celesta",
+   "mood": "mystery",
+   "from": 0,
+   "to": 55.4,
+   "fadeIn": 0.4,
+   "fadeOut": 1,
+   "gain": 0,
+   "why": "Isang boto, magkano nga ba?"
+  }
+ ],
+ "ambience": [
+  {
+   "asset": "amb_room_night",
+   "from": 0,
+   "to": 3.74
+  },
+  {
+   "asset": "amb_street",
+   "from": 3.74,
+   "to": 13.5
+  },
+  {
+   "asset": "amb_room_night",
+   "from": 13.5,
+   "to": 55.4
+  }
+ ],
+ "sfx": [
+  {
+   "asset": "impact_deep",
+   "at": 0,
+   "gain": -14,
+   "pan": 0,
+   "why": "the question lands"
+  },
+  {
+   "asset": "whoosh",
+   "at": 3.79,
+   "gain": -20,
+   "pan": 0,
+   "why": "cut to the Senate"
+  },
+  {
+   "asset": "whoosh",
+   "at": 13.05,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"charge\""
+  },
+  {
+   "asset": "paper",
+   "at": 14.06,
+   "gain": -16,
+   "pan": 0,
+   "why": "the folders"
+  },
+  {
+   "asset": "heartbeat",
+   "at": 21.52,
+   "gain": -16,
+   "pan": 0,
+   "why": "the turn to the money claims"
+  },
+  {
+   "asset": "whoosh",
+   "at": 25.13,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"money\""
+  },
+  {
+   "asset": "paper",
+   "at": 30.84,
+   "gain": -16,
+   "pan": 0,
+   "why": "the checks"
+  },
+  {
+   "asset": "whoosh",
+   "at": 37.31,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"billion\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 49.23,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"end\""
+  },
+  {
+   "asset": "sting_low",
+   "at": 49.88,
+   "gain": -15,
+   "pan": 0,
+   "why": "the open question"
+  },
+  {
+   "asset": "riser",
+   "at": 51.44,
+   "gain": -16,
+   "pan": 0,
+   "why": "cliffhanger"
+  },
+  {
+   "asset": "impact_deep",
+   "at": 54.06,
+   "gain": -7,
+   "pan": 0,
+   "why": "end of part"
+  }
+ ],
+ "silences": [],
+ "notes": []
+}

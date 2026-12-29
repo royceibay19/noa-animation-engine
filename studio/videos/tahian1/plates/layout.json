@@ -1,0 +1,203 @@
+{
+ "t_stitch": {
+  "people": {},
+  "front": false,
+  "spots": {}
+ },
+ "t_high": {
+  "people": {
+   "dino": {
+    "left": 499.324420679987,
+    "top": 1113.9862060546875,
+    "width": 145.63289406025305,
+    "height": 218.44934109037956,
+    "blur": 0.37
+   }
+  },
+  "front": false,
+  "spots": {}
+ },
+ "t_phone": {
+  "people": {
+   "dino": {
+    "left": 250.2388432806572,
+    "top": -202.8717041015625,
+    "width": 1148.4112494814713,
+    "height": 1722.616874222207,
+    "blur": 9.88
+   }
+  },
+  "front": true,
+  "spots": {}
+ },
+ "t_low": {
+  "people": {},
+  "front": true,
+  "spots": {}
+ },
+ "t_needle": {
+  "people": {},
+  "front": false,
+  "spots": {}
+ },
+ "t_drawer": {
+  "people": {},
+  "front": false,
+  "spots": {}
+ },
+ "t_flat": {
+  "people": {},
+  "front": false,
+  "spots": {}
+ },
+ "t_name": {
+  "people": {},
+  "front": false,
+  "spots": {}
+ },
+ "t_nanay_blur": {
+  "people": {},
+  "front": false,
+  "spots": {}
+ },
+ "t_nanay": {
+  "people": {},
+  "front": false,
+  "spots": {}
+ },
+ "t_fan": {
+  "people": {},
+  "front": false,
+  "spots": {}
+ },
+ "t_thread": {
+  "people": {},
+  "front": false,
+  "spots": {}
+ },
+ "t_door": {
+  "people": {},
+  "front": false,
+  "spots": {
+   "glass": {
+    "x": 720.1540017127991,
+    "y": 682.1872329711914,
+    "size": 160.5984878540039
+   }
+  }
+ },
+ "t_two": {
+  "people": {
+   "dino": {
+    "left": -168.11696597960145,
+    "top": 661.2717819213867,
+    "width": 742.1913518314868,
+    "height": 1113.2870277472302,
+    "blur": 0.14
+   },
+   "ramon": {
+    "left": 721.8861084279761,
+    "top": 747.282829284668,
+    "width": 508.9550389652759,
+    "height": 763.4325584479138,
+    "blur": 1.99
+   }
+  },
+  "front": false,
+  "spots": {}
+ },
+ "t_wide": {
+  "people": {
+   "dino": {
+    "left": 87.65205198684623,
+    "top": 934.0842819213867,
+    "width": 474.114767429048,
+    "height": 711.172151143572,
+    "blur": 0.18
+   },
+   "ramon": {
+    "left": 677.8637749114923,
+    "top": 967.8376007080079,
+    "width": 385.7712399643079,
+    "height": 578.6568599464619,
+    "blur": 0.48
+   }
+  },
+  "front": false,
+  "spots": {}
+ },
+ "t_name2": {
+  "people": {},
+  "front": false,
+  "spots": {}
+ },
+ "t_name3": {
+  "people": {},
+  "front": false,
+  "spots": {}
+ },
+ "e_aerial": {
+  "people": {
+   "ramon": {
+    "left": 546.8881497973889,
+    "top": 1007.695198059082,
+    "width": 227.92442119227044,
+    "height": 341.8866317884057,
+    "blur": 0.32
+   }
+  },
+  "front": false,
+  "spots": {}
+ },
+ "e_front": {
+  "people": {
+   "ramon": {
+    "left": 547.0645489523896,
+    "top": 727.6904296875,
+    "width": 489.80797961749863,
+    "height": 734.711969426248,
+    "blur": 0.35
+   }
+  },
+  "front": false,
+  "spots": {}
+ },
+ "e_front_open": {
+  "people": {
+   "ramon": {
+    "left": 438.8931821088876,
+    "top": 724.9936294555664,
+    "width": 505.73665652654864,
+    "height": 758.604984789823,
+    "blur": 0.27
+   }
+  },
+  "front": false,
+  "spots": {}
+ },
+ "t_two_open": {
+  "people": {
+   "dino": {
+    "left": -168.11696597960145,
+    "top": 661.2717819213867,
+    "width": 742.1913518314868,
+    "height": 1113.2870277472302,
+    "blur": 0.14
+   },
+   "ramon": {
+    "left": 701.2898148688595,
+    "top": 746.3919067382812,
+    "width": 512.8401157075325,
+    "height": 769.2601735612988,
+    "blur": 1.96
+   }
+  },
+  "front": false,
+  "spots": {}
+ },
+ "t_slam": {
+  "people": {},
+  "front": false,
+  "spots": {}
+ }
+}

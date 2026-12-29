@@ -1,0 +1,141 @@
+{
+ "title": "Ang Lata ni Lola (Part 1)",
+ "mode": "original-adaptation",
+ "duration": "about 90 s",
+ "style": "NOA Studio: moreno stick figures with black limbs, detailed 3D barangay sets, big captions",
+ "voice": "one Tagalog narrator (you record on elevenlabs.io)",
+ "music": "made in code: light and warm, then thin and quiet",
+ "hook": "Frame 0: a big laughing face holding up a rusty biscuit tin: \"Ito raw ang mana ko.\"",
+ "ending": "The lid opens, warm light on her face, cut before the inside is shown.",
+ "characters": [
+  {
+   "id": "narrator",
+   "replaces": "Bunso",
+   "name": "Mira",
+   "role": "narrator, youngest granddaughter",
+   "cast": "tala",
+   "look": "young woman, simple house clothes, apron",
+   "personality": "patient, quiet, stubborn",
+   "voice": "narrator"
+  },
+  {
+   "id": "lola",
+   "replaces": "Lolo Turing",
+   "name": "Lola Pilar",
+   "role": "grandmother, ran a carinderia",
+   "cast": "new",
+   "look": "grey bun, glasses, duster dress",
+   "personality": "funny, sharp, sees everything",
+   "voice": "narrator reads"
+  },
+  {
+   "id": "kuya",
+   "replaces": "Kuya Roy",
+   "name": "Kuya Dodong",
+   "role": "older brother",
+   "cast": "new",
+   "look": "cap, loud shirt, phone",
+   "personality": "boastful",
+   "voice": "narrator reads"
+  },
+  {
+   "id": "ate",
+   "replaces": "Ate Thea",
+   "name": "Ate Charm",
+   "role": "older sister",
+   "cast": "new",
+   "look": "short bob, earrings, ring light",
+   "personality": "all for posts",
+   "voice": "narrator reads"
+  },
+  {
+   "id": "abogado",
+   "replaces": "Atty. Crispin Dela Paz",
+   "name": "Kapitan Ben",
+   "role": "reads the letter",
+   "cast": "kapitan",
+   "look": "barangay uniform (not the galleon outfit)",
+   "personality": "calm",
+   "voice": "narrator reads"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "a1",
+   "from": "s6",
+   "time": "0-7",
+   "action": "Dodong and Charm laugh at Mira holding a rusty biscuit tin",
+   "dialogue": "Lata ng biskwit. Yan lang daw ang iniwan sa akin ni Lola.",
+   "camera": "close on the laughing face, clean cut to Mira",
+   "environment": "barangay hall",
+   "lighting": "warm afternoon",
+   "sound": "laugh, tin clink"
+  },
+  {
+   "id": "a2",
+   "from": "s2",
+   "time": "7-20",
+   "action": "Before opening time at the carinderia: Mira cooks, spoon-feeds Lola, massages her feet",
+   "dialogue": "Apat na taon, ako ang kasama niya sa karinderya. Ako ang nagluluto, ako rin ang nagpupuyat.",
+   "camera": "still wide, slow push-in on the two of them",
+   "environment": "carinderia with pots and benches",
+   "lighting": "dawn, then one bulb at night",
+   "sound": "pot bubbling, crickets"
+  },
+  {
+   "id": "a3",
+   "from": "s3",
+   "time": "20-30",
+   "action": "Dodong asks for money by video call; Charm films herself crying for likes",
+   "dialogue": "Ang mga kapatid ko? May video si Ate na umiiyak. Tatlong take.",
+   "camera": "phone screen full frame, then close-up",
+   "environment": "their city rooms",
+   "lighting": "cool screen light",
+   "sound": "phone ring, like pops"
+  },
+  {
+   "id": "a4",
+   "from": "s5",
+   "time": "30-45",
+   "action": "Kapitan Ben reads Lola's letter: karinderya to Dodong, savings to Charm, the tin to Mira",
+   "dialogue": "Kay Dodong, ang karinderya. Kay Charm, ang ipon. At kay Mira... ang lata.",
+   "camera": "camera drops from above onto each person named, then stops",
+   "environment": "barangay hall",
+   "lighting": "warm, serious",
+   "sound": "paper, drum hit on \"lata\""
+  },
+  {
+   "id": "a5",
+   "from": "s8",
+   "time": "45-62",
+   "action": "Dodong turns the carinderia into a shop that closes; Charm spends the savings; Mira sells turon from a cart",
+   "dialogue": "Tatlong buwan lang, sarado na ang karinderya. Ako, nagtulak ng kariton.",
+   "camera": "three quick still shots",
+   "environment": "same street corner, three times",
+   "lighting": "bright, then grey",
+   "sound": "shutter bang, cart wheels"
+  },
+  {
+   "id": "a6",
+   "from": "s9",
+   "time": "62-75",
+   "action": "Lola's first death anniversary: Mira alone lays food by her photo; the tin on the shelf rattles when a jeepney passes",
+   "dialogue": "Isang taon. Ako lang ang naghanda ng paborito niyang ulam.",
+   "camera": "still shots, one slow push-in on the tin",
+   "environment": "small rented room",
+   "lighting": "one candle",
+   "sound": "quiet, rattle"
+  },
+  {
+   "id": "a7",
+   "from": "s10",
+   "time": "75-90",
+   "action": "Mira pries the tin open with Lola's old spoon; light on her face; end",
+   "dialogue": "Akala ko, butones at sinulid. Pero nang makita ko ang nasa ilalim... napaupo ako.",
+   "camera": "close on spoon and lid, push-in on face",
+   "environment": "rented room at night",
+   "lighting": "warm glow from the tin",
+   "sound": "metal creak, rising tone"
+  }
+ ]
+}

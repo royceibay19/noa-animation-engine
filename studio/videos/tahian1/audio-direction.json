@@ -1,0 +1,142 @@
+{
+ "style": "acoustic",
+ "places": {
+  "hook": "amb_room_night",
+  "home": "amb_barangay",
+  "drawer": "amb_room_night",
+  "knock": "amb_room_night"
+ },
+ "moods": [
+  {
+   "sentence": "Dalawampung",
+   "mood": "mystery"
+  },
+  {
+   "sentence": "Pagkatapos",
+   "mood": "sad"
+  },
+  {
+   "sentence": "Sampung",
+   "mood": "sad"
+  },
+  {
+   "sentence": "Nasa",
+   "mood": "warm"
+  },
+  {
+   "sentence": "Binuksan",
+   "mood": "mystery"
+  },
+  {
+   "sentence": "Bawat",
+   "mood": "mystery"
+  },
+  {
+   "sentence": "Ang Nanay",
+   "mood": "sad"
+  },
+  {
+   "sentence": "Walang selyo",
+   "mood": "sad"
+  },
+  {
+   "sentence": "Kinuha",
+   "mood": "mystery"
+  },
+  {
+   "sentence": "Si Mang",
+   "mood": "mystery"
+  },
+  {
+   "sentence": "Ano kaya",
+   "mood": "mystery"
+  }
+ ],
+ "actions": [
+  {
+   "word": "Sampung",
+   "sound": "phone_ring",
+   "offset": 0.0,
+   "gain": -19,
+   "why": "the phone he called from the desert"
+  },
+  {
+   "word": "Nasa",
+   "sound": "cloth_move",
+   "offset": 0.5,
+   "gain": -18,
+   "why": "the machine room"
+  },
+  {
+   "word": "Binuksan",
+   "sound": "sit_creak",
+   "offset": 0.2,
+   "gain": -14,
+   "why": "the drawer slides open"
+  },
+  {
+   "word": "loob:",
+   "sound": "paper",
+   "offset": 0.1,
+   "gain": -15,
+   "why": "envelopes inside"
+  },
+  {
+   "word": "Tinahi.",
+   "sound": "tin_tap",
+   "offset": 0.0,
+   "gain": -17,
+   "why": "a stitch pulled tight"
+  },
+  {
+   "word": "Kinuha",
+   "sound": "paper",
+   "offset": 0.1,
+   "gain": -16,
+   "why": "he lifts the first envelope"
+  },
+  {
+   "word": "Hinawakan",
+   "sound": "heartbeat",
+   "offset": 0.3,
+   "gain": -14,
+   "why": "his fingers on the thread"
+  },
+  {
+   "word": "kumatok.",
+   "sound": "tin_tap",
+   "offset": 0.0,
+   "gain": -9,
+   "why": "the knock at the door"
+  },
+  {
+   "word": "Namutla",
+   "sound": "gasp",
+   "offset": 0.1,
+   "gain": -17,
+   "why": "Mang Ramon goes pale"
+  },
+  {
+   "word": "kumatok.",
+   "sound": "step_leather",
+   "offset": -0.9,
+   "gain": -13,
+   "why": "Mang Ramon's steps on the path"
+  },
+  {
+   "word": "Ramon.",
+   "nth": 3,
+   "sound": "sit_creak",
+   "offset": 0.6,
+   "gain": -11,
+   "why": "the door is pushed open"
+  },
+  {
+   "word": "Namutla",
+   "sound": "impact_deep",
+   "offset": 0.72,
+   "gain": -5,
+   "why": "the door is slammed shut"
+  }
+ ]
+}

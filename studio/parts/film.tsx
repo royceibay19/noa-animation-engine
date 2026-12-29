@@ -12,9 +12,9 @@ void main(){vec3 s=texture2D(map,vUv).rgb*.227;
 for(int i=1;i<5;i++){float w=i==1?.1945:i==2?.1216:i==3?.054:.0162; s+=(texture2D(map,vUv+step*float(i)).rgb+texture2D(map,vUv-step*float(i)).rgb)*w;}
 gl_FragColor=vec4(s,1.);}`;
 const FINAL = `uniform sampler2D map; uniform sampler2D depth; uniform sampler2D glow;
-uniform float near, far, focus, dof, bloom, motion, aspect; uniform mat4 unproject, previous; varying vec2 vUv;
+uniform float near, far, focus, dof, bloom, motion, aspect, vignette, foreground, softFrom, softTo; uniform mat4 unproject, previous; varying vec2 vUv;
 float dist(float d){return near*far/(far-d*(far-near));}
-float coc(float z){return max(smoothstep(focus*1.3,focus*3.4,z), 1.-smoothstep(focus*.3,focus*.72,z));}
+float coc(float z){return max(smoothstep(focus*softFrom,focus*softTo,z), foreground*(1.-smoothstep(focus*.3,focus*.72,z)));}
 void main(){
   float d=texture2D(depth,vUv).x, z=dist(d), c=coc(z);
   vec3 col=texture2D(map,vUv).rgb;
@@ -33,10 +33,11 @@ void main(){
   float smear=smoothstep(.003,.014,speed);
   if(smear>0.){vec3 s=vec3(0.); for(int i=0;i<12;i++) s+=texture2D(map, vUv+vel*(float(i)/11.-.5)).rgb; col=mix(col,s/12.,smear);}
   col+=texture2D(glow,vUv).rgb*bloom;
+  col*=1.-vignette*smoothstep(.3,.85,length((vUv-.5)*vec2(1.15,1.)));
   gl_FragColor=vec4(col,1.);
 }`;
 
-export function Film({bloom = .45, threshold = .84, dof = 1, motion = .7}: {bloom?: number; threshold?: number; dof?: number; motion?: number}) {
+export function Film({bloom = .45, threshold = .84, dof = 1, motion = .7, vignette = 0, foreground = 1, soft = [1.3, 3.4]}: {bloom?: number; threshold?: number; dof?: number; motion?: number; vignette?: number; foreground?: number; soft?: [number, number]}) {
   const {gl, size} = useThree();
   const ratio = gl.getPixelRatio(), w = Math.round(size.width * ratio), h = Math.round(size.height * ratio);
   const k = useMemo(() => {
@@ -49,7 +50,7 @@ export function Film({bloom = .45, threshold = .84, dof = 1, motion = .7}: {bloo
       bright: shader(BRIGHT, {map: {value: frame}, threshold: {value: .84}}),
       blur: shader(BLUR, {map: {value: null}, step: {value: new Vector2()}}),
       final: shader(FINAL, {map: {value: frame}, depth: {value: depth.depthTexture}, glow: {value: null}, near: {value: .1}, far: {value: 80}, focus: {value: 5},
-        dof: {value: 1}, bloom: {value: .4}, motion: {value: .7}, aspect: {value: w / h}, unproject: {value: new Matrix4()}, previous: {value: new Matrix4()}})};
+        dof: {value: 1}, bloom: {value: .4}, motion: {value: .7}, vignette: {value: 0}, foreground: {value: 1}, softFrom: {value: 1.3}, softTo: {value: 3.4}, aspect: {value: w / h}, unproject: {value: new Matrix4()}, previous: {value: new Matrix4()}})};
   }, [w, h]);
   useEffect(() => () => {k.depth.dispose(); k.a.dispose(); k.b.dispose(); k.frame.dispose();}, [k]);
   useFrame(state => {
@@ -66,7 +67,7 @@ export function Film({bloom = .45, threshold = .84, dof = 1, motion = .7}: {bloo
     }
     const u = k.final.uniforms, {focus, before} = camera.userData as {focus?: number; before?: {pos: [number, number, number]; look: [number, number, number]}};
     u.glow.value = k.a.texture; u.near.value = camera.near; u.far.value = camera.far; u.focus.value = focus ?? 5;
-    u.dof.value = dof; u.bloom.value = bloom; u.motion.value = before ? motion : 0;
+    u.vignette.value = vignette; u.foreground.value = foreground; u.softFrom.value = soft[0]; u.softTo.value = soft[1]; u.dof.value = dof; u.bloom.value = bloom; u.motion.value = before ? motion : 0;
     u.unproject.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse);
     const past = camera.clone();
     if (before) {past.position.set(...before.pos); past.lookAt(...before.look); past.updateMatrixWorld();}

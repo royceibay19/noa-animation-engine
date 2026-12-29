@@ -1,0 +1,482 @@
+{
+ "amb_karinderya": {
+  "category": "ambience",
+  "moods": [],
+  "seconds": 30.0,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "amb_barangay": {
+  "category": "ambience",
+  "moods": [],
+  "seconds": 30.0,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "amb_street": {
+  "category": "ambience",
+  "moods": [],
+  "seconds": 30.0,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "amb_room_night": {
+  "category": "ambience",
+  "moods": [],
+  "seconds": 30.0,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "tin_tap": {
+  "category": "object",
+  "moods": [],
+  "seconds": 1.6,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "tin_lid": {
+  "category": "object",
+  "moods": [],
+  "seconds": 2.2,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "coins_rattle": {
+  "category": "object",
+  "moods": [],
+  "seconds": 2.5,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "spoon_clink": {
+  "category": "object",
+  "moods": [],
+  "seconds": 1.3,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "paper": {
+  "category": "object",
+  "moods": [],
+  "seconds": 1.2,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "phone_ring": {
+  "category": "object",
+  "moods": [],
+  "seconds": 1.7,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "camera_beep": {
+  "category": "object",
+  "moods": [],
+  "seconds": 0.5,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "pot_stir": {
+  "category": "object",
+  "moods": [],
+  "seconds": 2.2,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "cart_roll": {
+  "category": "object",
+  "moods": [],
+  "seconds": 3.3,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "jeep_pass": {
+  "category": "object",
+  "moods": [],
+  "seconds": 4.2,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "shutter_down": {
+  "category": "object",
+  "moods": [],
+  "seconds": 3.2,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "calendar_flip": {
+  "category": "object",
+  "moods": [],
+  "seconds": 0.8,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "step_tsinelas": {
+  "category": "footsteps",
+  "moods": [],
+  "seconds": 0.65,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "step_leather": {
+  "category": "footsteps",
+  "moods": [],
+  "seconds": 0.62,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "sit_creak": {
+  "category": "footsteps",
+  "moods": [],
+  "seconds": 1.4,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "cloth_move": {
+  "category": "footsteps",
+  "moods": [],
+  "seconds": 0.45,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "laugh_pair": {
+  "category": "reaction",
+  "moods": [],
+  "seconds": 2.4,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "sigh": {
+  "category": "reaction",
+  "moods": [],
+  "seconds": 1.9,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "gasp": {
+  "category": "reaction",
+  "moods": [],
+  "seconds": 1.05,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "tear_drop": {
+  "category": "reaction",
+  "moods": [],
+  "seconds": 1.69,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "heartbeat": {
+  "category": "reaction",
+  "moods": [],
+  "seconds": 2.0,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "impact_deep": {
+  "category": "impact",
+  "moods": [],
+  "seconds": 4.4,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "impact_soft": {
+  "category": "impact",
+  "moods": [],
+  "seconds": 3.2,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "sting_low": {
+  "category": "impact",
+  "moods": [],
+  "seconds": 4.0,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "riser": {
+  "category": "transition",
+  "moods": [],
+  "seconds": 2.5,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "riser_short": {
+  "category": "transition",
+  "moods": [],
+  "seconds": 1.2,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "whoosh": {
+  "category": "transition",
+  "moods": [],
+  "seconds": 1.4,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "cymbal_swell": {
+  "category": "transition",
+  "moods": [],
+  "seconds": 3.0,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "harp_gliss": {
+  "category": "transition",
+  "moods": [],
+  "seconds": 3.6,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "wah_fail": {
+  "category": "transition",
+  "moods": [],
+  "seconds": 2.1,
+  "kind": "sound",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "sad_piano": {
+  "category": "emotional_sad",
+  "moods": [
+   "sad",
+   "loss"
+  ],
+  "seconds": 38.36,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "sad_strings": {
+  "category": "emotional_sad",
+  "moods": [
+   "sad",
+   "lonely"
+  ],
+  "seconds": 36.29,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "warm_guitar": {
+  "category": "heartwarming",
+  "moods": [
+   "warm",
+   "care",
+   "family"
+  ],
+  "seconds": 33.58,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "warm_piano": {
+  "category": "heartwarming",
+  "moods": [
+   "warm",
+   "memory"
+  ],
+  "seconds": 32.86,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "comedy_pizz": {
+  "category": "comedy",
+  "moods": [
+   "comedy",
+   "tease"
+  ],
+  "seconds": 23.43,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "comedy_marimba": {
+  "category": "comedy",
+  "moods": [
+   "comedy",
+   "light"
+  ],
+  "seconds": 25.08,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "mystery_celesta": {
+  "category": "suspense_mystery",
+  "moods": [
+   "mystery",
+   "question"
+  ],
+  "seconds": 33.76,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "suspense_pulse": {
+  "category": "suspense_mystery",
+  "moods": [
+   "suspense",
+   "anticipation"
+  ],
+  "seconds": 28.09,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "tension_dark": {
+  "category": "horror_tension",
+  "moods": [
+   "fear",
+   "tension"
+  ],
+  "seconds": 33.11,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "betrayal_low": {
+  "category": "betrayal_anger",
+  "moods": [
+   "betrayal",
+   "anger",
+   "mocked"
+  ],
+  "seconds": 35.33,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "anger_drive": {
+  "category": "betrayal_anger",
+  "moods": [
+   "anger"
+  ],
+  "seconds": 26.0,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "rise_up": {
+  "category": "inspirational",
+  "moods": [
+   "hope",
+   "resolve"
+  ],
+  "seconds": 30.57,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "work_hope": {
+  "category": "inspirational",
+  "moods": [
+   "work",
+   "resolve"
+  ],
+  "seconds": 29.5,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "reveal_swell": {
+  "category": "dramatic_revelation",
+  "moods": [
+   "revelation",
+   "wonder"
+  ],
+  "seconds": 22.0,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "reveal_quiet": {
+  "category": "dramatic_revelation",
+  "moods": [
+   "revelation",
+   "memory"
+  ],
+  "seconds": 20.75,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/synth.py"
+ },
+ "kundiman_sad": {
+  "category": "emotional_sad",
+  "moods": [
+   "sad",
+   "loss",
+   "lonely"
+  ],
+  "seconds": 37.0,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/acoustic.py",
+  "style": "acoustic"
+ },
+ "rondalla_warm": {
+  "category": "heartwarming",
+  "moods": [
+   "warm",
+   "care",
+   "family"
+  ],
+  "seconds": 35.75,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/acoustic.py",
+  "style": "acoustic"
+ },
+ "strings_mystery": {
+  "category": "suspense_mystery",
+  "moods": [
+   "mystery",
+   "question"
+  ],
+  "seconds": 36.29,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/acoustic.py",
+  "style": "acoustic"
+ },
+ "guitar_suspense": {
+  "category": "suspense_mystery",
+  "moods": [
+   "mystery",
+   "suspense",
+   "anticipation"
+  ],
+  "seconds": 30.57,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/acoustic.py",
+  "style": "acoustic"
+ },
+ "cello_mocked": {
+  "category": "betrayal_anger",
+  "moods": [
+   "mocked",
+   "betrayal"
+  ],
+  "seconds": 34.73,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/acoustic.py",
+  "style": "acoustic"
+ },
+ "piano_mocked": {
+  "category": "betrayal_anger",
+  "moods": [
+   "mocked",
+   "betrayal"
+  ],
+  "seconds": 39.89,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/acoustic.py",
+  "style": "acoustic"
+ },
+ "dawn_reveal": {
+  "category": "dramatic_revelation",
+  "moods": [
+   "revelation",
+   "wonder"
+  ],
+  "seconds": 26.0,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/acoustic.py",
+  "style": "acoustic"
+ },
+ "piano_memory": {
+  "category": "dramatic_revelation",
+  "moods": [
+   "revelation",
+   "memory"
+  ],
+  "seconds": 26.83,
+  "kind": "music",
+  "licence": "original, synthesized by studio/audio/acoustic.py",
+  "style": "acoustic"
+ }
+}

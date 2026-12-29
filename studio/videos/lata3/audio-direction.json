@@ -1,0 +1,21 @@
+{
+ "style": "acoustic",
+ "places": {"arrive": "amb_street", "photo": "amb_karinderya", "siblings": "amb_karinderya", "gone": "amb_room_night", "kapitan": "amb_barangay"},
+ "moods": [
+  {"sentence": "May dumating", "mood": "mystery"},
+  {"sentence": "Pinaupo", "mood": "warm"},
+  {"sentence": "Binuksan", "mood": "mystery"},
+  {"sentence": "Pinagdikit", "mood": "revelation"},
+  {"sentence": "Biglang", "mood": "mocked"},
+  {"sentence": "Kinaumagahan", "mood": "sad"},
+  {"sentence": "Umiling", "mood": "mystery"}
+ ],
+ "actions": [
+  {"word": "Pinaupo", "sound": "sit_creak", "offset": 0.4, "gain": -17, "why": "she sits"},
+  {"word": "Binaligtad", "sound": "paper", "offset": 0.2, "gain": -15, "why": "he turns the envelope over"},
+  {"word": "Pinagdikit", "sound": "paper", "offset": 0.3, "gain": -15, "why": "the halves meet"},
+  {"word": "Biglang", "sound": "step_tsinelas", "offset": 0.1, "gain": -13, "why": "Ben and Riza burst in"},
+  {"word": "Hinabol", "sound": "step_tsinelas", "offset": 0.1, "gain": -13, "why": "the chase"},
+  {"word": "Umiling", "sound": "heartbeat", "offset": 0.0, "gain": -14, "why": "the Kapitan shakes their head"}
+ ]
+}

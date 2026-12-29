@@ -1,0 +1,365 @@
+{
+ "version": 2,
+ "seconds": 89.96,
+ "levels": {
+  "voice": -18,
+  "music": -28,
+  "duck": -4.5,
+  "ambience": -37,
+  "master": -15
+ },
+ "music": [
+  {
+   "asset": "guitar_suspense",
+   "mood": "mystery",
+   "from": 0,
+   "to": 10.52,
+   "fadeIn": 0.4,
+   "fadeOut": 0.25,
+   "gain": 0,
+   "why": "Lata lang ang mana ko, kaya tinawanan nila ako."
+  },
+  {
+   "asset": "dawn_reveal",
+   "mood": "revelation",
+   "from": 10.52,
+   "to": 12.1,
+   "fadeIn": 0.15,
+   "fadeOut": 1.2,
+   "gain": 3,
+   "why": "Sulat ni Lola."
+  },
+  {
+   "asset": "kundiman_sad",
+   "mood": "sad",
+   "from": 12.1,
+   "to": 40,
+   "fadeIn": 1.2,
+   "fadeOut": 0.25,
+   "gain": 0,
+   "why": "\"Apo, sa burol ko, alam kong ikaw ang hindi aalis sa tabi ko.\""
+  },
+  {
+   "asset": "piano_memory",
+   "mood": "revelation",
+   "from": 40,
+   "to": 64.58,
+   "fadeIn": 0.15,
+   "fadeOut": 0.25,
+   "gain": 3,
+   "why": "Tumakbo ako kay Kapitan."
+  },
+  {
+   "asset": "cello_mocked",
+   "mood": "mocked",
+   "from": 64.58,
+   "to": 66.68,
+   "fadeIn": 0.15,
+   "fadeOut": 1.2,
+   "gain": 2,
+   "why": "Si Kuya, hindi makatingin."
+  },
+  {
+   "asset": "rondalla_warm",
+   "mood": "warm",
+   "from": 66.68,
+   "to": 75.22,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Binuksan ko ulit ang karinderya."
+  },
+  {
+   "asset": "strings_mystery",
+   "mood": "mystery",
+   "from": 75.22,
+   "to": 78.32,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Pero kinagabihan, may babaeng dumating sa karinderya."
+  },
+  {
+   "asset": "kundiman_sad",
+   "mood": "sad",
+   "from": 78.32,
+   "to": 89.96,
+   "fadeIn": 1.2,
+   "fadeOut": 1,
+   "gain": 0,
+   "why": "May dala siyang lata... kaparehong-kapareho ng akin."
+  }
+ ],
+ "ambience": [
+  {
+   "asset": "amb_room_night",
+   "from": 0,
+   "to": 28.98
+  },
+  {
+   "asset": "amb_karinderya",
+   "from": 28.98,
+   "to": 43.92
+  },
+  {
+   "asset": "amb_barangay",
+   "from": 43.92,
+   "to": 66.48
+  },
+  {
+   "asset": "amb_karinderya",
+   "from": 66.48,
+   "to": 75.02
+  },
+  {
+   "asset": "amb_street",
+   "from": 75.02,
+   "to": 89.96
+  }
+ ],
+ "sfx": [
+  {
+   "asset": "impact_deep",
+   "at": 0,
+   "gain": -14,
+   "pan": 0,
+   "why": "cold open"
+  },
+  {
+   "asset": "tin_tap",
+   "at": 0.05,
+   "gain": -9,
+   "pan": 0,
+   "why": "\"Lata\""
+  },
+  {
+   "asset": "tin_tap",
+   "at": 1.3,
+   "gain": -12,
+   "pan": 0,
+   "why": "\"mana\""
+  },
+  {
+   "asset": "coins_rattle",
+   "at": 5.54,
+   "gain": -18,
+   "pan": 0,
+   "why": "\"butones\""
+  },
+  {
+   "asset": "paper",
+   "at": 5.74,
+   "gain": -18,
+   "pan": 0,
+   "why": "things come out of the tin"
+  },
+  {
+   "asset": "riser_short",
+   "at": 6.93,
+   "gain": -15,
+   "pan": 0,
+   "why": "rising into \"may\""
+  },
+  {
+   "asset": "cymbal_swell",
+   "at": 8.32,
+   "gain": -17,
+   "pan": 0,
+   "why": "swell into the revelation"
+  },
+  {
+   "asset": "impact_soft",
+   "at": 8.48,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"may\" lands"
+  },
+  {
+   "asset": "paper",
+   "at": 10.52,
+   "gain": -10,
+   "pan": 0,
+   "why": "\"Sulat\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 16.49,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"wake\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 28.53,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"title\""
+  },
+  {
+   "asset": "riser_short",
+   "at": 33.01,
+   "gain": -15,
+   "pan": 0,
+   "why": "rising into \"sa'yo.\"\""
+  },
+  {
+   "asset": "impact_soft",
+   "at": 34.26,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"sa'yo.\"\" lands"
+  },
+  {
+   "asset": "paper",
+   "at": 35.56,
+   "gain": -15,
+   "pan": 0,
+   "why": "the title is unfolded"
+  },
+  {
+   "asset": "cymbal_swell",
+   "at": 37.8,
+   "gain": -17,
+   "pan": 0,
+   "why": "swell into the revelation"
+  },
+  {
+   "asset": "step_tsinelas",
+   "at": 40.1,
+   "gain": -13,
+   "pan": 0,
+   "why": "he runs to the Kapitan"
+  },
+  {
+   "asset": "whoosh",
+   "at": 43.47,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"visit\""
+  },
+  {
+   "asset": "riser_short",
+   "at": 62.11,
+   "gain": -15,
+   "pan": 0,
+   "why": "rising into \"umiyak.\""
+  },
+  {
+   "asset": "impact_soft",
+   "at": 63.68,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"umiyak.\" lands"
+  },
+  {
+   "asset": "sting_low",
+   "at": 64.58,
+   "gain": -13,
+   "pan": 0,
+   "why": "the laugh turns cruel"
+  },
+  {
+   "asset": "heartbeat",
+   "at": 65.74,
+   "gain": -14,
+   "pan": 0,
+   "why": "Ben cannot look up"
+  },
+  {
+   "asset": "tear_drop",
+   "at": 65.89,
+   "gain": -12,
+   "pan": 0,
+   "why": "\"makatingin.\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 66.03,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"reopen\""
+  },
+  {
+   "asset": "tin_tap",
+   "at": 72.67,
+   "gain": -9,
+   "pan": 0,
+   "why": "\"lata?\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 74.57,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"woman\""
+  },
+  {
+   "asset": "riser_short",
+   "at": 78.07,
+   "gain": -15,
+   "pan": 0,
+   "why": "rising into \"kaparehong-kapareho\""
+  },
+  {
+   "asset": "tin_tap",
+   "at": 78.93,
+   "gain": -9,
+   "pan": 0,
+   "why": "\"lata...\""
+  },
+  {
+   "asset": "impact_soft",
+   "at": 79.92,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"kaparehong-kapareho\" lands"
+  },
+  {
+   "asset": "riser",
+   "at": 85.98,
+   "gain": -16,
+   "pan": 0,
+   "why": "cliffhanger"
+  },
+  {
+   "asset": "impact_deep",
+   "at": 88.6,
+   "gain": -7,
+   "pan": 0,
+   "why": "end of part"
+  }
+ ],
+ "silences": [
+  {
+   "from": 8.13,
+   "to": 8.48,
+   "why": "held breath after \"sinulid...\""
+  },
+  {
+   "from": 10.17,
+   "to": 10.52,
+   "why": "quiet before the revelation turn"
+  },
+  {
+   "from": 34.21,
+   "to": 34.26,
+   "why": "held breath after \"nito...\""
+  },
+  {
+   "from": 39.65,
+   "to": 40,
+   "why": "quiet before the revelation turn"
+  },
+  {
+   "from": 63.31,
+   "to": 63.68,
+   "why": "held breath after \"Ate...\""
+  },
+  {
+   "from": 79.27,
+   "to": 79.92,
+   "why": "held breath after \"lata...\""
+  }
+ ],
+ "notes": []
+}

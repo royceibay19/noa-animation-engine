@@ -1,0 +1,20 @@
+{
+ "places": {"wait": "amb_room_night", "vote": "amb_street", "charge": "amb_room_night", "need": "amb_room_night", "verdict": "amb_room_night", "next": "amb_room_night", "note": "amb_room_night", "end": "amb_room_night"},
+ "moods": [
+  {"sentence": "Tapos na", "mood": "mystery"},
+  {"sentence": "Noong ikalabimpito", "mood": "mystery"},
+  {"sentence": "Isang paratang", "mood": "mystery"},
+  {"sentence": "Labing-apat", "mood": "mystery"},
+  {"sentence": "Ang hatol", "mood": "mystery"},
+  {"sentence": "Ibig sabihin,", "mood": "mystery"},
+  {"sentence": "Tandaan,", "mood": "mystery"},
+  {"sentence": "Sang-ayon", "mood": "mystery"}
+ ],
+ "actions": [
+  {"word": "Tapos", "sound": "impact_deep", "offset": 0.0, "gain": -14, "why": "the wait is over"},
+  {"word": "nagbotohan", "sound": "whoosh", "offset": -0.15, "gain": -20, "why": "cut to the senators"},
+  {"word": "Labing-apat", "sound": "heartbeat", "offset": 0.0, "gain": -16, "why": "the number that decides it"},
+  {"word": "hatol,", "sound": "sting_low", "offset": 0.0, "gain": -15, "why": "the verdict"},
+  {"word": "Tandaan,", "sound": "paper", "offset": 0.0, "gain": -18, "why": "the reminder"}
+ ]
+}

@@ -1,7 +1,7 @@
 // How the characters move. A scene lists what he does at which moment; this works out where every
 // part of him is at any time, travelling smoothly (with a little overshoot) from one pose to the next.
 // Drawing space is 400 x 600.
-export type Face = 'happy' | 'smug' | 'shocked' | 'sweat' | 'angry' | 'think' | 'laugh' | 'sleep';
+export type Face = 'happy' | 'smug' | 'shocked' | 'sweat' | 'angry' | 'think' | 'laugh' | 'sleep' | 'sad';
 export type Point = [number, number];
 type Arm4 = [Point, Point, Point, Point];   // left elbow, left hand, right elbow, right hand
 export const ARMS = {
@@ -15,6 +15,7 @@ export const ARMS = {
   hammerUp: [[100, 374], [128, 418], [340, 268], [326, 158]],
   hammerDown: [[100, 374], [128, 418], [284, 396], [150, 396]],
   lap: [[110, 384], [166, 424], [290, 384], [234, 424]],
+  hold: [[90, 372], [134, 414], [310, 372], [266, 414]],
   drive: [[88, 366], [136, 300], [312, 366], [264, 300]],
 } satisfies Record<string, Arm4>;
 export type ArmsName = keyof typeof ARMS;

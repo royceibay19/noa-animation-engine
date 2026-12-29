@@ -1,0 +1,18 @@
+[low] Sa bayan namin... laging atrasado ang orasan ng pitong minuto. [pause] [firm] Bawal itong ayusin.
+
+[curious] Bago pa lang ako dito. Labindalawang taong gulang... galing Maynila.
+[embarrassed] Sa unang araw ng klase, late na ako sa telepono ko. [surprised] Pero sabi ng orasan sa plaza... maaga pa raw ako.
+
+[confused] Tinanong ko ang tindera. [firm] "Huwag mong ayusin 'yan, iho."
+[confused] Tinanong ko ang kapitan. [stern] "Hindi ginagalaw ang orasang iyan."
+[quiet] Kahit ang guro... umiwas.
+
+[gentle] Si Lolo Ben lang ang hindi umiwas. Siya ang tagapag-ingat ng orasan.
+[warm] "Balang araw, malalaman mo," sabi niya. [pause] [low] "Pero hindi ngayon."
+
+[determined] Pero ayokong may bagay na hindi ko naiintindihan.
+[whispers] Kaya isang gabi, umakyat ako sa plaza. [afraid] At nakita ko si Lolo Ben.
+[suspense] Hindi niya inaayos ang orasan. [pause] [sharp] Inaatras niya ito. Pitong minuto.
+
+[low] Tama naman pala ang takbo nito. [pause] [slowly] Sinadya niyang atrasan. Bakit?
+[warm] Abangan mo ang Part 2. I-follow mo ako!

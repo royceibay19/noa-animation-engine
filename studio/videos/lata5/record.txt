@@ -1,0 +1,18 @@
+[softly] Pinagdikit namin ang dalawang kalahating susi. Bumukas ang kahon.
+[quiet] Sa loob: isang sulat, at larawan ng isang sanggol.
+[emotional] Binasa ito ni Marites nang malakas. "Mahal kong mga apo..."
+
+[tender] "Hindi mana ang lata. Pagsubok ito. Ang lupa ay hindi para sa pinakamalakas, kundi para sa pinakamabait."
+[hurt] "Rosario, anak ko, patawarin mo ako. Kung nabasa mo ito, nakauwi ka na."
+[slowly] "Ang lupa ay para sa sinumang magpapanatiling bukas ng karinderya para sa mga gutom."
+
+[sniffling] Napaiyak si Marites. Lumapit sina Kuya at Ate.
+[ashamed] "Patawad," sabi ni Kuya. "Pera lang ang nakita namin."
+[warm] "Hindi ko kayo kaaway," sabi ni Marites. "Pamilya tayo."
+
+[determined] Kinabukasan, apat kaming nagbukas ng karinderya.
+[cheerful] Nagluto si Kuya. Nag-ayos ng mesa si Ate. Si Marites ang nagsilbi. Ako ang nagbukas ng shutter.
+[tender] Isang matandang gutom ang unang pumasok. Libre ang plato niya.
+
+[proud] Sa itaas, may bagong karatula: Karinderya nina Pilar at Rosario.
+[soft] Lola, nakauwi na ang anak mo. [warm] Salamat sa panonood. Ito ang Thingify. Bawat Kuwento, May Hiwaga.

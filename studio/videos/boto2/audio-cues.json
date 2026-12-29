@@ -1,0 +1,172 @@
+{
+ "version": 2,
+ "seconds": 67.08,
+ "levels": {
+  "voice": -18,
+  "music": -28,
+  "duck": -4.5,
+  "ambience": -37,
+  "master": -15
+ },
+ "music": [
+  {
+   "asset": "suspense_pulse",
+   "mood": "mystery",
+   "from": 0,
+   "to": 27.32,
+   "fadeIn": 0.4,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Tapos na ang paghihintay."
+  },
+  {
+   "asset": "sad_piano",
+   "mood": "sad",
+   "from": 27.32,
+   "to": 46.98,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Labinlima ang bumoto ng guilty, apat ang not guilty, at isa ang nag-abstain, ibig sabihin, aalisin siya sa puwesto."
+  },
+  {
+   "asset": "mystery_celesta",
+   "mood": "mystery",
+   "from": 46.98,
+   "to": 62.04,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Tandaan, ang hatol sa impeachment ay hindi hatol sa kasong kriminal at ang mga alegasyon tungkol sa pera sa botong ito, hindi pa rin napatutunayan."
+  },
+  {
+   "asset": "sad_strings",
+   "mood": "sad",
+   "from": 62.04,
+   "to": 67.08,
+   "fadeIn": 1.2,
+   "fadeOut": 1,
+   "gain": 0,
+   "why": "Sa susunod, sundan natin ang pera."
+  }
+ ],
+ "ambience": [
+  {
+   "asset": "amb_room_night",
+   "from": 0,
+   "to": 4.4
+  },
+  {
+   "asset": "amb_street",
+   "from": 4.4,
+   "to": 12.96
+  },
+  {
+   "asset": "amb_room_night",
+   "from": 12.96,
+   "to": 67.08
+  }
+ ],
+ "sfx": [
+  {
+   "asset": "impact_deep",
+   "at": 0,
+   "gain": -14,
+   "pan": 0,
+   "why": "the wait is over"
+  },
+  {
+   "asset": "whoosh",
+   "at": 3.95,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"vote\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 6.91,
+   "gain": -20,
+   "pan": 0,
+   "why": "cut to the senators"
+  },
+  {
+   "asset": "whoosh",
+   "at": 12.51,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"charge\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 18.57,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"need\""
+  },
+  {
+   "asset": "heartbeat",
+   "at": 19.22,
+   "gain": -16,
+   "pan": 0,
+   "why": "the number that decides it"
+  },
+  {
+   "asset": "whoosh",
+   "at": 24.81,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"verdict\""
+  },
+  {
+   "asset": "sting_low",
+   "at": 25.68,
+   "gain": -15,
+   "pan": 0,
+   "why": "the verdict"
+  },
+  {
+   "asset": "whoosh",
+   "at": 34.09,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"next\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 46.33,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"note\""
+  },
+  {
+   "asset": "paper",
+   "at": 46.98,
+   "gain": -18,
+   "pan": 0,
+   "why": "the reminder"
+  },
+  {
+   "asset": "whoosh",
+   "at": 57.73,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"end\""
+  },
+  {
+   "asset": "riser",
+   "at": 63,
+   "gain": -16,
+   "pan": 0,
+   "why": "cliffhanger"
+  },
+  {
+   "asset": "impact_deep",
+   "at": 65.62,
+   "gain": -7,
+   "pan": 0,
+   "why": "end of part"
+  }
+ ],
+ "silences": [],
+ "notes": []
+}

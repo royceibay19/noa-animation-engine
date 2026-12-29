@@ -1,0 +1,17 @@
+[determined] Akala ko, ang orasan ang nagpapabigat sa bayan.
+[quiet] Kaya isang gabi, kinuha ko ang susi ng tore na iniwan ni Lolo Ben sa bintana.
+[whispers] Umakyat ako. Isa, dalawa, tatlumpu't pitong hakbang.
+[nervous] Dahan-dahan kong itinulak ang kamay ng orasan. Pitong minuto pasulong. [pause] [soft] Tumama ang oras.
+
+[excited] Kinaumagahan, akala ko, magugulat sila nang masaya.
+[confused] Pero huminto ang tindera sa gitna ng plaza. Nalaglag ang bilao niya.
+[stern] Dumating ang kapitan. Namutla. [shouting] "Sino ang gumalaw nito?!"
+[quiet] Walang sumagot. Hanggang sa bumaba si Lolo Ben mula sa tore.
+
+[sighs] "Ako ang tagapag-ingat ng orasang iyan, iho," sabi niya, pero hindi siya nagalit.
+[gentle] Umupo siya sa bangko sa plaza. [slowly] "Gusto mo bang malaman?"
+[low] "Labing-isang taon na ang nakalipas, ako ang nagpatunog ng sirena. Alas-otso ang sabi ng orasan."
+[pause] [afraid] "Pero ang totoong oras... alas-otso y siyete."
+[quiet] "Pitong minuto lang ang kulang ko."
+[suspense] At nang gabing iyon, may balitang paparating na bagyo.
+[warm] Abangan mo ang Part 4. I-follow mo ako!

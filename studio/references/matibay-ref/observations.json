@@ -1,0 +1,254 @@
+{
+ "summary": "\"Ang Kahon ni Lolo - Part 1\" (page: Niks AI Clips). A first-person Tagalog family drama, 109 s, vertical. The youngest grandchild cared for Lolo Turing for six years; the siblings get house, land and car, the youngest gets an old shoebox and is mocked. A year later, alone, the youngest opens it, light pours out, and the video ends before showing what is inside.",
+ "storyline": "Will reading (result told first) -> flashback: six years of feeding, medicine, night watch -> siblings in Manila only call when they need something or post online -> wake: they arrive asking for the land title -> lawyer reads the will -> shoebox handed over, siblings laugh -> box put unopened on top of the wardrobe -> siblings sell everything and spend it -> narrator rents a room and returns to selling at the market -> first death anniversary, nobody comes -> box opened: golden light, cliffhanger.",
+ "characters": [
+  {
+   "id": "narrator",
+   "name": "Bunso (unnamed)",
+   "role": "narrator, the kind one",
+   "look": "messy black hair, tired eyes, faded blue shirt with a patched pocket",
+   "movement": "small slow gestures, sits or stands still",
+   "face": "mostly flat and tired; wide eyes and open mouth only at the very end"
+  },
+  {
+   "id": "lolo",
+   "name": "Lolo Turing",
+   "role": "grandfather",
+   "look": "bald, white side hair, white shirt",
+   "movement": "in bed; eats, takes medicine",
+   "face": "smiles, frowns at medicine"
+  },
+  {
+   "id": "roy",
+   "name": "Kuya Roy",
+   "role": "greedy brother",
+   "look": "black slicked hair, goatee, striped blue shirt, gold chain, yellow phone",
+   "movement": "big laughing and leaning moves",
+   "face": "wide grin, raised brows"
+  },
+  {
+   "id": "thea",
+   "name": "Ate Thea",
+   "role": "greedy sister",
+   "look": "long brown hair, pink flower dress, yellow phone",
+   "movement": "hand over mouth when laughing",
+   "face": "half-closed eyes, smug grin"
+  },
+  {
+   "id": "atty",
+   "name": "Atty. Crispin Dela Paz",
+   "role": "lawyer",
+   "look": "grey hair, glasses, moustache, barong",
+   "movement": "holds papers, hands over box",
+   "face": "neutral, serious"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s1",
+   "time": "0.0-10.3",
+   "action": "Will reading shown as the result: lawyer, brother (house), sister (land, car), narrator gets a shoebox",
+   "dialogue": "(narrator) siblings got house, land, car; to me, an old shoebox",
+   "emotion": "injustice",
+   "camera": "close faces, then house / field / car cutaways, box close-up, push-ins",
+   "environment": "law office; old wooden house; rice field; yard",
+   "props": "title papers, keys, red car (plate LOLO 65), box \"Sapatos No. 9\"",
+   "sound": "voice over, music bed",
+   "transition": "clean cuts"
+  },
+  {
+   "id": "s2",
+   "time": "10.3-19.6",
+   "action": "Six years of care: calendars flip, feeding, medicine, night watch with a fan",
+   "dialogue": "(narrator) six years I cared for Lolo Turing...",
+   "emotion": "tender, tired",
+   "camera": "slow pull-out then push-ins",
+   "environment": "wooden bedroom, day then night",
+   "props": "calendars 2021-2025, bowl, spoon, medicine, water, hand fan",
+   "sound": "voice over",
+   "transition": "clean cut"
+  },
+  {
+   "id": "s3",
+   "time": "19.6-30.1",
+   "action": "Siblings in a Manila condo; brother calls only when in need; sister posts \"Get well soon, Lolo!\"",
+   "dialogue": "(narrator) Kuya only calls when he needs something; Ate only posts",
+   "emotion": "resentment",
+   "camera": "wide, skyline cutaway, push-in on phone face, full-screen phone",
+   "environment": "condo at sunset; social app \"kaibigan\"",
+   "props": "phones, money thought bubble, post with likes",
+   "sound": "voice over, UI sounds (assumed)",
+   "transition": "clean cut"
+  },
+  {
+   "id": "s4",
+   "time": "30.3-38.6",
+   "action": "Lolo dies; wake with coffin; siblings arrive in sunglasses with bags and ask for the title",
+   "dialogue": "(narrator) their first question was where is the title",
+   "emotion": "anger",
+   "camera": "wide, then close on narrator, then two-shot push-in",
+   "environment": "wake room with coffin, photo, candles",
+   "props": "coffin, suitcases, title thought bubble",
+   "sound": "voice over",
+   "transition": "clean cut"
+  },
+  {
+   "id": "s5",
+   "time": "38.6-56.6",
+   "action": "Lawyer reads the will; highlighted lines; siblings imagine house and car; box handed over",
+   "dialogue": "(narrator) to Roy the house, to Thea land and car, to the youngest, this box",
+   "emotion": "suspense, humiliation",
+   "camera": "wide, full-screen document, reaction close-ups, box close-up push-in",
+   "environment": "law office with flag, diplomas, clock, books",
+   "props": "will document, keys, house / car thought bubbles, box with red rubber band",
+   "sound": "voice over, rubber band (assumed)",
+   "transition": "clean cut"
+  },
+  {
+   "id": "s6",
+   "time": "56.6-66.6",
+   "action": "Siblings mock the box",
+   "dialogue": "Kuya: it suits you, sell it at the thrift shop! Ate: maybe it is Lolo's slippers",
+   "emotion": "humiliation",
+   "camera": "alternating close-ups with thought bubbles, push on silent narrator",
+   "environment": "law office",
+   "props": "thrift-shop bubble, slippers bubble",
+   "sound": "voice over, laughter (assumed)",
+   "transition": "clean cut"
+  },
+  {
+   "id": "s7",
+   "time": "66.6-72.0",
+   "action": "Narrator takes the box home and puts it on top of the wardrobe; cannot open it",
+   "dialogue": "(narrator) I could not open it",
+   "emotion": "grief",
+   "camera": "wide, then close-up",
+   "environment": "yard; small rented room",
+   "props": "stool, wardrobe, box",
+   "sound": "voice over",
+   "transition": "clean cut"
+  },
+  {
+   "id": "s8",
+   "time": "72.0-81.5",
+   "action": "Within a month the siblings sell house and land, shop, vacation, fly abroad",
+   "dialogue": "(narrator) not even a month later...",
+   "emotion": "greed, contrast",
+   "camera": "calendar insert, then quick bright wide shots",
+   "environment": "house, field, mall, beach, social app",
+   "props": "crossed-out calendar, FOR SALE / SOLD, money fans, shopping bags, coconuts, travel post",
+   "sound": "voice over, stamp hits (assumed)",
+   "transition": "clean cut"
+  },
+  {
+   "id": "s9",
+   "time": "81.5-95.6",
+   "action": "Narrator rents a small room, sells at the market; one year later lights a candle alone",
+   "dialogue": "(narrator) nobody else came",
+   "emotion": "lonely",
+   "camera": "still wides, dissolve for time passing, dim close-ups, empty doorway",
+   "environment": "rented room; public market; dark altar corner",
+   "props": "broom, vegetables with price tags, photo, candle, doormat slippers",
+   "sound": "voice over, quieter",
+   "transition": "dissolve at 1:27, otherwise cuts"
+  },
+  {
+   "id": "s10",
+   "time": "95.6-109.2",
+   "action": "Narrator takes down the box, removes the band, opens it; golden rays; gasps; end",
+   "dialogue": "(narrator) and when I saw what was inside, I could not breathe",
+   "emotion": "anticipation, shock",
+   "camera": "push-in to box, then slow push-in on face",
+   "environment": "rented room at night, warm lamp",
+   "props": "rubber band, glowing box",
+   "sound": "voice over, rising tone and shimmer (seen in spectrum at 1:43-1:46)",
+   "transition": "cut to face; ends with no answer"
+  }
+ ],
+ "animation": {
+  "type": "2.5D hybrid: flat 2D cartoon characters (thick dark limbs, outlined heads) standing in rendered-looking 3D sets (assumption from the stills: the page calls itself AI Clips; the exact tool cannot be known)",
+  "rigging": "cut-out style: limbs as thick curved lines, head and torso as flat shapes",
+  "face": "swapped eyes, brows and mouth shapes",
+  "interaction": "hands touch spoon, box, broom, matches",
+  "depth": "3D sets with perspective, soft blurred background in close-ups",
+  "lighting": "warm, strong contrast; night scenes dim with one lamp; god rays at the reveal",
+  "physics": "little: simple arcs, light particles",
+  "textures": "detailed wood, tile, paint, grass",
+  "colour": "warm browns and greens; bright blue sky for the spending montage; dim blue-brown for loneliness"
+ },
+ "camera": "58 shots, average 1.9 s. Mostly still frames or slow push-ins; full-screen inserts for phone, will, calendar and box. Perspective cuts between wide and face close-up.",
+ "audio": {
+  "voice": "one Tagalog narrator who also speaks the siblings' lines (heard only through the transcript; voice quality not judged)",
+  "music": "a continuous bed seems present under the voice (assumption from the spectrum; not listened to)",
+  "effects": "sudden sounds and a rising shimmer at the reveal (from the spectrum and loudness; exact sounds not identified)"
+ },
+ "effects": "Thought bubbles, typing text on the phone, stamped SOLD, highlighter on the will, flying money, golden light rays with sparkles, big white captions with dark outline on every line.",
+ "hook": "Starts on the lawyer holding the will and states the unfair result within 8 seconds, ending on the odd object: the shoebox.",
+ "retention": "A new picture about every 2 seconds; a question left open (what is in the box) from 0:08 to the end; insult then payoff promise.",
+ "rhythm": "Quick facts in the first minute, slower and quieter from 1:21, slowest at the reveal.",
+ "ending": "Cliffhanger: the content is never shown (Part 1).",
+ "capabilities": [
+  {
+   "need": "Flat cartoon characters in 3D sets, thick black limbs",
+   "noa": "can",
+   "note": "This is what NOA Studio already does."
+  },
+  {
+   "need": "Faces, tears, talking mouths",
+   "noa": "can",
+   "note": "Built in. Mouth opens with the voice; it is not true per-letter lip sync."
+  },
+  {
+   "need": "Still and push-in camera, clean cuts, depth blur, captions",
+   "noa": "can",
+   "note": "kit.tsx, film.tsx, captions.ts."
+  },
+  {
+   "need": "Law office, old house, field, city, market stall",
+   "noa": "partly",
+   "note": "Office, house, huts, city and stall parts exist; each still needs arranging."
+  },
+  {
+   "need": "Wake room, condo, mall, beach, rented room",
+   "noa": "cannot",
+   "note": "Must be drawn as new sets."
+  },
+  {
+   "need": "Thought bubbles, full-screen phone post, will document, glowing box, money fans",
+   "noa": "partly",
+   "note": "Phone and card art exist; bubbles, rays and documents must be drawn."
+  },
+  {
+   "need": "Richness of rendered textures and baked lighting",
+   "noa": "partly",
+   "note": "NOA sets are toon shaded with painted textures; they will look plainer than the reference."
+  },
+  {
+   "need": "Music and sound effects",
+   "noa": "partly",
+   "note": "Made in code (sfx.mjs); simpler than produced music."
+  },
+  {
+   "need": "Voice",
+   "noa": "partly",
+   "note": "You record it on elevenlabs.io; the engine times the words with local Whisper."
+  }
+ ],
+ "improvements": [
+  "Add a reusable thought-bubble part",
+  "Add a full-screen document / phone-post part",
+  "Add a box-opening light-ray effect",
+  "Add a small rented-room set and a wake set"
+ ],
+ "assumptions": [
+  "Tool used to make the reference is unknown",
+  "Music and specific sound effects are inferred from the spectrum, not heard"
+ ],
+ "unverified": [
+  "Music and sound-effect identity, voice performance quality",
+  "Exact lip sync (only 1 still per second was viewed)",
+  "Motion between sampled stills",
+  "The Facebook page text was read from yt-dlp; comments and later parts were not",
+  "Who owns the video and whether reuse is allowed"
+ ]
+}

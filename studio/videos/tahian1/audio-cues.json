@@ -1,0 +1,301 @@
+{
+ "version": 2,
+ "seconds": 62.59,
+ "levels": {
+  "voice": -18,
+  "music": -28,
+  "duck": -4.5,
+  "ambience": -37,
+  "master": -15
+ },
+ "music": [
+  {
+   "asset": "guitar_suspense",
+   "mood": "mystery",
+   "from": 0,
+   "to": 4.78,
+   "fadeIn": 0.4,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Dalawampung sulat ang iniwan ni Lola."
+  },
+  {
+   "asset": "kundiman_sad",
+   "mood": "sad",
+   "from": 4.78,
+   "to": 13.04,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Pagkatapos ng libing ni Lola Cely, ako na lang ang naiwan sa bahay."
+  },
+  {
+   "asset": "rondalla_warm",
+   "mood": "warm",
+   "from": 13.04,
+   "to": 19.88,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Nasa sulok pa rin ang lumang makinang panahi niya."
+  },
+  {
+   "asset": "strings_mystery",
+   "mood": "mystery",
+   "from": 19.88,
+   "to": 32,
+   "fadeIn": 1.2,
+   "fadeOut": 0.25,
+   "gain": 0,
+   "why": "Binuksan ko ang maliit na drawer."
+  },
+  {
+   "asset": "piano_memory",
+   "mood": "revelation",
+   "from": 32,
+   "to": 35.6,
+   "fadeIn": 0.15,
+   "fadeOut": 1.2,
+   "gain": 3,
+   "why": "Kapitan."
+  },
+  {
+   "asset": "kundiman_sad",
+   "mood": "sad",
+   "from": 35.6,
+   "to": 43.24,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Ang Nanay kong umalis noong pitong taon pa lang ako."
+  },
+  {
+   "asset": "guitar_suspense",
+   "mood": "mystery",
+   "from": 43.24,
+   "to": 49.84,
+   "fadeIn": 1.2,
+   "fadeOut": 0.25,
+   "gain": 0,
+   "why": "Kinuha ko ang una."
+  },
+  {
+   "asset": "dawn_reveal",
+   "mood": "revelation",
+   "from": 49.84,
+   "to": 56.1,
+   "fadeIn": 0.15,
+   "fadeOut": 1.2,
+   "gain": 3,
+   "why": "Nakita niya ang sobre sa kamay ko."
+  },
+  {
+   "asset": "strings_mystery",
+   "mood": "mystery",
+   "from": 56.1,
+   "to": 62.59,
+   "fadeIn": 1.2,
+   "fadeOut": 1,
+   "gain": 0,
+   "why": "Ano kaya ang isinulat ni Lola kay Mang Ramon?"
+  }
+ ],
+ "ambience": [
+  {
+   "asset": "amb_room_night",
+   "from": 0,
+   "to": 4.58
+  },
+  {
+   "asset": "amb_barangay",
+   "from": 4.58,
+   "to": 19.68
+  },
+  {
+   "asset": "amb_room_night",
+   "from": 19.68,
+   "to": 62.59
+  }
+ ],
+ "sfx": [
+  {
+   "asset": "impact_deep",
+   "at": 0,
+   "gain": -14,
+   "pan": 0,
+   "why": "cold open"
+  },
+  {
+   "asset": "paper",
+   "at": 0.88,
+   "gain": -10,
+   "pan": 0,
+   "why": "\"sulat\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 4.13,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"home\""
+  },
+  {
+   "asset": "phone_ring",
+   "at": 9.22,
+   "gain": -19,
+   "pan": 0,
+   "why": "the phone he called from the desert"
+  },
+  {
+   "asset": "cloth_move",
+   "at": 10.54,
+   "gain": -18,
+   "pan": 0,
+   "why": "the machine room"
+  },
+  {
+   "asset": "tin_tap",
+   "at": 17.66,
+   "gain": -17,
+   "pan": 0,
+   "why": "a stitch pulled tight"
+  },
+  {
+   "asset": "whoosh",
+   "at": 19.23,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"drawer\""
+  },
+  {
+   "asset": "sit_creak",
+   "at": 20.08,
+   "gain": -14,
+   "pan": 0,
+   "why": "the drawer slides open"
+  },
+  {
+   "asset": "paper",
+   "at": 22.18,
+   "gain": -15,
+   "pan": 0,
+   "why": "envelopes inside"
+  },
+  {
+   "asset": "cymbal_swell",
+   "at": 29.8,
+   "gain": -17,
+   "pan": 0,
+   "why": "swell into the revelation"
+  },
+  {
+   "asset": "riser_short",
+   "at": 32.81,
+   "gain": -15,
+   "pan": 0,
+   "why": "rising into \"para\""
+  },
+  {
+   "asset": "impact_soft",
+   "at": 34.24,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"para\" lands"
+  },
+  {
+   "asset": "whoosh",
+   "at": 42.59,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"knock\""
+  },
+  {
+   "asset": "paper",
+   "at": 43.34,
+   "gain": -16,
+   "pan": 0,
+   "why": "he lifts the first envelope"
+  },
+  {
+   "asset": "heartbeat",
+   "at": 46.1,
+   "gain": -14,
+   "pan": 0,
+   "why": "his fingers on the thread"
+  },
+  {
+   "asset": "step_leather",
+   "at": 46.94,
+   "gain": -13,
+   "pan": 0,
+   "why": "Mang Ramon's steps on the path"
+  },
+  {
+   "asset": "cymbal_swell",
+   "at": 47.64,
+   "gain": -17,
+   "pan": 0,
+   "why": "swell into the revelation"
+  },
+  {
+   "asset": "tin_tap",
+   "at": 47.84,
+   "gain": -9,
+   "pan": 0,
+   "why": "the knock at the door"
+  },
+  {
+   "asset": "sit_creak",
+   "at": 49.54,
+   "gain": -11,
+   "pan": 0,
+   "why": "the door is pushed open"
+  },
+  {
+   "asset": "gasp",
+   "at": 51.92,
+   "gain": -17,
+   "pan": 0,
+   "why": "Mang Ramon goes pale"
+  },
+  {
+   "asset": "impact_deep",
+   "at": 52.54,
+   "gain": -5,
+   "pan": 0,
+   "why": "the door is slammed shut"
+  },
+  {
+   "asset": "riser",
+   "at": 58.64,
+   "gain": -16,
+   "pan": 0,
+   "why": "cliffhanger"
+  },
+  {
+   "asset": "impact_deep",
+   "at": 61.26,
+   "gain": -7,
+   "pan": 0,
+   "why": "end of part"
+  }
+ ],
+ "silences": [
+  {
+   "from": 31.65,
+   "to": 32,
+   "why": "quiet before the revelation turn"
+  },
+  {
+   "from": 34.01,
+   "to": 34.24,
+   "why": "held breath after \"isa...\""
+  },
+  {
+   "from": 49.49,
+   "to": 49.84,
+   "why": "quiet before the revelation turn"
+  }
+ ],
+ "notes": []
+}

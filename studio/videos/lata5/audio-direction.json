@@ -1,0 +1,27 @@
+{
+ "style": "acoustic",
+ "places": {"box": "amb_karinderya", "letter": "amb_karinderya", "family": "amb_karinderya", "open": "amb_street", "end": "amb_karinderya"},
+ "moods": [
+  {"sentence": "Pinagdikit", "mood": "mystery"},
+  {"sentence": "Bumukas", "mood": "revelation"},
+  {"sentence": "Binasa", "mood": "sad"},
+  {"sentence": "Rosario", "mood": "sad"},
+  {"sentence": "Napaiyak", "mood": "sad"},
+  {"sentence": "Hindi ko kayo", "mood": "warm"},
+  {"sentence": "Kinabukasan", "mood": "warm"},
+  {"sentence": "Isang matandang", "mood": "warm"},
+  {"sentence": "Lola", "mood": "warm"}
+ ],
+ "actions": [
+  {"word": "Pinagdikit", "sound": "tin_tap", "offset": 0.9, "gain": -14, "why": "the key halves click together"},
+  {"word": "Bumukas", "sound": "tin_lid", "offset": 0.0, "gain": -12, "why": "the lid swings open"},
+  {"word": "sulat", "sound": "paper", "offset": 0.0, "gain": -16, "why": "the letter slides up"},
+  {"word": "Binasa", "sound": "paper", "offset": 0.3, "gain": -17, "why": "Marites unfolds it"},
+  {"word": "Lumapit", "sound": "step_tsinelas", "offset": 0.0, "gain": -16, "why": "the two step in"},
+  {"word": "Nagluto", "sound": "pot_stir", "offset": 0.2, "gain": -15, "why": "Kuya stirs the pot"},
+  {"word": "Nag-ayos", "sound": "spoon_clink", "offset": 0.3, "gain": -16, "why": "Ate sets plates"},
+  {"word": "shutter", "sound": "shutter_down", "offset": 0.0, "gain": -14, "why": "the shutter is opened"},
+  {"word": "matandang", "sound": "step_leather", "offset": 0.0, "gain": -16, "why": "the old man walks in"},
+  {"word": "Libre", "sound": "coins_rattle", "offset": 0.3, "gain": -17, "why": "she waves the coins away"}
+ ]
+}

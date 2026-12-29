@@ -1,0 +1,17 @@
+[low] Isang minuto. Dalawa. Tatlo.
+[quiet] Sa ilalim ng tore, ang mga tao ay hindi nagpanic. Alam nila ang daan. Taun-taon nila itong ginagawa.
+[excited] Ang tindera, bitbit ang apo. Ang mga bata, magkakahawak ng kamay. Ang kapitan, nag-uutos nang mahinahon.
+[firm] Tuwing unang Biyernes, sa paaralan, may pagsasanay na tinatawag na Pitong Minuto.
+[gentle] Ngayon ko naintindihan. Hindi dahil sa takot. Dahil sa pagmamahal.
+
+[nervous] Apat. Lima. Anim.
+[afraid] Umabot ang tubig sa pulang guhit sa pader. [pause] Pero wala nang tao sa ilalim.
+[sighs] Pito.
+[quiet] Pumunta kami sa mataas na lugar, magkakasama. [pause] Si Lolo Ben, hawak ang kamay ko.
+
+[soft] Kinabukasan, mababa na ang tubig. Walang nawala sa amin.
+[gentle] Bumalik si Lolo Ben sa tore. "Iho," sabi niya, "salamat."
+[warm] Sabi ko, "Lolo... ako na po ang magbabalik."
+[low] Inatras ko ang orasan nang pitong minuto. [pause] [slowly] Hindi dahil bawal.
+[warm] Kundi dahil alam ko na kung bakit.
+[quiet] Sapat ang pitong minuto... basta huwag nating sayangin.

@@ -1,0 +1,316 @@
+{
+ "version": 2,
+ "seconds": 75,
+ "levels": {
+  "voice": -18,
+  "music": -28,
+  "duck": -4.5,
+  "ambience": -37,
+  "master": -15
+ },
+ "music": [
+  {
+   "asset": "strings_mystery",
+   "mood": "mystery",
+   "from": 0,
+   "to": 6.74,
+   "fadeIn": 0.4,
+   "fadeOut": 0.25,
+   "gain": 0,
+   "why": "Dalawang titulo, isang lupa."
+  },
+  {
+   "asset": "piano_memory",
+   "mood": "revelation",
+   "from": 6.74,
+   "to": 14.66,
+   "fadeIn": 0.15,
+   "fadeOut": 1.2,
+   "gain": 3,
+   "why": "Inalis ni Kapitan ang daliri."
+  },
+  {
+   "asset": "kundiman_sad",
+   "mood": "sad",
+   "from": 14.66,
+   "to": 43.96,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Ikinuwento ni Kapitan."
+  },
+  {
+   "asset": "rondalla_warm",
+   "mood": "warm",
+   "from": 43.96,
+   "to": 52.48,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Kaya pala nagbukas si Lola ng karinderya."
+  },
+  {
+   "asset": "kundiman_sad",
+   "mood": "sad",
+   "from": 52.48,
+   "to": 54.14,
+   "fadeIn": 1.2,
+   "fadeOut": 0.25,
+   "gain": 0,
+   "why": "Tahimik sina Kuya."
+  },
+  {
+   "asset": "cello_mocked",
+   "mood": "mocked",
+   "from": 54.14,
+   "to": 57.1,
+   "fadeIn": 0.15,
+   "fadeOut": 1.2,
+   "gain": 2,
+   "why": "Si Ate, hindi makatingin."
+  },
+  {
+   "asset": "rondalla_warm",
+   "mood": "warm",
+   "from": 57.1,
+   "to": 60.92,
+   "fadeIn": 1.2,
+   "fadeOut": 1.2,
+   "gain": 0,
+   "why": "Ipinagsandok ko si Marites."
+  },
+  {
+   "asset": "guitar_suspense",
+   "mood": "mystery",
+   "from": 60.92,
+   "to": 69.36,
+   "fadeIn": 1.2,
+   "fadeOut": 0.25,
+   "gain": 0,
+   "why": "Doon ko napansin ang kalahating susi sa ilalim ng lata ko."
+  },
+  {
+   "asset": "dawn_reveal",
+   "mood": "revelation",
+   "from": 69.36,
+   "to": 75,
+   "fadeIn": 0.15,
+   "fadeOut": 1,
+   "gain": 3,
+   "why": "Ano kaya ang huling sulat ni Lola?"
+  }
+ ],
+ "ambience": [
+  {
+   "asset": "amb_barangay",
+   "from": 0,
+   "to": 14.46
+  },
+  {
+   "asset": "amb_street",
+   "from": 14.46,
+   "to": 37.24
+  },
+  {
+   "asset": "amb_room_night",
+   "from": 37.24,
+   "to": 43.76
+  },
+  {
+   "asset": "amb_karinderya",
+   "from": 43.76,
+   "to": 60.72
+  },
+  {
+   "asset": "amb_room_night",
+   "from": 60.72,
+   "to": 75
+  }
+ ],
+ "sfx": [
+  {
+   "asset": "impact_deep",
+   "at": 0,
+   "gain": -14,
+   "pan": 0,
+   "why": "cold open"
+  },
+  {
+   "asset": "cymbal_swell",
+   "at": 4.54,
+   "gain": -17,
+   "pan": 0,
+   "why": "swell into the revelation"
+  },
+  {
+   "asset": "paper",
+   "at": 7.24,
+   "gain": -16,
+   "pan": 0,
+   "why": "the thumb leaves the old name"
+  },
+  {
+   "asset": "sit_creak",
+   "at": 10.85,
+   "gain": -10,
+   "pan": 0,
+   "why": "\"Napaupo\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 14.01,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"past\""
+  },
+  {
+   "asset": "tear_drop",
+   "at": 25.98,
+   "gain": -13,
+   "pan": 0,
+   "why": "\"umiiyak\""
+  },
+  {
+   "asset": "step_tsinelas",
+   "at": 27.42,
+   "gain": -16,
+   "pan": 0,
+   "why": "she comes to the gate"
+  },
+  {
+   "asset": "step_tsinelas",
+   "at": 33.52,
+   "gain": -15,
+   "pan": 0,
+   "why": "she walks back"
+  },
+  {
+   "asset": "riser_short",
+   "at": 34.17,
+   "gain": -15,
+   "pan": 0,
+   "why": "rising into \"wala\""
+  },
+  {
+   "asset": "impact_soft",
+   "at": 35.74,
+   "gain": -8,
+   "pan": 0,
+   "why": "\"wala\" lands"
+  },
+  {
+   "asset": "whoosh",
+   "at": 36.79,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"marites\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 43.31,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"why\""
+  },
+  {
+   "asset": "sting_low",
+   "at": 54.14,
+   "gain": -13,
+   "pan": 0,
+   "why": "the laugh turns cruel"
+  },
+  {
+   "asset": "tear_drop",
+   "at": 55.63,
+   "gain": -12,
+   "pan": 0,
+   "why": "\"makatingin.\""
+  },
+  {
+   "asset": "whoosh",
+   "at": 60.27,
+   "gain": -21,
+   "pan": 0,
+   "why": "into \"key\""
+  },
+  {
+   "asset": "heartbeat",
+   "at": 61.32,
+   "gain": -14,
+   "pan": 0,
+   "why": "he notices the key"
+  },
+  {
+   "asset": "tin_tap",
+   "at": 63.83,
+   "gain": -9,
+   "pan": 0,
+   "why": "\"lata\""
+  },
+  {
+   "asset": "tin_tap",
+   "at": 65.33,
+   "gain": -9,
+   "pan": 0,
+   "why": "\"lata\""
+  },
+  {
+   "asset": "cymbal_swell",
+   "at": 67.16,
+   "gain": -17,
+   "pan": 0,
+   "why": "swell into the revelation"
+  },
+  {
+   "asset": "sit_creak",
+   "at": 67.38,
+   "gain": -14,
+   "pan": 0,
+   "why": "the board is pried up"
+  },
+  {
+   "asset": "paper",
+   "at": 70.18,
+   "gain": -10,
+   "pan": 0,
+   "why": "\"sulat\""
+  },
+  {
+   "asset": "riser",
+   "at": 71,
+   "gain": -16,
+   "pan": 0,
+   "why": "cliffhanger"
+  },
+  {
+   "asset": "impact_deep",
+   "at": 73.62,
+   "gain": -7,
+   "pan": 0,
+   "why": "end of part"
+  }
+ ],
+ "silences": [
+  {
+   "from": 6.39,
+   "to": 6.74,
+   "why": "quiet before the revelation turn"
+  },
+  {
+   "from": 35.37,
+   "to": 35.74,
+   "why": "held breath after \"pera...\""
+  },
+  {
+   "from": 53.79,
+   "to": 54.14,
+   "why": "quiet before the mocked turn"
+  },
+  {
+   "from": 69.01,
+   "to": 69.36,
+   "why": "quiet before the revelation turn"
+  }
+ ],
+ "notes": []
+}

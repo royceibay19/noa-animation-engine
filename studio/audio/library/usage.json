@@ -1,0 +1,76 @@
+{
+ "lata": [
+  "guitar_suspense",
+  "cello_mocked",
+  "rondalla_warm",
+  "dawn_reveal",
+  "piano_mocked",
+  "kundiman_sad",
+  "strings_mystery",
+  "piano_memory"
+ ],
+ "lata2": [
+  "guitar_suspense",
+  "dawn_reveal",
+  "kundiman_sad",
+  "piano_memory",
+  "cello_mocked",
+  "rondalla_warm",
+  "strings_mystery",
+  "kundiman_sad"
+ ],
+ "lata3": [
+  "guitar_suspense",
+  "rondalla_warm",
+  "strings_mystery",
+  "kundiman_sad",
+  "dawn_reveal",
+  "piano_mocked",
+  "tension_dark",
+  "kundiman_sad",
+  "guitar_suspense",
+  "kundiman_sad"
+ ],
+ "lata4": [
+  "strings_mystery",
+  "piano_memory",
+  "kundiman_sad",
+  "rondalla_warm",
+  "kundiman_sad",
+  "cello_mocked",
+  "rondalla_warm",
+  "guitar_suspense",
+  "dawn_reveal"
+ ],
+ "lata5": [
+  "strings_mystery",
+  "piano_memory",
+  "kundiman_sad",
+  "rondalla_warm",
+  "kundiman_sad",
+  "dawn_reveal",
+  "rondalla_warm",
+  "kundiman_sad",
+  "rondalla_warm"
+ ],
+ "boto": [
+  "mystery_celesta"
+ ],
+ "boto2": [
+  "suspense_pulse",
+  "sad_piano",
+  "mystery_celesta",
+  "sad_strings"
+ ],
+ "tahian1": [
+  "guitar_suspense",
+  "kundiman_sad",
+  "rondalla_warm",
+  "strings_mystery",
+  "piano_memory",
+  "kundiman_sad",
+  "guitar_suspense",
+  "dawn_reveal",
+  "strings_mystery"
+ ]
+}

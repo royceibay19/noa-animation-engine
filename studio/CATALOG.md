@@ -91,3 +91,7 @@ Food on a banana leaf. Hands connect to arms. Aling Nena has grey hair. No real 
 - `clip.mjs <video>` renders `videos/<name>/clip.tsx` as a short silent test clip, before there is a voice.
 - `tour([{at, target, close}, ...], {from, out})` (same file): for several names in one place: dive to the first, then zoom out, slide left or right and zoom in on each next one.
 - `calm([{at, view, move}])` and `near(target, close, side)` (same file): the quiet camera. Still shots with clean cuts; it glides only where `move` seconds is given. Prefer this: constant motion made the viewer dizzy. Set `calm: true` in the story and `sway={0}` on Fly and Banner.
+
+## Reference videos (module V1.0)
+
+When the user gives a video to study or recreate, or says ANALYZE REFERENCE VIDEO, SHOW RECREATION BLUEPRINT, REVISE BLUEPRINT, COMPARE WITH REFERENCE, SHOW ENGINE LIMITATIONS, APPROVED — PROCEED TO PRODUCTION or RESET REFERENCE PROJECT, follow `reference/README.md`. Never produce anything from a reference before the approval phrase.

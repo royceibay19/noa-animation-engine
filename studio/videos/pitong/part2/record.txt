@@ -1,0 +1,18 @@
+[quiet] Kinabukasan, hinanap ko si Lolo Ben.
+[nervous] Nasa ilalim siya ng tore, nagpapahid ng langis sa mga gulong ng orasan.
+[firm] "Lolo... nakita ko kayo kagabi."
+[sighs] Hindi siya nagulat. [gentle] "Alam ko, iho. Mas matalas ang mata ng bata kaysa sa orasan."
+
+[curious] "Bakit n'yo po inaatras?"
+[low] "Hindi sira ang orasan," sabi niya. [pause] "Paalala ito."
+[confused] "Paalala po ng ano?"
+[quiet] Hindi na siya sumagot. Itinuro lang niya ang paaralan. [gentle] "Tanungin mo ang pader."
+
+[curious] Sa likod ng gusali, may pader na ilang beses ko nang nadaanan... pero hindi ko pa pinapansin.
+[surprised] May pinturang asul na guhit doon. Mataas. Mas mataas pa sa ulo ng guro namin.
+[slowly] Sa ilalim nito, may nakasulat: "Taas ng Tubig." At petsa. [low] Labing-isang taon na ang nakalipas.
+
+[afraid] Sa tabi, may maliit na plaka. Mga pangalan. [pause] Hindi ko binilang.
+[suspense] At nang tumunog ang kampana ng tore, tumingin ako sa orasan. Pitong minuto pa raw bago mag-alas-otso.
+[determined] Doon ko naisip: kaya ko itong ayusin. [low] Doon ako nagkamali.
+[warm] Abangan mo ang Part 3. I-follow mo ako!

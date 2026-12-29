@@ -13,3 +13,9 @@ The finished video is in a new folder under `out\`, with a smaller `-small` copy
 Setting up on another PC: see `SETUP.md`.
 
 For Claude: read `CATALOG.md` first. Tests: `node --no-warnings --experimental-strip-types --test studio/tests/*.test.mjs`.
+
+To study a video and make your own version of it, say **ANALYZE REFERENCE VIDEO** and give the MP4. See `reference/README.md`.
+
+## Cinematic Audio Director (audio/)
+
+Gives a video its music, ambience, effects and pauses, timed to your narration. See [audio/README.md](audio/README.md).

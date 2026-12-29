@@ -10,7 +10,7 @@ import type {Key, How} from '../lib/rig.ts';
 import type {V} from './base3d.tsx';
 import {surface} from './places/kit3d.tsx';
 
-export type Who3D = Extract<Who, 'migo' | 'ramon' | 'lupita' | 'kapitan' | 'nanay' | 'bunso' | 'lolo' | 'mateo' | 'rosa' | 'pepe' | 'marino' | 'kusinero' | 'bosun'>;
+export type Who3D = Extract<Who, 'migo' | 'ramon' | 'lupita' | 'kapitan' | 'nanay' | 'bunso' | 'lolo' | 'mateo' | 'rosa' | 'pepe' | 'marino' | 'kusinero' | 'bosun' | 'mira' | 'pilar' | 'dodong' | 'charm' | 'kapben'>;
 const K = 2.13 / 600, INK = '#33190F', SKIN = '#FFF9EE', LIMB = '#141012';
 /** A point of the 400 x 600 drawing, in the character's own space (feet on the floor at y = 0). */
 const P = (px: number, py: number, z = 0): V => [(px - 200) * K, (587 - py) * K, z];
@@ -85,6 +85,11 @@ function Hair({who, t}: {who: Who3D; t: number}) {
   const brim = (y: number, r: number, color: string, tall = .1) => <Egg at={[0, y, 0]} r={r * K} scale={[1, tall, .8]} color={color} glow={.08} />;
   if (who === 'nanay') return <>{cap('#24160F', .48, 1.06, -.48)}{ball(0, 96, -.16, 46, '#24160F')}
     <mesh position={[0, HEAD.ry * .62, .02]} rotation={[Math.PI / 2 - .35, 0, 0]} scale={[HEAD.rx * .92, HEAD.rz * .96, HEAD.ry]}><torusGeometry args={[1, .075, 10, 48]} /><meshStandardMaterial color="#F6C440" /></mesh></>;
+  if (who === 'mira') return <>{cap('#1D130F', .5, 1.06, -.5)}{ball(108, 30, -.24, 30, '#1D130F')}{ball(132, -16, -.22, 40, '#1D130F', [.8, 1.3, .9])}{ball(106, 34, -.16, 15, '#F6C440')}</>;
+  if (who === 'pilar') return <>{cap('#C9CCD4', .42)}{ball(0, 108, -.1, 42, '#C9CCD4')}{[-1, 1].map(k => <group key={k}>{ball(k * 98, -10, -.05, 26, '#C9CCD4', [.7, 1.2, 1])}</group>)}</>;
+  if (who === 'dodong') return <>{cap('#2E5AA8', .36, 1.09, -.3)}{ball(0, 66, HEAD.rz * .86, 54, '#24488A', [1.2, .18, .8])}{ball(0, 112, -.05, 11, '#F6C440')}</>;
+  if (who === 'charm') return <>{cap('#4A2414', .5, 1.07, -.52)}{[-1, 1].map(k => <group key={k}>{ball(k * 100, -30, -.08, 36, '#4A2414', [.8, 1.6, 1])}{ball(k * 108, -44, .07, 9, '#F2C14E')}</group>)}</>;
+  if (who === 'kapben') return <>{cap('#3A3636', .38)}{[-1, 1].map(k => <group key={k}>{ball(k * 98, 10, -.02, 18, '#B8BCC4', [.6, 1.4, 1])}</group>)}</>;
   if (who === 'bunso') return <>{cap('#1C1210', .42)}{spike(0, .1, 46 * K, '#1C1210', 0)}{spike(.4, .25, 34 * K, '#1C1210', 1)}</>;
   if (who === 'lolo') return <>{[-1, 1].map(k => <group key={k}>{ball(k * 96, 12, -.04, 34, '#E4E6EC', [.7, 1.2, 1])}{ball(k * 82, 52, -.1, 28, '#E4E6EC')}</group>)}{ball(0, 40, -.28, 46, '#E4E6EC', [1.4, 1, .7])}</>;
   if (who === 'rosa') return <>{cap('#20130D', .5, 1.06, -.5)}{ball(70, 40, -.2, 56, '#20130D')}{ball(88, 66, .25, 26, '#E8303A', [1, 1, .6])}{ball(88, 66, .31, 9, '#F6C440')}</>;
@@ -124,7 +129,7 @@ export function Person3D({who, at, size = 1, t, turn = 0, keys, walk, sit, shake
   // the face: beard or stubble first, so the mouth is drawn on top of it
   const glasses = '<g transform="translate(0 14)" fill="none" stroke="#7A3A2A" stroke-width="7"><circle cx="158" cy="178" r="40"/><circle cx="244" cy="178" r="40"/><path d="M198 174 q3 -8 6 0"/></g>';
   const moustache = '<path d="M200 226 Q176 210 146 230 Q132 242 122 228 Q134 258 166 250 Q188 246 200 236 Q212 246 236 250 Q266 258 278 228 Q268 242 254 230 Q224 210 200 226 Z" fill="#2A1A10"/>';
-  const over = who === 'lolo' ? glasses : who === 'mateo' || who === 'bosun' ? moustache : '';
+  const over = who === 'lolo' || who === 'pilar' ? glasses : who === 'mateo' || who === 'bosun' || who === 'kapben' ? moustache : '';
   const under = who === 'kapitan' ? '<path d="M112 206 Q120 292 200 300 Q280 292 288 206 Q262 256 236 250 Q200 232 164 250 Q138 256 112 206 Z" fill="#5A3A22" stroke="#33190F" stroke-width="7"/>'
     : who === 'ramon' ? [[152, 258], [168, 268], [186, 273], [214, 273], [232, 268], [248, 258]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#5A4038"/>`).join('') : '';
   const faceMap = useDrawing(under + art.face + over, [92, 76, 216, 232]);

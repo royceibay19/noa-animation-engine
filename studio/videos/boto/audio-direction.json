@@ -1,0 +1,22 @@
+{
+ "places": {"question": "amb_room_night", "vote": "amb_street", "charge": "amb_room_night", "money": "amb_room_night", "billion": "amb_room_night", "end": "amb_room_night"},
+ "moods": [
+  {"sentence": "Isang boto", "mood": "mystery"},
+  {"sentence": "Sa ikalabimpito", "mood": "mystery"},
+  {"sentence": "Isang paratang", "mood": "mystery"},
+  {"sentence": "Sabi", "mood": "mystery"},
+  {"sentence": "Isang political", "mood": "mystery"},
+  {"sentence": "Totoo", "mood": "mystery"},
+  {"sentence": "Itinatanggi", "mood": "mystery"},
+  {"sentence": "Wala siyang", "mood": "mystery"},
+  {"sentence": "Hindi raw", "mood": "mystery"}
+ ],
+ "actions": [
+  {"word": "Isang", "sound": "impact_deep", "offset": 0.0, "gain": -14, "why": "the question lands"},
+  {"word": "Sa", "sound": "whoosh", "offset": -0.15, "gain": -20, "why": "cut to the Senate"},
+  {"word": "paratang", "sound": "paper", "offset": 0.0, "gain": -16, "why": "the folders"},
+  {"word": "Pero", "sound": "heartbeat", "offset": 0.0, "gain": -16, "why": "the turn to the money claims"},
+  {"word": "tseke", "sound": "paper", "offset": 0.0, "gain": -16, "why": "the checks"},
+  {"word": "Totoo", "sound": "sting_low", "offset": 0.0, "gain": -15, "why": "the open question"}
+ ]
+}

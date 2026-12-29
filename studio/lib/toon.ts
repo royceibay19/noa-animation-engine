@@ -5,7 +5,7 @@ import {pose as poseAt} from './rig.ts';
 import type {Pose, Face, ArmsName} from './rig.ts';
 export type {Face};
 export type Arms = ArmsName;
-export type Who = 'noa' | 'hacker' | 'empleyado' | 'guwardiya' | 'dealer' | 'amo' | 'nena' | 'bata' | 'tala' | 'kenji' | 'buboy' | 'kikay' | 'migo' | 'ramon' | 'lupita' | 'kapitan' | 'nanay' | 'bunso' | 'lolo' | 'mateo' | 'rosa' | 'pepe' | 'marino' | 'kusinero' | 'bosun';
+export type Who = 'noa' | 'hacker' | 'empleyado' | 'guwardiya' | 'dealer' | 'amo' | 'nena' | 'bata' | 'tala' | 'kenji' | 'buboy' | 'kikay' | 'migo' | 'ramon' | 'lupita' | 'kapitan' | 'nanay' | 'bunso' | 'lolo' | 'mateo' | 'rosa' | 'pepe' | 'marino' | 'kusinero' | 'bosun' | 'mira' | 'pilar' | 'dodong' | 'charm' | 'kapben';
 /** Extra things a character can have on. */
 export type Wear = 'shades' | 'vest' | 'chain' | 'mustache' | 'headphones';
 /** Skin colour on the lit side and the shaded side, so the character belongs to the scene he stands in. */
@@ -37,6 +37,9 @@ function face(f: Face, blink = false, wet = true): string {
     case 'sleep': return line('M120 142 Q150 132 180 144', 10) + line('M222 144 Q252 132 282 142', 10) + shut(154, 180, 28) + shut(248, 180, 28)
       + oval(202, 250, 17, 22, '#4A130F', 7)
       + [[300, 96, 40], [338, 56, 54], [368, 6, 66]].map(([x, y, n]) => `<text x="${x}" y="${y}" font-family="Arial Black, Arial" font-size="${n}" fill="#fff" stroke="${INK}" stroke-width="7" paint-order="stroke">z</text>`).join('');
+    case 'sad': return line('M116 142 Q152 138 182 116', 12) + line('M220 116 Q250 138 286 142', 12)
+      + (blink ? shut(154, 186, 26) + shut(248, 186, 26) : eye(154, 188, 27, 13, 0, 7) + eye(248, 188, 27, 13, 0, 7))
+      + line('M168 260 Q201 234 236 260', 11);
     case 'smug': return line('M118 146 L186 168', 17) + line('M220 150 Q256 104 296 136', 17)
       + (blink ? shut(156, 184, 26) + shut(248, 180, 28) : oval(156, 188, 25, 17, '#fff', 7) + oval(248, 184, 27, 20, '#fff', 7) + oval(166, 192, 10) + oval(262, 188, 11)
         + line('M130 178 H184', 11) + line('M220 171 H278', 11))
@@ -236,6 +239,27 @@ Object.assign(OUTFIT, {
   bosun: {shorts: '#2E2620', slipper: '#1A1210', torso: '#4A6A4A',
     over: line('M200 292 V418', 6) + [322, 356, 390].map(y => oval(186, y, 6, 6, '#C8A04A', 3)).join('') + belt,
     hat: shape('M92 132 Q100 46 204 44 Q306 50 308 132 Q200 100 92 132 Z', '#6A4426', 9)},
+});
+
+// Ang Lata ni Lola: Mira (apron), Lola Pilar (duster), Kuya Dodong (loud shirt), Ate Charm (yellow dress), Kapitan Ben (white barangay polo)
+Object.assign(OUTFIT, {
+  mira: {shorts: '#3A4E78', slipper: '#C85A4A', torso: '#D8728A',
+    over: shape('M168 276 Q200 308 232 276 L220 272 L180 272 Z', '#FFF3DE', 6) + line('M170 326 L166 282 M230 326 L234 282', 9, '#F4EEDF')
+      + shape('M160 324 H240 L256 450 Q200 466 144 450 Z', '#F4EEDF', 6) + shape('M176 376 h48 v32 q-24 12 -48 0 Z', '#E4DCC6', 5),
+    hat: shape('M92 180 Q76 44 200 40 Q326 46 308 172 Q288 92 214 96 Q150 130 110 116 Q94 140 92 180 Z', '#1D130F', 9)},
+  pilar: {shorts: '#7A5A8A', slipper: '#8A4A6A', torso: '#8E78B4',
+    over: [[162, 318], [238, 322], [184, 362], [232, 394], [160, 404], [204, 434]].map(([x, y]) => [0, 1, 2, 3].map(i => oval(x + Math.cos(i * 1.57) * 9, y + Math.sin(i * 1.57) * 9, 6, 6, '#F4EEDF')).join('') + oval(x, y, 4, 4, '#F6C440')).join('') + line('M170 282 Q200 304 230 282', 9, '#F4EEDF'),
+    hat: shape('M96 140 Q92 52 200 48 Q308 52 304 140 Q272 88 200 92 Q128 88 96 140 Z', '#C9CCD4', 9)},
+  dodong: {shorts: '#C8B084', slipper: '#2A2A30', torso: '#E8622A',
+    over: [['#F6C440', 320], ['#27406E', 358], ['#F6C440', 396]].map(([c, y]) => line(`M138 ${y} H262`, 14, c as string)).join('') + line('M168 282 Q172 336 200 344 Q228 336 232 282', 9, '#FFD23E') + oval(200, 350, 11, 11, '#FFD23E', 5),
+    hat: shape('M96 124 Q100 40 204 38 Q306 44 304 124 Q200 90 96 124 Z', '#2E5AA8', 9)},
+  charm: {shorts: '#E0A830', slipper: '#D4487E', torso: '#F6C440',
+    over: line('M170 280 Q200 312 230 280', 7, '#F4EEDF') + [[180, 322], [200, 330], [220, 322]].map(([x, y]) => oval(x, y, 6, 6, '#FFF', 3)).join('') + line('M136 390 Q200 404 264 390', 12, '#D4487E'),
+    hat: shape('M90 190 Q70 46 200 40 Q330 46 310 190 Q296 96 200 92 Q104 96 90 190 Z', '#4A2414', 9)},
+  kapben: {shorts: '#3A4050', slipper: '#4A3020', torso: '#F4EEDF',
+    over: line('M200 292 V420', 5) + [322, 352, 382].map(y => oval(214, y, 5, 5, '#7A8CB0')).join('') + shape('M168 276 L200 298 L184 316 L156 290 Z', '#FFFFFF', 5) + shape('M232 276 L200 298 L216 316 L244 290 Z', '#FFFFFF', 5)
+      + oval(168, 350, 17, 17, '#2F6AB8', 4) + oval(168, 350, 7, 7, '#F6C440'),
+    hat: shape('M96 130 Q96 46 200 42 Q304 46 304 130 Q260 76 200 80 Q140 76 96 130 Z', '#3A3636', 9)},
 });
 
 /** Things drawn on the face (they move with the head) and on the body. */

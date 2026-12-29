@@ -1,0 +1,17 @@
+[low] Hindi ko ibinalik ang sobre.
+[firm] "Mang Ramon, sampung taon akong wala. Gusto ko pong malaman."
+
+[quiet] Matagal siyang tumingin sa sulat. Tapos umupo siya sa tabi ng makinang panahi.
+[tender] "Noong 2005," sabi niya, "may bagyo. Kasama ko ang Lolo mo sa bangka."
+[hurt] "Ako ang bumalik. Siya, hindi."
+
+[trembling] Akala ko, galit sa kanya si Lola buong buhay.
+[surprised] Pero nang kalasin ko ang sinulid, [soft] malinis ang sulat. Walang galit.
+[slowly] "Ramon," basa ko. "Hindi mo kasalanan ang bagyo. Pero may hindi ako sinabi sa iyo noon."
+
+[afraid] Huminto ako. Nanginginig na ang kamay ni Mang Ramon.
+[suspense] "Ang lubid ng bangka... hindi sinira ng bagyo."
+[sharp] "May pumutol nito."
+
+[low] Sino? [hurt] At bakit sa mismong linggong iyon... umalis ang Nanay ko?
+[slowly] Abangan mo ang Part 3. [warm] I-follow mo ako!
