@@ -6,7 +6,7 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {spawn} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {fileOf, listScenes, loadScene, V4} from './load.mjs';
+import {fileOf, listScenes, loadScene, saveScene, V4} from './load.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), app = path.join(here, 'app');
 const modules = path.join(V4, 'node_modules'), req = createRequire(path.join(modules, 'noop.js'));
@@ -35,25 +35,42 @@ function sendSound(file, request, response) {
 
 const soundsOf = doc => ({...(doc.voice && {voice: doc.voice}), ...(doc.scenes.some(s => s.weather?.rain) && {rain: 'v4:rain.mp3', thunder: 'v4:thunder.mp3'})});
 
-export function startServer(port = 4747) {
+const MOST = 5e6;
+/** The body of a request, or null when it is too large. */
+async function bodyOf(request) {
+  const parts = [];
+  let size = 0;
+  for await (const part of request) {size += part.length; if (size <= MOST) parts.push(part);}
+  return size > MOST ? null : Buffer.concat(parts).toString('utf8');
+}
+
+/** `dir` is the folder of scene files; checks use one of their own. */
+export function startServer(port = 4747, dir = undefined) {
   const send = (response, code, type, body) => response.writeHead(code, {'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'no-store'}).end(body);
   const server = http.createServer(async (request, response) => {
     try {
       // other websites open in the browser must not be able to read the project through this address
       if (!/^(127\.0\.0\.1|localhost):\d+$/.test(request.headers.host ?? '')) return send(response, 403, 'text/plain', 'only for this PC');
-      if (!['GET', 'HEAD'].includes(request.method)) return send(response, 405, 'text/plain', 'read only');
       const url = new URL(request.url, 'http://127.0.0.1'), id = url.searchParams.get('id') ?? '';
+      if (request.method === 'POST' && url.pathname === '/api/save') {
+        // the browser says which page is asking: only this one may write
+        if (request.headers.origin !== `http://${request.headers.host}` || request.headers['content-type'] !== 'application/json') return send(response, 403, 'text/plain', 'only the studio page can save');
+        const body = await bodyOf(request);
+        if (body === null) return send(response, 413, 'application/json', JSON.stringify({error: 'This scene file is too large to save.'}));
+        return send(response, 200, 'application/json', JSON.stringify({id: saveScene(JSON.parse(body), dir)}));
+      }
+      if (!['GET', 'HEAD'].includes(request.method)) return send(response, 405, 'text/plain', 'not allowed');
       if (url.pathname === '/') return send(response, 200, 'text/html', fs.readFileSync(path.join(app, 'index.html')));
       if (url.pathname === '/style.css') return send(response, 200, 'text/css', fs.readFileSync(path.join(app, 'style.css')));
       if (url.pathname === '/app.js') return send(response, 200, 'text/javascript', await buildApp());
-      if (url.pathname === '/api/scenes') return send(response, 200, 'application/json', JSON.stringify(listScenes()));
+      if (url.pathname === '/api/scenes') return send(response, 200, 'application/json', JSON.stringify(listScenes(dir)));
       if (url.pathname === '/api/scene') {
-        const {doc, words} = loadScene(id), media = {};
+        const {doc, words} = loadScene(id, dir), media = {};
         for (const [kind, name] of Object.entries(soundsOf(doc))) {fileOf(name, 'sound'); media[kind] = `/sound?id=${encodeURIComponent(id)}&kind=${kind}`;}
         return send(response, 200, 'application/json', JSON.stringify({doc, words, media}));
       }
       if (url.pathname === '/sound') {
-        const name = soundsOf(loadScene(id).doc)[url.searchParams.get('kind')];
+        const name = soundsOf(loadScene(id, dir).doc)[url.searchParams.get('kind')];
         return name ? sendSound(fileOf(name, 'sound'), request, response) : send(response, 404, 'text/plain', 'no such sound');
       }
       return send(response, 404, 'text/plain', 'not found');

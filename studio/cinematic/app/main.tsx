@@ -3,28 +3,30 @@ import React, {useCallback, useEffect, useLayoutEffect, useMemo, useRef, useStat
 import {createRoot} from 'react-dom/client';
 import {Player} from '@remotion/player';
 import type {PlayerRef} from '@remotion/player';
-import {Cinema, readyScenes} from '../cinema.tsx';
+import {Cinema, readyScenes, viewAt} from '../cinema.tsx';
 import type {Media} from '../cinema.tsx';
 import {sceneAt, sizeOf} from '../format.ts';
-import type {Doc} from '../format.ts';
+import type {Doc, Scene} from '../format.ts';
 import type {Word} from '../../lib/word.ts';
+import {Panel} from './panel.tsx';
 
-type Open = {id: string; doc: Doc; words: Word[]; media: Media};
+type Open = {/** Counts files opened, so that saving under a new name does not open it all over again. */ key: number; id: string; doc: Doc; words: Word[]; media: Media};
 type Listed = {id: string; title: string; from: string};
-const ask = async <T,>(url: string): Promise<T> => {
-  const answer = await fetch(url), body = await answer.json();
+const ask = async <T,>(url: string, send?: object): Promise<T> => {
+  const answer = await fetch(url, send && {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(send)}), body = await answer.json();
   if (!answer.ok) throw Error(body.error);
   return body;
 };
 const clock = (frame: number, fps: number) => `${Math.floor(frame / fps / 60)}:${String(Math.floor(frame / fps) % 60).padStart(2, '0')}.${String(frame % fps).padStart(2, '0')}`;
 
-/** The largest size that fits the space, never above the size the picture is drawn at. */
+/** The largest size that fits the space, never above the size the picture is drawn at, and where to put it: on whole pixels, or the captions shift against the picture. */
 function useFit([w, h]: [number, number]) {
-  const box = useRef<HTMLElement>(null), [size, set] = useState<[number, number] | null>(null);
+  const box = useRef<HTMLElement>(null), [size, set] = useState<[number, number, number, number] | null>(null);
   useLayoutEffect(() => {
     const el = box.current!, fit = () => {
       const pad = 28, k = Math.max(.05, Math.min(1, (el.clientWidth - pad) / w, (el.clientHeight - pad) / h));
-      set([Math.round(w * k), Math.round(h * k)]);
+      const [a, b] = [Math.round(w * k), Math.round(h * k)], r = el.getBoundingClientRect(), [x, y] = [r.left + scrollX, r.top + scrollY];
+      set([a, b, Math.round(x + (r.width - a) / 2) - x, Math.round(y + (r.height - b) / 2) - y]);
     };
     fit();
     const watch = new ResizeObserver(fit);
@@ -34,8 +36,9 @@ function useFit([w, h]: [number, number]) {
   return {box, size};
 }
 
-function Desk({open, start}: {open: Open; start: number}) {
-  const {doc} = open, last = doc.durationInFrames - 1, player = useRef<PlayerRef>(null);
+function Desk({open, start, picker, saved, dirty}: {open: Open; start: number; picker: React.ReactNode; saved: (id: string) => void; dirty: (yes: boolean) => void}) {
+  const [doc, setDoc] = useState(open.doc), [kept, setKept] = useState(open.doc), [title, setTitle] = useState(open.doc.title), [note, setNote] = useState<{text: string; bad?: boolean}>({text: ''}), [saving, setSaving] = useState(false);
+  const last = doc.durationInFrames - 1, player = useRef<PlayerRef>(null);
   const [frame, setFrame] = useState(start), [playing, setPlaying] = useState(false), {box, size} = useFit(sizeOf(doc)), ready = size !== null;
   useEffect(() => {
     const p = player.current;
@@ -60,39 +63,70 @@ function Desk({open, start}: {open: Open; start: number}) {
     window.addEventListener('keydown', press);
     return () => window.removeEventListener('keydown', press);
   }, [last, waiting]);
+  const change = (next: Scene) => {setDoc(d => ({...d, scenes: d.scenes.map(s => s.id === next.id ? next : s)})); setNote({text: ''});};
+  const unsaved = doc !== kept || title.trim() !== kept.title;
+  useEffect(() => dirty(unsaved), [unsaved]);
+  const save = async () => {
+    if (saving) return;
+    setSaving(true);
+    try {
+      const {id} = await ask<{id: string}>('/api/save', {id: open.id, title, doc}), now = {...doc, title: title.trim()};
+      setDoc(d => d === doc ? now : d); setKept(now); setTitle(title.trim()); setNote({text: `Saved as ${id}.json`}); saved(id);
+    } catch (e) {setNote({text: (e as Error).message, bad: true});}
+    setSaving(false);
+  };
+  useEffect(() => {
+    const press = (e: KeyboardEvent) => {if ((e.ctrlKey || e.metaKey) && e.code === 'KeyS') {e.preventDefault(); save();}};
+    window.addEventListener('keydown', press);
+    return () => window.removeEventListener('keydown', press);
+  });
   return <>
-    <main ref={box}>{size && <div className="view" style={{width: size[0], height: size[1]}}>
+    <header className="bar"><h1>NOA Cinematic Studio</h1>{picker}
+      <form onSubmit={e => {e.preventDefault(); save();}}><label>Save as <input value={title} maxLength={80} onChange={e => setTitle(e.target.value)} /></label><button className="main" disabled={saving || !unsaved}>Save</button></form>
+      <span role="status" className={note.bad ? 'bad' : 'soft'}>{note.text || (unsaved ? 'Not saved yet' : '')}</span>
+    </header>
+    <main ref={box}>{size && <div className="view" style={{width: size[0], height: size[1], left: size[2], top: size[3]}}>
       <Player ref={player} component={Cinema} inputProps={inputProps} durationInFrames={doc.durationInFrames} fps={doc.fps}
         compositionWidth={sizeOf(doc)[0]} compositionHeight={sizeOf(doc)[1]} initialFrame={start} style={{width: size[0], height: size[1]}} acknowledgeRemotionLicense
         errorFallback={({error}) => <p className="note bad">This scene could not be drawn: {error.message}</p>} /></div>}</main>
+    <Panel s={on.scene} first={open.doc.scenes[on.index]} sight={viewAt(on.scene, on.local, doc.fps)} local={on.local} change={change} />
     <footer>
       <div className="row">
         <button className="main" disabled={waiting} onClick={e => playing ? player.current?.pause() : player.current?.play(e)}>{playing ? 'Pause' : 'Play'}</button>
-        <button onClick={() => {player.current?.pause(); go(0);}}>Reset</button>
+        <button onClick={() => {player.current?.pause(); go(0);}}>Back to start</button>
         {waiting && <span role="status" className="soft">Preparing scenes: {built.length} of {wanted.length}</span>}
         <span className="clock"><b>{clock(frame, doc.fps)}</b> / {clock(doc.durationInFrames, doc.fps)} &nbsp; frame <b>{frame}</b></span>
       </div>
       <div className="strip">{doc.scenes.map((s, i) => <button key={s.id} style={{flex: s.endFrame - s.startFrame}} aria-current={i === on.index} title={s.caption ?? s.id} onClick={() => go(s.startFrame)}>{s.id}</button>)}</div>
-      <input type="range" aria-label="Time" min={0} max={last} value={frame} onChange={e => go(Number(e.target.value))} />
+      <input type="range" aria-label="Time" min={0} max={last} value={frame} style={{"--at": `${frame / last * 100}%`} as React.CSSProperties} onChange={e => go(Number(e.target.value))} />
     </footer>
   </>;
 }
 
 function App() {
-  const asked = new URLSearchParams(location.search);
-  const [list, setList] = useState<Listed[]>([]), [id, setId] = useState(asked.get('scene') ?? ''), [open, setOpen] = useState<Open | null>(null), [wrong, setWrong] = useState('');
-  useEffect(() => {ask<Listed[]>('/api/scenes').then(all => {setList(all); setId(was => was || all[0]?.id || '');}).catch(e => setWrong(e.message));}, []);
+  const asked = useRef(new URLSearchParams(location.search)).current, count = useRef(0), dirty = useRef(false);
+  const [list, setList] = useState<Listed[]>([]), [id, setId] = useState(''), [open, setOpen] = useState<Open | null>(null), [wrong, setWrong] = useState('');
+  const refresh = () => ask<Listed[]>('/api/scenes').then(all => {setList(all); return all;});
+  const choose = (next: string) => {
+    if (dirty.current && !confirm('Your changes to this scene file are not saved. Open the other one anyway?')) return;
+    const key = ++count.current;
+    dirty.current = false; setId(next); setOpen(null); setWrong('');
+    ask<Omit<Open, 'id' | 'key'>>(`/api/scene?id=${encodeURIComponent(next)}`).then(got => {if (key === count.current) setOpen({key, id: next, ...got});}).catch(e => {if (key === count.current) setWrong(e.message);});
+  };
   useEffect(() => {
-    if (!id) return;
-    let current = true;
-    setOpen(null); setWrong('');
-    ask<Omit<Open, 'id'>>(`/api/scene?id=${encodeURIComponent(id)}`).then(got => {if (current) setOpen({id, ...got});}).catch(e => {if (current) setWrong(e.message);});
-    return () => {current = false;};
-  }, [id]);
-  const start = open && open.id === asked.get('scene') ? Math.max(0, Math.min(open.doc.durationInFrames - 1, Math.floor(Number(asked.get('frame')) || 0))) : 0;
-  return <>
-    <header><h1>NOA Cinematic Studio</h1><select aria-label="Scene file" value={id} onChange={e => setId(e.target.value)}>{list.map(s => <option key={s.id} value={s.id}>{s.title}</option>)}</select></header>
-    {wrong ? <p className="note bad">{wrong}</p> : open ? <Desk key={open.id} open={open} start={start} /> : <p className="note">Opening the scene...</p>}
-  </>;
+    refresh().then(all => choose(asked.get('scene') || all[0]?.id)).catch(e => setWrong(e.message));
+    const leave = (e: BeforeUnloadEvent) => {if (dirty.current) e.preventDefault();};
+    window.addEventListener('beforeunload', leave);
+    return () => window.removeEventListener('beforeunload', leave);
+  }, []);
+  const saved = (now: string) => {
+    setId(now); setOpen(o => o && {...o, id: now}); refresh();
+    // a refresh of the page opens what was saved
+    history.replaceState(null, '', `?scene=${encodeURIComponent(now)}`);
+  };
+  const start = open && open.key === 1 ? Math.max(0, Math.min(open.doc.durationInFrames - 1, Math.floor(Number(asked.get('frame')) || 0))) : 0;
+  const picker = <label>Open <select value={id} onChange={e => choose(e.target.value)}>{list.map(s => <option key={s.id} value={s.id}>{s.title}</option>)}</select></label>;
+  if (open && !wrong) return <Desk key={open.key} open={open} start={start} picker={picker} saved={saved} dirty={yes => {dirty.current = yes;}} />;
+  return <><header className="bar"><h1>NOA Cinematic Studio</h1>{picker}</header><p className={wrong ? 'note bad' : 'note'}>{wrong || 'Opening the scene...'}</p></>;
 }
 createRoot(document.getElementById('root')!).render(<App />);

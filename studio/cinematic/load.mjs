@@ -18,17 +18,41 @@ export function fileOf(name, kind) {
   return file;
 }
 
-export function listScenes() {
-  const own = fs.readdirSync(SCENES).filter(f => f.endsWith('.json')).map(f => ({id: f.slice(0, -5), title: read(path.join(SCENES, f)).title, from: 'studio'}));
+export function listScenes(dir = SCENES) {
+  const own = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => ({id: f.slice(0, -5), title: read(path.join(dir, f)).title, from: 'studio'}));
   const v4 = fs.existsSync(path.join(V4, 'src/episode.json')) ? [{id: 'v4:episode.json', title: 'V4 episode', from: 'v4'}] : [];
   return [...own, ...v4];
 }
 
 /** A checked scene file and the words spoken in it. */
-export function loadScene(id) {
-  if (!listScenes().some(s => s.id === id)) throw Error(`there is no scene file called "${id}"`);
-  const doc = id === 'v4:episode.json' ? fromV4(read(path.join(V4, 'src/episode.json'))) : read(path.join(SCENES, `${id}.json`));
+export function loadScene(id, dir = SCENES) {
+  if (!listScenes(dir).some(s => s.id === id)) throw Error(`there is no scene file called "${id}"`);
+  const doc = id === 'v4:episode.json' ? fromV4(read(path.join(V4, 'src/episode.json'))) : read(path.join(dir, `${id}.json`));
   const wrong = problems(doc);
   if (wrong.length) throw Error(`${id} cannot be opened:\n- ${wrong.join('\n- ')}`);
   return {doc, words: doc.speech ? read(fileOf(doc.speech, 'speech')).words : []};
+}
+
+/** The file name for a title: plain letters, numbers and dashes. */
+export function nameFor(title) {
+  const name = String(title ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  if (!name || /^(con|prn|aux|nul|com\d|lpt\d)$/.test(name)) throw Error('Give the scene file a name with letters or numbers.');
+  return name;
+}
+/** Writes a checked scene file and gives back its name. `id` is the file that was opened: with the same name it is updated, and the version
+ *  before goes to the history folder; with a new name a new file is made. A different scene file is never replaced. */
+export function saveScene({id, title, doc}, dir = SCENES) {
+  const name = nameFor(title), file = path.join(dir, `${name}.json`), full = {...doc, title: String(title).trim()}, wrong = problems(full);
+  if (wrong.length) throw Error(`This cannot be saved:\n- ${wrong.join('\n- ')}`);
+  if (full.speech) fileOf(full.speech, 'speech');
+  if (full.voice) fileOf(full.voice, 'voice');
+  if (fs.existsSync(file)) {
+    if (name !== id) throw Error(`There is already a scene file called "${name}". Choose another name.`);
+    fs.mkdirSync(path.join(dir, 'history'), {recursive: true});
+    fs.copyFileSync(file, path.join(dir, 'history', `${name}-${Date.now()}.json`));
+  }
+  // written beside it first, so a power cut cannot leave half a file
+  fs.writeFileSync(`${file}.part`, JSON.stringify(full, null, 2) + '\n');
+  fs.renameSync(`${file}.part`, file);
+  return name;
 }

@@ -28,7 +28,10 @@ Gives a video its music, ambience, effects and pauses, timed to your narration. 
 node --no-warnings --experimental-strip-types studio\cinematic\render.mjs sample-champorado --still 60,300 [--hd]
 node --no-warnings --experimental-strip-types studio\cinematic\render.mjs sample-champorado --video [--from 385 --to 444] [--hd]    silent for now
 node --no-warnings --experimental-strip-types studio\cinematic\check-preview.mjs     proves the live page and the render are the same picture
+node --no-warnings --experimental-strip-types studio\cinematic\check-app.mjs         uses every control on the page, saves and reopens (on copies)
 node ..\noa-engine\node_modules\typescript\bin\tsc -p studio\tsconfig.json           type check
 ```
+
+The panel on the right sets the camera and light of the scene that is on. On the floor plan, drag the camera to walk around the characters and drag the cross to look somewhere else. **Save** (or Ctrl+S) writes a scene file named after its title: a new title makes a new file, the same title updates it and keeps the version before in `cinematic/scenes/history/`. Another scene file is never replaced, and V4's own episode is saved as a copy.
 
 The live page builds every scene once before Play is enabled (up to 8 scenes at a time). Very detailed places, such as the Mexico plaza, play slowly there (about 6 pictures a second); the render is not affected.
