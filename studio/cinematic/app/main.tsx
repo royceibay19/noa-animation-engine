@@ -9,6 +9,8 @@ import {sceneAt, sizeOf} from '../format.ts';
 import type {Doc, Scene} from '../format.ts';
 import type {Word} from '../../lib/word.ts';
 import {Panel} from './panel.tsx';
+import {Explorer} from './explorer.tsx';
+import type {Inventory} from './explorer.tsx';
 
 type Open = {/** Counts files opened, so that saving under a new name does not open it all over again. */ key: number; id: string; doc: Doc; words: Word[]; media: Media};
 type Listed = {id: string; title: string; from: string};
@@ -36,7 +38,7 @@ function useFit([w, h]: [number, number]) {
   return {box, size};
 }
 
-function Desk({open, start, picker, saved, dirty}: {open: Open; start: number; picker: React.ReactNode; saved: (id: string) => void; dirty: (yes: boolean) => void}) {
+function Desk({open, stock, start, picker, saved, dirty}: {open: Open; stock: Inventory | string | null; start: number; picker: React.ReactNode; saved: (id: string) => void; dirty: (yes: boolean) => void}) {
   const [doc, setDoc] = useState(open.doc), [kept, setKept] = useState(open.doc), [title, setTitle] = useState(open.doc.title), [note, setNote] = useState<{text: string; bad?: boolean}>({text: ''}), [saving, setSaving] = useState(false);
   const last = doc.durationInFrames - 1, player = useRef<PlayerRef>(null);
   const [frame, setFrame] = useState(start), [playing, setPlaying] = useState(false), {box, size} = useFit(sizeOf(doc)), ready = size !== null;
@@ -85,6 +87,7 @@ function Desk({open, start, picker, saved, dirty}: {open: Open; start: number; p
       <form onSubmit={e => {e.preventDefault(); save();}}><label>Save as <input value={title} maxLength={80} onChange={e => setTitle(e.target.value)} /></label><button className="main" disabled={saving || !unsaved}>Save</button></form>
       <span role="status" className={note.bad ? 'bad' : 'soft'}>{note.text || (unsaved ? 'Not saved yet' : '')}</span>
     </header>
+    <Explorer key={on.scene.id} s={on.scene} sight={viewAt(on.scene, on.local, doc.fps)} stock={stock} change={change} />
     <main ref={box}>{size && <div className="view" style={{width: size[0], height: size[1], left: size[2], top: size[3]}}>
       <Player ref={player} component={Cinema} inputProps={inputProps} durationInFrames={doc.durationInFrames} fps={doc.fps}
         compositionWidth={sizeOf(doc)[0]} compositionHeight={sizeOf(doc)[1]} initialFrame={start} style={{width: size[0], height: size[1]}} acknowledgeRemotionLicense
@@ -106,7 +109,7 @@ function Desk({open, start, picker, saved, dirty}: {open: Open; start: number; p
 
 function App() {
   const asked = useRef(new URLSearchParams(location.search)).current, count = useRef(0), dirty = useRef(false);
-  const [list, setList] = useState<Listed[]>([]), [id, setId] = useState(''), [open, setOpen] = useState<Open | null>(null), [wrong, setWrong] = useState('');
+  const [list, setList] = useState<Listed[]>([]), [id, setId] = useState(''), [open, setOpen] = useState<Open | null>(null), [wrong, setWrong] = useState(''), [stock, setStock] = useState<Inventory | string | null>(null);
   const refresh = () => ask<Listed[]>('/api/scenes').then(all => {setList(all); return all;});
   const choose = (next: string) => {
     if (dirty.current && !confirm('Your changes to this scene file are not saved. Open the other one anyway?')) return;
@@ -116,6 +119,7 @@ function App() {
   };
   useEffect(() => {
     refresh().then(all => choose(asked.get('scene') || all[0]?.id)).catch(e => setWrong(e.message));
+    ask<Inventory>('/api/assets').then(setStock).catch(e => setStock(e.message));
     const leave = (e: BeforeUnloadEvent) => {if (dirty.current) e.preventDefault();};
     window.addEventListener('beforeunload', leave);
     return () => window.removeEventListener('beforeunload', leave);
@@ -127,7 +131,7 @@ function App() {
   };
   const start = open && open.key === 1 ? Math.max(0, Math.min(open.doc.durationInFrames - 1, Math.floor(Number(asked.get('frame')) || 0))) : 0;
   const picker = <label>Open <select value={id} onChange={e => choose(e.target.value)}>{list.map(s => <option key={s.id} value={s.id}>{s.title}</option>)}</select></label>;
-  if (open && !wrong) return <Desk key={open.key} open={open} start={start} picker={picker} saved={saved} dirty={yes => {dirty.current = yes;}} />;
+  if (open && !wrong) return <Desk key={open.key} open={open} stock={stock} start={start} picker={picker} saved={saved} dirty={yes => {dirty.current = yes;}} />;
   return <><header className="bar"><h1>NOA Cinematic Studio</h1>{picker}</header><p className={wrong ? 'note bad' : 'note'}>{wrong || 'Opening the scene...'}</p></>;
 }
 createRoot(document.getElementById('root')!).render(<App />);

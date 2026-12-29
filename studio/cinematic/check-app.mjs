@@ -1,5 +1,5 @@
 // Uses every control on the studio page with a real mouse and keyboard, and measures that the picture really changes. Then saves, and opens what was saved.
-//   node --no-warnings --experimental-strip-types studio\cinematic\check-app.mjs [camera,light,look,render,v4,save]
+//   node --no-warnings --experimental-strip-types studio\cinematic\check-app.mjs [camera,light,look,render,v4,save,assets]
 // Works on copies in a temporary folder: your own scene files are not touched.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -111,6 +111,47 @@ async function saving() {
   await p.close(); await q.close();
 }
 
+async function assets() {
+  const p = await open('sample-champorado', 300), before = fs.readFileSync(path.join(dir, 'sample-champorado.json'), 'utf8'), shot = async (name, png) => fs.writeFileSync(path.join(out, `assets-${name}.png`), Buffer.from(png, 'base64'));
+  for (let i = 0; i < 100 && !(await p.js(`return document.querySelectorAll('.tiles button').length`)); i++) await wait(100);
+  const kind = n => `[...document.querySelectorAll('.kinds button')].find(b => b.firstChild.textContent === '${n}')`, tile = n => `document.querySelector('.tiles button[title=${JSON.stringify(n)}]')`, names = () => p.js(`return [...document.querySelectorAll('.here b')].map(b => b.textContent)`);
+  const find = async text => {await p.click(`document.querySelector('.explorer input')`); await p.js(`document.querySelector('.explorer input').select()`); await p.type(text); await wait(80);};
+  const whole = async name => {const {data} = await p.call('Page.captureScreenshot', {format: 'png'}); await shot(`page-${name}`, data);};
+  const counts = {Characters: 35, Places: 22, Props: 179, Textures: 17, Materials: 5};
+  for (const [n, many] of Object.entries(counts)) {
+    await p.click(kind(n)); await wait(150);
+    const got = await p.js(`const all = [...document.querySelectorAll('.tiles img')]; all.forEach(i => {i.loading = 'eager';}); await Promise.all(all.map(i => i.decode().catch(() => 0))); return [document.querySelectorAll('.tiles button').length, all.filter(i => i.naturalWidth > 0).length]`);
+    say(got[0] === many && got[1] === many, `assets: ${n} shows ${got[0]} of ${many}, ${got[1]} with a picture`);
+    await whole(n.toLowerCase());
+  }
+  const start = await p.picture();
+  /** Finds a thing, picks it, uses it, and takes it back with Undo. */
+  const use = async (what, title, button, least = .15) => {
+    await find(title); await p.click(tile(title)); await p.click(p.button(button, '.chosen'));
+    const now = await p.picture(), by = apart(start, now); await shot(title.replace(/\W+/g, '-'), now);
+    await p.click(p.button('Undo', '.explorer'));
+    const back = apart(start, await p.picture());
+    say(by >= least && back < .05, `assets: ${what} (${title}) changed the picture by ${by.toFixed(2)}, back to ${back.toFixed(2)} after Undo`);
+  };
+  await use('add a prop', 'Cacao basket', 'Add to scene'); await use('add a small prop', 'Mug', 'Add to scene', .05); await use('add a large prop', 'Jeepney', 'Add to scene'); await use('add a V4 prop', 'Laptop (V4)', 'Add to scene', .05);
+  await use('add a character', 'Lupita', 'Add to scene'); await use('add a flat character', 'Noa', 'Add to scene'); await use('add a V4 character', 'Sam (V4)', 'Add to scene');
+  await use('change the place', 'Mexican plaza', 'Use as the place', 2); await use('change to a V4 place', 'Classroom (V4)', 'Use as the place', 2); await use('floor pattern', 'Cobbles', 'Put on the studio floor');
+  await find('zzz'); say(await p.js(`return document.querySelector('.stock').textContent.includes('Nothing here is called')`), 'assets: a search without results says so');
+  await find('TURRON'); say(await p.js(`return document.querySelectorAll('.tiles button').length`) === 2, 'assets: the search does not mind capitals or accents');
+  // add, look at it, take it away, save
+  await find('Clay jar'); await p.click(tile('Clay jar')); await p.click(p.button('Add to scene')); await p.click(p.button('Add to scene')); await find('Lupita'); await p.click(tile('Lupita')); await p.click(p.button('Add to scene')); await find(' '); await p.click(kind('In scene'));
+  const had = await names(); say(['jar', 'jar-2', 'lupita'].every(n => had.includes(n)), `assets: the scene list shows what was added: ${had.join(', ')}`);
+  await whole('in-scene');
+  await p.click(p.tab('Camera')); await p.pick('Look at', 'jar'); const near = await p.picture();
+  await p.click(`document.querySelector('[aria-label="Remove jar"]')`); say(!(await names()).includes('jar') && apart(near, await p.picture()) > .5, 'assets: Remove takes it away, and the camera that looked at it goes back');
+  await p.click(`document.querySelector('.bar input')`); await p.js(`document.querySelector('.bar input').select()`); await p.type('With assets'); await p.click(p.button('Save')); await wait(600);
+  const saved = read('with-assets.json').scenes[1]; say(saved.props.some(x => x.id === 'jar-2') && saved.actors.some(x => x.who === 'lupita') && !saved.props.some(x => x.id === 'jar'), 'assets: the saved file has what was added and not what was removed');
+  const shown = await p.picture(), q = await open('with-assets', 300); say(apart(shown, await q.picture()) < .05, 'assets: opening the saved file shows the same picture');
+  say(fs.readFileSync(path.join(dir, 'sample-champorado.json'), 'utf8') === before, 'assets: the file it came from is unchanged');
+  say(!p.errors.length && !q.errors.length, `assets: no errors on the page ${[...p.errors, ...q.errors].join(' | ')}`);
+  await p.close(); await q.close();
+}
+
 const slide = (p, name, off) => [`slider ${name}`, () => p.click(p.named(name, 'input[type=range]'), off)];
 const studio = p => [
   ...['Front', 'Left', 'Right', 'Top', 'Wide'].map(n => [`view ${n}`, () => p.click(p.button(n, '.camera')), .5, 'Camera']),
@@ -135,7 +176,7 @@ const looks = p => [
 const renders = p => [
   ...[['Ink outlines', 'Line width', .4], ['Ground fog', 'Fog thickness', .4], ['Atmospheric depth', 'Depth strength', .4]].flatMap(([n, by, off]) => [[n.toLowerCase(), () => p.click(p.toggle(n)), .3],
     [by.toLowerCase(), async () => {await p.click(p.toggle(n)); const a = await p.picture(); await p.click(p.named(by, 'input'), off); const much = apart(a, await p.picture()); if (much < .3) throw Error(`${by} changed it by ${much}`);}, .3]]),
-  ['studio floor', () => p.click(p.toggle('Studio floor'))], ...['Clay', 'Dark wood', 'Stone', 'Night blue', 'White'].map(n => [`floor ${n}`, async () => {await p.click(p.toggle('Studio floor')); await p.click(p.button(n));}]),
+  ['studio floor', () => p.click(p.toggle('Studio floor'))], ['floor pattern', async () => {await p.click(p.toggle('Studio floor')); const a = await p.picture(); await p.pick('Floor pattern', 'Weave'); const by = apart(a, await p.picture()); if (by < .3) throw Error(`the pattern changed it by ${by}`);}], ...['Clay', 'Dark wood', 'Stone', 'Night blue', 'White'].map(n => [`floor ${n}`, async () => {await p.click(p.toggle('Studio floor')); await p.click(p.button(n));}]),
   ['quality Draft', () => p.click(p.button('Draft')), .1], ['quality High', () => p.click(p.button('High')), .02],
 ].map(([n, use, least]) => [n, use, least, 'Render']);
 const old = p => [
@@ -147,7 +188,7 @@ const old = p => [
 ];
 try {
   // two pages at a time: more than that and they wait for each other's graphics
-  const parts = {camera: () => controls('sample-champorado', 300, studio), save: saving, light: () => controls('sample-champorado', 300, lamps), look: () => controls('sample-champorado', 300, looks), render: () => controls('sample-champorado', 300, renders), v4: () => controls('v4:episode.json', 80, old)};
+  const parts = {camera: () => controls('sample-champorado', 300, studio), save: saving, assets, light: () => controls('sample-champorado', 300, lamps), look: () => controls('sample-champorado', 300, looks), render: () => controls('sample-champorado', 300, renders), v4: () => controls('v4:episode.json', 80, old)};
   const queue = Object.entries(parts).filter(([n]) => !process.argv[2] || process.argv[2].split(',').includes(n)).map(([, run]) => run);
   const done = [], work = async () => {for (let run; (run = queue.shift());) done.push(...await Promise.allSettled([run()]));};
   await Promise.all([work(), work()]);

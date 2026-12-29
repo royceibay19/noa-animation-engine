@@ -6,11 +6,18 @@ import {Person3D} from '../parts/person3d.tsx';
 import {Gold, Night} from '../parts/looks.tsx';
 import {Sky} from '../parts/props/sky.tsx';
 import type {Weather} from '../parts/props/sky.tsx';
-import {Kitchen, Table, Chair} from '../parts/places/kitchen.tsx';
-import {Plaza, Stall, Basket, Crate, Sack, Jar, Barrel} from '../parts/places/mexico.tsx';
-import {Champorado} from '../parts/food/halohalo.tsx';
+import {Kitchen} from '../parts/places/kitchen.tsx';
+import {Plaza} from '../parts/places/mexico.tsx';
+import {RainyKitchen, MexicoMarket} from '../parts/places/champorado.tsx';
+import {Galleon, Sea, Islands, deck} from '../parts/places/galleon.tsx';
+import {Roads} from '../parts/props/road.tsx';
+import {Street} from '../parts/props/city.tsx';
+import {Ground, Horizon, Room as Workroom} from '../parts/props/nature.tsx';
+import {Floor, Room} from '../parts/set.tsx';
+import {PROP} from './props.tsx';
 import {CAST_3D} from './names.ts';
-import type {StudioPlace, StudioProp, StudioLight, Cast3D, CastFlat} from './names.ts';
+import type {StudioPlace, StudioProp, StudioLight, Cast3D, CastFlat, V4Prop} from './names.ts';
+import {V4Object} from './v4.tsx';
 import {placeOf} from './v4import.ts';
 import type {Actor, Prop, Scene, V3} from './format.ts';
 
@@ -18,19 +25,17 @@ const SKY: Record<StudioLight, Weather> = {day: 'morning', golden: 'morning', wo
 const PLACE: Record<StudioPlace, (p: {t: number; light: StudioLight}) => React.ReactNode> = {
   'places/kitchen#Kitchen': ({t}) => <Kitchen t={t} />,
   'places/mexico#Plaza': ({t, light}) => <><Sky weather={SKY[light]} t={t} /><Plaza t={t} /></>,
+  'places/champorado#RainyKitchen': ({t}) => <RainyKitchen t={t} />,
+  'places/champorado#MexicoMarket': () => <MexicoMarket />,
+  // the ship itself holds still and its deck is at height 0, so nobody's feet leave the boards; the sea moves
+  'places/galleon#Galleon': ({t, light}) => <><Sky weather={SKY[light]} t={t} /><group position={[0, -deck(0), 0]}><Sea t={t} /><Islands t={t} /><Galleon t={0} /></group></>,
+  'props/road#Roads': ({t, light}) => <><Sky weather={SKY[light]} t={t} /><Roads /></>,
+  'props/city#Street': ({t, light}) => <><Sky weather={SKY[light]} t={t} /><Floor color="#C9B79A" /><Street /></>,
+  'props/nature#Room': ({light}) => <Workroom window={light === 'night' ? undefined : '#8FD0FF'} />,
+  'props/nature#Ground': ({t, light}) => <><Sky weather={SKY[light]} t={t} /><Ground color="#7FA83A" grass /><Horizon t={t} /></>,
+  'set#Room': () => <Room floor="#B98A5A" wall="#E8D8B8" low="#8FA88A" />,
 };
 const HERE: V3 = [0, 0, 0];
-const PROP: Record<StudioProp, (p: {t: number}) => React.ReactNode> = {
-  'places/kitchen#Table': () => <Table at={HERE} />,
-  'places/kitchen#Chair': () => <Chair at={HERE} />,
-  'places/mexico#Stall': ({t}) => <Stall at={HERE} t={t} />,
-  'places/mexico#Basket': () => <Basket at={HERE} beans />,
-  'places/mexico#Crate': () => <Crate at={HERE} />,
-  'places/mexico#Sack': () => <Sack at={HERE} />,
-  'places/mexico#Jar': () => <Jar at={HERE} />,
-  'places/mexico#Barrel': () => <Barrel at={HERE} />,
-  'food/halohalo#Champorado': () => <Champorado at={HERE} />,
-};
 type LightSet = Lighting & {shine?: number; reach?: number};
 /** The lights of the champorado and road videos, each with the colour grade it was made with, and a workshop: cool shade under one strong warm lamp. */
 export const LIGHT: Record<StudioLight, {name: string; grade: string; set: LightSet}> = {
@@ -47,7 +52,7 @@ export function SetLight({l}: {l: Scene['light']}) {
 }
 
 export const Place = ({name, t, light}: {name: StudioPlace; t: number; light: StudioLight}) => <>{PLACE[name]({t, light})}</>;
-export const Thing = ({p, t}: {p: Prop; t: number}) => <group position={p.at} rotation={[0, p.turn ?? 0, 0]} scale={p.size ?? 1}>{PROP[p.asset as StudioProp]({t})}</group>;
+export const Thing = ({p, t}: {p: Prop; t: number}) => <group position={p.at} rotation={[0, p.turn ?? 0, 0]} scale={p.size ?? 1}>{p.asset.startsWith('v4:') ? <V4Object name={p.asset as V4Prop} /> : PROP[p.asset as StudioProp]({t})}</group>;
 
 /** `frame` counts from the start of the scene; `say` is how open the mouth is while a word is said (undefined in silence). */
 export function Cast({a, frame, fps, say}: {a: Actor; frame: number; fps: number; say?: number}) {

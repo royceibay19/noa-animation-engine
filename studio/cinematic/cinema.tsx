@@ -73,7 +73,7 @@ function Picture({doc, index, words, standby}: {doc: Doc; index: number; words: 
     {s.actors.map(a => old(a.who) ? <V4Cast key={a.id} a={a} frame={frame} local={local} fps={fps} words={doc.speech === 'v4:speech.json' ? undefined : words} />
       : <Cast key={a.id} a={a} frame={local} fps={fps} say={say} />)}
     {s.props.map(p => <Thing key={p.id} p={p} t={local / fps} />)}
-    {s.render?.floor && <StudioFloor name={s.render.floor} />}
+    {s.render?.floor && <StudioFloor name={s.render.floor} pattern={s.render.pattern} />}
     {doc.quality && <ShadowQuality q={doc.quality} />}
     {(s.look || s.render) && <Filter look={s.look} render={s.render} />}
     {standby}

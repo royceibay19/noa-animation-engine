@@ -28,9 +28,13 @@ Gives a video its music, ambience, effects and pauses, timed to your narration. 
 node --no-warnings --experimental-strip-types studio\cinematic\render.mjs sample-champorado --still 60,300 [--hd]
 node --no-warnings --experimental-strip-types studio\cinematic\render.mjs sample-champorado --video [--from 385 --to 444] [--hd]    silent for now
 node --no-warnings --experimental-strip-types studio\cinematic\check-preview.mjs     proves the live page and the render are the same picture
+node --no-warnings --experimental-strip-types studio\cinematic\scan.mjs              lists all assets, and what is missing, new or double
+node --no-warnings --experimental-strip-types studio\cinematic\previews.mjs [--all]  takes the pictures of new or changed assets and measures them
 node --no-warnings --experimental-strip-types studio\cinematic\check-app.mjs         uses every control on the page, saves and reopens (on copies)
 node ..\noa-engine\node_modules\typescript\bin\tsc -p studio\tsconfig.json           type check
 ```
+
+The panel on the left is the Asset Explorer: every character, place, prop, texture and material the project really has, with a picture. "Add to scene" puts it in a free spot the camera sees (small things on a table when there is one); "In scene" lists what is there, removes things and shows the asset check (missing, new, double). Materials and the finished background pictures are only to look at. Moving, turning and sizing by hand comes in Phase 5.
 
 The panel on the right sets the camera, light, look and render settings of the scene that is on; only the quality is for the whole video. The look is a filter over the finished 3D picture (`cinematic/look.tsx`), so captions keep their own colours, and a scene without look settings is drawn exactly as before. On the floor plan, drag the camera to walk around the characters and drag the cross to look somewhere else. **Save** (or Ctrl+S) writes a scene file named after its title: a new title makes a new file, the same title updates it and keeps the version before in `cinematic/scenes/history/`. Another scene file is never replaced, and V4's own episode is saved as a copy.
 

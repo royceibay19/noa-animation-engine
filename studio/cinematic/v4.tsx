@@ -12,11 +12,19 @@ import {NoaHybrid} from '@v4/characters/noa/NoaHybrid';
 import {SubtitleEngine} from '@v4/SubtitleEngine';
 import {SceneTransition} from '@v4/SceneTransition';
 import {getCinematicCamera} from '@v4/CinematicCamera';
+import {StoryProp} from '@v4/Props';
 import type {PropType} from '@v4/Props';
+import {SceneObject} from '@v4/environments/procedural/ObjectLibrary';
+import type {ObjectType} from '@v4/environments/procedural/ObjectLibrary';
+import {DetailedAsset} from '@v4/environments/procedural/DetailedAssets';
+import type {DetailedAssetType} from '@v4/environments/procedural/DetailedAssets';
+import {Bed, Bookshelf, Nightstand, Plant, TableLamp} from '@v4/environments/furniture/Furniture';
+import {StudentChair, StudentDesk} from '@v4/environments/sets/ClassroomSet';
 import type {Word} from '../lib/word.ts';
 import {placeOf} from './v4import.ts';
 import {wetAt, stormBreaks, flashOf} from './weather.ts';
 import type {Actor, Camera, Doc, Scene, V3} from './format.ts';
+import type {V4Prop} from './names.ts';
 
 const bare = (name: string) => name.slice(3);
 
@@ -56,6 +64,17 @@ export function V4Cast({a, frame, local, fps, words}: {a: Actor; frame: number; 
     <NoaHybrid frame={local} globalFrame={a.speaks ? frame : undefined} fps={fps} emotion={a.emotion} motion={motion} speakingEnabled={a.speaks ?? false}
       characterId={a.who === 'v4:sam' ? undefined : bare(a.who)} prop={(a.prop ?? 'none') as PropType} syncWords={words} />
   </group>;
+}
+const FURNITURE = {Bed, Nightstand, TableLamp, Bookshelf, Plant, StudentDesk, StudentChair};
+type Named<K extends string> = V4Prop extends infer N ? N extends `v4:${K}/${infer X}` ? X : never : never;
+/** One of V4's own objects. The types make sure V4 still has every one that is named. */
+export function V4Object({name}: {name: V4Prop}) {
+  const [kind, what] = bare(name).split('/');
+  if (kind === 'object') return <SceneObject type={what as Named<'object'> satisfies ObjectType} />;
+  if (kind === 'detail') return <DetailedAsset type={what as Named<'detail'> satisfies DetailedAssetType} />;
+  if (kind === 'hold') return <StoryProp type={what as Named<'hold'> satisfies PropType} />;
+  const Piece = FURNITURE[what as Named<'furniture'>];
+  return <Piece />;
 }
 /** V4's captions are sized for a picture 1080 wide. */
 export const V4Captions = ({s, words, frame, fps, width}: {s: Scene; words: Word[]; frame: number; fps: number; width: number}) =>

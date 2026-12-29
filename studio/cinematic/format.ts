@@ -1,6 +1,6 @@
 // The scene file: what is in it, whether it is correct, and which scene is on at a frame.
 // Every time is a whole frame at 30 a second. Frames inside a scene count from the start of that scene.
-import {PLACES, PROPS, LIGHTS, V4_PLACES, V4_LIGHTS, V4_CAST, CAST_3D, CAST_FLAT, FACES} from './names.ts';
+import {PLACES, PROPS, LIGHTS, V4_PLACES, V4_LIGHTS, V4_CAST, V4_PROPS, PATTERNS, CAST_3D, CAST_FLAT, FACES} from './names.ts';
 import {ARMS} from '../lib/rig.ts';
 import type {Face, ArmsName} from '../lib/rig.ts';
 import {LIMITS, MOVES, VIEWS} from './view.ts';
@@ -117,6 +117,7 @@ export function problems(input: unknown): string[] {
     if (look?.curve !== undefined && !(point(look.curve) && look.curve.every(n => Math.abs(n) <= 1))) say('look: curve must be three numbers from -1 to 1');
     if (look?.grade !== undefined && !has(Object.keys(GRADES), look.grade)) say(`there is no colour grade called "${look.grade}"`);
     if (render?.floor !== undefined && !has(Object.keys(FLOORS), render.floor)) say(`there is no floor called "${render.floor}"`);
+    if (render?.pattern !== undefined && !has(PATTERNS, render.pattern)) say(`there is no floor pattern called "${render.pattern}"`);
     const ids = new Set<string>();
     const thing = (kind: string, x: Actor | Prop) => {
       const name = `${kind} "${x.id}"`;
@@ -141,7 +142,7 @@ export function problems(input: unknown): string[] {
     }
     for (const p of s.props) {
       const name = thing('prop', p);
-      if (!has(PROPS, p.asset)) say(`${name}: there is no prop called "${p.asset}"`);
+      if (!has(PROPS, p.asset) && !has(V4_PROPS, p.asset)) say(`${name}: there is no prop called "${p.asset}"`);
     }
   }
   if (d.durationInFrames !== expected) out.push(`durationInFrames is ${d.durationInFrames}, but the last scene ends at ${expected}`);

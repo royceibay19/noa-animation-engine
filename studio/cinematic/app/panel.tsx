@@ -1,7 +1,9 @@
 // The panel on the right: camera, light, look and render settings of the scene that is on.
 import React, {useState} from 'react';
 import {LIGHT} from '../world.tsx';
-import {LIGHTS, V4_LIGHTS} from '../names.ts';
+import {LIGHTS, PATTERNS, V4_LIGHTS} from '../names.ts';
+import type {PatternName} from '../names.ts';
+import {titleOf} from '../library.ts';
 import {LIMITS, MOVES, VIEWS} from '../view.ts';
 import type {Eye, View} from '../view.ts';
 import {FLOORS, GRADES, LOOK, RENDER} from '../look.ts';
@@ -43,6 +45,7 @@ export function tidyLook(l: Look): Look | undefined {
 }
 export function tidyRender(l: Render): Render | undefined {
   const out = Object.fromEntries(Object.entries(l).filter(([, x]) => x)) as Render;
+  if (!out.floor) delete out.pattern;
   return Object.keys(out).length ? out : undefined;
 }
 
@@ -141,6 +144,8 @@ export function Panel({s, first, sight, local, quality, change, setQuality}: {s:
       <Slider name="Depth strength" value={d.depth ?? .5} limits={[.05, RENDER.depth[1]]} step={.05} show={percent} set={n => render({depth: n})} off={!d.depth} />
       <Switch name="Studio floor" on={!!d.floor} set={on => render({floor: on ? 'sand' : undefined})} />
       <div className="floors" role="group" aria-label="Floor colour">{(Object.keys(FLOORS) as FloorName[]).map(n => <button key={n} disabled={!d.floor} aria-pressed={d.floor === n} onClick={() => render({floor: n})}><i style={{background: FLOORS[n].color}} />{FLOORS[n].name}</button>)}</div>
+      <label className="pick" data-off={!d.floor || undefined}><span>Floor pattern</span><select value={d.pattern ?? ''} disabled={!d.floor} onChange={e => render({pattern: (e.target.value || undefined) as PatternName | undefined})}>
+        <option value="">Smooth</option>{PATTERNS.map(n => <option key={n} value={n}>{titleOf(n)}</option>)}</select></label>
       {s.place === 'v4:flood' && <p className="soft">The flood water covers the floor in this place.</p>}
       <fieldset><legend>Quality of the whole video</legend>
         <div className="choices" role="group" aria-label="Quality">{([['draft', 'Draft'], [undefined, 'Standard'], ['high', 'High']] as const).map(([q, n]) => <button key={n} aria-pressed={quality === q} onClick={() => setQuality(q)}>{n}</button>)}</div>

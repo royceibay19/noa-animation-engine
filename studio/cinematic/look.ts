@@ -1,5 +1,7 @@
 // The cinematic look and the render settings of a scene: their limits, colour grades, floors and tone curve. look.tsx draws them.
 // A scene without `look` and `render` is drawn exactly as it was designed.
+import type {PatternName} from './names.ts';
+
 export type GradeName = keyof typeof GRADES;
 export type FloorName = keyof typeof FLOORS;
 export type Curve = [number, number, number];
@@ -25,6 +27,8 @@ export type Render = {
   depth?: number;
   /** A smooth floor over the floor of the place. */
   floor?: FloorName;
+  /** A painted surface on that floor, tinted with its colour. */
+  pattern?: PatternName;
 };
 export type Quality = 'draft' | 'high';
 

@@ -2,6 +2,7 @@
 // They are laid over the camera written in the scene, which is never changed: view 'video' without other settings is exactly that camera.
 import {placeOf} from './v4import.ts';
 import {CAST_3D} from './names.ts';
+import {BOXES} from './boxes.ts';
 import type {Actor, Scene, V3} from './format.ts';
 
 export const VIEWS = ['video', 'front', 'left', 'right', 'top', 'wide'] as const;
@@ -37,7 +38,13 @@ const middle = (b: Box) => b.lo.map((v, i) => (v + b.hi[i]) / 2) as V3;
 function subject(s: Scene, frame: number, focus?: string): Box {
   const who = s.actors.find(a => a.id === focus), what = s.props.find(p => p.id === focus);
   if (who) return around(placeOf(who, frame).at, who.size ?? 1);
-  if (what) return {lo: [what.at[0] - .3, what.at[1], what.at[2] - .3], hi: [what.at[0] + .3, what.at[1] + .5, what.at[2] + .3]};
+  if (what) {
+    // a small thing is shown with some room around it, a large one whole
+    const near: Box = {lo: [-.3, 0, -.3], hi: [.3, .5, .3]}, own = BOXES[what.asset], k = what.size ?? 1, c = Math.cos(what.turn ?? 0), i = Math.sin(what.turn ?? 0);
+    const corners = own ? [own.lo[0], own.hi[0]].flatMap(x => [own.lo[2], own.hi[2]].map(z => [(x * c + z * i) * k, (z * c - x * i) * k])) : [];
+    const box = own ? join([near, {lo: [Math.min(...corners.map(p => p[0])), own.lo[1] * k, Math.min(...corners.map(p => p[1]))], hi: [Math.max(...corners.map(p => p[0])), own.hi[1] * k, Math.max(...corners.map(p => p[1]))]}]) : near;
+    return {lo: box.lo.map((n, j) => n + what.at[j]) as V3, hi: box.hi.map((n, j) => n + what.at[j]) as V3};
+  }
   const all = s.actors.flatMap((a: Actor) => [a.at, ...(a.to ? [a.to] : [])].map(at => around(at, a.size ?? 1)));
   return all.length ? join(all) : around([0, 0, 0], 1);
 }

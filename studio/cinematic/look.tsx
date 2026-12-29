@@ -2,10 +2,12 @@
 // so ink, haze, mist and depth follow the scene and not the screen. Captions are not part of the picture and stay as they are.
 import React, {useEffect, useLayoutEffect, useMemo, useRef} from 'react';
 import {useFrame, useThree} from '@react-three/fiber';
-import {Color, DataTexture, DataUtils, DepthTexture, FramebufferTexture, HalfFloatType, LinearFilter, Matrix4, Mesh, NearestFilter, OrthographicCamera, PlaneGeometry, RedFormat, Scene as World, ShaderMaterial, Vector2, Vector3, WebGLRenderTarget} from 'three';
+import {Color, DataTexture, DataUtils, DepthTexture, FramebufferTexture, HalfFloatType, LinearFilter, Matrix4, Mesh, NearestFilter, OrthographicCamera, PlaneGeometry, RedFormat, RepeatWrapping, Scene as World, ShaderMaterial, Vector2, Vector3, WebGLRenderTarget} from 'three';
 import type {DirectionalLight, Material, Object3D, PerspectiveCamera} from 'three';
 import {FLOORS, GRADES, curveAt} from './look.ts';
 import {INK} from '../parts/props/base.tsx';
+import {TEXTURE} from './props.tsx';
+import type {PatternName} from './names.ts';
 import type {FloorName, Look, Quality, Render} from './look.ts';
 
 const VERT = 'varying vec2 vUv; void main(){vUv=uv; gl_Position=vec4(position.xy,0.,1.);}';
@@ -112,9 +114,16 @@ export function Filter({look = {}, render = {}}: {look?: Look; render?: Render})
   return null;
 }
 
+/** How wide one repeat of a pattern is, in metres. */
+const REPEAT = 1.8, WIDE = 34;
 /** A smooth floor laid over the floor of the place, which is at height 0 everywhere. */
-export const StudioFloor = ({name}: {name: FloorName}) => <mesh position={[0, .008, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-  <circleGeometry args={[34, 96]} /><meshStandardMaterial color={FLOORS[name].color} roughness={.55} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-4} /></mesh>;
+export function StudioFloor({name, pattern}: {name: FloorName; pattern?: PatternName}) {
+  // a copy, because the same picture is on other things with another number of repeats
+  const map = useMemo(() => {if (!pattern) return null; const t = TEXTURE[pattern]().clone(); t.wrapS = t.wrapT = RepeatWrapping; t.repeat.setScalar(WIDE * 2 / REPEAT); t.needsUpdate = true; return t;}, [pattern]);
+  useEffect(() => () => map?.dispose(), [map]);
+  return <mesh position={[0, .008, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+    <circleGeometry args={[WIDE, 96]} /><meshStandardMaterial key={pattern ?? 'smooth'} color={FLOORS[name].color} map={map} roughness={map ? .8 : .55} polygonOffset polygonOffsetFactor={-1} polygonOffsetUnits={-4} /></mesh>;
+}
 
 /** Picture dots for each dot of the screen, and how fine the shadows are. Without a quality, everything is as designed. */
 export const dotsFor = (q?: Quality) => q && Math.min(4, (typeof window === 'undefined' ? 1 : window.devicePixelRatio) * (q === 'high' ? 2 : .5));

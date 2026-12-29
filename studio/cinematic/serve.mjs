@@ -7,14 +7,15 @@ import {createRequire} from 'node:module';
 import {spawn} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {fileOf, listScenes, loadScene, saveScene, V4} from './load.mjs';
+import {previewFile, scan} from './scan.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), app = path.join(here, 'app');
 const modules = path.join(V4, 'node_modules'), req = createRequire(path.join(modules, 'noop.js'));
 const TYPES = {'.mp3': 'audio/mpeg', '.wav': 'audio/wav'};
 
 /** The page's code, built from the same files the renderer uses. */
-export async function buildApp() {
-  const done = await req('esbuild').build({entryPoints: [path.join(app, 'main.tsx')], bundle: true, write: false, format: 'esm', target: 'es2022', jsx: 'automatic', sourcemap: 'inline',
+export async function buildApp(entry = 'main.tsx') {
+  const done = await req('esbuild').build({entryPoints: [path.join(app, entry)], bundle: true, write: false, format: 'esm', target: 'es2022', jsx: 'automatic', sourcemap: 'inline',
     nodePaths: [modules], alias: {'@v4': path.join(V4, 'src')}, define: {'process.env.NODE_ENV': '"production"'}, logLevel: 'silent'});
   return done.outputFiles[0].text;
 }
@@ -64,6 +65,13 @@ export function startServer(port = 4747, dir = undefined) {
       if (url.pathname === '/style.css') return send(response, 200, 'text/css', fs.readFileSync(path.join(app, 'style.css')));
       if (url.pathname === '/app.js') return send(response, 200, 'text/javascript', await buildApp());
       if (url.pathname === '/api/scenes') return send(response, 200, 'application/json', JSON.stringify(listScenes(dir)));
+      if (url.pathname === '/api/assets') return send(response, 200, 'application/json', JSON.stringify(scan(dir)));
+      if (url.pathname === '/preview') {
+        // the name only chooses among the finished pictures; it can never lead out of their folder
+        const file = previewFile(url.searchParams.get('name') ?? '');
+        if (!fs.existsSync(file)) return send(response, 404, 'text/plain', 'no preview yet');
+        return response.writeHead(200, {'Content-Type': 'image/webp', 'Cache-Control': 'max-age=31536000, immutable'}).end(fs.readFileSync(file));
+      }
       if (url.pathname === '/api/scene') {
         const {doc, words} = loadScene(id, dir), media = {};
         for (const [kind, name] of Object.entries(soundsOf(doc))) {fileOf(name, 'sound'); media[kind] = `/sound?id=${encodeURIComponent(id)}&kind=${kind}`;}
