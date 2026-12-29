@@ -5,6 +5,8 @@ import {ARMS} from '../lib/rig.ts';
 import type {Face, ArmsName} from '../lib/rig.ts';
 import {LIMITS, MOVES, VIEWS} from './view.ts';
 import type {View} from './view.ts';
+import {FLOORS, GRADES, LOOK, RENDER} from './look.ts';
+import type {Look, Quality, Render} from './look.ts';
 
 export type V3 = [number, number, number];
 /** What changes at `frame`. Anything left out stays as it was. */
@@ -32,6 +34,7 @@ export type Scene = {
   camera: Camera;
   /** The camera controls, laid over `camera`. */
   view?: View;
+  look?: Look; render?: Render;
   actors: Actor[]; props: Prop[];
   caption?: string; transition?: 'cut' | 'fade' | 'flash' | 'flashback' | 'fade-black'; ending?: boolean;
   /** V4's crowd and barrier effects, passed on as they are. */
@@ -42,6 +45,8 @@ export type Doc = {
   /** Files: 'videos/<name>/speech.json' in the studio, or 'v4:speech.json'. */
   speech?: string; voice?: string;
   captions: 'studio' | 'v4' | 'none'; keywords?: string[];
+  /** Left out: as designed. */
+  quality?: Quality;
   scenes: Scene[];
 };
 
@@ -58,6 +63,7 @@ export function problems(input: unknown): string[] {
   if (d.fps !== 30) out.push('fps must be 30');
   if (d.frame !== '9:16') out.push(`frame "${d.frame}" is not supported yet (only 9:16)`);
   if (!has(['studio', 'v4', 'none'], d.captions)) out.push(`captions "${d.captions}" is not studio, v4 or none`);
+  if (d.quality !== undefined && !has(['draft', 'high'], d.quality)) out.push(`quality "${d.quality}" is not draft or high`);
   if (!d.scenes.length) out.push('there are no scenes');
   const seen = new Set<string>();
   let expected = 0;
@@ -96,6 +102,21 @@ export function problems(input: unknown): string[] {
         if (n !== undefined && !(real(n) && n >= least && n <= most)) say(`view: ${name} must be from ${least} to ${most}`);
       }
     }
+    const within = (kind: string, values: Record<string, unknown> | undefined, limits: Record<string, readonly [number, number]>) => {
+      for (const [name, [least, most]] of Object.entries(limits)) {
+        const n = values?.[name];
+        if (n !== undefined && !(real(n) && n >= least && n <= most)) say(`${kind}: ${name} must be from ${least} to ${most}`);
+      }
+    };
+    const {look, render} = s, {distance, intensity, ...flat} = LOOK;
+    within('look', look, flat); within('render', render, RENDER);
+    if (look?.haze !== undefined) {
+      if (!real(look.haze?.distance) || !real(look.haze?.intensity)) say('look: haze needs a distance and an intensity');
+      within('look: haze', look.haze, {distance, intensity});
+    }
+    if (look?.curve !== undefined && !(point(look.curve) && look.curve.every(n => Math.abs(n) <= 1))) say('look: curve must be three numbers from -1 to 1');
+    if (look?.grade !== undefined && !has(Object.keys(GRADES), look.grade)) say(`there is no colour grade called "${look.grade}"`);
+    if (render?.floor !== undefined && !has(Object.keys(FLOORS), render.floor)) say(`there is no floor called "${render.floor}"`);
     const ids = new Set<string>();
     const thing = (kind: string, x: Actor | Prop) => {
       const name = `${kind} "${x.id}"`;

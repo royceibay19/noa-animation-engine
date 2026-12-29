@@ -1,10 +1,13 @@
-// The panel on the right: the camera and the light of the scene that is on.
-import React from 'react';
+// The panel on the right: camera, light, look and render settings of the scene that is on.
+import React, {useState} from 'react';
 import {LIGHT} from '../world.tsx';
 import {LIGHTS, V4_LIGHTS} from '../names.ts';
 import {LIMITS, MOVES, VIEWS} from '../view.ts';
 import type {Eye, View} from '../view.ts';
-import type {Scene, V3} from '../format.ts';
+import {FLOORS, GRADES, LOOK, RENDER} from '../look.ts';
+import type {Curve as Points, FloorName, GradeName, Look, Quality, Render} from '../look.ts';
+import type {Doc, Scene, V3} from '../format.ts';
+import {Curve} from './curve.tsx';
 import {Floor} from './floor.tsx';
 
 const VIEW: Record<View['view'], string> = {video: 'Video camera', front: 'Front', left: 'Left', right: 'Right', top: 'Top', wide: 'Wide'};
@@ -29,18 +32,52 @@ export function tidyLight(l: Scene['light']): Scene['light'] {
   return out;
 }
 
+/** Leaves out what is as designed. Nothing left: the scene has no look of its own. */
+export function tidyLook(l: Look): Look | undefined {
+  const out = Object.fromEntries(Object.entries(l).filter(([, x]) => x !== undefined)) as Look;
+  for (const [k, plain] of [['exposure', 0], ['contrast', 1], ['saturation', 1], ['warmth', 0]] as const) if (out[k] === plain) delete out[k];
+  if (out.curve && !out.curve.some(Boolean)) delete out.curve;
+  if (!out.grade) {delete out.grade; delete out.gradeStrength;}
+  if (out.gradeStrength === 1) delete out.gradeStrength;
+  return Object.keys(out).length ? out : undefined;
+}
+export function tidyRender(l: Render): Render | undefined {
+  const out = Object.fromEntries(Object.entries(l).filter(([, x]) => x)) as Render;
+  return Object.keys(out).length ? out : undefined;
+}
+
+function Switch({name, on, set}: {name: string; on: boolean; set: (on: boolean) => void}) {
+  return <div className="switch"><span>{name}</span><button role="switch" aria-label={name} aria-checked={on} onClick={() => set(!on)}><i /></button></div>;
+}
 function Slider({name, value, limits: [min, max], step, show, set, off}: {name: string; value: number; limits: readonly [number, number]; step: number; show: (v: number) => string; set: (v: number) => void; off?: boolean}) {
   return <label className="slider" data-off={off || undefined}><span>{name}</span><output>{show(value)}</output>
     <input type="range" min={min} max={max} step={step} value={value} disabled={off} style={{'--at': `${(value - min) / (max - min) * 100}%`} as React.CSSProperties} onChange={e => set(Number(e.target.value))} /></label>;
 }
 
-export function Panel({s, first, sight, local, change}: {s: Scene; first: Scene; sight: Eye; local: number; change: (s: Scene) => void}) {
+const signed = (v: number) => `${v > 0 ? '+' : ''}${Math.round(v * 100)}`, stops = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
+const TABS = ['Camera', 'Light', 'Look', 'Render'] as const;
+
+export function Panel({s, first, sight, local, quality, change, setQuality}: {s: Scene; first: Scene; sight: Eye; local: number; quality?: Quality; change: (s: Scene) => void; setQuality: (q: Doc['quality']) => void}) {
+  const [tab, open] = useState<typeof TABS[number]>('Camera');
   const v: View = s.view ?? {view: 'video'}, shift = v.shift ?? [0, 0, 0], l = s.light, still = !v.move || v.move === 'still';
-  const view = (more: Partial<View>) => {const {view: _, ...rest} = s, next = tidyView({...v, ...more}); change(next ? {...rest, view: next} : rest);};
+  const put = <K extends 'view' | 'look' | 'render'>(key: K, value: Scene[K] | undefined) => {const {[key]: _, ...rest} = s; change((value ? {...rest, [key]: value} : rest) as Scene);};
+  const view = (more: Partial<View>) => put('view', tidyView({...v, ...more}));
   const light = (more: Partial<Scene['light']>) => change({...s, light: tidyLight({...l, ...more})});
+  const k = s.look ?? {}, look = (more: Partial<Look>) => put('look', tidyLook({...k, ...more}));
+  const d = s.render ?? {}, render = (more: Partial<Render>) => put('render', tidyRender({...d, ...more}));
   const push = (i: number) => (n: number) => view({shift: shift.map((o, j) => i === j ? n : o) as V3});
+  // new haze begins just behind whoever the camera looks at
+  const away = Math.min(LOOK.distance[1], Math.round((Math.hypot(...sight.pos.map((p, i) => p - sight.look[i])) + .5) * 2) / 2), curve: Points = k.curve ?? [0, 0, 0];
+  const bend = (i: number) => (n: number) => look({curve: curve.map((o, j) => i === j ? n : o) as Points});
+  const move = (e: React.KeyboardEvent) => {
+    const to = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+    if (!to) return;
+    const next = TABS[(TABS.indexOf(tab) + to + TABS.length) % TABS.length];
+    open(next); document.getElementById(`tab-${next}`)?.focus();
+  };
   return <aside aria-label="Scene settings">
-    <section className="camera">
+    <div className="tabs" role="tablist" onKeyDown={move}>{TABS.map(n => <button key={n} id={`tab-${n}`} role="tab" aria-selected={tab === n} tabIndex={tab === n ? 0 : -1} onClick={() => open(n)}>{n}</button>)}</div>
+    {tab === 'Camera' && <section className="camera" role="tabpanel" aria-labelledby="tab-Camera">
       <header><h2>Camera</h2><button className="quiet" disabled={!s.view} onClick={() => view({view: 'video', focus: undefined, shift: undefined, distance: undefined, turn: undefined, tilt: undefined, fov: undefined, move: undefined, strength: undefined})}>Reset camera</button></header>
       <Floor s={s} sight={sight} local={local} change={view} />
       <div className="choices" role="group" aria-label="View">{VIEWS.map(n => <button key={n} aria-pressed={v.view === n}
@@ -61,8 +98,8 @@ export function Panel({s, first, sight, local, change}: {s: Scene; first: Scene;
       </fieldset>
       <label className="pick"><span>Movement</span><select value={v.move ?? 'still'} onChange={e => view({move: e.target.value as View['move']})}>{MOVES.map(m => <option key={m} value={m}>{MOVE[m]}</option>)}</select></label>
       <Slider name="Movement strength" value={v.strength ?? 30} limits={LIMITS.strength} step={1} show={n => `${n}%`} set={n => view({strength: n})} off={still} />
-    </section>
-    <section className="light">
+    </section>}
+    {tab === 'Light' && <section className="light" role="tabpanel" aria-labelledby="tab-Light">
       <header><h2>Light</h2><button className="quiet" disabled={JSON.stringify(l) === JSON.stringify(first.light)} onClick={() => change({...s, light: first.light})}>Reset light</button></header>
       <div className="lamps" role="group" aria-label="Light">{LIGHTS.map(n => {const {set, name} = LIGHT[n];
         return <button key={n} aria-pressed={l.preset === n} onClick={() => light({preset: n})}><i style={{background: `radial-gradient(circle at 30% 28%, ${set.sun[0]} 0 20%, ${set.fill[0]} 46%, ${set.back} 78%)`}} />{name}</button>;})}</div>
@@ -71,6 +108,44 @@ export function Panel({s, first, sight, local, change}: {s: Scene; first: Scene;
       <Slider name="Main light" value={l.main ?? 1} limits={[0, 3]} step={.05} show={percent} set={n => light({main: n})} />
       <Slider name="Ambient light" value={l.ambient ?? 1} limits={[0, 3]} step={.05} show={percent} set={n => light({ambient: n})} />
       <Slider name="Shadows" value={l.shadows ?? 1} limits={[0, 1]} step={.05} show={percent} set={n => light({shadows: n})} />
-    </section>
+    </section>}
+    {tab === 'Look' && <section className="look" role="tabpanel" aria-labelledby="tab-Look">
+      <header><h2>Look</h2><button className="quiet" disabled={!s.look} onClick={() => put('look', undefined)}>Reset look</button></header>
+      <Slider name="Exposure" value={k.exposure ?? 0} limits={LOOK.exposure} step={.1} show={stops} set={n => look({exposure: n})} />
+      <Slider name="Contrast" value={k.contrast ?? 1} limits={LOOK.contrast} step={.05} show={percent} set={n => look({contrast: n})} />
+      <Slider name="Saturation" value={k.saturation ?? 1} limits={LOOK.saturation} step={.05} show={percent} set={n => look({saturation: n})} />
+      <Slider name="Warmth" value={k.warmth ?? 0} limits={LOOK.warmth} step={.05} show={signed} set={n => look({warmth: n})} />
+      <fieldset><legend>Colour grading</legend>
+        <div className="grades" role="group" aria-label="Colour grading">
+          <button aria-pressed={!k.grade} onClick={() => look({grade: undefined})}>As lit</button>
+          {(Object.keys(GRADES) as GradeName[]).map(n => <button key={n} aria-pressed={k.grade === n} onClick={() => look({grade: n})}>{GRADES[n].name}</button>)}</div>
+        <Slider name="Grading strength" value={k.gradeStrength ?? 1} limits={LOOK.gradeStrength} step={.05} show={percent} set={n => look({gradeStrength: n})} off={!k.grade} />
+      </fieldset>
+      <fieldset><legend>Tone curve</legend>
+        <Curve value={curve} set={c => look({curve: c})} />
+        {['Shadows', 'Midtones', 'Highlights'].map((n, i) => <Slider key={n} name={n} value={curve[i]} limits={[-1, 1]} step={.05} show={signed} set={bend(i)} />)}
+      </fieldset>
+      <fieldset><legend>Haze</legend>
+        <Switch name="Haze in the air" on={!!k.haze} set={on => look({haze: on ? {distance: away, intensity: .5} : undefined})} />
+        <Slider name="Haze distance" value={k.haze?.distance ?? away} limits={LOOK.distance} step={.5} show={n => `${n.toFixed(1)} m`} set={n => look({haze: {...k.haze!, distance: n}})} off={!k.haze} />
+        <Slider name="Haze intensity" value={k.haze?.intensity ?? .5} limits={LOOK.intensity} step={.05} show={percent} set={n => look({haze: {...k.haze!, intensity: n}})} off={!k.haze} />
+      </fieldset>
+    </section>}
+    {tab === 'Render' && <section className="render" role="tabpanel" aria-labelledby="tab-Render">
+      <header><h2>Render</h2><button className="quiet" disabled={!s.render} onClick={() => put('render', undefined)}>Reset render</button></header>
+      <Switch name="Ink outlines" on={!!d.ink} set={on => render({ink: on ? 1.5 : undefined})} />
+      <Slider name="Line width" value={d.ink ?? 1.5} limits={RENDER.ink} step={.5} show={n => n.toFixed(1)} set={n => render({ink: n})} off={!d.ink} />
+      <Switch name="Ground fog" on={!!d.fog} set={on => render({fog: on ? .5 : undefined})} />
+      <Slider name="Fog thickness" value={d.fog ?? .5} limits={[.05, RENDER.fog[1]]} step={.05} show={percent} set={n => render({fog: n})} off={!d.fog} />
+      <Switch name="Atmospheric depth" on={!!d.depth} set={on => render({depth: on ? .5 : undefined})} />
+      <Slider name="Depth strength" value={d.depth ?? .5} limits={[.05, RENDER.depth[1]]} step={.05} show={percent} set={n => render({depth: n})} off={!d.depth} />
+      <Switch name="Studio floor" on={!!d.floor} set={on => render({floor: on ? 'sand' : undefined})} />
+      <div className="floors" role="group" aria-label="Floor colour">{(Object.keys(FLOORS) as FloorName[]).map(n => <button key={n} disabled={!d.floor} aria-pressed={d.floor === n} onClick={() => render({floor: n})}><i style={{background: FLOORS[n].color}} />{FLOORS[n].name}</button>)}</div>
+      {s.place === 'v4:flood' && <p className="soft">The flood water covers the floor in this place.</p>}
+      <fieldset><legend>Quality of the whole video</legend>
+        <div className="choices" role="group" aria-label="Quality">{([['draft', 'Draft'], [undefined, 'Standard'], ['high', 'High']] as const).map(([q, n]) => <button key={n} aria-pressed={quality === q} onClick={() => setQuality(q)}>{n}</button>)}</div>
+        <p className="soft">{quality === 'draft' ? 'Rough edges and soft shadows, easier on the graphics card. Change it back before the final render.' : quality === 'high' ? 'Smoothest edges and sharpest shadows. Slower to play and render.' : 'As the scenes were designed.'}</p>
+      </fieldset>
+    </section>}
   </aside>;
 }

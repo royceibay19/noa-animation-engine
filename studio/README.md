@@ -32,6 +32,6 @@ node --no-warnings --experimental-strip-types studio\cinematic\check-app.mjs    
 node ..\noa-engine\node_modules\typescript\bin\tsc -p studio\tsconfig.json           type check
 ```
 
-The panel on the right sets the camera and light of the scene that is on. On the floor plan, drag the camera to walk around the characters and drag the cross to look somewhere else. **Save** (or Ctrl+S) writes a scene file named after its title: a new title makes a new file, the same title updates it and keeps the version before in `cinematic/scenes/history/`. Another scene file is never replaced, and V4's own episode is saved as a copy.
+The panel on the right sets the camera, light, look and render settings of the scene that is on; only the quality is for the whole video. The look is a filter over the finished 3D picture (`cinematic/look.tsx`), so captions keep their own colours, and a scene without look settings is drawn exactly as before. On the floor plan, drag the camera to walk around the characters and drag the cross to look somewhere else. **Save** (or Ctrl+S) writes a scene file named after its title: a new title makes a new file, the same title updates it and keeps the version before in `cinematic/scenes/history/`. Another scene file is never replaced, and V4's own episode is saved as a copy.
 
 The live page builds every scene once before Play is enabled (up to 8 scenes at a time). Very detailed places, such as the Mexico plaza, play slowly there (about 6 pictures a second); the render is not affected.

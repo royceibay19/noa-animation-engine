@@ -89,7 +89,8 @@ function Desk({open, start, picker, saved, dirty}: {open: Open; start: number; p
       <Player ref={player} component={Cinema} inputProps={inputProps} durationInFrames={doc.durationInFrames} fps={doc.fps}
         compositionWidth={sizeOf(doc)[0]} compositionHeight={sizeOf(doc)[1]} initialFrame={start} style={{width: size[0], height: size[1]}} acknowledgeRemotionLicense
         errorFallback={({error}) => <p className="note bad">This scene could not be drawn: {error.message}</p>} /></div>}</main>
-    <Panel s={on.scene} first={open.doc.scenes[on.index]} sight={viewAt(on.scene, on.local, doc.fps)} local={on.local} change={change} />
+    <Panel s={on.scene} first={open.doc.scenes[on.index]} sight={viewAt(on.scene, on.local, doc.fps)} local={on.local} quality={doc.quality} change={change}
+      setQuality={q => {setDoc(({quality: _, ...d}) => q ? {...d, quality: q} : d); setNote({text: ''});}} />
     <footer>
       <div className="row">
         <button className="main" disabled={waiting} onClick={e => playing ? player.current?.pause() : player.current?.play(e)}>{playing ? 'Pause' : 'Play'}</button>

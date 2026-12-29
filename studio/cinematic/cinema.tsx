@@ -15,6 +15,8 @@ import type {Camera, Doc, Scene} from './format.ts';
 import type {StudioLight, StudioPlace} from './names.ts';
 import {Cast, LIGHT, Place, SetLight, Thing} from './world.tsx';
 import {applyView} from './view.ts';
+import {colourLeft} from './look.ts';
+import {Filter, ShadowQuality, StudioFloor, dotsFor} from './look.tsx';
 import type {Eye as Sight} from './view.ts';
 import {Change, V4Captions, V4Cast, V4Effects, V4Light, V4Place, V4Weather, v4Camera} from './v4.tsx';
 
@@ -71,11 +73,14 @@ function Picture({doc, index, words, standby}: {doc: Doc; index: number; words: 
     {s.actors.map(a => old(a.who) ? <V4Cast key={a.id} a={a} frame={frame} local={local} fps={fps} words={doc.speech === 'v4:speech.json' ? undefined : words} />
       : <Cast key={a.id} a={a} frame={local} fps={fps} say={say} />)}
     {s.props.map(p => <Thing key={p.id} p={p} t={local / fps} />)}
+    {s.render?.floor && <StudioFloor name={s.render.floor} />}
+    {doc.quality && <ShadowQuality q={doc.quality} />}
+    {(s.look || s.render) && <Filter look={s.look} render={s.render} />}
     {standby}
-  </>;
+  </>, dpr = dotsFor(doc.quality);
   return old(s.light.preset)
-    ? <ThreeCanvas width={width} height={height} shadows camera={{fov: 43, near: .1, far: 100}}>{inside}</ThreeCanvas>
-    : <Stage time={LIGHT[s.light.preset as StudioLight].grade} width={width} height={height}>{inside}</Stage>;
+    ? <ThreeCanvas width={width} height={height} shadows camera={{fov: 43, near: .1, far: 100}} {...(dpr && {dpr})}>{inside}</ThreeCanvas>
+    : <Stage time={LIGHT[s.light.preset as StudioLight].grade} width={width} height={height} dpr={dpr} colour={colourLeft(s.look)}>{inside}</Stage>;
 }
 
 /** Stops the clock for what is inside while `still`. (Remotion's own Freeze passes a new clock on every frame, which makes React go through every part of a waiting scene.) */
@@ -91,7 +96,7 @@ const Layer = React.memo(function Layer({doc, index, words, on, drawn}: {doc: Do
     <Picture doc={doc} index={index} words={words} standby={drawn && <Standby live={on} drawn={() => drawn(index)} />} />
   </AbsoluteFill>;
   // while one scene is being changed, the waiting ones are left alone; each takes the newest file when its turn comes
-}, (a, b) => a.on === b.on && a.index === b.index && a.words === b.words && a.drawn === b.drawn && (a.doc === b.doc || (!b.on && a.doc.scenes[a.index] === b.doc.scenes[b.index])));
+}, (a, b) => a.on === b.on && a.index === b.index && a.words === b.words && a.drawn === b.drawn && a.doc.quality === b.doc.quality && (a.doc === b.doc || (!b.on && a.doc.scenes[a.index] === b.doc.scenes[b.index])));
 
 /** A browser allows about 16 canvases at once, so a long video keeps only the scenes around the current one. */
 const MOST = 8;

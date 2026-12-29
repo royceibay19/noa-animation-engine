@@ -13,18 +13,18 @@ const GRADE: Record<string, {tint: string; amount: number; lift: string; vignett
   night: {tint: '#3550c8', amount: .3, lift: '#080a18', vignette: .58},
 };
 /** The 3D canvas with the colour grade on top. */
-export function Stage({time, blur = 0, width, height, children}: {time: string; blur?: number; width: number; height: number; children: React.ReactNode}) {
-  const g = GRADE[time] ?? GRADE.day;
+export function Stage({time, blur = 0, width, height, dpr, colour = 1, children}: {time: string; blur?: number; width: number; height: number; /** Picture dots for each dot of the screen; left out, the screen decides. */ dpr?: number; /** How much of the tint is left: 0 for black and white. */ colour?: number; children: React.ReactNode}) {
+  const g = GRADE[time] ?? GRADE.day, left = colour < 1 ? {opacity: colour} : {};
   return <div style={{position: 'relative', width, height, overflow: 'hidden', background: '#000'}}>
     <svg width="0" height="0" style={{position: 'absolute'}}><filter id="whip-blur" x="-10%" y="0" width="120%" height="100%"><feGaussianBlur stdDeviation={`${blur.toFixed(1)} 0`} edgeMode="duplicate" /></filter></svg>
     <div style={{width, height, filter: `${blur > .5 ? 'url(#whip-blur) ' : ''}${g.filter ?? 'saturate(1.12) contrast(1.04)'}`}}>
-      <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: .1, far: 80, position: [0, 1.35, 4.5]}}>
+      <ThreeCanvas width={width} height={height} shadows camera={{fov: 38, near: .1, far: 80, position: [0, 1.35, 4.5]}} {...(dpr && {dpr})}>
         {children}
       </ThreeCanvas>
     </div>
-    {g.glow && <AbsoluteFill style={{background: g.glow, mixBlendMode: 'screen'}} />}
-    <AbsoluteFill style={{background: g.tint, opacity: g.amount, mixBlendMode: 'soft-light'}} />
-    <AbsoluteFill style={{background: g.lift, mixBlendMode: 'screen'}} />
+    {g.glow && <AbsoluteFill style={{background: g.glow, mixBlendMode: 'screen', ...left}} />}
+    <AbsoluteFill style={{background: g.tint, opacity: g.amount * colour, mixBlendMode: 'soft-light'}} />
+    <AbsoluteFill style={{background: g.lift, mixBlendMode: 'screen', ...left}} />
     <AbsoluteFill style={{background: `radial-gradient(ellipse 85% 70% at 50% 46%, transparent 55%, rgba(18,8,2,${g.vignette}) 100%)`}} />
   </div>;
 }
