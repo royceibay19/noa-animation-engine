@@ -10,7 +10,7 @@ import type {Eye} from '../view.ts';
 import type {Scene, V3} from '../format.ts';
 import {useSmooth} from './smooth.ts';
 
-const W = 540, H = 960, EDGES = [[0, 1, 2, 3, 0], [4, 5, 6, 7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
+const EDGES = [[0, 1, 2, 3, 0], [4, 5, 6, 7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
 type Way = 'move' | 'lift' | 'spin' | 'grow';
 const dot = document.createElement('canvas'); dot.width = dot.height = 1;
 const ink = dot.getContext('2d', {willReadFrequently: true})!;
@@ -29,7 +29,7 @@ function solid({object, uv}: Intersection): boolean {
   return !skin.transparent || skin.depthWrite;
 }
 /** The character or prop at a point of the picture, from -1 to 1. What is seen there is what is found: a thing behind a wall is not. */
-export function under(reach: Reach, index: number, x: number, y: number): string | null {
+export function under(reach: Reach, index: number, x: number, y: number, [W, H]: readonly [number, number]): string | null {
   const found = reach.get(index), ray = new Raycaster();
   if (!found) return null;
   // thin arms and legs: look a little to each side as well
@@ -40,7 +40,7 @@ export function under(reach: Reach, index: number, x: number, y: number): string
   return null;
 }
 
-export function Hands({s, index, local, sight, reach, chosen, pick, change, hold}: {s: Scene; index: number; local: number; sight: Eye; reach: Reach; chosen: string | null; pick: (id: string | null) => void; change: (s: Scene) => void; hold: (eye: Eye | null) => void}) {
+export function Hands({size: [W, H], s, index, local, sight, reach, chosen, pick, change, hold}: {/** Of the picture as it is composed. */ size: readonly [number, number]; s: Scene; index: number; local: number; sight: Eye; reach: Reach; chosen: string | null; pick: (id: string | null) => void; change: (s: Scene) => void; hold: (eye: Eye | null) => void}) {
   const box = useRef<SVGSVGElement>(null), [way, setWay] = useState<Way | null>(null);
   const drag = useRef<{way: Way; s: Scene; one: Item; spot: V3; eye: Eye; from: [number, number]; moved: boolean} | null>(null), next = useRef(0), release = useRef(hold); release.current = hold;
   const {shown, send, end} = useSmooth(s, change), one = itemOf(shown, chosen);
@@ -53,7 +53,7 @@ export function Hands({s, index, local, sight, reach, chosen, pick, change, hold
   const down = (e: React.PointerEvent) => {
     if (e.button) return;
     e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur();
-    const id = under(reach, index, ...at(e));
+    const id = under(reach, index, ...at(e), [W, H]);
     pick(id);
     if (id) take(e, 'move', id);
   };

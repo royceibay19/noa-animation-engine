@@ -4,6 +4,7 @@ import {freeId, onScreen, TOPS} from './library.ts';
 import {placeOf} from './v4import.ts';
 import {CAST_3D} from './names.ts';
 import type {Box} from './library.ts';
+import {UPRIGHT} from './view.ts';
 import type {Eye} from './view.ts';
 import type {Actor, Prop, Scene, V3} from './format.ts';
 
@@ -91,7 +92,7 @@ function axes({pos, look}: Eye) {const ahead = unit(less(look, pos)), right = un
 /** The line of sight through a point of the picture. */
 export function rayAt(eye: Eye, x: number, y: number): Ray {
   const {ahead, right, up} = axes(eye), k = Math.tan(eye.fov * DEG / 2);
-  return {from: eye.pos, way: unit(ahead.map((n, i) => n + right[i] * x * k * 9 / 16 + up[i] * y * k) as V3)};
+  return {from: eye.pos, way: unit(ahead.map((n, i) => n + right[i] * x * k * (eye.shape ?? UPRIGHT) + up[i] * y * k) as V3)};
 }
 /** Where a thing at `at` goes when it is dragged by [dx, dy] of the picture: over the floor, or only sideways when the floor is seen from its edge. */
 export function slide(eye: Eye, at: V3, dx: number, dy: number): V3 {
@@ -99,7 +100,7 @@ export function slide(eye: Eye, at: V3, dx: number, dy: number): V3 {
   const {from, way} = rayAt(eye, x + dx, y + dy), t = way[1] ? (at[1] - from[1]) / way[1] : -1;
   // near the horizon a hair's breadth would be metres: there it stops at three times as far away
   if (Math.abs(high) / far > .06) {const u = t > 0 ? Math.min(t, far * 3) : far * 3; return [from[0] + way[0] * u, at[1], from[2] + way[2] * u];}
-  const side = dx * far * Math.tan(eye.fov * DEG / 2) * 9 / 16;
+  const side = dx * far * Math.tan(eye.fov * DEG / 2) * (eye.shape ?? UPRIGHT);
   return [at[0] + right[0] * side, at[1], at[2] + right[2] * side];
 }
 /** Metres in the scene for the whole height of the picture, at the distance of a point. */

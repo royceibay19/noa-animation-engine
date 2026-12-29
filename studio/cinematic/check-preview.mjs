@@ -2,23 +2,29 @@
 //   node --no-warnings --experimental-strip-types studio\cinematic\check-preview.mjs [<scene file> <frame>[,<frame>]]
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {openChrome} from './chrome.mjs';
 import {startServer} from './serve.mjs';
-import {openCinema} from './render.mjs';
+import {openDoc} from './render.mjs';
+import {loadScene} from './load.mjs';
 
 const LEAST = .999;
 const [only, frames] = process.argv.slice(2);
-const jobs = only ? [[only, frames.split(',').map(Number)]] : [['sample-champorado', [60, 300, 560]], ['v4:episode.json', [80, 720]]];
+const jobs = only ? [[only, (frames ?? '60').split(',').map(Number)]] : [['sample-champorado', [60, 300, 560]], ['v4:episode.json', [80, 720]], ['wide', [60, 300, 560]], ['wide-v4', [80, 720]]];
+// the same two files as wide videos, in a folder of their own
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'noa-preview-')), scenes = path.join(path.dirname(fileURLToPath(import.meta.url)), 'scenes');
+for (const f of fs.readdirSync(scenes)) if (f.endsWith('.json')) fs.copyFileSync(path.join(scenes, f), path.join(dir, f));
+for (const [name, id] of [['wide', 'sample-champorado'], ['wide-v4', 'v4:episode.json']]) if (!fs.existsSync(path.join(dir, `${name}.json`))) fs.writeFileSync(path.join(dir, `${name}.json`), JSON.stringify({...loadScene(id).doc, frame: '16:9'}));
 const out = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../out', `cinematic-check-${Date.now()}`);
 fs.mkdirSync(out, {recursive: true});
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
-const {url, close} = await startServer(0);
+const {url, close} = await startServer(0, dir);
 const chrome = await openChrome();
 
 async function photograph(id, frame, file) {
-  const {call, close: shut} = await chrome.page(`${url}/?scene=${encodeURIComponent(id)}&frame=${frame}`, [1400, 1500]);
+  const {call, close: shut} = await chrome.page(`${url}/?scene=${encodeURIComponent(id)}&frame=${frame}`, [1700, 1500]);
   const look = `(() => {const v = document.querySelector('.view'); if (!v || !v.querySelector('canvas')) return null; const r = v.getBoundingClientRect(); return {x: r.x, y: r.y, width: r.width, height: r.height};})()`;
   // drawings on characters load a moment after the scene: wait until the picture has stopped changing
   let last = '', same = 0;
@@ -36,7 +42,7 @@ async function photograph(id, frame, file) {
 let bad = 0;
 try {
   for (const [id, list] of jobs) {
-    const {renderer} = await openCinema(id), name = id.replace(/[^\w-]+/g, '-');
+    const {doc, words} = loadScene(id, dir), renderer = await openDoc(doc, words), name = id.replace(/[^\w-]+/g, '-');
     for (const f of list) {
       const [a, b] = ['preview', 'render'].map(k => path.join(out, `${name}-${f}-${k}.png`));
       await photograph(id, f, a); await renderer.still(f / 30, b);

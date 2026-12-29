@@ -1,7 +1,7 @@
 // The floor plan: the scene from above, with the camera on it. Drag the camera to walk around the characters, or drag the target to look elsewhere.
 import React, {useRef, useState} from 'react';
 import {placeOf} from '../v4import.ts';
-import {LIMITS} from '../view.ts';
+import {LIMITS, UPRIGHT} from '../view.ts';
 import type {Eye, View} from '../view.ts';
 import type {Scene} from '../format.ts';
 
@@ -38,7 +38,7 @@ export function Floor({s, sight, local, change}: {s: Scene; sight: Eye; local: n
     turn = ((turn + 180) % 360 + 360) % 360 - 180;
     change({turn: Math.round(turn), distance: round(clamp((drag.view.distance ?? 1) * is / Math.max(.05, was), LIMITS.distance))});
   };
-  const [cx, cy] = on(eye), [lx, ly] = on(look), way = Math.atan2(ly - cy, lx - cx), wide = Math.atan(Math.tan(sight.fov * DEG / 2) * 9 / 16), reach = Math.hypot(lx - cx, ly - cy) + 26;
+  const [cx, cy] = on(eye), [lx, ly] = on(look), way = Math.atan2(ly - cy, lx - cx), wide = Math.atan(Math.tan(sight.fov * DEG / 2) * (sight.shape ?? UPRIGHT)), reach = Math.hypot(lx - cx, ly - cy) + 26;
   const edge = (a: number) => `${cx + Math.cos(way + a) * reach},${cy + Math.sin(way + a) * reach}`;
   return <svg ref={box} className="floor" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Floor plan. The sliders below do the same as dragging." data-drag={drag?.what}
     onPointerMove={move} onPointerUp={() => setDrag(null)} onPointerCancel={() => setDrag(null)}>

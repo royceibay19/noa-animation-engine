@@ -7,8 +7,8 @@ import {titleOf} from '../library.ts';
 import {LIMITS, MOVES, VIEWS} from '../view.ts';
 import type {Eye, View} from '../view.ts';
 import {FLOORS, GRADES, LOOK, RENDER} from '../look.ts';
-import type {Curve as Points, FloorName, GradeName, Look, Quality, Render} from '../look.ts';
-import type {Doc, Scene, V3} from '../format.ts';
+import type {Curve as Points, FloorName, GradeName, Look, Render} from '../look.ts';
+import type {Scene, V3} from '../format.ts';
 import {Curve} from './curve.tsx';
 import {Floor} from './floor.tsx';
 import {ObjectTab} from './object.tsx';
@@ -63,7 +63,7 @@ const signed = (v: number) => `${v > 0 ? '+' : ''}${Math.round(v * 100)}`, stops
 const TABS = ['Object', 'Camera', 'Light', 'Look', 'Render', 'Sound'] as const;
 export type Tab = typeof TABS[number];
 
-export function Panel({s, first, sight, local, quality, change, setQuality, tab, open, edit, acting, shots, sound}: {/** Shown in the Object, Camera and Sound tabs. */ acting: React.ReactNode; shots: React.ReactNode; sound: React.ReactNode; tab: Tab; open: (t: Tab) => void; edit: Editing; s: Scene; first: Scene; sight: Eye; local: number; quality?: Quality; change: (s: Scene) => void; setQuality: (q: Doc['quality']) => void}) {
+export function Panel({s, first, sight, local, change, tab, open, edit, acting, shots, sound, video}: {/** Shown in the Object, Camera, Sound and Render tabs. */ video: React.ReactNode; acting: React.ReactNode; shots: React.ReactNode; sound: React.ReactNode; tab: Tab; open: (t: Tab) => void; edit: Editing; s: Scene; first: Scene; sight: Eye; local: number; change: (s: Scene) => void}) {
   const v: View = s.view ?? {view: 'video'}, shift = v.shift ?? [0, 0, 0], l = s.light, still = !v.move || v.move === 'still';
   const put = <K extends 'view' | 'look' | 'render'>(key: K, value: Scene[K] | undefined) => {const {[key]: _, ...rest} = s; change((value ? {...rest, [key]: value} : rest) as Scene);};
   const view = (more: Partial<View>) => put('view', tidyView({...v, ...more}));
@@ -140,7 +140,8 @@ export function Panel({s, first, sight, local, quality, change, setQuality, tab,
       </fieldset>
     </section>}
     {tab === 'Render' && <section className="render" role="tabpanel" aria-labelledby="tab-Render">
-      <header><h2>Render</h2><button className="quiet" disabled={!s.render} onClick={() => put('render', undefined)}>Reset render</button></header>
+      {video}
+      <header><h2>This scene</h2><button className="quiet" disabled={!s.render} onClick={() => put('render', undefined)}>Reset render</button></header>
       <Switch name="Ink outlines" on={!!d.ink} set={on => render({ink: on ? 1.5 : undefined})} />
       <Slider name="Line width" value={d.ink ?? 1.5} limits={RENDER.ink} step={.5} show={n => n.toFixed(1)} set={n => render({ink: n})} off={!d.ink} />
       <Switch name="Ground fog" on={!!d.fog} set={on => render({fog: on ? .5 : undefined})} />
@@ -152,10 +153,6 @@ export function Panel({s, first, sight, local, quality, change, setQuality, tab,
       <label className="pick" data-off={!d.floor || undefined}><span>Floor pattern</span><select value={d.pattern ?? ''} disabled={!d.floor} onChange={e => render({pattern: (e.target.value || undefined) as PatternName | undefined})}>
         <option value="">Smooth</option>{PATTERNS.map(n => <option key={n} value={n}>{titleOf(n)}</option>)}</select></label>
       {s.place === 'v4:flood' && <p className="soft">The flood water covers the floor in this place.</p>}
-      <fieldset><legend>Quality of the whole video</legend>
-        <div className="choices" role="group" aria-label="Quality">{([['draft', 'Draft'], [undefined, 'Standard'], ['high', 'High']] as const).map(([q, n]) => <button key={n} aria-pressed={quality === q} onClick={() => setQuality(q)}>{n}</button>)}</div>
-        <p className="soft">{quality === 'draft' ? 'Rough edges and soft shadows, easier on the graphics card. Change it back before the final render.' : quality === 'high' ? 'Smoothest edges and sharpest shadows. Slower to play and render.' : 'As the scenes were designed.'}</p>
-      </fieldset>
     </section>}
   </aside>;
 }

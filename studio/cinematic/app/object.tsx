@@ -2,6 +2,7 @@
 import React, {useRef, useState} from 'react';
 import {copy, corners, carried, itemOf, items, put, REACH, setDown, spotOf} from '../place.ts';
 import {remove, titleOf} from '../library.ts';
+import {UPRIGHT} from '../view.ts';
 import type {Eye} from '../view.ts';
 import type {Scene, V3} from '../format.ts';
 import {Slider} from './panel.tsx';
@@ -63,7 +64,7 @@ function Plan({s, sight, local, chosen, pick, change, hold}: {s: Scene; sight: E
     send(last.current = put(drag.s, drag.id, {at: [drag.at[0] + dx / drag.fit.k, drag.at[1], drag.at[2] + dy / drag.fit.k]}));
   };
   const drop = () => {if (drag) {setDrag(null); end(last.current); last.current = undefined; hold(null);}};
-  const [cx, cy] = on(eye), [lx, ly] = on(look), way = Math.atan2(ly - cy, lx - cx), wide = Math.atan(Math.tan(sight.fov * DEG / 2) * 9 / 16), edge = (a: number) => `${cx + Math.cos(way + a) * 500},${cy + Math.sin(way + a) * 500}`;
+  const [cx, cy] = on(eye), [lx, ly] = on(look), way = Math.atan2(ly - cy, lx - cx), wide = Math.atan(Math.tan(sight.fov * DEG / 2) * (sight.shape ?? UPRIGHT)), edge = (a: number) => `${cx + Math.cos(way + a) * 500},${cy + Math.sin(way + a) * 500}`;
   // large things first, so that a jar in front of a stall can still be taken
   const order = [...all].sort((a, b) => Number(a.id === chosen) - Number(b.id === chosen) || (b.box.hi[0] - b.box.lo[0]) * (b.box.hi[2] - b.box.lo[2]) * b.size ** 2 - (a.box.hi[0] - a.box.lo[0]) * (a.box.hi[2] - a.box.lo[2]) * a.size ** 2);
   return <svg ref={box} className="plan" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="The scene from above. The sliders below do the same as dragging." onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}>

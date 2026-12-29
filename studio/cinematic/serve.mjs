@@ -9,11 +9,12 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {fileOf, listScenes, loadScene, saveScene, V4, wordsOf} from './load.mjs';
 import {catalog, mixFile, mixOf, peaksOf, recordingFile, suggest} from './mix.mjs';
 import {problems} from './format.ts';
+import {renders} from './renders.mjs';
 import {previewFile, scan} from './scan.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), app = path.join(here, 'app');
 const modules = path.join(V4, 'node_modules'), req = createRequire(path.join(modules, 'noop.js'));
-const TYPES = {'.mp3': 'audio/mpeg', '.wav': 'audio/wav'};
+const TYPES = {'.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.wav': 'audio/wav'};
 
 /** The page's code, built from the same files the renderer uses. */
 export async function buildApp(entry = 'main.tsx') {
@@ -22,7 +23,7 @@ export async function buildApp(entry = 'main.tsx') {
   return done.outputFiles[0].text;
 }
 
-/** Sends a sound file, or the part of it the player asks for. */
+/** Sends a sound or video file, or the part of it the player asks for. */
 function sendSound(file, request, response) {
   const size = fs.statSync(file).size, part = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range ?? '');
   let from = 0, to = size - 1;
@@ -47,24 +48,33 @@ async function bodyOf(request) {
   return size > MOST ? null : Buffer.concat(parts).toString('utf8');
 }
 
-/** `dir` is the folder of scene files; checks use one of their own. */
-export function startServer(port = 4747, dir = undefined) {
+const show = dir => spawn('explorer', [dir], {stdio: 'ignore', detached: true}).unref();
+/** `dir` is the folder of scene files, `out` the one for finished videos, `reveal` opens a folder on the desktop; checks use their own. */
+export function startServer(port = 4747, dir = undefined, {out, reveal = show} = {}) {
+  const work = renders(out);
   const send = (response, code, type, body) => response.writeHead(code, {'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'no-store'}).end(body);
   const server = http.createServer(async (request, response) => {
     try {
       // other websites open in the browser must not be able to read the project through this address
       if (!/^(127\.0\.0\.1|localhost):\d+$/.test(request.headers.host ?? '')) return send(response, 403, 'text/plain', 'only for this PC');
       const url = new URL(request.url, 'http://127.0.0.1'), id = url.searchParams.get('id') ?? '';
-      if (request.method === 'POST' && ['/api/save', '/api/mix', '/api/suggest'].includes(url.pathname)) {
+      if (request.method === 'POST' && ['/api/save', '/api/mix', '/api/suggest', '/api/render', '/api/render/stop', '/api/render/folder'].includes(url.pathname)) {
         // the browser says which page is asking: only this one may write
         if (request.headers.origin !== `http://${request.headers.host}` || request.headers['content-type'] !== 'application/json') return send(response, 403, 'text/plain', 'only the studio page can do this');
         const body = await bodyOf(request);
         if (body === null) return send(response, 413, 'application/json', JSON.stringify({error: 'This scene file is too large.'}));
         const asked = JSON.parse(body);
+        if (url.pathname === '/api/render/stop') return send(response, 200, 'application/json', JSON.stringify(work.stop()));
+        if (url.pathname === '/api/render/folder') {const file = work.file(); if (!file) throw Error('The finished video is not there any more.'); reveal(path.dirname(file)); return send(response, 200, 'application/json', '{}');}
         if (url.pathname === '/api/save') return send(response, 200, 'application/json', JSON.stringify({id: saveScene(asked, dir)}));
         const wrong = problems(asked.doc);
         if (wrong.length) throw Error(wrong.join('\n'));
         if (url.pathname === '/api/suggest') return send(response, 200, 'application/json', JSON.stringify({sound: suggest(asked.doc, wordsOf(asked.doc))}));
+        if (url.pathname === '/api/render') {
+          // what would only go wrong after minutes is found now
+          for (const [name, kind] of [[asked.doc.speech, 'speech'], [asked.doc.voice, 'voice']]) if (name) fileOf(name, kind);
+          return send(response, 200, 'application/json', JSON.stringify(work.start(asked.doc, asked.title)));
+        }
         const {key, report} = await mixOf(asked.doc);
         return send(response, 200, 'application/json', JSON.stringify({url: `/mix?key=${key}`, report}));
       }
@@ -85,6 +95,8 @@ export function startServer(port = 4747, dir = undefined) {
         for (const [kind, name] of Object.entries(soundsOf(doc))) {fileOf(name, 'sound'); media[kind] = `/sound?id=${encodeURIComponent(id)}&kind=${kind}`;}
         return send(response, 200, 'application/json', JSON.stringify({doc, words, media, peaks: doc.voice ? await peaksOf(fileOf(doc.voice, 'voice')) : []}));
       }
+      if (url.pathname === '/api/render') return send(response, 200, 'application/json', JSON.stringify(work.status()));
+      if (url.pathname === '/finished') {const file = work.file(); return file ? sendSound(file, request, response) : send(response, 404, 'text/plain', 'The finished video is not there any more.');}
       if (url.pathname === '/api/sounds') return send(response, 200, 'application/json', JSON.stringify(catalog()));
       if (url.pathname === '/recording') return sendSound(recordingFile(url.searchParams.get('name') ?? ''), request, response);
       if (url.pathname === '/mix') {const file = mixFile(url.searchParams.get('key') ?? ''); return file ? sendSound(file, request, response) : send(response, 404, 'text/plain', 'mix it again');}
@@ -98,7 +110,7 @@ export function startServer(port = 4747, dir = undefined) {
     }
   });
   return new Promise((done, fail) => server.once('error', fail).listen(port, '127.0.0.1', () =>
-    done({url: `http://127.0.0.1:${server.address().port}`, close: () => new Promise(ok => {server.close(ok); server.closeAllConnections();})})));
+    done({url: `http://127.0.0.1:${server.address().port}`, close: () => work.close().then(() => new Promise(ok => {server.close(ok); server.closeAllConnections();}))})));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

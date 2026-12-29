@@ -40,17 +40,17 @@ function written(c: Camera, frame: number, fps: number, length: number): Sight {
   return {...flyAt(frame / fps, stops, 0), fov: c.fov};
 }
 /** Where the camera is and what it looks at, `frame` frames into a scene, with the camera controls. */
-export const viewAt = (s: Scene, frame: number, fps: number): Sight => {
+export const viewAt = (s: Scene, frame: number, fps: number, shape?: number): Sight => {
   // V4's camera moves through the whole scene, also when the scene has been cut in two
   const length = s.part?.of ?? s.endFrame - s.startFrame, since = frame + (s.part?.from ?? 0);
-  return applyView(written(s.camera, s.camera.type === 'v4' ? since : frame, fps, length), s, frame, fps, length, since);
+  return applyView({...written(s.camera, s.camera.type === 'v4' ? since : frame, fps, length), ...(shape && {shape})}, s, frame, fps, length, since);
 };
 
-function Captions({doc, words, now, k}: {doc: Doc; words: Word[]; now: number; k: number}) {
+function Captions({doc, words, now, k, wide}: {doc: Doc; words: Word[]; now: number; k: number; wide: boolean}) {
   const list = useMemo(() => captions(words), [words]), said = list.find(c => now >= c.from && now < c.to);
   if (!said) return null;
   const pop = 1 + .16 * Math.max(0, 1 - (now - said.from) / .12), story = {keywords: doc.keywords ?? [], scenes: []};
-  return <div style={{position: 'absolute', left: 14 * k, right: 14 * k, top: '71%', textAlign: 'center', transform: `scale(${pop})`, fontFamily: "Montserrat, 'Arial Black', Arial, sans-serif",
+  return <div style={{position: 'absolute', left: 14 * k, right: 14 * k, top: wide ? '81%' : '71%', textAlign: 'center', transform: `scale(${pop})`, fontFamily: "Montserrat, 'Arial Black', Arial, sans-serif",
     fontWeight: 900, fontSize: 40 * k, color: '#fff', WebkitTextStroke: `${9 * k}px #000`, paintOrder: 'stroke fill'}}>
     {said.text.replace(/"/g, '').split(' ').map((w, i) => <span key={i} style={{color: isKey(story, w) ? '#FFD92E' : '#fff'}}>{i ? ' ' : ''}{w}</span>)}</div>;
 }
@@ -85,7 +85,7 @@ function Picture({doc, index, words, standby, hold}: {doc: Doc; index: number; w
   const s = doc.scenes[index], length = s.endFrame - s.startFrame, local = Math.max(0, Math.min(length - 1, frame - s.startFrame)), before = s.part?.from ?? 0, since = local + before;
   const word = words.find(w => now >= w.start && now < w.end), say = word && .25 + .75 * Math.abs(Math.sin((now - word.start) * 17));
   const inside = <>
-    <Eye {...hold ?? viewAt(s, local, fps)} />
+    <Eye {...hold ?? viewAt(s, local, fps, width / height)} />
     {old(s.light.preset) ? <V4Light doc={doc} s={s} frame={frame} local={since} fps={fps} /> : <SetLight l={s.light} />}
     {old(s.place) ? <V4Place s={s} index={index} frame={frame} local={since} fps={fps} />
       : <StillPlace name={s.place as StudioPlace} t={since / fps} light={old(s.light.preset) ? 'day' : s.light.preset as StudioLight} />}
@@ -128,14 +128,14 @@ export const readyScenes = (d: Doc, index: number): number[] => {
 
 /** `live`, only on the studio page: building a place takes seconds, so the scenes named in `ready` are built ahead and wait, unseen, for their turn. */
 export function Cinema({doc, words, media = {}, live}: {doc: Doc; words: Word[]; media?: Media; live?: Live}) {
-  const frame = useCurrentFrame(), {fps, width} = useVideoConfig(), {scene: s, index, local} = sceneAt(doc, frame);
+  const frame = useCurrentFrame(), {fps, width, height} = useVideoConfig(), {scene: s, index, local} = sceneAt(doc, frame);
   const shown = live ? [...new Set([index, ...live.ready])].sort((a, b) => a - b) : [index];
   return <AbsoluteFill style={{background: old(s.light.preset) ? '#202332' : '#000', overflow: 'hidden'}}>
     {shown.map(i => <Hold key={doc.scenes[i].id} still={i !== index} frame={doc.scenes[i].startFrame}>
       <Layer doc={doc} index={i} words={words} on={i === index} live={live} hold={i === index ? live?.hold : undefined} />
     </Hold>)}
-    {doc.captions === 'v4' && <V4Captions s={s} words={words} frame={frame} fps={fps} width={width} />}
-    {doc.captions === 'studio' && <Captions doc={doc} words={words} now={frame / fps} k={width / 540} />}
+    {doc.captions === 'v4' && <V4Captions s={s} words={words} frame={frame} fps={fps} width={width} height={height} />}
+    {doc.captions === 'studio' && <Captions doc={doc} words={words} now={frame / fps} k={Math.min(width, height) / 540} wide={width > height} />}
     <Change s={s} local={local} fps={fps} />
     {media.mix ? <Audio src={media.mix} /> : media.voice && <Audio src={media.voice} />}
     {!media.mix && media.rain && media.thunder && <V4Weather doc={doc} rain={media.rain} thunder={media.thunder} />}

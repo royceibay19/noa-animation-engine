@@ -5,7 +5,8 @@ import {Player} from '@remotion/player';
 import type {PlayerRef} from '@remotion/player';
 import {Cinema, readyScenes, viewAt} from '../cinema.tsx';
 import type {Media, Reach} from '../cinema.tsx';
-import {sceneAt, sizeOf} from '../format.ts';
+import {sceneAt, shapeOf, sizeOf} from '../format.ts';
+import {share, useRender, Video} from './video.tsx';
 import {planOf, removeSound} from '../sound.ts';
 import type {Catalog, Sound} from '../sound.ts';
 import {canSplit, lengthOf, removeBeat, removeScene, removeShot, split} from '../timing.ts';
@@ -36,7 +37,7 @@ const ask = async <T,>(url: string, send?: object): Promise<T> => {
 const clock = (frame: number, fps: number) => `${Math.floor(frame / fps / 60)}:${String(Math.floor(frame / fps) % 60).padStart(2, '0')}.${String(frame % fps).padStart(2, '0')}`;
 
 /** The largest size that fits the space, never above the size the picture is drawn at, and where to put it: on whole pixels, or the captions shift against the picture. */
-function useFit([w, h]: [number, number]) {
+function useFit([w, h]: readonly [number, number]) {
   const box = useRef<HTMLElement>(null), [size, set] = useState<[number, number, number, number] | null>(null);
   useLayoutEffect(() => {
     const el = box.current!, fit = () => {
@@ -90,7 +91,7 @@ function Desk({open, sounds, stock, start, picker, saved, dirty}: {open: Open; s
     p.addEventListener('frameupdate', at); p.addEventListener('play', on); p.addEventListener('pause', off); p.addEventListener('ended', off);
     return () => {p.removeEventListener('frameupdate', at); p.removeEventListener('play', on); p.removeEventListener('pause', off); p.removeEventListener('ended', off);};
   }, [ready]);
-  const on = sceneAt(doc, frame);
+  const on = sceneAt(doc, frame), shape = shapeOf(doc), render = useRender();
   const [chosen, setChosen] = useState<string | null>(null), [tab, openTab] = useState<Tab>('Camera'), [hold, setHold] = useState<Eye | null>(null), reach = useRef<Reach>(new Map()).current;
   const one = itemOf(on.scene, chosen)?.id ?? null, pick = (id: string | null) => {setChosen(id); if (id) openTab('Object');};
   // build the scenes one after another before the first play, so playing never has to stop for one
@@ -139,7 +140,7 @@ function Desk({open, sounds, stock, start, picker, saved, dirty}: {open: Open; s
   const seek = useRef<(f: number) => void>(null!); seek.current = f => {setSel(null); go(f);};
   const mute = useRef<(b: Parameters<typeof setMute>[1]) => void>(null!); mute.current = b => edit(setMute(doc, b, !doc.sound?.off?.includes(b)));
   const lanes = useRef({select: (s: Sel, from: number, to: number) => select.current(s, from, to), go: (f: number) => seek.current(f), mute: (b: Parameters<typeof setMute>[1]) => mute.current(b)}).current;
-  const own = {...on.scene, view: undefined}, sight = viewAt(on.scene, on.local, doc.fps), actor = on.scene.actors.find(a => a.id === one);
+  const own = {...on.scene, view: undefined}, sight = viewAt(on.scene, on.local, doc.fps, shape), actor = on.scene.actors.find(a => a.id === one);
   const cut = () => {edit(split(doc, on.index, on.local, viewAt(own, on.local, doc.fps))); setSel(null);};
   const suggest = async () => {
     try {const {sound} = await ask<{sound: Sound}>('/api/suggest', {doc}); step(d => ({...d, sound})); setSel(null);} catch (e) {setNote({text: (e as Error).message, bad: true});}
@@ -175,18 +176,19 @@ function Desk({open, sounds, stock, start, picker, saved, dirty}: {open: Open; s
       <form onSubmit={e => {e.preventDefault(); save();}}><label>Save as <input value={title} maxLength={80} onChange={e => setTitle(e.target.value)} /></label><button className="main" disabled={saving || !unsaved}>Save</button></form>
       <div className="steps"><button disabled={!steps.past.length} title="Ctrl+Z" onClick={() => travel(undo, 'Undone')}>Undo</button><button disabled={!steps.future.length} title="Ctrl+Y" onClick={() => travel(redo, 'Redone')}>Redo</button></div>
       <span role="status" className={note.bad ? 'bad' : 'soft'}>{note.text || (unsaved ? 'Not saved yet' : '')}</span>
+      {render.job?.busy && <button className="working" onClick={() => openTab('Render')}>{render.job.step === 'drawing' ? `Rendering ${share(render.job)}%` : 'Rendering...'}</button>}
     </header>
-    <Explorer key={on.scene.id} s={on.scene} sight={viewAt(on.scene, on.local, doc.fps)} stock={stock} change={change} undo={() => travel(undo, 'Undone')} chosen={one} pick={pick} />
+    <Explorer key={on.scene.id} s={on.scene} sight={sight} stock={stock} change={change} undo={() => travel(undo, 'Undone')} chosen={one} pick={pick} />
     <main ref={box}>{size && <div className="view" style={{width: size[0], height: size[1], left: size[2], top: size[3]}}>
       <Player ref={player} component={Cinema} inputProps={inputProps} durationInFrames={doc.durationInFrames} fps={doc.fps}
         compositionWidth={sizeOf(doc)[0]} compositionHeight={sizeOf(doc)[1]} initialFrame={start} style={{width: size[0], height: size[1]}} acknowledgeRemotionLicense
         errorFallback={({error}) => <p className="note bad">This scene could not be drawn: {error.message}</p>} />
-      {!playing && <Hands s={on.scene} index={on.index} local={on.local} sight={hold ?? viewAt(on.scene, on.local, doc.fps)} reach={reach} chosen={one} pick={pick} change={change} hold={setHold} />}</div>}</main>
-    <Panel s={on.scene} first={open.doc.scenes.find(s => s.id === on.scene.id) ?? on.scene} sight={viewAt(on.scene, on.local, doc.fps)} local={on.local} quality={doc.quality} change={change} tab={tab} open={openTab} edit={{chosen: one, pick, hold: setHold}}
+      {!playing && <Hands size={sizeOf(doc)} s={on.scene} index={on.index} local={on.local} sight={hold ?? sight} reach={reach} chosen={one} pick={pick} change={change} hold={setHold} />}</div>}</main>
+    <Panel s={on.scene} first={open.doc.scenes.find(s => s.id === on.scene.id) ?? on.scene} sight={sight} local={on.local} change={change} tab={tab} open={openTab} edit={{chosen: one, pick, hold: setHold}}
       acting={actor && <Acting s={on.scene} a={actor} local={on.local} fps={doc.fps} sel={sel} select={setSel} change={change} show={f => {player.current?.pause(); go(on.scene.startFrame + f);}} />}
       shots={<Shots s={on.scene} local={on.local} fps={doc.fps} sight={sight} before={viewAt(own, 0, doc.fps)} sel={sel} select={setSel} change={change} />}
       sound={<SoundTab doc={doc} known={sounds} frame={frame} sel={sel} select={setSel} edit={edit} note={mixed.busy ? 'Mixing the sound...' : mixed.note} suggest={suggest} />}
-      setQuality={q => {if (q !== doc.quality) step(({quality: _, ...d}) => q ? {...d, quality: q} : d);}} />
+      video={<Video doc={doc} title={title.trim()} edit={edit} render={render} />} />
     <footer data-full={full || undefined}>
       <div className="row">
         <button className="main" disabled={waiting} onClick={e => playing ? player.current?.pause() : player.current?.play(e)}>{playing ? 'Pause' : 'Play'}</button>

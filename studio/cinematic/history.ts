@@ -35,6 +35,8 @@ export function describe(a: Doc, b: Doc): string {
   const cut = b.scenes.find((s, i) => s.startFrame !== a.scenes[i].startFrame);
   if (cut) return `move the start of ${cut.id}`;
   if (!same(a.sound, b.sound)) return describeSound(a.sound ?? {}, b.sound ?? {});
+  if (a.frame !== b.frame) return `change the format to ${b.frame}`;
+  if (a.resolution !== b.resolution) return 'change the resolution';
   const i = changedScene(a, b);
   if (i < 0) return a.quality !== b.quality ? 'change the quality' : 'change';
   const was = a.scenes[i], now = b.scenes[i], all = (s: Scene) => [...s.actors, ...s.props];

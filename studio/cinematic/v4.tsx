@@ -76,11 +76,14 @@ export function V4Object({name}: {name: V4Prop}) {
   const Piece = FURNITURE[what as Named<'furniture'>];
   return <Piece />;
 }
-/** V4's captions are sized for a picture 1080 wide. */
-export const V4Captions = ({s, words, frame, fps, width}: {s: Scene; words: Word[]; frame: number; fps: number; width: number}) =>
-  <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${width / 1080})`, transformOrigin: '0 0'}}>
+/** V4's captions are sized for a picture whose short side is 1080. */
+export const V4Captions = ({s, words, frame, fps, width, height}: {s: Scene; words: Word[]; frame: number; fps: number; width: number; height: number}) => {
+  const k = Math.min(width, height) / 1080;
+  // in a wide picture people reach lower, so the words go under them; upright they stay above the buttons of a phone app
+  return <div style={{position: 'absolute', left: 0, top: width > height ? '13%' : 0, width: width / k, height: height / k, transform: `scale(${k})`, transformOrigin: '0 0'}}>
     <SubtitleEngine frame={frame} fps={fps} words={words} ready={words.length > 0} fallback={s.caption} />
   </div>;
+};
 export const Change = ({s, local, fps}: {s: Scene; local: number; fps: number}) =>
   <SceneTransition frame={local} fps={fps} durationInFrames={s.endFrame - s.startFrame} type={s.transition} ending={s.ending} />;
 

@@ -105,9 +105,9 @@ export function Filter({look = {}, render = {}}: {look?: Look; render?: Render})
     const g = look.grade && GRADES[look.grade];
     set({near: camera.near, far: camera.far, focus: (camera.userData as {focus?: number}).focus ?? 5, exposure: look.exposure ?? 0, contrast: look.contrast ?? 1, saturation: look.saturation ?? 1, warmth: look.warmth ?? 0,
       grading: g ? look.gradeStrength ?? 1 : 0, fade: g ? g.fade : 0, gradeSat: g ? g.saturation : 1, ink: render.ink ?? 0, hazeFrom: look.haze?.distance ?? 0, haze: look.haze?.intensity ?? 0, mist: render.fog ?? 0, air: render.depth ?? 0,
-      angle: 2 * Math.tan(camera.fov * Math.PI / 360) / 960});
+      angle: 2 * Math.tan(camera.fov * Math.PI / 360) / size.height});
     if (g) {u.dark.value.set(...g.dark); u.light.value.set(...g.light);}
-    u.lut.value = lut; if (k.depth) u.airColor.value.copy(airOf(scene)); u.dot1.value.set(1 / 540, 1 / 960); u.eye.value.copy(camera.position); if (k.depth) u.cell.value.set(1 / k.depth.width, 1 / k.depth.height);
+    u.lut.value = lut; if (k.depth) u.airColor.value.copy(airOf(scene)); u.dot1.value.set(1 / size.width, 1 / size.height); u.eye.value.copy(camera.position); if (k.depth) u.cell.value.set(1 / k.depth.width, 1 / k.depth.height);
     u.unproject.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse);
     gl.render(k.scene, k.flat);
   }, 1);

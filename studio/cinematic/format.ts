@@ -46,13 +46,21 @@ export type Scene = {
   /** V4's crowd and barrier effects, passed on as they are. */
   effects?: Record<string, unknown>[];
 };
+/** Upright for Reels, TikTok and Shorts, wide for YouTube. The camera and its lens are the same in both: a wide picture shows more at the sides. */
+export const FRAMES = {'9:16': [540, 960], '16:9': [960, 540]} as const;
+export type Frame = keyof typeof FRAMES;
+/** 4K (2160) is left out: the renderer crashes on it with a graphics card of 4 GB, also in draft quality. */
+export const RESOLUTIONS = [540, 720, 1080, 1440] as const;
+export type Resolution = typeof RESOLUTIONS[number];
 export type Doc = {
-  format: 'noa-cinematic'; version: 1; title: string; fps: 30; durationInFrames: number; frame: '9:16';
+  format: 'noa-cinematic'; version: 1; title: string; fps: 30; durationInFrames: number; frame: Frame;
   /** Files: 'videos/<name>/speech.json' in the studio, or 'v4:speech.json'. */
   speech?: string; voice?: string;
   captions: 'studio' | 'v4' | 'none'; keywords?: string[];
   /** Left out: as designed. */
   quality?: Quality;
+  /** The short side of the finished video, in dots. Left out: Full HD. */
+  resolution?: Resolution;
   /** Music, places and effects. Left out: only the narration, as recorded. */
   sound?: Sound;
   scenes: Scene[];
@@ -69,7 +77,8 @@ export function problems(input: unknown): string[] {
   if (!d || typeof d !== 'object' || d.format !== 'noa-cinematic' || !Array.isArray(d.scenes)) return ['this is not a NOA Cinematic scene file'];
   if (d.version !== 1) out.push(`version ${d.version} is not supported (only 1)`);
   if (d.fps !== 30) out.push('fps must be 30');
-  if (d.frame !== '9:16') out.push(`frame "${d.frame}" is not supported yet (only 9:16)`);
+  if (!has(Object.keys(FRAMES), d.frame)) out.push(`frame "${d.frame}" is not 9:16 or 16:9`);
+  if (d.resolution !== undefined && !RESOLUTIONS.includes(d.resolution)) out.push(`resolution ${d.resolution} is not one of ${RESOLUTIONS.join(', ')}`);
   if (!has(['studio', 'v4', 'none'], d.captions)) out.push(`captions "${d.captions}" is not studio, v4 or none`);
   if (d.quality !== undefined && !has(['draft', 'high'], d.quality)) out.push(`quality "${d.quality}" is not draft or high`);
   if (d.sound !== undefined) out.push(...soundProblems(d.sound));
@@ -166,5 +175,7 @@ export function sceneAt(d: Doc, frame: number): {scene: Scene; index: number; lo
   const found = d.scenes.findIndex(s => frame < s.endFrame), index = found < 0 ? d.scenes.length - 1 : found, scene = d.scenes[index];
   return {scene, index, local: Math.max(0, Math.min(scene.endFrame - scene.startFrame - 1, frame - scene.startFrame))};
 }
-/** The size pictures are composed at. Full HD is the same picture rendered at twice the scale. */
-export const sizeOf = (_: Doc): [number, number] => [540, 960];
+/** The size pictures are composed at. Every resolution is this same picture, drawn with more dots. */
+export const sizeOf = (d: Doc): readonly [number, number] => FRAMES[d.frame];
+export const shapeOf = (d: Doc): number => sizeOf(d)[0] / sizeOf(d)[1];
+export const scaleOf = (r: Resolution): number => r / 540;

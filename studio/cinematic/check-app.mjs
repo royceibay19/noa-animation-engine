@@ -1,5 +1,5 @@
 // Uses every control on the studio page with a real mouse and keyboard, and measures that the picture really changes. Then saves, and opens what was saved.
-//   node --no-warnings --experimental-strip-types studio\cinematic\check-app.mjs [camera,light,look,render,v4,save,assets,edit,edit2,timeline,acting,shots,sound]
+//   node --no-warnings --experimental-strip-types studio\cinematic\check-app.mjs [camera,light,look,render,v4,save,assets,edit,edit2,timeline,acting,shots,sound,format,video]
 // Works on copies in a temporary folder: your own scene files are not touched.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -13,7 +13,7 @@ import {problems} from './format.ts';
 const here = path.dirname(fileURLToPath(import.meta.url)), out = path.join(here, '../../out', `cinematic-app-${Date.now()}`), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'noa-scenes-'));
 fs.mkdirSync(out, {recursive: true});
 fs.copyFileSync(path.join(here, 'scenes/sample-champorado.json'), path.join(dir, 'sample-champorado.json'));
-const read = f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), {url, close} = await startServer(0, dir), chrome = await openChrome();
+const read = f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), made = path.join(dir, 'finished'), revealed = [], {url, close} = await startServer(0, dir, {out: made, reveal: d => revealed.push(d)}), chrome = await openChrome();
 let bad = 0;
 const say = (good, text) => {if (!good) bad++; console.log(`${good ? 'ok   ' : 'WRONG'} ${text}`);};
 
@@ -336,6 +336,45 @@ async function sound() {
   await end();
 }
 
+const shape = n => `document.querySelectorAll('.shapes button')[${n}]`;
+async function format() {
+  const {p, undo, file, go, shot, test, end} = await timed('sample-champorado', 300, 'Shaped', 'format'), first = await file(), upright = await p.picture();
+  const box = () => p.js(`const r = document.querySelector('.view').getBoundingClientRect(); return [r.width, r.height]`), is = async want => {const [w, h] = await box(); return Math.abs(w / h - want) < .01;};
+  await p.click(p.tab('Render'));
+  await test('Wide 16:9 changes the shape of the picture', async () => {await p.click(shape(1)); const now = await p.picture(), d = await file(); fs.writeFileSync(path.join(out, 'format-wide.png'), Buffer.from(now, 'base64')); await shot('wide'); return [await is(16 / 9) && d.frame === '16:9' && JSON.stringify({...d, frame: '9:16'}) === JSON.stringify(first), `${await box()}`];}, true);
+  await test('the other scenes are wide too', async () => {await go(500); await p.picture(); await shot('plaza'); const all = await p.js(`return [...document.querySelectorAll('.view canvas')].map(c => c.width / c.height)`); return [all.length >= 3 && all.every(r => Math.abs(r - 16 / 9) < .01), all.map(r => r.toFixed(2)).join(' ')];}, true);
+  await test('a character is picked and dragged where the mouse is', async () => {
+    await go(300); await p.picture(); await p.click(p.tab('Object')); await p.pick('Picked', 'migo'); await wait(150);
+    const [x, y] = await p.js(`const v = document.querySelector('.hands .edge').getBoundingClientRect(); return [v.x + v.width / 2, v.y + v.height * .62]`); await p.key('Escape', 'Escape', {windowsVirtualKeyCode: 27});
+    const m = (type, x, y, b = 0) => p.call('Input.dispatchMouseEvent', {type, x, y, button: type === 'mouseMoved' ? 'none' : 'left', buttons: b, clickCount: type === 'mouseMoved' ? 0 : 1});
+    await m('mouseMoved', x, y); await m('mousePressed', x, y, 1); for (let i = 1; i <= 6; i++) {await m('mouseMoved', x + 20 * i, y, 1); await wait(30);} await m('mouseReleased', x + 120, y); await wait(150);
+    const after = await p.js(`const v = document.querySelector('.hands .edge').getBoundingClientRect(); return v.x + v.width / 2`), d = await file(), a = d.scenes[1].actors.find(a => a.id === 'migo').at, b = first.scenes[1].actors.find(a => a.id === 'migo').at; await shot('dragged');
+    return [Math.abs(after - x - 120) < 14 && a[0] > b[0] + .2, `the mouse went 120, migo ${(after - x).toFixed(0)}`];
+  }, true);
+  await test('the size says its dots, and is kept in the file', async () => {await p.click(p.tab('Render')); const said = []; for (const n of ['Quick', 'HD', '2K', 'Full HD']) {await p.click(p.button(n, '.sizes')); said.push((await p.js(`return document.querySelector('.sizes + p').textContent`)).split(',')[0], (await file()).resolution);} return [said.join() === '960 x 540,540,1280 x 720,720,2560 x 1440,1440,1920 x 1080,', said.join(' ')];}, true);
+  await test('back to vertical: the same picture as before', async () => {await p.key('Escape', 'Escape', {windowsVirtualKeyCode: 27}); for (let i = 0; i < 12 && JSON.stringify(await file()) !== JSON.stringify(first); i++) await p.click(undo); await go(300); const by = apart(upright, await p.picture()); return [await is(9 / 16) && by < .05, `${by.toFixed(3)} apart`];}, true);
+  await end();
+}
+async function video() {
+  const whole = read('sample-champorado.json'), n = 40, short = {...whole, title: 'Short one', durationInFrames: n, scenes: [{...whole.scenes[0], endFrame: n}]}; fs.writeFileSync(path.join(dir, 'short-one.json'), JSON.stringify(short));
+  let p = await open('short-one', 10); const test = async (what, run) => {try {const r = await run(), [good, more] = Array.isArray(r) ? r : [r]; say(good, `video: ${what}${more ? ` (${more})` : ''}`);} catch (e) {say(false, `video: ${what}: ${e.message}`);}};
+  const go = `document.querySelector('.video .main')`, said = () => p.js(`return document.querySelector('.video .job')?.textContent ?? [...document.querySelectorAll('.video > p:not(.sizes + p)')].map(e => e.textContent).join()`), until = async (re, s = 90) => {for (let i = 0; i < s * 5; i++) {const t = await said(); if (re.test(t)) return t; await wait(200);} throw Error(`still says: ${await said()}`);};
+  const shot = async t => {const {data} = await p.call('Page.captureScreenshot', {format: 'png'}); fs.writeFileSync(path.join(out, `video-${t}.png`), Buffer.from(data, 'base64'));}, folders = () => fs.existsSync(made) ? fs.readdirSync(made).sort() : [];
+  const probe = f => JSON.parse(spawnSync('ffprobe', ['-v', 'error', '-count_packets', '-show_entries', 'stream=codec_type,width,height,r_frame_rate,nb_read_packets', '-of', 'json', f], {encoding: 'utf8', timeout: 30000}).stdout).streams.map(s => s.codec_type === 'video' ? `${s.width}x${s.height} ${s.nb_read_packets} at ${s.r_frame_rate}` : 'sound').join(', ');
+  await p.click(p.tab('Render')); await p.click(p.button('Quick', '.sizes')); await p.click(go);
+  await test('shows how far it is, also on the other tabs and after a reload', async () => {
+    const t = await until(/%/); await shot('busy'); await p.click(p.tab('Light')); const top = await p.js(`return document.querySelector('.working')?.textContent`); p.js(`location.reload()`).catch(() => {}); await wait(1500);
+    for (let i = 0; i < 100 && !(await p.js(`return !!document.querySelector('.working')`).catch(() => false)); i++) await wait(100); const again = await p.js(`return document.querySelector('.working')?.textContent`); return [/^Rendering/.test(top) && /^Rendering/.test(again), `${t.slice(0, 40)}; ${top}; ${again}`];
+  });
+  await test('a second one is refused meanwhile', async () => {const r = await p.js(`return fetch('/api/render', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({title: 'x', doc: ${JSON.stringify(short)}})}).then(r => r.json())`); return /already/.test(r.error);});
+  await test('the finished file is right', async () => {for (let i = 0; i < 100 && !(await p.js(`return !!document.getElementById('tab-Render')`)); i++) await wait(100); await p.click(p.tab('Render')); const t = await until(/Finished/); await shot('done'); const [f] = folders(), what = probe(path.join(made, f, 'video.mp4')), has = fs.readdirSync(path.join(made, f)).sort().join(); return [what === `540x960 ${n} at 30/1, sound` && has === 'scene.json,sound.wav,video.mp4', `${what}; ${has}; ${t.slice(0, 60)}`];});
+  await test('Watch opens it, Open folder opens its folder', async () => {const link = await p.js(`return document.querySelector('.job a').href`), r = await fetch(link, {headers: {Range: 'bytes=0-99'}}); await p.click(p.button('Open folder')); await wait(200); return r.status === 206 && r.headers.get('content-type') === 'video/mp4' && revealed.length === 1 && path.basename(revealed[0]) === folders()[0];});
+  await test('Stop ends it and leaves nothing behind', async () => {await p.click(p.button('Full HD', '.sizes')); await p.click(go); await until(/%/); await p.click(p.button('Stop rendering')); await until(/Stopped/, 25); return [folders().length === 1, folders().join()];});
+  await test('wide HD, with a change made while it renders left out', async () => {await p.click(shape(1)); await p.click(p.button('HD', '.sizes')); await p.click(go); await until(/Preparing|Mixing|%/); await p.click(shape(0)); await until(/Finished/); const f = folders().at(-1), what = folders().map(f => probe(path.join(made, f, 'video.mp4'))).join(' | '); return [folders().length === 2 && what.includes(`1280x720 ${n} at 30/1, sound`), what];});
+  for (const f of folders()) if (f.includes('16x9')) fs.copyFileSync(path.join(made, f, 'video.mp4'), path.join(out, 'video-wide-hd.mp4'));
+  say(!p.errors.length, `video: no errors on the page ${p.errors.join(' | ')}`); await p.close();
+}
+
 const slide = (p, name, off) => [`slider ${name}`, () => p.click(p.named(name, 'input[type=range]'), off)];
 const studio = p => [
   ...['Front', 'Left', 'Right', 'Top', 'Wide'].map(n => [`view ${n}`, () => p.click(p.button(n, '.camera')), .5, 'Camera']),
@@ -372,7 +411,7 @@ const old = p => [
 ];
 try {
   // two pages at a time: more than that and they wait for each other's graphics
-  const parts = {camera: () => controls('sample-champorado', 300, studio), save: saving, assets, edit, edit2, timeline, acting, shots, sound, light: () => controls('sample-champorado', 300, lamps), look: () => controls('sample-champorado', 300, looks), render: () => controls('sample-champorado', 300, renders), v4: () => controls('v4:episode.json', 80, old)};
+  const parts = {camera: () => controls('sample-champorado', 300, studio), save: saving, assets, edit, edit2, timeline, acting, shots, sound, format, video, light: () => controls('sample-champorado', 300, lamps), look: () => controls('sample-champorado', 300, looks), render: () => controls('sample-champorado', 300, renders), v4: () => controls('v4:episode.json', 80, old)};
   const queue = Object.entries(parts).filter(([n]) => !process.argv[2] || process.argv[2].split(',').includes(n)).map(([, run]) => run);
   const done = [], work = async () => {for (let run; (run = queue.shift());) done.push(...await Promise.allSettled([run()]));};
   await Promise.all([work(), work()]);

@@ -3,6 +3,7 @@
 import {CAST_3D, CAST_FLAT, MATERIALS, PLACES, PROPS, TEXTURES, V4_CAST, V4_PLACES, V4_PROPS} from './names.ts';
 import {placeOf} from './v4import.ts';
 import type {Actor, Prop, Scene, V3} from './format.ts';
+import {UPRIGHT} from './view.ts';
 import type {Eye} from './view.ts';
 
 export const KINDS = ['character', 'place', 'prop', 'texture', 'material', 'picture'] as const;
@@ -76,11 +77,11 @@ const FLAT = /#(Clock|Poster|Window|RainWindow|PlaceMap|Calendar|SecurityCam)$|^
 
 const DEG = Math.PI / 180;
 /** Where a point is in the picture: across and up from -1 to 1, and how far away. */
-export function onScreen({pos, look, fov}: Eye, p: V3): V3 {
+export function onScreen({pos, look, fov, shape = UPRIGHT}: Eye, p: V3): V3 {
   const sub = (a: V3, b: V3) => a.map((n, i) => n - b[i]) as V3, dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = (a: V3) => {const d = Math.hypot(...a) || 1; return a.map(n => n / d) as V3;};
   const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const ahead = unit(sub(look, pos)), right = unit(cross(ahead, [0, 1, 0])), up = cross(right, ahead), to = sub(p, pos), far = Math.max(.01, dot(to, ahead)), k = 1 / Math.tan(fov * DEG / 2);
-  return [dot(to, right) / far * k * 16 / 9, dot(to, up) / far * k, far];
+  return [dot(to, right) / far * k / shape, dot(to, up) / far * k, far];
 }
 type Solid = {at: V3; half: [number, number]; high: number; person: boolean};
 const wide = (b: Box, size: number): [number, number] => [Math.max(-b.lo[0], b.hi[0]) * size, Math.max(-b.lo[2], b.hi[2]) * size];

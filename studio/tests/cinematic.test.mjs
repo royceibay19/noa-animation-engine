@@ -27,7 +27,7 @@ test('mistakes are refused with the place they are in', () => {
   broken(d => {d.scenes[0].actors[0].at = [0, 'x', 0];}, /at must be three numbers/);
   broken(d => {d.scenes[0].camera = {type: 'shots', fov: 38, shots: []};}, /camera/);
   broken(d => {d.scenes[1].id = d.scenes[0].id;}, /two scenes are called/);
-  broken(d => {d.frame = '16:9';}, /9:16/);
+  broken(d => {d.frame = '4:3';}, /9:16 or 16:9/); broken(d => {d.resolution = 900;}, /540, 720, 1080, 1440/);
   assert.match(problems({scenes: 3}).join(), /not a NOA Cinematic scene file/);
   assert.match(problems(null).join(), /not a NOA Cinematic scene file/);
 });
