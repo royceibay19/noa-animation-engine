@@ -1,0 +1,109 @@
+// The picture of a scene file at the current frame. The live preview and the final render both draw this, so they cannot differ.
+import React, {useContext, useLayoutEffect, useMemo, useRef} from 'react';
+import {AbsoluteFill, Audio, Internals, useCurrentFrame, useVideoConfig} from 'remotion';
+import {ThreeCanvas} from '@remotion/three';
+import {useFrame, useThree} from '@react-three/fiber';
+import {Stage} from '../parts/stage.tsx';
+import {Camera as Eye} from '../parts/base3d.tsx';
+import {flyAt} from '../parts/cards.tsx';
+import {calm} from '../lib/swoop.ts';
+import {captions} from '../lib/captions.ts';
+import type {Word} from '../lib/word.ts';
+import {isKey} from '../engine/keywords.ts';
+import {sceneAt} from './format.ts';
+import type {Camera, Doc, V3} from './format.ts';
+import type {StudioLight, StudioPlace} from './names.ts';
+import {Cast, LIGHT, Place, Thing} from './world.tsx';
+import {Change, V4Captions, V4Cast, V4Effects, V4Light, V4Place, V4Weather, v4Camera} from './v4.tsx';
+
+/** Addresses of the recordings. Without them the picture is silent. */
+export type Media = {voice?: string; rain?: string; thunder?: string};
+const old = (name: string) => name.startsWith('v4:');
+
+/** Where the camera is and what it looks at, `frame` frames into a scene. Still views with clean cuts; it only travels when a shot has `glide`. */
+export function viewAt(c: Camera, frame: number, fps: number, length: number): {pos: V3; look: V3; fov: number} {
+  if (c.type === 'v4') {const [pos, look] = v4Camera(c, frame, fps, length); return {pos, look, fov: 43};}
+  const stops = calm(c.shots.map(s => ({at: s.frame / fps, view: [s.pos, s.look], move: s.glide ? s.glide / fps : undefined})));
+  return {...flyAt(frame / fps, stops, 0), fov: c.fov};
+}
+
+function Captions({doc, words, now, k}: {doc: Doc; words: Word[]; now: number; k: number}) {
+  const list = useMemo(() => captions(words), [words]), said = list.find(c => now >= c.from && now < c.to);
+  if (!said) return null;
+  const pop = 1 + .16 * Math.max(0, 1 - (now - said.from) / .12), story = {keywords: doc.keywords ?? [], scenes: []};
+  return <div style={{position: 'absolute', left: 14 * k, right: 14 * k, top: '71%', textAlign: 'center', transform: `scale(${pop})`, fontFamily: "Montserrat, 'Arial Black', Arial, sans-serif",
+    fontWeight: 900, fontSize: 40 * k, color: '#fff', WebkitTextStroke: `${9 * k}px #000`, paintOrder: 'stroke fill'}}>
+    {said.text.replace(/"/g, '').split(' ').map((w, i) => <span key={i} style={{color: isKey(story, w) ? '#FFD92E' : '#fff'}}>{i ? ' ' : ''}{w}</span>)}</div>;
+}
+
+/** Tells the live page when a scene has been drawn once. After that, a scene that waits is not drawn until its turn. */
+function Standby({live, drawn}: {live: boolean; drawn: () => void}) {
+  const gl = useThree(s => s.gl), root = useThree(s => s.scene), told = useRef(false), on = useRef(live);
+  useLayoutEffect(() => {on.current = live;}, [live]);
+  useLayoutEffect(() => {
+    // only the scene itself is held back: reflections are also made with gl.render, and are needed the moment a scene comes on
+    const draw = gl.render;
+    gl.render = (what, eye) => {if (on.current || what !== root || !told.current) draw.call(gl, what, eye);};
+    return () => {gl.render = draw;};
+  }, [gl, root]);
+  useFrame(() => {if (!told.current) requestAnimationFrame(() => {if (!told.current) {told.current = true; drawn();}});});
+  return null;
+}
+
+/** One scene, in its own canvas. */
+function Picture({doc, index, words, standby}: {doc: Doc; index: number; words: Word[]; standby?: React.ReactNode}) {
+  const frame = useCurrentFrame(), {fps, width, height} = useVideoConfig(), now = frame / fps;
+  const s = doc.scenes[index], length = s.endFrame - s.startFrame, local = Math.max(0, Math.min(length - 1, frame - s.startFrame));
+  const word = words.find(w => now >= w.start && now < w.end), say = word && .25 + .75 * Math.abs(Math.sin((now - word.start) * 17));
+  const inside = <>
+    <Eye {...viewAt(s.camera, local, fps, length)} />
+    {old(s.light.preset) ? <V4Light doc={doc} s={s} frame={frame} local={local} fps={fps} /> : LIGHT[s.light.preset as StudioLight].light()}
+    {old(s.place) ? <V4Place s={s} index={index} frame={frame} local={local} fps={fps} />
+      : <Place name={s.place as StudioPlace} t={local / fps} light={old(s.light.preset) ? 'day' : s.light.preset as StudioLight} />}
+    {s.effects && <V4Effects s={s} local={local} fps={fps} />}
+    {s.actors.map(a => old(a.who) ? <V4Cast key={a.id} a={a} frame={frame} local={local} fps={fps} words={doc.speech === 'v4:speech.json' ? undefined : words} />
+      : <Cast key={a.id} a={a} frame={local} fps={fps} say={say} />)}
+    {s.props.map(p => <Thing key={p.id} p={p} t={local / fps} />)}
+    {standby}
+  </>;
+  return old(s.light.preset)
+    ? <ThreeCanvas width={width} height={height} shadows camera={{fov: 43, near: .1, far: 100}}>{inside}</ThreeCanvas>
+    : <Stage time={LIGHT[s.light.preset as StudioLight].grade} width={width} height={height}>{inside}</Stage>;
+}
+
+/** Stops the clock for what is inside while `still`. (Remotion's own Freeze passes a new clock on every frame, which makes React go through every part of a waiting scene.) */
+function Hold({still, frame, children}: {still: boolean; frame: number; children: React.ReactNode}) {
+  const Clock = Internals.Timeline.TimelineContext, now = useContext(Clock), {id} = useVideoConfig(), last = useRef(now);
+  last.current = now;
+  const stopped = useMemo(() => ({...last.current, playing: false, imperativePlaying: {current: false}, frame: {[id]: frame}}), [still, id, frame]);
+  return <Clock.Provider value={still ? stopped : now}>{children}</Clock.Provider>;
+}
+/** A scene, shown or waiting. Memo: while it waits nothing changes for it, so it is not drawn again. */
+const Layer = React.memo(function Layer({doc, index, words, on, drawn}: {doc: Doc; index: number; words: Word[]; on: boolean; drawn?: (index: number) => void}) {
+  return <AbsoluteFill style={{visibility: on ? 'visible' : 'hidden'}}>
+    <Picture doc={doc} index={index} words={words} standby={drawn && <Standby live={on} drawn={() => drawn(index)} />} />
+  </AbsoluteFill>;
+});
+
+/** A browser allows about 16 canvases at once, so a long video keeps only the scenes around the current one. */
+const MOST = 8;
+export const readyScenes = (d: Doc, index: number): number[] => {
+  const n = d.scenes.length, from = n <= MOST ? 0 : Math.max(0, Math.min(n - MOST, index - 1));
+  return Array.from({length: Math.min(n, MOST)}, (_, i) => from + i);
+};
+
+/** `live`, only on the studio page: building a place takes seconds, so the scenes named in `ready` are built ahead and wait, unseen, for their turn. */
+export function Cinema({doc, words, media = {}, live}: {doc: Doc; words: Word[]; media?: Media; live?: {ready: number[]; drawn: (index: number) => void}}) {
+  const frame = useCurrentFrame(), {fps, width} = useVideoConfig(), {scene: s, index, local} = sceneAt(doc, frame);
+  const shown = live ? [...new Set([index, ...live.ready])].sort((a, b) => a - b) : [index];
+  return <AbsoluteFill style={{background: old(s.light.preset) ? '#202332' : '#000', overflow: 'hidden'}}>
+    {shown.map(i => <Hold key={doc.scenes[i].id} still={i !== index} frame={doc.scenes[i].startFrame}>
+      <Layer doc={doc} index={i} words={words} on={i === index} drawn={live?.drawn} />
+    </Hold>)}
+    {doc.captions === 'v4' && <V4Captions s={s} words={words} frame={frame} fps={fps} width={width} />}
+    {doc.captions === 'studio' && <Captions doc={doc} words={words} now={frame / fps} k={width / 540} />}
+    <Change s={s} local={local} fps={fps} />
+    {media.voice && <Audio src={media.voice} />}
+    {media.rain && media.thunder && <V4Weather doc={doc} rain={media.rain} thunder={media.thunder} />}
+  </AbsoluteFill>;
+}

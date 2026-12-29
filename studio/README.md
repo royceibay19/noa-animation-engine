@@ -19,3 +19,16 @@ To study a video and make your own version of it, say **ANALYZE REFERENCE VIDEO*
 ## Cinematic Audio Director (audio/)
 
 Gives a video its music, ambience, effects and pauses, timed to your narration. See [audio/README.md](audio/README.md).
+
+## Cinematic Studio (cinematic/)
+
+`cinematic-studio.cmd` (in the folder above) opens the studio page at http://127.0.0.1:4747, on this PC only. It opens scene files from `cinematic/scenes/` and V4's `episode.json`, and plays them with the same picture code as the final render. Design and phases: `docs/superpowers/specs/2026-12-30-noa-cinematic-studio-design.md`.
+
+```
+node --no-warnings --experimental-strip-types studio\cinematic\render.mjs sample-champorado --still 60,300 [--hd]
+node --no-warnings --experimental-strip-types studio\cinematic\render.mjs sample-champorado --video [--from 385 --to 444] [--hd]    silent for now
+node --no-warnings --experimental-strip-types studio\cinematic\check-preview.mjs     proves the live page and the render are the same picture
+node ..\noa-engine\node_modules\typescript\bin\tsc -p studio\tsconfig.json           type check
+```
+
+The live page builds every scene once before Play is enabled (up to 8 scenes at a time). Very detailed places, such as the Mexico plaza, play slowly there (about 6 pictures a second); the render is not affected.

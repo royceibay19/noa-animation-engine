@@ -1,0 +1,66 @@
+// Draws the parts of a scene that belong to the V4 engine, with V4's own components ('@v4' is noa-engine/src, which is only read).
+// This follows Episode.tsx and CharacterSystem.tsx there.
+import React, {useMemo} from 'react';
+import {Audio, Sequence} from 'remotion';
+import {Environment} from '@v4/Environment';
+import {LightingSystem} from '@v4/LightingSystem';
+import {SceneDressing} from '@v4/environments/procedural/SceneDressing';
+import {MindDetails} from '@v4/environments/procedural/MindDetails';
+import {SceneEffects} from '@v4/SceneEffects';
+import type {SceneEffect} from '@v4/SceneEffects';
+import {NoaHybrid} from '@v4/characters/noa/NoaHybrid';
+import {SubtitleEngine} from '@v4/SubtitleEngine';
+import {SceneTransition} from '@v4/SceneTransition';
+import {getCinematicCamera} from '@v4/CinematicCamera';
+import type {PropType} from '@v4/Props';
+import type {Word} from '../lib/word.ts';
+import {placeOf} from './v4import.ts';
+import {wetAt, stormBreaks, flashOf} from './weather.ts';
+import type {Actor, Camera, Doc, Scene, V3} from './format.ts';
+
+const bare = (name: string) => name.slice(3);
+
+/** Where V4's own camera stands: [position, look-at]. */
+export function v4Camera(c: Extract<Camera, {type: 'v4'}>, frame: number, fps: number, length: number): [V3, V3] {
+  const v = getCinematicCamera(frame, fps, length, c.angle, c.emotion, c.transition);
+  return [[v.x, v.y, v.z], [v.lookX, v.lookY, v.lookZ]];
+}
+export function V4Light({doc, s, frame, local, fps}: {doc: Doc; s: Scene; frame: number; local: number; fps: number}) {
+  const storms = useMemo(() => stormBreaks(doc), [doc]);
+  return <LightingSystem lighting={bare(s.light.preset)} emotion={s.light.mood ?? 'neutral'} environment={bare(s.place)} rainIntensity={s.weather?.rain ? s.weather.strength : 0}
+    flash={flashOf(storms, frame, fps)} frame={local} fps={fps} />;
+}
+export function V4Place({s, index, frame, local, fps}: {s: Scene; index: number; frame: number; local: number; fps: number}) {
+  const name = bare(s.place);
+  return <>
+    <Environment name={name} frame={frame} fps={fps} rain={s.weather?.rain ?? false} rainIntensity={s.weather?.strength ?? 1} />
+    {name !== 'flood' && <SceneDressing environment={name} seed={12345 + index} />}
+    {name === 'mind' && <MindDetails caption={s.caption ?? ''} frame={local} fps={fps} />}
+  </>;
+}
+export const V4Effects = ({s, local, fps}: {s: Scene; local: number; fps: number}) => <SceneEffects effects={s.effects as SceneEffect[]} frame={local} fps={fps} />;
+
+/** `words` is left out when the scene uses V4's own recording, so the mouth is drawn exactly as V4 draws it. */
+export function V4Cast({a, frame, local, fps, words}: {a: Actor; frame: number; local: number; fps: number; words?: Word[]}) {
+  const {at, moving} = placeOf(a, local), motion = a.to && !moving ? 'idle' : a.motion;
+  return <group position={at} rotation={[0, a.turn ?? 0, 0]} scale={a.size ?? 1}>
+    <NoaHybrid frame={local} globalFrame={a.speaks ? frame : undefined} fps={fps} emotion={a.emotion} motion={motion} speakingEnabled={a.speaks ?? false}
+      characterId={a.who === 'v4:sam' ? undefined : bare(a.who)} prop={(a.prop ?? 'none') as PropType} syncWords={words} />
+  </group>;
+}
+/** V4's captions are sized for a picture 1080 wide. */
+export const V4Captions = ({s, words, frame, fps, width}: {s: Scene; words: Word[]; frame: number; fps: number; width: number}) =>
+  <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transform: `scale(${width / 1080})`, transformOrigin: '0 0'}}>
+    <SubtitleEngine frame={frame} fps={fps} words={words} ready={words.length > 0} fallback={s.caption} />
+  </div>;
+export const Change = ({s, local, fps}: {s: Scene; local: number; fps: number}) =>
+  <SceneTransition frame={local} fps={fps} durationInFrames={s.endFrame - s.startFrame} type={s.transition} ending={s.ending} />;
+
+/** The rain and thunder V4 plays under a flood scene. */
+export function V4Weather({doc, rain, thunder}: {doc: Doc; rain: string; thunder: string}) {
+  const storms = useMemo(() => stormBreaks(doc), [doc]);
+  return <>
+    <Audio src={rain} loop loopVolumeCurveBehavior="extend" volume={f => .55 * wetAt(doc, f)} />
+    {storms.map(at => <Sequence key={at} from={at} durationInFrames={Math.min(4 * doc.fps, doc.durationInFrames - at)} layout="none"><Audio src={thunder} volume={.4} /></Sequence>)}
+  </>;
+}

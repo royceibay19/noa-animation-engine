@@ -7,10 +7,11 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const nodeModules = path.resolve(here, '../../../noa-engine/node_modules'), req = createRequire(path.join(nodeModules, 'noop.js'));
 const CHROME = 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
-export async function openRenderer(videoDir, inputProps, entry = 'index.tsx') {
+/** `alias`: more import names, for an entry that needs them. */
+export async function openRenderer(videoDir, inputProps, entry = 'index.tsx', alias = {}) {
   const {bundle} = req('@remotion/bundler'), api = req('@remotion/renderer');
   const serveUrl = await bundle({entryPoint: path.join(here, entry), enableCaching: false,
-    webpackOverride: c => ({...c, resolve: {...c.resolve, alias: {...c.resolve?.alias, '@video': videoDir}, modules: [nodeModules, 'node_modules']}})});
+    webpackOverride: c => ({...c, resolve: {...c.resolve, alias: {...c.resolve?.alias, '@video': videoDir, ...alias}, modules: [nodeModules, 'node_modules']}})});
   const compose = (props = inputProps) => api.selectComposition({serveUrl, id: 'Video', inputProps: props, browserExecutable: CHROME});
   const common = {serveUrl, inputProps, browserExecutable: CHROME, timeoutInMilliseconds: 120000, chromiumOptions: {gl: 'angle'}};
   return {

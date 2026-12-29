@@ -1,7 +1,6 @@
 // The 3D sets of the heist video: a different light for every place, and the things that stand in them.
 import React, {useMemo} from 'react';
 import {useThree} from '@react-three/fiber';
-import {getInputProps} from 'remotion';
 import {CanvasTexture, Color, SRGBColorSpace, RepeatWrapping, AdditiveBlending, DoubleSide} from 'three';
 import {Card, Glow, Cloud} from './cards.tsx';
 import {Pole} from './props/nature.tsx';
@@ -12,6 +11,7 @@ import {pose} from '../lib/rig.ts';
 import type {Key, How} from '../lib/rig.ts';
 import type {V} from './base3d.tsx';
 import {dice} from '../lib/noise.ts';
+import {probeColour} from '../lib/probe.ts';
 import {bill} from '../lib/art.ts';
 
 export {Card, Glow, Cloud, Pole};
@@ -25,7 +25,7 @@ export function Person({at, size = 1, t, hop = 0, tilt = 0, keys, walk, sit, sha
   ToonProps & How & {at: V; size?: number; t: number; hop?: number; tilt?: number; keys?: Key[]}) {
   const now = pose(keys ?? [{at: 0, face, arms}], t, {walk, sit, shake, seed});
   // hookcheck.mjs paints the head in a marker colour to find out whether a face is in the picture
-  const {probe} = getInputProps() as {probe?: string}, svg = toonSvg({...p, pose: now});
+  const probe = probeColour(), svg = toonSvg({...p, pose: now});
   const drawn = probe ? svg.replace('</svg>', `<ellipse cx="200" cy="178" rx="108" ry="102" fill="${probe}"/></svg>`) : svg;
   return <group position={at}>
     <mesh position={[0, .014, 0]} rotation={[-Math.PI / 2, 0, 0]} scale={[size, size * .45, 1]}><circleGeometry args={[.44, 32]} /><meshBasicMaterial color="#000" transparent opacity={.42} depthWrite={false} /></mesh>

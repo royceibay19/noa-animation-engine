@@ -95,3 +95,6 @@ Food on a banana leaf. Hands connect to arms. Aling Nena has grey hair. No real 
 ## Reference videos (module V1.0)
 
 When the user gives a video to study or recreate, or says ANALYZE REFERENCE VIDEO, SHOW RECREATION BLUEPRINT, REVISE BLUEPRINT, COMPARE WITH REFERENCE, SHOW ENGINE LIMITATIONS, APPROVED — PROCEED TO PRODUCTION or RESET REFERENCE PROJECT, follow `reference/README.md`. Never produce anything from a reference before the approval phrase.
+
+## Cinematic Studio scene files (2026-12-30)
+Names a scene file may use are listed in `cinematic/names.ts` and drawn in `cinematic/world.tsx` (studio) and `cinematic/v4.tsx` (V4). To offer another place or prop, add it to both: the type check fails if one is missing.

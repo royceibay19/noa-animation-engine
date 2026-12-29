@@ -1,0 +1,57 @@
+{
+  "format": "noa-cinematic",
+  "version": 1,
+  "title": "Sample: Champorado opening",
+  "fps": 30,
+  "durationInFrames": 680,
+  "frame": "9:16",
+  "speech": "videos/champorado/speech.json",
+  "voice": "videos/champorado/voice.mp3",
+  "captions": "studio",
+  "keywords": ["champorado", "pera", "migo", "mexico", "kakaw", "pambayad", "champurrado", "mais"],
+  "scenes": [
+    {
+      "id": "tanong", "startFrame": 0, "endFrame": 130, "place": "places/kitchen#Kitchen", "light": {"preset": "indoor"},
+      "camera": {"type": "shots", "fov": 38, "shots": [{"frame": 0, "pos": [0.12, 1.75, 5.0], "look": [0.16, 1.08, 0.7]}]},
+      "actors": [
+        {"id": "migo", "who": "migo", "at": [0.38, 0, 0.96], "size": 0.66, "turn": -0.25, "keys": [{"frame": 0, "face": "shocked", "arms": "cheer"}, {"frame": 45, "face": "think", "arms": "chin"}, {"frame": 90, "face": "shocked", "arms": "cheer"}]}
+      ],
+      "props": [
+        {"id": "mesa", "asset": "places/kitchen#Table", "at": [0, 0, 0.25]},
+        {"id": "champorado", "asset": "food/halohalo#Champorado", "at": [-0.16, 0.8, 0.5], "size": 1.15}
+      ]
+    },
+    {
+      "id": "umaga", "startFrame": 130, "endFrame": 415, "place": "places/kitchen#Kitchen", "light": {"preset": "indoor"},
+      "camera": {"type": "shots", "fov": 38, "shots": [
+        {"frame": 0, "pos": [-2.5, 10.8, 9], "look": [0, 0, -0.8]},
+        {"frame": 15, "pos": [0.05, 1.644, 4.95], "look": [0.05, 1.0, 0.35], "glide": 54},
+        {"frame": 203, "pos": [-0.8, 1.67, 2.78], "look": [-0.38, 1.25, -0.22]}
+      ]},
+      "actors": [
+        {"id": "tatay", "who": "ramon", "at": [-0.38, 0, -0.22], "size": 0.95, "turn": 0.3, "keys": [{"frame": 0, "face": "happy", "arms": "reach"}, {"frame": 206, "face": "happy", "arms": "hips"}]},
+        {"id": "migo", "who": "migo", "at": [0.46, 0, 0.95], "size": 0.66, "turn": -0.25, "keys": [{"frame": 0, "face": "think", "arms": "cup"}, {"frame": 35, "face": "sweat", "arms": "cup"}, {"frame": 147, "face": "think", "arms": "chin"}]}
+      ],
+      "props": [
+        {"id": "mesa", "asset": "places/kitchen#Table", "at": [0, 0, 0.25]},
+        {"id": "silya", "asset": "places/kitchen#Chair", "at": [-0.55, 0, -0.42]}
+      ]
+    },
+    {
+      "id": "mexico", "startFrame": 415, "endFrame": 680, "place": "places/mexico#Plaza", "light": {"preset": "day"},
+      "camera": {"type": "shots", "fov": 38, "shots": [
+        {"frame": 0, "pos": [4, 14, 12.5], "look": [0, 0, -4]},
+        {"frame": 12, "pos": [0.08, 1.5, 5.3], "look": [0.08, 0.95, 0.4], "glide": 54}
+      ]},
+      "actors": [
+        {"id": "lupita", "who": "lupita", "at": [-0.5, 0, 0.32], "size": 0.82, "turn": 0.35, "keys": [{"frame": 0, "face": "happy", "arms": "hips"}, {"frame": 103, "face": "laugh", "arms": "holdUp"}]},
+        {"id": "migo", "who": "migo", "at": [0.62, 0, 0.2], "size": 0.62, "turn": -0.45, "keys": [{"frame": 0, "face": "happy", "arms": "rest"}, {"frame": 97, "face": "happy", "arms": "reach"}, {"frame": 136, "face": "think", "arms": "chin"}]}
+      ],
+      "props": [
+        {"id": "tindahan", "asset": "places/mexico#Stall", "at": [-0.45, 0, -0.35]},
+        {"id": "kahon", "asset": "places/mexico#Crate", "at": [0.04, 0, 0.72]},
+        {"id": "basket", "asset": "places/mexico#Basket", "at": [0.04, 0.36, 0.72]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "jsx": "react-jsx", "strict": true, "noEmit": true,
+    "resolveJsonModule": true, "esModuleInterop": true, "skipLibCheck": true, "allowImportingTsExtensions": true,
+    "typeRoots": ["../../noa-engine/node_modules/@types"], "types": ["node", "react"],
+    "paths": {
+      "@v4/*": ["../../noa-engine/src/*"], "@video/*": ["./videos/champorado/*"],
+      "react": ["../../noa-engine/node_modules/@types/react"], "react/*": ["../../noa-engine/node_modules/@types/react/*"],
+      "react-dom/*": ["../../noa-engine/node_modules/@types/react-dom/*"],
+      "three": ["../../noa-engine/node_modules/@types/three"], "three/*": ["../../noa-engine/node_modules/@types/three/*"],
+      "*": ["../../noa-engine/node_modules/*"]
+    }
+  },
+  "include": ["engine", "lib", "parts", "cinematic"]
+}

@@ -1,12 +1,13 @@
 // A character in real 3D: round head and body with the same drawn face and clothes wrapped on, tube limbs, shoes, and hair or hat in 3D.
 // It moves with the same rig as the flat ones (lib/rig.ts). Arms and legs are always black, as in the other videos (the user's locked choice).
 import React, {useEffect, useMemo} from 'react';
-import {delayRender, continueRender, cancelRender, getInputProps} from 'remotion';
+import {delayRender, continueRender, cancelRender} from 'remotion';
 import {BackSide, DoubleSide, CanvasTexture, SRGBColorSpace, LinearFilter, TubeGeometry, QuadraticBezierCurve3, Vector3, LatheGeometry, Vector2} from 'three';
 import {parts3d} from '../lib/toon.ts';
 import type {Who, Face, Arms} from '../lib/toon.ts';
 import {pose} from '../lib/rig.ts';
 import type {Key, How} from '../lib/rig.ts';
+import {probeColour} from '../lib/probe.ts';
 import type {V} from './base3d.tsx';
 import {surface} from './places/kit3d.tsx';
 
@@ -125,7 +126,7 @@ export function Person3D({who, at, size = 1, t, turn = 0, keys, walk, sit, shake
   {who: Who3D; at: V; size?: number; t: number; turn?: number; keys?: Key[]; face?: Face; arms?: Arms; talk?: number; hop?: number} & How) {
   const p = pose(keys ?? [{at: 0, face, arms}], t, {walk, sit, shake, seed});
   const art = parts3d(who, p, talk);
-  const {probe} = getInputProps() as {probe?: string};
+  const probe = probeColour();
   // the face: beard or stubble first, so the mouth is drawn on top of it
   const glasses = '<g transform="translate(0 14)" fill="none" stroke="#7A3A2A" stroke-width="7"><circle cx="158" cy="178" r="40"/><circle cx="244" cy="178" r="40"/><path d="M198 174 q3 -8 6 0"/></g>';
   const moustache = '<path d="M200 226 Q176 210 146 230 Q132 242 122 228 Q134 258 166 250 Q188 246 200 236 Q212 246 236 250 Q266 258 278 228 Q268 242 254 230 Q224 210 200 226 Z" fill="#2A1A10"/>';
