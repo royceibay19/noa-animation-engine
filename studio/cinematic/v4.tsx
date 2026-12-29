@@ -27,8 +27,17 @@ export function v4Camera(c: Extract<Camera, {type: 'v4'}>, frame: number, fps: n
 }
 export function V4Light({doc, s, frame, local, fps}: {doc: Doc; s: Scene; frame: number; local: number; fps: number}) {
   const storms = useMemo(() => stormBreaks(doc), [doc]);
-  return <LightingSystem lighting={bare(s.light.preset)} emotion={s.light.mood ?? 'neutral'} environment={bare(s.place)} rainIntensity={s.weather?.rain ? s.weather.strength : 0}
-    flash={flashOf(storms, frame, fps)} frame={local} fps={fps} />;
+  const {main = 1, ambient = 1, shadows = 1} = s.light;
+  const how = {lighting: bare(s.light.preset), emotion: s.light.mood ?? 'neutral', environment: bare(s.place), rainIntensity: s.weather?.rain ? s.weather.strength : 0, flash: flashOf(storms, frame, fps), frame: local, fps};
+  if (main === 1 && ambient === 1 && shadows === 1) return <LightingSystem {...how} />;
+  // V4 has no strength settings, so its lights are taken as it makes them and only their strength is changed
+  let fills = 0;
+  return <>{React.Children.map(LightingSystem(how).props.children, (light: React.ReactElement) => {
+    if (light.type === 'ambientLight') return React.cloneElement(light, {intensity: light.props.intensity * ambient});
+    if (light.type !== 'directionalLight') return light;
+    if (light.props.castShadow) return React.cloneElement(light, {intensity: light.props.intensity * main, 'shadow-intensity': shadows} as object);
+    return React.cloneElement(light, {intensity: light.props.intensity * (fills++ ? main : ambient)});
+  })}</>;
 }
 export function V4Place({s, index, frame, local, fps}: {s: Scene; index: number; frame: number; local: number; fps: number}) {
   const name = bare(s.place);

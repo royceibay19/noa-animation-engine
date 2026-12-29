@@ -3,6 +3,8 @@
 import {PLACES, PROPS, LIGHTS, V4_PLACES, V4_LIGHTS, V4_CAST, CAST_3D, CAST_FLAT, FACES} from './names.ts';
 import {ARMS} from '../lib/rig.ts';
 import type {Face, ArmsName} from '../lib/rig.ts';
+import {LIMITS, MOVES, VIEWS} from './view.ts';
+import type {View} from './view.ts';
 
 export type V3 = [number, number, number];
 /** What changes at `frame`. Anything left out stays as it was. */
@@ -24,9 +26,13 @@ export type Shot = {frame: number; pos: V3; look: V3; glide?: number};
 export type Camera = {type: 'shots'; fov: number; shots: Shot[]} | {type: 'v4'; angle: string; emotion: string; transition: string};
 export type Scene = {
   id: string; startFrame: number; endFrame: number; place: string;
-  light: {preset: string; mood?: string};
+  /** `main` and `ambient`: 1 is as designed, 2 is twice as strong. `shadows`: 0 (none) to 1. */
+  light: {preset: string; mood?: string; main?: number; ambient?: number; shadows?: number};
   weather?: {rain: boolean; strength: number};
-  camera: Camera; actors: Actor[]; props: Prop[];
+  camera: Camera;
+  /** The camera controls, laid over `camera`. */
+  view?: View;
+  actors: Actor[]; props: Prop[];
   caption?: string; transition?: 'cut' | 'fade' | 'flash' | 'flashback' | 'fade-black'; ending?: boolean;
   /** V4's crowd and barrier effects, passed on as they are. */
   effects?: Record<string, unknown>[];
@@ -65,6 +71,10 @@ export function problems(input: unknown): string[] {
     expected = s.endFrame;
     if (!has(PLACES, s.place) && !has(V4_PLACES, s.place)) say(`there is no place called "${s.place}"`);
     if (!has(LIGHTS, s.light?.preset) && !has(V4_LIGHTS, s.light?.preset)) say(`there is no light called "${s.light?.preset}"`);
+    for (const [name, most] of [['main', 3], ['ambient', 3], ['shadows', 1]] as const) {
+      const n = s.light?.[name];
+      if (n !== undefined && !(real(n) && n >= 0 && n <= most)) say(`light: ${name} must be from 0 to ${most}`);
+    }
     if (s.weather && (typeof s.weather.rain !== 'boolean' || !real(s.weather.strength))) say('weather needs rain (true or false) and a strength');
     const c = s.camera;
     if (c?.type === 'shots') {
@@ -75,6 +85,17 @@ export function problems(input: unknown): string[] {
         if (i && h.frame <= c.shots[i - 1].frame) say(`camera: shot ${i + 1} must come after the one before it`);
       });
     } else if (c?.type !== 'v4') say('camera must be "shots" or "v4"');
+    const v = s.view;
+    if (v !== undefined) {
+      if (!has(VIEWS, v?.view)) say(`there is no view called "${v?.view}"`);
+      if (v?.move !== undefined && !has(MOVES, v.move)) say(`there is no movement called "${v.move}"`);
+      if (v?.focus !== undefined && ![...s.actors ?? [], ...s.props ?? []].some(x => x.id === v.focus)) say(`view: there is nothing called "${v.focus}" to look at`);
+      if (v?.shift !== undefined && !point(v.shift)) say('view: shift must be three numbers');
+      for (const [name, [least, most]] of Object.entries(LIMITS)) {
+        const n = v?.[name as keyof typeof LIMITS];
+        if (n !== undefined && !(real(n) && n >= least && n <= most)) say(`view: ${name} must be from ${least} to ${most}`);
+      }
+    }
     const ids = new Set<string>();
     const thing = (kind: string, x: Actor | Prop) => {
       const name = `${kind} "${x.id}"`;

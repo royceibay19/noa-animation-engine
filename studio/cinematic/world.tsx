@@ -1,7 +1,7 @@
 // Draws what a scene file names from the studio's own parts: places, props, lights and cast.
 import React from 'react';
-import {Light} from '../parts/set.tsx';
-import {Person} from '../parts/set.tsx';
+import {Light, Person} from '../parts/set.tsx';
+import type {Lighting} from '../parts/set.tsx';
 import {Person3D} from '../parts/person3d.tsx';
 import {Gold, Night} from '../parts/looks.tsx';
 import {Sky} from '../parts/props/sky.tsx';
@@ -12,9 +12,9 @@ import {Champorado} from '../parts/food/halohalo.tsx';
 import {CAST_3D} from './names.ts';
 import type {StudioPlace, StudioProp, StudioLight, Cast3D, CastFlat} from './names.ts';
 import {placeOf} from './v4import.ts';
-import type {Actor, Prop, V3} from './format.ts';
+import type {Actor, Prop, Scene, V3} from './format.ts';
 
-const SKY: Record<StudioLight, Weather> = {day: 'morning', golden: 'morning', indoor: 'clear', night: 'night'};
+const SKY: Record<StudioLight, Weather> = {day: 'morning', golden: 'morning', workshop: 'clear', indoor: 'clear', night: 'night'};
 const PLACE: Record<StudioPlace, (p: {t: number; light: StudioLight}) => React.ReactNode> = {
   'places/kitchen#Kitchen': ({t}) => <Kitchen t={t} />,
   'places/mexico#Plaza': ({t, light}) => <><Sky weather={SKY[light]} t={t} /><Plaza t={t} /></>,
@@ -31,13 +31,20 @@ const PROP: Record<StudioProp, (p: {t: number}) => React.ReactNode> = {
   'places/mexico#Barrel': () => <Barrel at={HERE} />,
   'food/halohalo#Champorado': () => <Champorado at={HERE} />,
 };
-/** The lights of the champorado and road videos, with the colour grade each was made with. */
-export const LIGHT: Record<StudioLight, {grade: string; light: () => React.ReactNode}> = {
-  day: {grade: 'sunny', light: () => <Light back="#8CC4EC" fill={['#FFF4DC', '#8A5A38', 1]} sun={['#FFD090', 2.5, [-4, 5, 4]]} rim={['#FFB060', 1]} reach={9} haze={[20, 48]} />},
-  golden: {grade: 'gold', light: () => <Gold />},
-  indoor: {grade: 'evening', light: () => <Light back="#1C2A40" fill={['#D8E0FF', '#5A3A24', .9]} sun={['#FFD090', 2.2, [1.5, 4, 3.5]]} rim={['#8AB0FF', 1]} reach={7} haze={[16, 40]} />},
-  night: {grade: 'moon', light: () => <Night />},
+type LightSet = Lighting & {shine?: number; reach?: number};
+/** The lights of the champorado and road videos, each with the colour grade it was made with, and a workshop: cool shade under one strong warm lamp. */
+export const LIGHT: Record<StudioLight, {name: string; grade: string; set: LightSet}> = {
+  day: {name: 'Day', grade: 'sunny', set: {back: '#8CC4EC', fill: ['#FFF4DC', '#8A5A38', 1], sun: ['#FFD090', 2.5, [-4, 5, 4]], rim: ['#FFB060', 1], reach: 9, haze: [20, 48]}},
+  golden: {name: 'Golden hour', grade: 'gold', set: Gold().props},
+  workshop: {name: 'Workshop', grade: 'sunny', set: {back: '#1B2126', fill: ['#9DB6CC', '#4A3424', .6], sun: ['#FFBE74', 3.4, [.8, 6.5, 2.4]], rim: ['#6FB0D8', 1.8], reach: 7, haze: [11, 34], shine: .5}},
+  indoor: {name: 'Indoor', grade: 'evening', set: {back: '#1C2A40', fill: ['#D8E0FF', '#5A3A24', .9], sun: ['#FFD090', 2.2, [1.5, 4, 3.5]], rim: ['#8AB0FF', 1], reach: 7, haze: [16, 40]}},
+  night: {name: 'Night', grade: 'moon', set: Night().props},
 };
+/** One of the lights above, with the strengths chosen for the scene. */
+export function SetLight({l}: {l: Scene['light']}) {
+  const {set} = LIGHT[l.preset as StudioLight], {main = 1, ambient = 1, shadows = 1} = l, rim = set.rim ?? ['#cfe0ff', .8];
+  return <Light {...set} fill={[set.fill[0], set.fill[1], set.fill[2] * ambient]} sun={[set.sun[0], set.sun[1] * main, set.sun[2]]} rim={[rim[0], rim[1] * main]} shadow={shadows} />;
+}
 
 export const Place = ({name, t, light}: {name: StudioPlace; t: number; light: StudioLight}) => <>{PLACE[name]({t, light})}</>;
 export const Thing = ({p, t}: {p: Prop; t: number}) => <group position={p.at} rotation={[0, p.turn ?? 0, 0]} scale={p.size ?? 1}>{PROP[p.asset as StudioProp]({t})}</group>;

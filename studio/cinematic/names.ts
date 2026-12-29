@@ -3,7 +3,7 @@
 export const PLACES = ['places/kitchen#Kitchen', 'places/mexico#Plaza'] as const;
 export const PROPS = ['places/kitchen#Table', 'places/kitchen#Chair', 'places/mexico#Stall', 'places/mexico#Basket', 'places/mexico#Crate', 'places/mexico#Sack',
   'places/mexico#Jar', 'places/mexico#Barrel', 'food/halohalo#Champorado'] as const;
-export const LIGHTS = ['day', 'golden', 'indoor', 'night'] as const;
+export const LIGHTS = ['day', 'golden', 'workshop', 'indoor', 'night'] as const;
 
 export const V4_PLACES = ['v4:flood', 'v4:riverbank', 'v4:classroom', 'v4:bedroom', 'v4:home', 'v4:livingroom', 'v4:park', 'v4:gift', 'v4:shop', 'v4:desk', 'v4:mind',
   /** V4's grey room, which it draws for any place it does not know */ 'v4:plain'] as const;

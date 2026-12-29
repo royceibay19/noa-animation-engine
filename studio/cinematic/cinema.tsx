@@ -11,21 +11,28 @@ import {captions} from '../lib/captions.ts';
 import type {Word} from '../lib/word.ts';
 import {isKey} from '../engine/keywords.ts';
 import {sceneAt} from './format.ts';
-import type {Camera, Doc, V3} from './format.ts';
+import type {Camera, Doc, Scene} from './format.ts';
 import type {StudioLight, StudioPlace} from './names.ts';
-import {Cast, LIGHT, Place, Thing} from './world.tsx';
+import {Cast, LIGHT, Place, SetLight, Thing} from './world.tsx';
+import {applyView} from './view.ts';
+import type {Eye as Sight} from './view.ts';
 import {Change, V4Captions, V4Cast, V4Effects, V4Light, V4Place, V4Weather, v4Camera} from './v4.tsx';
 
 /** Addresses of the recordings. Without them the picture is silent. */
 export type Media = {voice?: string; rain?: string; thunder?: string};
 const old = (name: string) => name.startsWith('v4:');
 
-/** Where the camera is and what it looks at, `frame` frames into a scene. Still views with clean cuts; it only travels when a shot has `glide`. */
-export function viewAt(c: Camera, frame: number, fps: number, length: number): {pos: V3; look: V3; fov: number} {
+/** The camera written in the scene. Still views with clean cuts; it only travels when a shot has `glide`. */
+function written(c: Camera, frame: number, fps: number, length: number): Sight {
   if (c.type === 'v4') {const [pos, look] = v4Camera(c, frame, fps, length); return {pos, look, fov: 43};}
   const stops = calm(c.shots.map(s => ({at: s.frame / fps, view: [s.pos, s.look], move: s.glide ? s.glide / fps : undefined})));
   return {...flyAt(frame / fps, stops, 0), fov: c.fov};
 }
+/** Where the camera is and what it looks at, `frame` frames into a scene, with the camera controls. */
+export const viewAt = (s: Scene, frame: number, fps: number): Sight => {
+  const length = s.endFrame - s.startFrame;
+  return applyView(written(s.camera, frame, fps, length), s, frame, fps, length);
+};
 
 function Captions({doc, words, now, k}: {doc: Doc; words: Word[]; now: number; k: number}) {
   const list = useMemo(() => captions(words), [words]), said = list.find(c => now >= c.from && now < c.to);
@@ -56,8 +63,8 @@ function Picture({doc, index, words, standby}: {doc: Doc; index: number; words: 
   const s = doc.scenes[index], length = s.endFrame - s.startFrame, local = Math.max(0, Math.min(length - 1, frame - s.startFrame));
   const word = words.find(w => now >= w.start && now < w.end), say = word && .25 + .75 * Math.abs(Math.sin((now - word.start) * 17));
   const inside = <>
-    <Eye {...viewAt(s.camera, local, fps, length)} />
-    {old(s.light.preset) ? <V4Light doc={doc} s={s} frame={frame} local={local} fps={fps} /> : LIGHT[s.light.preset as StudioLight].light()}
+    <Eye {...viewAt(s, local, fps)} />
+    {old(s.light.preset) ? <V4Light doc={doc} s={s} frame={frame} local={local} fps={fps} /> : <SetLight l={s.light} />}
     {old(s.place) ? <V4Place s={s} index={index} frame={frame} local={local} fps={fps} />
       : <Place name={s.place as StudioPlace} t={local / fps} light={old(s.light.preset) ? 'day' : s.light.preset as StudioLight} />}
     {s.effects && <V4Effects s={s} local={local} fps={fps} />}
@@ -83,7 +90,8 @@ const Layer = React.memo(function Layer({doc, index, words, on, drawn}: {doc: Do
   return <AbsoluteFill style={{visibility: on ? 'visible' : 'hidden'}}>
     <Picture doc={doc} index={index} words={words} standby={drawn && <Standby live={on} drawn={() => drawn(index)} />} />
   </AbsoluteFill>;
-});
+  // while one scene is being changed, the waiting ones are left alone; each takes the newest file when its turn comes
+}, (a, b) => a.on === b.on && a.index === b.index && a.words === b.words && a.drawn === b.drawn && (a.doc === b.doc || (!b.on && a.doc.scenes[a.index] === b.doc.scenes[b.index])));
 
 /** A browser allows about 16 canvases at once, so a long video keeps only the scenes around the current one. */
 const MOST = 8;
