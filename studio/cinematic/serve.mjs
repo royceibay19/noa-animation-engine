@@ -6,7 +6,9 @@ import path from 'node:path';
 import {createRequire} from 'node:module';
 import {spawn} from 'node:child_process';
 import {fileURLToPath, pathToFileURL} from 'node:url';
-import {fileOf, listScenes, loadScene, saveScene, V4} from './load.mjs';
+import {fileOf, listScenes, loadScene, saveScene, V4, wordsOf} from './load.mjs';
+import {catalog, mixFile, mixOf, peaksOf, recordingFile, suggest} from './mix.mjs';
+import {problems} from './format.ts';
 import {previewFile, scan} from './scan.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), app = path.join(here, 'app');
@@ -53,12 +55,18 @@ export function startServer(port = 4747, dir = undefined) {
       // other websites open in the browser must not be able to read the project through this address
       if (!/^(127\.0\.0\.1|localhost):\d+$/.test(request.headers.host ?? '')) return send(response, 403, 'text/plain', 'only for this PC');
       const url = new URL(request.url, 'http://127.0.0.1'), id = url.searchParams.get('id') ?? '';
-      if (request.method === 'POST' && url.pathname === '/api/save') {
+      if (request.method === 'POST' && ['/api/save', '/api/mix', '/api/suggest'].includes(url.pathname)) {
         // the browser says which page is asking: only this one may write
-        if (request.headers.origin !== `http://${request.headers.host}` || request.headers['content-type'] !== 'application/json') return send(response, 403, 'text/plain', 'only the studio page can save');
+        if (request.headers.origin !== `http://${request.headers.host}` || request.headers['content-type'] !== 'application/json') return send(response, 403, 'text/plain', 'only the studio page can do this');
         const body = await bodyOf(request);
-        if (body === null) return send(response, 413, 'application/json', JSON.stringify({error: 'This scene file is too large to save.'}));
-        return send(response, 200, 'application/json', JSON.stringify({id: saveScene(JSON.parse(body), dir)}));
+        if (body === null) return send(response, 413, 'application/json', JSON.stringify({error: 'This scene file is too large.'}));
+        const asked = JSON.parse(body);
+        if (url.pathname === '/api/save') return send(response, 200, 'application/json', JSON.stringify({id: saveScene(asked, dir)}));
+        const wrong = problems(asked.doc);
+        if (wrong.length) throw Error(wrong.join('\n'));
+        if (url.pathname === '/api/suggest') return send(response, 200, 'application/json', JSON.stringify({sound: suggest(asked.doc, wordsOf(asked.doc))}));
+        const {key, report} = await mixOf(asked.doc);
+        return send(response, 200, 'application/json', JSON.stringify({url: `/mix?key=${key}`, report}));
       }
       if (!['GET', 'HEAD'].includes(request.method)) return send(response, 405, 'text/plain', 'not allowed');
       if (url.pathname === '/') return send(response, 200, 'text/html', fs.readFileSync(path.join(app, 'index.html')));
@@ -75,8 +83,11 @@ export function startServer(port = 4747, dir = undefined) {
       if (url.pathname === '/api/scene') {
         const {doc, words} = loadScene(id, dir), media = {};
         for (const [kind, name] of Object.entries(soundsOf(doc))) {fileOf(name, 'sound'); media[kind] = `/sound?id=${encodeURIComponent(id)}&kind=${kind}`;}
-        return send(response, 200, 'application/json', JSON.stringify({doc, words, media}));
+        return send(response, 200, 'application/json', JSON.stringify({doc, words, media, peaks: doc.voice ? await peaksOf(fileOf(doc.voice, 'voice')) : []}));
       }
+      if (url.pathname === '/api/sounds') return send(response, 200, 'application/json', JSON.stringify(catalog()));
+      if (url.pathname === '/recording') return sendSound(recordingFile(url.searchParams.get('name') ?? ''), request, response);
+      if (url.pathname === '/mix') {const file = mixFile(url.searchParams.get('key') ?? ''); return file ? sendSound(file, request, response) : send(response, 404, 'text/plain', 'mix it again');}
       if (url.pathname === '/sound') {
         const name = soundsOf(loadScene(id, dir).doc)[url.searchParams.get('kind')];
         return name ? sendSound(fileOf(name, 'sound'), request, response) : send(response, 404, 'text/plain', 'no such sound');

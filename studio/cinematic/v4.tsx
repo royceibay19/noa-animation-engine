@@ -58,10 +58,10 @@ export function V4Place({s, index, frame, local, fps}: {s: Scene; index: number;
 export const V4Effects = ({s, local, fps}: {s: Scene; local: number; fps: number}) => <SceneEffects effects={s.effects as SceneEffect[]} frame={local} fps={fps} />;
 
 /** `words` is left out when the scene uses V4's own recording, so the mouth is drawn exactly as V4 draws it. */
-export function V4Cast({a, frame, local, fps, words}: {a: Actor; frame: number; local: number; fps: number; words?: Word[]}) {
+export function V4Cast({a, frame, local, before = 0, fps, words}: {a: Actor; frame: number; local: number; before?: number; fps: number; words?: Word[]}) {
   const {at, moving} = placeOf(a, local), motion = a.to && !moving ? 'idle' : a.motion;
   return <group position={at} rotation={[0, a.turn ?? 0, 0]} scale={a.size ?? 1}>
-    <NoaHybrid frame={local} globalFrame={a.speaks ? frame : undefined} fps={fps} emotion={a.emotion} motion={motion} speakingEnabled={a.speaks ?? false}
+    <NoaHybrid frame={local + before} globalFrame={a.speaks ? frame : undefined} fps={fps} emotion={a.emotion} motion={motion} speakingEnabled={a.speaks ?? false}
       characterId={a.who === 'v4:sam' ? undefined : bare(a.who)} prop={(a.prop ?? 'none') as PropType} syncWords={words} />
   </group>;
 }

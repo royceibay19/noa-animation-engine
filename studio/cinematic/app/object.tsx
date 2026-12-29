@@ -10,7 +10,7 @@ import {useSmooth} from './smooth.ts';
 export type Editing = {chosen: string | null; pick: (id: string | null) => void; hold: (eye: Eye | null) => void};
 const DEG = Math.PI / 180, W = 288, H = 200, metres = (v: number) => `${v.toFixed(2)} m`;
 
-export function ObjectTab({s, first, sight, local, change, edit: {chosen, pick, hold}}: {s: Scene; first?: Scene; sight: Eye; local: number; change: (s: Scene) => void; edit: Editing}) {
+export function ObjectTab({s, first, sight, local, change, edit: {chosen, pick, hold}, children}: {children?: React.ReactNode; s: Scene; first?: Scene; sight: Eye; local: number; change: (s: Scene) => void; edit: Editing}) {
   const one = itemOf(s, chosen), was = first && itemOf(first, chosen), all = items(s);
   const set = (to: Parameters<typeof put>[2]) => change(put(s, one!.id, to)), axis = (i: number) => (n: number) => set({at: one!.at.map((v, j) => i === j ? n : v) as V3});
   const riders = one ? carried(s, one.id) : [], untouched = !was || !one || (was.name === one.name && was.turn === one.turn && was.size === one.size && was.at.every((v, i) => v === one.at[i]));
@@ -35,6 +35,7 @@ export function ObjectTab({s, first, sight, local, change, edit: {chosen, pick, 
         <button onClick={() => {const {scene, id} = copy(s, one.id, sight); change(scene); pick(id);}}>Copy</button>
         <button onClick={() => {change(remove(one.id, s)); pick(null);}}>Remove</button>
       </div>
+      {one.kind === 'character' && children}
     </>}
   </section>;
 }

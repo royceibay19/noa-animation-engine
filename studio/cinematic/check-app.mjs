@@ -1,5 +1,5 @@
 // Uses every control on the studio page with a real mouse and keyboard, and measures that the picture really changes. Then saves, and opens what was saved.
-//   node --no-warnings --experimental-strip-types studio\cinematic\check-app.mjs [camera,light,look,render,v4,save,assets,edit,edit2]
+//   node --no-warnings --experimental-strip-types studio\cinematic\check-app.mjs [camera,light,look,render,v4,save,assets,edit,edit2,timeline,acting,shots,sound]
 // Works on copies in a temporary folder: your own scene files are not touched.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8,6 +8,7 @@ import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {openChrome, wait} from './chrome.mjs';
 import {startServer} from './serve.mjs';
+import {problems} from './format.ts';
 
 const here = path.dirname(fileURLToPath(import.meta.url)), out = path.join(here, '../../out', `cinematic-app-${Date.now()}`), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'noa-scenes-'));
 fs.mkdirSync(out, {recursive: true});
@@ -23,7 +24,7 @@ const pixels = png => {
 };
 const apart = (a, b) => {const [x, y] = [pixels(a), pixels(b)]; let sum = 0; for (let i = 0; i < x.length; i++) sum += Math.abs(x[i] - y[i]); return sum / x.length;};
 
-async function open(id, frame, size) {
+async function open(id, frame, size = [1400, 1500]) {
   const page = await chrome.page(`${url}/?scene=${encodeURIComponent(id)}&frame=${frame}`, size), {call, js} = page;
   /** The picture, once it has stopped changing. */
   const picture = async () => {
@@ -39,7 +40,7 @@ async function open(id, frame, size) {
     return last;
   };
   /** Scrolls to a control and gives the middle of it. `find` is code for the element. */
-  const middle = find => js(`const e = ${find}; if (!e) throw Error('not on the page: ' + ${JSON.stringify(find)}); e.scrollIntoView({block: 'center'}); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, r.width];`);
+  const middle = find => js(`const e = ${find}; if (!e) throw Error('not on the page: ' + ${JSON.stringify(find)}); e.scrollIntoView({block: 'center', inline: e.closest('.track') && e.matches('.word') ? 'center' : 'nearest'}); const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, r.width];`);
   const mouse = (type, x, y, buttons = 0) => call('Input.dispatchMouseEvent', {type, x, y, button: type === 'mouseMoved' ? 'none' : 'left', buttons, clickCount: type === 'mouseMoved' ? 0 : 1});
   const click = async (find, off = 0) => {const [x, y, w] = await middle(find); await mouse('mouseMoved', x + off * w, y); await mouse('mousePressed', x + off * w, y, 1); await mouse('mouseReleased', x + off * w, y);};
   const drag = async (find, dx, dy) => {
@@ -114,7 +115,8 @@ async function saving() {
   say(await said('already a scene file called'), 'saving: a name in use is refused, with the reason');
   await title('Check one');
   const shown = await p.picture(), q = await open('check-one', 300), again = await q.picture();
-  say(apart(shown, again) < .05, 'saving: opening the saved file shows the same picture');
+  for (const [n, png] of [['shown', shown], ['reopened', again]]) fs.writeFileSync(path.join(out, `save-${n}.png`), Buffer.from(png, 'base64'));
+  say(apart(shown, again) < .05, `saving: opening the saved file shows the same picture (${apart(shown, again).toFixed(3)} apart)`);
   say(!p.errors.length && !q.errors.length, `saving: no errors on the page ${[...p.errors, ...q.errors].join(' | ')}`);
   await p.close(); await q.close();
 }
@@ -218,7 +220,7 @@ async function edit2() {
   await p.click(p.tab('Object')); await p.click(`document.querySelector('.strip button:nth-child(1)')`); await wait(300); await pick('migo'); await p.click(p.named('Turn', 'input[type=range]'), .1); const turned = (await values(p)).Turn;
   await p.click(`document.querySelector('.bar input')`); await p.js(`document.querySelector('.bar input').select()`); await p.type('Moved'); await p.click(p.button('Save')); await wait(600);
   say(Math.abs(read('moved.json').scenes[0].actors[0].turn * 180 / Math.PI - turned) < .01 && read('moved.json').scenes[2].light.preset === 'night', 'edit: the saved file has the new positions');
-  const now = await p.picture(), frame = await p.js(`return document.querySelector('footer input[type=range]').value`), q = await open('moved', frame); say(apart(now, await q.picture()) < .05, 'edit: opening it shows the same picture'); await q.close();
+  const now = await p.picture(), frame = await p.js(`return document.querySelector('.timeline input[type=range]').value`), q = await open('moved', frame); say(apart(now, await q.picture()) < .05, 'edit: opening it shows the same picture'); await q.close();
   await p.click(undo); say((await p.note()) === 'Undone: turn migo' && !(await off(p.button('Save'))), 'edit: Undo still works after saving');
   // V4's flat drawings are found in the picture too
   const v = await open('v4:episode.json', 720); await v.click(v.tab('Object')); const who = await v.js(`return [...${v.named('Picked', 'select')}.options].map(o => o.value).filter(Boolean)`);
@@ -226,6 +228,112 @@ async function edit2() {
   say(!!hit, `edit: found in the V4 picture: ${hit || 'nothing'} of ${who.join(', ')}`);
   say(!p.errors.length && !v.errors.length, `edit: no errors on the page ${[...p.errors, ...v.errors].join(' | ')}`);
   await p.close(); await v.close();
+}
+
+/** Tools for the timeline: saves with Ctrl+S and reads the file, as that is what counts in the end. */
+async function timed(id, frame, title, part) {
+  const p = await open(id, frame), undo = `document.querySelector('.steps button:first-child')`, name = title.toLowerCase().replace(/ /g, '-') + '.json';
+  await p.click(`document.querySelector('.bar input')`); await p.js(`document.querySelector('.bar input').select()`); await p.type(title); await p.click(p.button('Light', '.tabs')); await p.click(p.button('Night')); await p.click(p.button('Save'));
+  for (let i = 0; i < 100 && !(await p.note()).includes(`Saved as ${name}`); i++) await wait(50);
+  await p.click(undo);
+  let n = 0; const text = f => JSON.stringify(read(f));
+  /** Saves, and gives what the file says now. */
+  const file = async () => {
+    await p.js(`document.activeElement.blur()`); await wait(220);
+    // nothing to save means the file is already right
+    if (!(await p.js(`return ${p.button('Save')}.disabled`))) {await p.key('s', 'KeyS', {modifiers: 2, windowsVirtualKeyCode: 83}); for (let i = 0; i < 100 && !(await p.note()).startsWith('Saved as'); i++) await wait(50);}
+    const d = read(name), wrong = problems(d); if (wrong.length) throw Error(wrong.join('; ')); return d;
+  };
+  const block = (row, i) => `document.querySelectorAll('[data-row=${row}] .block')[${i}]`, frameNow = async () => Number(await p.js(`return document.querySelector('.timeline input[type=range]').value`)), go = async f => {await p.js(`const e = document.querySelector('.timeline input[type=range]'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, ${f}); e.dispatchEvent(new Event('input', {bubbles: true}));`); await wait(120);};
+  const scale = () => p.js(`return parseFloat(document.querySelectorAll('.strip button')[1].style.left) / ${read(name).scenes[1].startFrame}`);
+  const key = (k, code, more = {}) => p.key(k, k, {windowsVirtualKeyCode: code, ...more});
+  const shot = async t => {const {data} = await p.call('Page.captureScreenshot', {format: 'png'}); fs.writeFileSync(path.join(out, `${part}-${++n}-${t}.png`), Buffer.from(data, 'base64'));};
+  const clean = async () => {while (!(await p.js(`return ${undo}.disabled`))) await p.click(undo);};
+  /** Each test starts from the untouched file, unless it goes on from the one before. */
+  const test = async (what, run, goOn) => {try {if (!goOn) await clean(); const r = await run(); say(r === true || (Array.isArray(r) && r[0]), `${part}: ${what}${Array.isArray(r) ? `: ${r[1]}` : ''}`);} catch (e) {say(false, `${part}: ${what}: ${e.message}`);}};
+  const end = async () => {say(!p.errors.length, `${part}: no errors on the page ${p.errors.join(' | ')}`); await p.close();};
+  return {p, undo, file, block, frameNow, go, scale, key, shot, test, end, text};
+}
+const starts = d => d.scenes.map(s => s.startFrame).join(' ');
+async function timeline() {
+  const {p, undo, file, frameNow, go, scale, shot, test, end} = await timed('sample-champorado', 300, 'Timed', 'timeline'), first = await file(), back = async () => {await p.click(undo); return JSON.stringify(await file()) === JSON.stringify(first);};
+  const cut = i => `document.querySelector('.cut[data-cut="${i}"]')`, count = (row, what = '.block') => p.js(`return document.querySelectorAll('[data-row=${row}] ${what}').length`);
+  await shot('start');
+  await test('every row is there', async () => {const rows = await p.js(`return [...document.querySelectorAll('.lane')].map(l => l.dataset.row).join(' ')`); return [rows === 'scenes camera face body mouth voice music ambience effects', rows];});
+  await test('dragging a cut moves it, and Undo puts everything back', async () => {const k = await scale(); await p.drag(cut(1), 50 * k, 0); const d = await file(); return [Math.abs(d.scenes[1].startFrame - 180) <= 7 && d.scenes[0].endFrame === d.scenes[1].startFrame && d.durationInFrames === 680 && await back(), starts(d)];});
+  await test('a dragged cut catches on a word', async () => {const words = JSON.parse(fs.readFileSync(path.join(here, '../videos/champorado/speech.json'), 'utf8')).words.map(w => Math.round(w.start * 30)); const k = await scale(), to = words.find(f => f > 170); await p.drag(cut(1), (to - 130 + 2) * k, 0); const d = await file(), at = d.scenes[1].startFrame; return [at === to && await back(), `${at}, the word is at ${to}`];});
+  await test('the end of the video is dragged', async () => {const k = await scale(); await p.drag(cut(3), -100 * k, 0); const d = await file(), max = await p.js(`return Number(document.querySelector('.timeline input[type=range]').max)`); return [Math.abs(d.durationInFrames - 580) <= 7 && max === d.durationInFrames - 1 && await back(), d.durationInFrames];});
+  await go(260); const same = await p.picture();
+  await test('Split scene cuts at the playhead, and the picture stays the same', async () => {await p.click(p.button('Split scene')); const now = await p.picture(), d = await file(); await shot('split'); return [starts(d) === '0 130 260 415' && apart(same, now) < .05 && await back(), `${starts(d)}, picture apart ${apart(same, now).toFixed(3)}`];});
+  await go(170); const moving = await p.picture();
+  await test('also while the camera travels', async () => {await p.click(p.button('Split scene')); const now = await p.picture(); return [apart(moving, now) < .5 && await back(), apart(moving, now).toFixed(3)];});
+  await test('Remove scene gives its time to the one before', async () => {await p.click(p.button('Remove scene')); const d = await file(), note = await p.js(`return document.querySelector('.clock').textContent`); const again = await back(); return [starts(d) === '0 415' && d.scenes[0].id === 'tanong' && again && !!note, `${starts(d)}, ${d.scenes[0].id}, ${again ? 'and Undo brings it back' : 'Undo does not bring it back: ' + starts(await file())}`];});
+  await test('a click on a scene goes there', async () => {await p.click(`document.querySelectorAll('.strip button')[2]`); await wait(200); return (await frameNow()) === 415;});
+  await test('Zoom shows the words, and a click on one goes to it', async () => {const few = await count('voice', '.word'); await p.click(`document.querySelector('[aria-label=Zoom]')`, .3); await wait(300); const many = await count('voice', '.word'); await shot('zoomed'); const i = 20; await p.click(`document.querySelectorAll('.word')[${i}]`); await wait(200); const w = JSON.parse(fs.readFileSync(path.join(here, '../videos/champorado/speech.json'), 'utf8')).words[i]; const at = await frameNow(); return [!few && many > 30 && at === Math.round(w.start * 30), `${many} words, "${w.text}" at ${at}`];});
+  await test('zoomed in, the moment that is on stays in sight while playing', async () => {await go(0); await p.click(p.button('Play')); await wait(6000); await p.click(p.button('Pause')); const [x, a, b] = await p.js(`const r = document.querySelector('.playhead').getBoundingClientRect(), t = document.querySelector('.timeline').getBoundingClientRect(); return [r.x, t.x + 116, t.right];`); return [x >= a - 2 && x <= b && await frameNow() > 60, `frame ${await frameNow()}`];});
+  await test('the timeline folds to one row and back', async () => {await p.click(p.button('Smaller')); const one = await p.js(`return [...document.querySelectorAll('.lane')].filter(l => l.offsetHeight).length`); await p.click(p.button('All tracks')); return one === 1 && await p.js(`return [...document.querySelectorAll('.lane')].filter(l => l.offsetHeight).length`) === 9;});
+  await test('Space plays after using the timeline', async () => {await go(50); await p.click(`document.querySelectorAll('.strip button')[0]`); await p.key(' ', 'Space', {windowsVirtualKeyCode: 32}); await wait(900); const on = await p.js(`return !!${p.button('Pause')}`); await p.key(' ', 'Space', {windowsVirtualKeyCode: 32}); return on && await frameNow() > 5;});
+  await end();
+}
+async function acting() {
+  const {p, undo, file, block, go, scale, key, shot, test, end} = await timed('sample-champorado', 60, 'Acted', 'acting'), first = await file(), back = async () => {await p.click(undo); return JSON.stringify(await file()) === JSON.stringify(first);}, migo = d => d.scenes[0].actors[0];
+  const at = (d, c) => migo(d).keys.filter(k => k[c]).map(k => `${k.frame} ${k[c]}`).join(', '), choose = (n, c) => p.click(p.button(n, `.acting .${c}`)), differs = async (what, act, least) => {const a = await p.picture(); await act(); const by = apart(a, await p.picture()); await shot(what); return by >= least ? by : 0;};
+  await test('a click on a face opens it on the right', async () => {await p.click(block('face', 1)); await shot('picked'); return await p.js(`return ${p.button('Thinking', '.acting .face')}?.getAttribute('aria-pressed')`) === 'true';});
+  await test('another face for that stretch', async () => {await go(70); await p.click(block('face', 1)); const a = await p.picture(); await choose('Laughing', 'face'); await go(70); const by = apart(a, await p.picture()), d = await file(); return [by > .2 && at(d, 'face') === '0 shocked, 45 laugh, 90 shocked' && at(d, 'arms') === at(first, 'arms') && await back(), `${at(d, 'face')}; picture ${by.toFixed(2)}`];});
+  await test('a new pose at the playhead', async () => {await go(20); await p.key('Escape', 'Escape', {windowsVirtualKeyCode: 27}); await p.press(330, 640); const by = await differs('pose', () => choose('Hands on hips', 'arms'), .2), d = await file(); return [by && at(d, 'arms').includes('20 hips') && await back(), at(d, 'arms')];});
+  await test('dragging a change moves only that one', async () => {const k = await scale(); await p.drag(block('face', 1), 15 * k, 0); const d = await file(), f = migo(d).keys.find(x => x.face === 'think').frame; return [f > 48 && f < 70 && at(d, 'arms') === at(first, 'arms') && await back(), at(d, 'face')];});
+  await test('arrow keys move a change by one frame', async () => {await p.click(block('face', 1)); await p.js(`${block('face', 1)}.focus()`); await key('ArrowRight', 39); await key('ArrowRight', 39); const d = await file(); return [at(d, 'face').includes('47 think'), at(d, 'face')];});
+  await test('the Delete key takes a change out', async () => {await p.click(block('face', 1)); await key('Delete', 46); const d = await file(); return [at(d, 'face') === '0 shocked, 90 shocked' && d.scenes[0].actors.length === 1 && await back(), at(d, 'face')];});
+  await go(0); await p.press(330, 640);
+  const talk = JSON.parse(fs.readFileSync(path.join(here, '../videos/champorado/speech.json'), 'utf8')).words.find(w => w.start > .5 && w.end - w.start > .2), mid = Math.round((talk.start + talk.end) / 2 * 30);
+  await test('Mouth follows the narration', async () => {await go(mid); const by = await differs('mouth', () => p.click(p.toggle('Mouth follows the narration')), .02), marks = await p.js(`return document.querySelectorAll('.said').length`), d = await file(); return [by && marks > 5 && migo(d).speaks === true && await back(), `picture ${by.toFixed(2)}, ${marks} words marked`];});
+  await test('Sits', async () => {const by = await differs('sits', () => p.click(p.toggle('Sits')), .3), d = await file(); return [by && migo(d).sit === true && await back(), by.toFixed(2)];});
+  await test('Walks, with a line on the timeline', async () => {await go(100); const by = await differs('walks', () => p.click(p.toggle('Walks')), .3), line = await p.js(`return !!document.querySelector('.walk')`), d = await file(); return [by && line && migo(d).to && migo(d).arrive === 129 && true, `picture ${by.toFixed(2)}, to ${migo(d).to}`];});
+  for (const [n, key, off] of [['Walks to, left or right', 'to', .1], ['Walks to, back or front', 'to', -.05], ['Sets off', 'leave', -.3], ['Arrives', 'arrive', -.2]]) await test(n, async () => {const was = JSON.stringify(migo(await file())[key]); const by = await differs(n.replace(/\W+/g, '-'), () => p.click(p.named(n, 'input'), off), .05), now = JSON.stringify(migo(await file())[key]); return [by && now !== was, `${was} to ${now}, picture ${by.toFixed(2)}`];}, true);
+  // V4: one face and one movement for a scene
+  const v = await open('v4:episode.json', 80); await v.click(v.tab('Object')); const id = await v.js(`return [...${v.named('Picked', 'select')}.options].map(o => o.value).find(x => x && x.includes('sam') || x === 'noa') ?? [...${v.named('Picked', 'select')}.options][1].value`); await v.pick('Picked', id);
+  const a = await v.picture(); await v.pick('Face', 'Angry'); const b = await v.picture(); await v.pick('Body', 'Celebrate'); const c = await v.picture(); fs.writeFileSync(path.join(out, 'acting-v4.png'), Buffer.from(c, 'base64'));
+  say(apart(a, b) > .02 && apart(b, c) > .1, `acting: a V4 face and movement change the picture by ${apart(a, b).toFixed(2)} and ${apart(b, c).toFixed(2)}`); say(!v.errors.length, `acting: no errors on the V4 page ${v.errors.join(' | ')}`); await v.close();
+  await end();
+}
+async function shots() {
+  const {p, undo, file, block, go, scale, key, shot, test, end} = await timed('sample-champorado', 250, 'Shots', 'shots'), first = await file(), cam = d => d.scenes[1].camera.shots.map(h => `${h.frame}${h.glide ? `+${h.glide}` : ''}`).join(' ');
+  await go(230); const early = await p.picture(); await go(250); await p.click(p.tab('Camera')); await p.click(p.button('Left', '.camera')); const left = await p.picture();
+  const use = `[...document.querySelectorAll('.camera button')].find(b => b.textContent.startsWith('Use this view'))`;
+  await test('Use this view keeps the picture, and the scene before it', async () => {await p.click(use); const now = await p.picture(), d = await file(); await shot('added'); await go(230); const was = apart(early, await p.picture()); return [apart(left, now) < .05 && was < .05 && !d.scenes[1].view && cam(d) === '0 15+54 120 203', `${cam(d)}, before ${was.toFixed(3)}, from here ${apart(left, now).toFixed(3)}`];}, true);
+  await test('Travel time makes it glide', async () => {await go(255); await p.click(block('camera', 3)); await go(255); const a = await p.picture(); await p.click(block('camera', 3)); await go(255); await p.js(`1`); return [apart(a, await p.picture()) < .05, 'steady'];}, true);
+  await test('the slider sets it', async () => {await p.click(block('camera', 3)); await p.click(p.named('Travel time', 'input'), -.2); await wait(200); const d = await file(); await go(258); const mid = await p.picture(), h = d.scenes[1].camera.shots[2]; await shot('travel'); return [h.glide > 10 && apart(left, mid) > .5, `${cam(d)}, halfway ${apart(left, mid).toFixed(2)} apart`];}, true);
+  await test('dragging a shot', async () => {const k = await scale(); await p.drag(block('camera', 3), 40 * k, 0); const d = await file(), f = d.scenes[1].camera.shots[2].frame; return [f > 125 && f < 200, cam(d)];}, true);
+  await test('Delete takes it out, and the rest is as before', async () => {await p.click(block('camera', 3)); await key('Delete', 46); const d = await file(); return [JSON.stringify(d) === JSON.stringify(first), cam(d)];}, true);
+  const v = await open('v4:episode.json', 80); await v.click(v.tab('Camera')); const a = await v.picture(); await v.click(use); const b = await v.picture(); say(apart(a, b) < .05, `shots: a V4 scene keeps its picture when its view becomes a shot (${apart(a, b).toFixed(3)})`); say(!v.errors.length, `shots: no errors on the V4 page ${v.errors.join(' | ')}`); await v.close();
+  await end();
+}
+async function sound() {
+  const {p, undo, file, block, go, scale, key, shot, test, end} = await timed('sample-champorado', 100, 'Sounds', 'sound'), first = await file();
+  const plays = () => p.js(`return [...document.querySelectorAll('audio')].map(a => a.currentSrc || a.src).filter(s => s.includes('/mix')).pop() ?? ''`), mixed = async () => {await wait(450); for (let i = 0; i < 200; i++) {if (!(await p.js(`return document.querySelector('.sound [role=status]')?.textContent.startsWith('Mixing')`))) return p.js(`return document.querySelector('.sound [role=status]').textContent`); await wait(50);} throw Error('the sound was never mixed');};
+  await p.click(p.tab('Sound')); await test('without sounds the narration is as recorded', async () => {const t = await mixed(); return [t.includes('as it was recorded') && !(await file()).sound, t];}); const plain = await plays();
+  const row = n => `document.querySelector('[data-sound=${n}]')`;
+  await test('Listen plays a recording, and stops', async () => {const b = `${row('rondalla_warm')}.querySelector('button')`; await p.click(b); await wait(500); const on = await p.js(`return ${b}.getAttribute('aria-pressed')`); await p.click(b); return on === 'true' && await p.js(`return ${b}.getAttribute('aria-pressed')`) === 'false';});
+  const add = async n => p.click(`${row(n)}.querySelector('button:last-child')`);
+  await test('Add puts music in from the playhead to the end', async () => {await add('rondalla_warm'); const t = await mixed(), d = await file(), m = d.sound.music[0]; await shot('music'); return [m.from === 100 && m.to === 680 && t.includes('LUFS'), `${m.from} to ${m.to}. ${t}`];});
+  await test('the page now plays the new mix', async () => {const now = await plays(); return [now && now !== plain, now.split('/').pop()];}, true);
+  await test('dragging it, whole and by its ends', async () => {const k = await scale(), b = block('music', 0); await p.drag(b, -30 * k, 0); const a = (await file()).sound.music[0]; await p.drag(`${b}.querySelector('.from')`, 60 * k, 0); const c = (await file()).sound.music[0]; await p.drag(`${b}.querySelector('.to')`, -100 * k, 0); const e = (await file()).sound.music[0]; return [a.from < 85 && a.to - a.from === 580 && c.from > a.from + 45 && c.to === a.to && e.to < c.to - 80 && e.from === c.from, [a, c, e].map(x => `${x.from}-${x.to}`).join(', ')];}, true);
+  for (const [n, key] of [['Volume', 'gain'], ['Fades in', 'fadeIn'], ['Fades out', 'fadeOut']]) await test(n, async () => {await p.click(p.named(n, 'input'), .1); const v = (await file()).sound.music[0][key]; return [v !== undefined && v !== 0, v];}, true);
+  await test('an effect goes in at the playhead', async () => {await go(200); await add('pot_stir'); const d = await file(); return [d.sound.effects[0].at === 200, d.sound.effects[0].sound];}, true);
+  await test('two at the same moment are drawn under each other', async () => {await add('impact_deep'); const [a, b] = await p.js(`return [...document.querySelectorAll('[data-row=effects] .block')].map(e => e.getBoundingClientRect().top)`); return a !== b;}, true);
+  await test('the Delete key takes the picked one out', async () => {await key('Delete', 46); return (await file()).sound.effects.length === 1;}, true);
+  for (const [n, k] of [['Narration', 'voice'], ['Music', 'musicLevel'], ['Places', 'ambienceLevel'], ['Effects', 'effectsLevel']]) await test(`${n} volume`, async () => {await p.click(p.named(`${n} volume`, 'input'), -.2); const v = (await file()).sound[k]; return [v < -5, v];}, true);
+  await test('Music softens under the voice', async () => {await p.click(p.named('Music softens under the voice', 'input'), .1); return (await file()).sound.duck > 6;}, true);
+  await test('a silent track, from the timeline and the panel', async () => {await p.click(`document.querySelector('[data-row=music] .name button')`); const a = (await file()).sound.off; await p.click(p.toggle('Music')); return String(a) === 'music' && !(await file()).sound.off;}, true);
+  await test('Reset sound', async () => {await p.click(p.button('Reset sound')); const d = await file(); return JSON.stringify(d) === JSON.stringify(first) && await mixed() && (await plays()) === plain;}, true);
+  await test('Suggest sound for the narration', async () => {await p.click(p.button('Suggest sound for the narration')); for (let i = 0; i < 100 && !(await p.js(`return document.querySelectorAll('.block.music').length`)); i++) await wait(50); const t = await mixed(), d = await file(); await shot('suggested'); return [d.sound.music.length && d.sound.ambience.length && d.sound.effects.length, `${d.sound.music.length} music, ${d.sound.ambience.length} places, ${d.sound.effects.length} effects. ${t}`];});
+  await test('playing: the sound is with the picture', async () => {
+    await go(0); await p.click(p.button('Play')); await wait(3000); const off = [];
+    for (let i = 0; i < 12; i++) {off.push(await p.js(`const a = [...document.querySelectorAll('audio')].find(a => a.currentSrc.includes('/mix') && !a.paused); return a ? a.currentTime - Number(document.querySelector('.timeline input[type=range]').value) / 30 : null`)); await wait(250);}
+    await p.click(p.button('Pause')); const most = Math.max(...off.map(v => v === null ? 9 : Math.abs(v))); return [most < .2, `at most ${(most * 1000).toFixed(0)} ms apart`];
+  }, true);
+  await test('the mouse on Undo brings back the narration alone', async () => {await p.click(undo); return !(await file()).sound;}, true);
+  await end();
 }
 
 const slide = (p, name, off) => [`slider ${name}`, () => p.click(p.named(name, 'input[type=range]'), off)];
@@ -264,7 +372,7 @@ const old = p => [
 ];
 try {
   // two pages at a time: more than that and they wait for each other's graphics
-  const parts = {camera: () => controls('sample-champorado', 300, studio), save: saving, assets, edit, edit2, light: () => controls('sample-champorado', 300, lamps), look: () => controls('sample-champorado', 300, looks), render: () => controls('sample-champorado', 300, renders), v4: () => controls('v4:episode.json', 80, old)};
+  const parts = {camera: () => controls('sample-champorado', 300, studio), save: saving, assets, edit, edit2, timeline, acting, shots, sound, light: () => controls('sample-champorado', 300, lamps), look: () => controls('sample-champorado', 300, looks), render: () => controls('sample-champorado', 300, renders), v4: () => controls('v4:episode.json', 80, old)};
   const queue = Object.entries(parts).filter(([n]) => !process.argv[2] || process.argv[2].split(',').includes(n)).map(([, run]) => run);
   const done = [], work = async () => {for (let run; (run = queue.shift());) done.push(...await Promise.allSettled([run()]));};
   await Promise.all([work(), work()]);

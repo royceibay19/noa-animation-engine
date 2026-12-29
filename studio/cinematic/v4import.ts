@@ -56,8 +56,8 @@ export function fromV4(input: unknown, title = 'V4 episode'): Doc {
 }
 
 /** Where a character is at a frame of the scene, and whether they are still on the way. */
-export function placeOf({at, to, arrive = 1}: Pick<Actor, 'at' | 'to' | 'arrive'>, frame: number): {at: V3; moving: boolean} {
+export function placeOf({at, to, arrive = 1, leave = 0}: Pick<Actor, 'at' | 'to' | 'arrive' | 'leave'>, frame: number): {at: V3; moving: boolean} {
   if (!to) return {at, moving: false};
-  const u = Math.max(0, Math.min(1, frame / Math.max(1, arrive))), k = u * u * (3 - 2 * u);
-  return {at: at.map((v, i) => v + (to[i] - v) * k) as V3, moving: frame < arrive};
+  const u = Math.max(0, Math.min(1, (frame - leave) / Math.max(1, arrive - leave))), k = u * u * (3 - 2 * u);
+  return {at: at.map((v, i) => v + (to[i] - v) * k) as V3, moving: frame >= leave && frame < arrive};
 }

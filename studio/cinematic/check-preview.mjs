@@ -18,7 +18,7 @@ const {url, close} = await startServer(0);
 const chrome = await openChrome();
 
 async function photograph(id, frame, file) {
-  const {call, close: shut} = await chrome.page(`${url}/?scene=${encodeURIComponent(id)}&frame=${frame}`);
+  const {call, close: shut} = await chrome.page(`${url}/?scene=${encodeURIComponent(id)}&frame=${frame}`, [1400, 1500]);
   const look = `(() => {const v = document.querySelector('.view'); if (!v || !v.querySelector('canvas')) return null; const r = v.getBoundingClientRect(); return {x: r.x, y: r.y, width: r.width, height: r.height};})()`;
   // drawings on characters load a moment after the scene: wait until the picture has stopped changing
   let last = '', same = 0;

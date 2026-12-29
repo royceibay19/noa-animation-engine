@@ -54,10 +54,10 @@ export function SetLight({l}: {l: Scene['light']}) {
 export const Place = ({name, t, light}: {name: StudioPlace; t: number; light: StudioLight}) => <>{PLACE[name]({t, light})}</>;
 export const Thing = ({p, t}: {p: Prop; t: number}) => <group position={p.at} rotation={[0, p.turn ?? 0, 0]} scale={p.size ?? 1}>{p.asset.startsWith('v4:') ? <V4Object name={p.asset as V4Prop} /> : PROP[p.asset as StudioProp]({t})}</group>;
 
-/** `frame` counts from the start of the scene; `say` is how open the mouth is while a word is said (undefined in silence). */
-export function Cast({a, frame, fps, say}: {a: Actor; frame: number; fps: number; say?: number}) {
-  const t = frame / fps, {at, moving} = placeOf(a, frame);
-  const keys = (a.keys ?? [{frame: 0}]).map(({frame: f, ...k}) => ({at: f / fps, ...k}));
+/** `frame` counts from the start of the scene, and breathing and blinking began `before` that; `say` is how open the mouth is while a word is said (undefined in silence). */
+export function Cast({a, frame, before = 0, fps, say}: {a: Actor; frame: number; before?: number; fps: number; say?: number}) {
+  const t = (frame + before) / fps, {at, moving} = placeOf(a, frame);
+  const keys = (a.keys ?? [{frame: 0}]).map(({frame: f, ...k}) => ({at: (f && f + before) / fps, ...k}));
   const how = {at, size: a.size, t, keys, sit: a.sit, walk: moving ? t * 2.4 : undefined, talk: a.speaks ? say : undefined};
   return (CAST_3D as readonly string[]).includes(a.who) ? <Person3D who={a.who as Cast3D} turn={a.turn} {...how} />
     : <group position={at} rotation={[0, a.turn ?? 0, 0]}><Person who={a.who as CastFlat} {...how} at={HERE} /></group>;

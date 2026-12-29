@@ -26,7 +26,7 @@ Gives a video its music, ambience, effects and pauses, timed to your narration. 
 
 ```
 node --no-warnings --experimental-strip-types studio\cinematic\render.mjs sample-champorado --still 60,300 [--hd]
-node --no-warnings --experimental-strip-types studio\cinematic\render.mjs sample-champorado --video [--from 385 --to 444] [--hd]    silent for now
+node --no-warnings --experimental-strip-types studio\cinematic\render.mjs sample-champorado --video [--from 385 --to 444] [--hd]    with its sound
 node --no-warnings --experimental-strip-types studio\cinematic\check-preview.mjs     proves the live page and the render are the same picture
 node --no-warnings --experimental-strip-types studio\cinematic\scan.mjs              lists all assets, and what is missing, new or double
 node --no-warnings --experimental-strip-types studio\cinematic\previews.mjs [--all]  takes the pictures of new or changed assets and measures them
@@ -37,6 +37,12 @@ node ..\noa-engine\node_modules\typescript\bin\tsc -p studio\tsconfig.json      
 The panel on the left is the Asset Explorer: every character, place, prop, texture and material the project really has, with a picture. "Add to scene" puts it in a free spot the camera sees (small things on a table when there is one); "In scene" lists what is there, removes things and shows the asset check (missing, new, double). Materials and the finished background pictures are only to look at.
 
 Click a character or thing in the picture to pick it, or use "In scene" or the floor plan in the **Object** tab. Drag it to move it over the floor; the three round handles lift, turn and size it. The Object tab does the same with sliders, and has "Set down" (onto the table, crate or floor below), "Copy", "Remove" and "Reset object". What stands on a table moves with it, and someone who walks takes the whole path along. The box and handles are only on the page, never in the picture (`cinematic/app/hands.tsx`); the calculations are in `cinematic/place.ts`. Escape lets go, Delete removes.
+
+The **timeline** at the bottom has a row for scenes, camera, the face and body of the picked character, mouth, narration, music, places and effects. Click something to open its controls on the right; drag it, or drag its edges, to another moment (it catches on words, cuts and the playhead; hold Alt to stop that; arrow keys move one frame, Delete takes it out). "Smaller" folds it to the scenes, Zoom shows the words. The narration is the clock: when a cut moves, or a scene is split or removed, everyone's acting stays on the words it was on and the length of the video stays the same. Only the end of the last scene changes the length. Scenes cannot change places, as the narration is one recording. The calculations are in `cinematic/timing.ts`.
+
+New in a scene file, all optional: `sound` (levels, music, places, effects), `leave` (when someone sets off), a lens for one camera shot (`fov`), and `part` (written by Split, so breathing and rain run on over the cut). A pose that is halfway a change (a third of a second) at a split is finished at once.
+
+**Sound** is made by one mixer (`cinematic/mix.py`, with the recipe and library of `audio/`): the page plays the same WAV that the finished video gets. A file without `sound` keeps its narration as recorded. With sounds, the voice, music and effects are balanced and the whole is brought to -15 LUFS. "Suggest sound" asks the audio director, without writing in its history. The mixes are kept in the temporary folder `noa-cinematic-sound` (the newest 16).
 
 **Undo** and **Redo** (Ctrl+Z, Ctrl+Y) cover every change to the scene file: things, camera, light, look, render settings and quality, up to 200 steps, also after saving. One drag is one step. If the change was in another scene, the page goes there. Reloading the page or opening another file starts a new history.
 

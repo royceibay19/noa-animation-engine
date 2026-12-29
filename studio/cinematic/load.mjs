@@ -30,8 +30,9 @@ export function loadScene(id, dir = SCENES) {
   const doc = id === 'v4:episode.json' ? fromV4(read(path.join(V4, 'src/episode.json'))) : read(path.join(dir, `${id}.json`));
   const wrong = problems(doc);
   if (wrong.length) throw Error(`${id} cannot be opened:\n- ${wrong.join('\n- ')}`);
-  return {doc, words: doc.speech ? read(fileOf(doc.speech, 'speech')).words : []};
+  return {doc, words: wordsOf(doc)};
 }
+export const wordsOf = doc => doc.speech ? read(fileOf(doc.speech, 'speech')).words : [];
 
 /** The file name for a title: plain letters, numbers and dashes. */
 export function nameFor(title) {

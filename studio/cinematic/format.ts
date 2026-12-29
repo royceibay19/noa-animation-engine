@@ -7,6 +7,8 @@ import {LIMITS, MOVES, VIEWS} from './view.ts';
 import type {View} from './view.ts';
 import {FLOORS, GRADES, LOOK, RENDER} from './look.ts';
 import type {Look, Quality, Render} from './look.ts';
+import {soundProblems} from './sound.ts';
+import type {Sound} from './sound.ts';
 
 export type V3 = [number, number, number];
 /** What changes at `frame`. Anything left out stays as it was. */
@@ -15,6 +17,8 @@ export type Actor = {
   id: string; who: string; at: V3; size?: number; turn?: number;
   /** Walks here, arriving at frame `arrive`. */
   to?: V3; arrive?: number;
+  /** Sets off at this frame. Before 0: they were already on the way when the scene began. */
+  leave?: number;
   /** The mouth follows the narration. */
   speaks?: boolean;
   /** Studio cast: faces and poses over time. */
@@ -24,10 +28,12 @@ export type Actor = {
 };
 export type Prop = {id: string; asset: string; at: V3; turn?: number; size?: number};
 /** A still view. With `glide` the camera travels to it in that many frames; without it, it cuts. */
-export type Shot = {frame: number; pos: V3; look: V3; glide?: number};
+export type Shot = {frame: number; pos: V3; look: V3; glide?: number; /** Only when the shots of a scene have different lenses. */ fov?: number};
 export type Camera = {type: 'shots'; fov: number; shots: Shot[]} | {type: 'v4'; angle: string; emotion: string; transition: string};
 export type Scene = {
   id: string; startFrame: number; endFrame: number; place: string;
+  /** Half of a scene that was cut in two: breathing, rain and the V4 camera began `from` frames before it, and run for `of` frames in all. */
+  part?: {from: number; of: number};
   /** `main` and `ambient`: 1 is as designed, 2 is twice as strong. `shadows`: 0 (none) to 1. */
   light: {preset: string; mood?: string; main?: number; ambient?: number; shadows?: number};
   weather?: {rain: boolean; strength: number};
@@ -47,6 +53,8 @@ export type Doc = {
   captions: 'studio' | 'v4' | 'none'; keywords?: string[];
   /** Left out: as designed. */
   quality?: Quality;
+  /** Music, places and effects. Left out: only the narration, as recorded. */
+  sound?: Sound;
   scenes: Scene[];
 };
 
@@ -64,6 +72,7 @@ export function problems(input: unknown): string[] {
   if (d.frame !== '9:16') out.push(`frame "${d.frame}" is not supported yet (only 9:16)`);
   if (!has(['studio', 'v4', 'none'], d.captions)) out.push(`captions "${d.captions}" is not studio, v4 or none`);
   if (d.quality !== undefined && !has(['draft', 'high'], d.quality)) out.push(`quality "${d.quality}" is not draft or high`);
+  if (d.sound !== undefined) out.push(...soundProblems(d.sound));
   if (!d.scenes.length) out.push('there are no scenes');
   const seen = new Set<string>();
   let expected = 0;
@@ -73,6 +82,7 @@ export function problems(input: unknown): string[] {
     if (seen.has(s.id)) out.push(`two scenes are called "${s.id}"`);
     seen.add(s.id);
     if (!whole(s.startFrame) || !whole(s.endFrame) || s.endFrame <= s.startFrame) say('startFrame and endFrame must be whole frames, the end after the start');
+    if (s.part && !(whole(s.part.from) && whole(s.part.of) && s.part.of > s.part.from)) say('part needs two whole frames');
     if (s.startFrame !== expected) say(`gap or overlap: it starts at ${s.startFrame}, the one before ends at ${expected}`);
     expected = s.endFrame;
     if (!has(PLACES, s.place) && !has(V4_PLACES, s.place)) say(`there is no place called "${s.place}"`);
@@ -88,6 +98,7 @@ export function problems(input: unknown): string[] {
       if (!Array.isArray(c.shots) || !c.shots.length) say('camera: needs at least one shot');
       else c.shots.forEach((h, i) => {
         if (!whole(h.frame) || !point(h.pos) || !point(h.look) || (h.glide !== undefined && !whole(h.glide))) say(`camera: shot ${i + 1} needs a whole frame, pos and look`);
+        if (h.fov !== undefined && !(real(h.fov) && h.fov >= 5 && h.fov <= 120)) say(`camera: shot ${i + 1}: fov must be from 5 to 120`);
         if (i && h.frame <= c.shots[i - 1].frame) say(`camera: shot ${i + 1} must come after the one before it`);
       });
     } else if (c?.type !== 'v4') say('camera must be "shots" or "v4"');
@@ -134,6 +145,7 @@ export function problems(input: unknown): string[] {
       const name = thing('actor', a);
       if (!has(CAST_3D, a.who) && !has(CAST_FLAT, a.who) && !has(V4_CAST, a.who)) say(`${name}: there is no character called "${a.who}"`);
       if (a.to && (!point(a.to) || !whole(a.arrive) || !a.arrive)) say(`${name}: to needs three numbers and a frame to arrive`);
+      if (a.leave !== undefined && !(Number.isInteger(a.leave) && a.leave < (a.arrive ?? 0))) say(`${name}: leave must be a whole frame before arrive`);
       for (const k of a.keys ?? []) {
         if (!whole(k.frame)) say(`${name}: a key needs a whole frame`);
         if (k.face !== undefined && !has(FACES, k.face)) say(`${name}: there is no face called "${k.face}"`);

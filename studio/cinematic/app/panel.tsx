@@ -51,7 +51,7 @@ export function tidyRender(l: Render): Render | undefined {
   return Object.keys(out).length ? out : undefined;
 }
 
-function Switch({name, on, set}: {name: string; on: boolean; set: (on: boolean) => void}) {
+export function Switch({name, on, set}: {name: string; on: boolean; set: (on: boolean) => void}) {
   return <div className="switch"><span>{name}</span><button role="switch" aria-label={name} aria-checked={on} onClick={() => set(!on)}><i /></button></div>;
 }
 export function Slider({name, value, limits: [min, max], step, show, set, off}: {name: string; value: number; limits: readonly [number, number]; step: number; show: (v: number) => string; set: (v: number) => void; off?: boolean}) {
@@ -60,10 +60,10 @@ export function Slider({name, value, limits: [min, max], step, show, set, off}: 
 }
 
 const signed = (v: number) => `${v > 0 ? '+' : ''}${Math.round(v * 100)}`, stops = (v: number) => `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
-const TABS = ['Object', 'Camera', 'Light', 'Look', 'Render'] as const;
+const TABS = ['Object', 'Camera', 'Light', 'Look', 'Render', 'Sound'] as const;
 export type Tab = typeof TABS[number];
 
-export function Panel({s, first, sight, local, quality, change, setQuality, tab, open, edit}: {tab: Tab; open: (t: Tab) => void; edit: Editing; s: Scene; first: Scene; sight: Eye; local: number; quality?: Quality; change: (s: Scene) => void; setQuality: (q: Doc['quality']) => void}) {
+export function Panel({s, first, sight, local, quality, change, setQuality, tab, open, edit, acting, shots, sound}: {/** Shown in the Object, Camera and Sound tabs. */ acting: React.ReactNode; shots: React.ReactNode; sound: React.ReactNode; tab: Tab; open: (t: Tab) => void; edit: Editing; s: Scene; first: Scene; sight: Eye; local: number; quality?: Quality; change: (s: Scene) => void; setQuality: (q: Doc['quality']) => void}) {
   const v: View = s.view ?? {view: 'video'}, shift = v.shift ?? [0, 0, 0], l = s.light, still = !v.move || v.move === 'still';
   const put = <K extends 'view' | 'look' | 'render'>(key: K, value: Scene[K] | undefined) => {const {[key]: _, ...rest} = s; change((value ? {...rest, [key]: value} : rest) as Scene);};
   const view = (more: Partial<View>) => put('view', tidyView({...v, ...more}));
@@ -82,7 +82,8 @@ export function Panel({s, first, sight, local, quality, change, setQuality, tab,
   };
   return <aside aria-label="Scene settings">
     <div className="tabs" role="tablist" onKeyDown={move}>{TABS.map(n => <button key={n} id={`tab-${n}`} role="tab" aria-selected={tab === n} tabIndex={tab === n ? 0 : -1} onClick={() => open(n)}>{n}</button>)}</div>
-    {tab === 'Object' && <ObjectTab s={s} first={first} sight={sight} local={local} change={change} edit={edit} />}
+    {tab === 'Object' && <ObjectTab s={s} first={first} sight={sight} local={local} change={change} edit={edit}>{acting}</ObjectTab>}
+    {tab === 'Sound' && sound}
     {tab === 'Camera' && <section className="camera" role="tabpanel" aria-labelledby="tab-Camera">
       <header><h2>Camera</h2><button className="quiet" disabled={!s.view} onClick={() => view({view: 'video', focus: undefined, shift: undefined, distance: undefined, turn: undefined, tilt: undefined, fov: undefined, move: undefined, strength: undefined})}>Reset camera</button></header>
       <Floor s={s} sight={sight} local={local} change={view} />
@@ -104,6 +105,7 @@ export function Panel({s, first, sight, local, quality, change, setQuality, tab,
       </fieldset>
       <label className="pick"><span>Movement</span><select value={v.move ?? 'still'} onChange={e => view({move: e.target.value as View['move']})}>{MOVES.map(m => <option key={m} value={m}>{MOVE[m]}</option>)}</select></label>
       <Slider name="Movement strength" value={v.strength ?? 30} limits={LIMITS.strength} step={1} show={n => `${n}%`} set={n => view({strength: n})} off={still} />
+      {shots}
     </section>}
     {tab === 'Light' && <section className="light" role="tabpanel" aria-labelledby="tab-Light">
       <header><h2>Light</h2><button className="quiet" disabled={JSON.stringify(l) === JSON.stringify(first.light)} onClick={() => change({...s, light: first.light})}>Reset light</button></header>

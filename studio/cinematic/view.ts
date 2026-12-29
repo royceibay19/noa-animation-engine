@@ -87,17 +87,17 @@ function chosen(v: View, s: Scene, frame: number, fov: number): Eye {
 }
 const place = (look: V3, turn: number, up: number, d: number): V3 => [look[0] + Math.sin(turn) * Math.cos(up) * d, look[1] + Math.sin(up) * d, look[2] + Math.cos(turn) * Math.cos(up) * d];
 
-/** The camera at `frame` of a scene, from the scene's own camera and the controls. */
-export function applyView(own: Eye, s: Scene, frame: number, fps: number, length: number): Eye {
+/** The camera at `frame` of a scene, `since` frames into its movement, from the scene's own camera and the controls. */
+export function applyView(own: Eye, s: Scene, frame: number, fps: number, length: number, since = frame): Eye {
   const v = s.view;
   if (!v) return own;
   // a preset is framed with the usual lens, so that changing the lens is seen as zooming
   const start = v.view === 'video' ? own : chosen(v, s, frame, 38), move = v.move ?? 'still', power = (v.strength ?? 30) / 100;
   let {look} = start, shift = v.shift ?? [0, 0, 0];
   if (v.view === 'video' && v.focus) {const to = middle(subject(s, frame, v.focus)); shift = shift.map((n, i) => n + to[i] - look[i]) as V3;}
-  const u = ease(clamp(frame / Math.max(1, length - 1), 0, 1));
+  const u = ease(clamp(since / Math.max(1, length - 1), 0, 1));
   let turn = v.turn ?? 0, tilt = v.tilt ?? 0, distance = v.distance ?? 1, side = 0;
-  if (move === 'orbit') turn += frame / fps * power * 30;
+  if (move === 'orbit') turn += since / fps * power * 30;
   if (move === 'push') distance *= 1 - .6 * power * u;
   if (move === 'pull') distance *= 1 + power * u;
   if (move === 'slide-left') side = -power * u;

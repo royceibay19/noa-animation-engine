@@ -12,7 +12,7 @@ import {captions} from '../lib/captions.ts';
 import type {Word} from '../lib/word.ts';
 import {isKey} from '../engine/keywords.ts';
 import {sceneAt} from './format.ts';
-import type {Camera, Doc, Scene} from './format.ts';
+import type {Camera, Doc, Scene, Shot, V3} from './format.ts';
 import type {StudioLight, StudioPlace} from './names.ts';
 import {Cast, LIGHT, Place, SetLight, Thing} from './world.tsx';
 import {applyView} from './view.ts';
@@ -21,20 +21,29 @@ import {Filter, ShadowQuality, StudioFloor, dotsFor} from './look.tsx';
 import type {Eye as Sight} from './view.ts';
 import {Change, V4Captions, V4Cast, V4Effects, V4Light, V4Place, V4Weather, v4Camera} from './v4.tsx';
 
-/** Addresses of the recordings. Without them the picture is silent. */
-export type Media = {voice?: string; rain?: string; thunder?: string};
+/** Addresses of the recordings. `mix` is the finished sound; the others are only played until it is there. Without any the picture is silent. */
+export type Media = {mix?: string; voice?: string; rain?: string; thunder?: string};
 const old = (name: string) => name.startsWith('v4:');
 
+/** Shots with lenses of their own, or one that begins while the camera still travels to the one before: it takes over from wherever the camera is. */
+function passing(shots: Shot[], frame: number, fov: number): Sight {
+  const n = Math.max(0, shots.filter(s => s.frame <= frame).length - 1), s = shots[n], there = {pos: s.pos, look: s.look, fov: s.fov ?? fov}, done = s.glide ? (frame - s.frame) / s.glide : 1;
+  if (!n || done >= 1) return there;
+  const from = passing(shots.slice(0, n), s.frame, fov), k = done * done * (3 - 2 * done), mix = (a: V3, b: V3) => a.map((v, i) => v + (b[i] - v) * k) as V3;
+  return {pos: mix(from.pos, there.pos), look: mix(from.look, there.look), fov: from.fov + (there.fov - from.fov) * k};
+}
 /** The camera written in the scene. Still views with clean cuts; it only travels when a shot has `glide`. */
 function written(c: Camera, frame: number, fps: number, length: number): Sight {
   if (c.type === 'v4') {const [pos, look] = v4Camera(c, frame, fps, length); return {pos, look, fov: 43};}
   const stops = calm(c.shots.map(s => ({at: s.frame / fps, view: [s.pos, s.look], move: s.glide ? s.glide / fps : undefined})));
+  if (c.shots.some((s, i) => s.fov !== undefined || (i && s.frame < c.shots[i - 1].frame + (c.shots[i - 1].glide ?? 0)))) return passing(c.shots, frame, c.fov);
   return {...flyAt(frame / fps, stops, 0), fov: c.fov};
 }
 /** Where the camera is and what it looks at, `frame` frames into a scene, with the camera controls. */
 export const viewAt = (s: Scene, frame: number, fps: number): Sight => {
-  const length = s.endFrame - s.startFrame;
-  return applyView(written(s.camera, frame, fps, length), s, frame, fps, length);
+  // V4's camera moves through the whole scene, also when the scene has been cut in two
+  const length = s.part?.of ?? s.endFrame - s.startFrame, since = frame + (s.part?.from ?? 0);
+  return applyView(written(s.camera, s.camera.type === 'v4' ? since : frame, fps, length), s, frame, fps, length, since);
 };
 
 function Captions({doc, words, now, k}: {doc: Doc; words: Word[]; now: number; k: number}) {
@@ -73,17 +82,17 @@ const StillPlace = React.memo(Place), StillThing = React.memo(Thing), StillCast 
 /** One scene, in its own canvas. `hold` keeps the camera where it is while something is dragged. */
 function Picture({doc, index, words, standby, hold}: {doc: Doc; index: number; words: Word[]; standby?: React.ReactNode; hold?: Sight}) {
   const frame = useCurrentFrame(), {fps, width, height} = useVideoConfig(), now = frame / fps;
-  const s = doc.scenes[index], length = s.endFrame - s.startFrame, local = Math.max(0, Math.min(length - 1, frame - s.startFrame));
+  const s = doc.scenes[index], length = s.endFrame - s.startFrame, local = Math.max(0, Math.min(length - 1, frame - s.startFrame)), before = s.part?.from ?? 0, since = local + before;
   const word = words.find(w => now >= w.start && now < w.end), say = word && .25 + .75 * Math.abs(Math.sin((now - word.start) * 17));
   const inside = <>
     <Eye {...hold ?? viewAt(s, local, fps)} />
-    {old(s.light.preset) ? <V4Light doc={doc} s={s} frame={frame} local={local} fps={fps} /> : <SetLight l={s.light} />}
-    {old(s.place) ? <V4Place s={s} index={index} frame={frame} local={local} fps={fps} />
-      : <StillPlace name={s.place as StudioPlace} t={local / fps} light={old(s.light.preset) ? 'day' : s.light.preset as StudioLight} />}
-    {s.effects && <V4Effects s={s} local={local} fps={fps} />}
-    {s.actors.map(a => <group key={a.id} userData={{id: a.id}}>{old(a.who) ? <V4Cast a={a} frame={frame} local={local} fps={fps} words={doc.speech === 'v4:speech.json' ? undefined : words} />
-      : <StillCast a={a} frame={local} fps={fps} say={a.speaks ? say : undefined} />}</group>)}
-    {s.props.map(p => <group key={p.id} userData={{id: p.id}}><StillThing p={p} t={local / fps} /></group>)}
+    {old(s.light.preset) ? <V4Light doc={doc} s={s} frame={frame} local={since} fps={fps} /> : <SetLight l={s.light} />}
+    {old(s.place) ? <V4Place s={s} index={index} frame={frame} local={since} fps={fps} />
+      : <StillPlace name={s.place as StudioPlace} t={since / fps} light={old(s.light.preset) ? 'day' : s.light.preset as StudioLight} />}
+    {s.effects && <V4Effects s={s} local={since} fps={fps} />}
+    {s.actors.map(a => <group key={a.id} userData={{id: a.id}}>{old(a.who) ? <V4Cast a={a} frame={frame} local={local} before={before} fps={fps} words={doc.speech === 'v4:speech.json' ? undefined : words} />
+      : <StillCast a={a} frame={local} before={before} fps={fps} say={a.speaks ? say : undefined} />}</group>)}
+    {s.props.map(p => <group key={p.id} userData={{id: p.id}}><StillThing p={p} t={since / fps} /></group>)}
     {s.render?.floor && <StudioFloor name={s.render.floor} pattern={s.render.pattern} />}
     {doc.quality && <ShadowQuality q={doc.quality} />}
     {(s.look || s.render) && <Filter look={s.look} render={s.render} />}
@@ -101,11 +110,11 @@ function Hold({still, frame, children}: {still: boolean; frame: number; children
   const stopped = useMemo(() => ({...last.current, playing: false, imperativePlaying: {current: false}, frame: {[id]: frame}}), [still, id, frame]);
   return <Clock.Provider value={still ? stopped : now}>{children}</Clock.Provider>;
 }
-type Live = {ready: number[]; drawn: (index: number) => void; reach: Reach; hold?: Sight};
+type Live = {ready: number[]; /** Told the id of a scene once it is drawn: places in the list change when scenes are cut. */ drawn: (id: string) => void; reach: Reach; hold?: Sight};
 /** A scene, shown or waiting. Memo: while it waits nothing changes for it, so it is not drawn again. */
 const Layer = React.memo(function Layer({doc, index, words, on, live, hold}: {doc: Doc; index: number; words: Word[]; on: boolean; live?: Live; hold?: Sight}) {
   return <AbsoluteFill style={{visibility: on ? 'visible' : 'hidden'}}>
-    <Picture doc={doc} index={index} words={words} hold={hold} standby={live && <><Standby live={on} drawn={() => live.drawn(index)} /><Within reach={live.reach} index={index} /></>} />
+    <Picture doc={doc} index={index} words={words} hold={hold} standby={live && <><Standby live={on} drawn={() => live.drawn(doc.scenes[index].id)} /><Within reach={live.reach} index={index} /></>} />
   </AbsoluteFill>;
   // while one scene is being changed, the waiting ones are left alone; each takes the newest file when its turn comes
 }, (a, b) => a.on === b.on && a.index === b.index && a.words === b.words && a.hold === b.hold && a.live?.drawn === b.live?.drawn && a.live?.reach === b.live?.reach && a.doc.quality === b.doc.quality && (a.doc === b.doc || (!b.on && a.doc.scenes[a.index] === b.doc.scenes[b.index])));
@@ -128,7 +137,7 @@ export function Cinema({doc, words, media = {}, live}: {doc: Doc; words: Word[];
     {doc.captions === 'v4' && <V4Captions s={s} words={words} frame={frame} fps={fps} width={width} />}
     {doc.captions === 'studio' && <Captions doc={doc} words={words} now={frame / fps} k={width / 540} />}
     <Change s={s} local={local} fps={fps} />
-    {media.voice && <Audio src={media.voice} />}
-    {media.rain && media.thunder && <V4Weather doc={doc} rain={media.rain} thunder={media.thunder} />}
+    {media.mix ? <Audio src={media.mix} /> : media.voice && <Audio src={media.voice} />}
+    {!media.mix && media.rain && media.thunder && <V4Weather doc={doc} rain={media.rain} thunder={media.thunder} />}
   </AbsoluteFill>;
 }
