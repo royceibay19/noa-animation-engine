@@ -13,3 +13,7 @@ __pycache__/
 # Rendered output stays on the PC, except the approved debt story (narration + data, no video)
 /out/*
 !/out/v57-escape-debt-tl-tl-20261130-103720/
+
+# Temporary video work and reference analysis stay on the PC
+studio/videos/*/work/
+studio/references/*/analysis/
